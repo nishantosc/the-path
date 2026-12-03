@@ -1,0 +1,83 @@
+{
+  "lesson": "d06",
+  "cards": [
+    {
+      "id": "d06-01",
+      "type": "trigger",
+      "front": "Sum of the sums of all subarrays, n ≤ 10⁵.",
+      "back": "Contribution technique: each `a[i]` lies in (i+1)(n−i) subarrays, so\ntotal = Σ a[i]·(i+1)·(n−i). One loop, O(n)."
+    },
+    {
+      "id": "d06-02",
+      "type": "concept",
+      "front": "How many subarrays of an n-element array contain index i? Why?",
+      "back": "(i + 1) · (n − i): the start l can be any of 0..i (i + 1 choices), the end r any of i..n−1 (n − i choices), independently."
+    },
+    {
+      "id": "d06-03",
+      "type": "cloze",
+      "front": "Sum of all subarray sums:\n```cpp\nlong long total = 0;\nfor (int i = 0; i < n; i++)\n    total += a[i] * ____;\n```",
+      "back": "`(1LL * (i + 1) * (n - i))`\nNumber of subarrays containing i, computed in `long long` (it can reach ≈ 2.5·10⁹)."
+    },
+    {
+      "id": "d06-04",
+      "type": "trap",
+      "front": "```cpp\nlong long times = (i + 1) * (n - i);\n```\n`i` and `n` are `int`, n = 10⁵.",
+      "back": "The product is computed in `int` and overflows (up to ≈ 2.5·10⁹) before it's stored.\nFix: `1LL * (i + 1) * (n - i)`."
+    },
+    {
+      "id": "d06-05",
+      "type": "trigger",
+      "front": "Count pairs i < j with `a[i] == a[j]`.",
+      "back": "Count frequencies with a `map`; a value appearing f times gives fC2 = f(f−1)/2 pairs. Sum over values (in `long long`)."
+    },
+    {
+      "id": "d06-06",
+      "type": "trigger",
+      "front": "Maximum sum of a subarray of length exactly K.",
+      "back": "Fixed sliding window: sum the first K, then each step one element enters and one leaves. O(n) instead of O(n·K)."
+    },
+    {
+      "id": "d06-07",
+      "type": "cloze",
+      "front": "Fixed window of length K:\n```cpp\nlong long sum = 0;\nfor (int i = 0; i < K; i++) sum += a[i];\nlong long best = sum;\nfor (int i = K; i < n; i++) {\n    sum += ____;\n    best = max(best, sum);\n}\n```",
+      "back": "`a[i] - a[i - K]`\n`a[i]` enters; `a[i - K]` leaves (the window is now a[i−K+1..i])."
+    },
+    {
+      "id": "d06-08",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nvector<int> a = {1, 12, -5, -6, 50, 3};\nint K = 4, sum = 0;\nfor (int i = 0; i < K; i++) sum += a[i];\ncout << sum << ' ';\nfor (int i = K; i < 6; i++) {\n    sum += a[i] - a[i - K];\n    cout << sum << ' ';\n}\n```",
+      "back": "```\n2 51 42\n```\nEach slide: + entering element − leaving element."
+    },
+    {
+      "id": "d06-09",
+      "type": "trap",
+      "front": "Max window sum of length K, starting with `long long best = 0;`",
+      "back": "If every window is negative, 0 is not a real window sum and is returned wrongly.\nStart `best` from the first window's sum."
+    },
+    {
+      "id": "d06-10",
+      "type": "trap",
+      "front": "```cpp\nsum += a[i] - a[i - K + 1];\n```\nin a fixed window of length K.",
+      "back": "Wrong element leaves: after adding `a[i]` the window is a[i−K+1..i], so the one that left is `a[i - K]`."
+    },
+    {
+      "id": "d06-11",
+      "type": "trigger",
+      "front": "Count windows of length K whose average is at least T.",
+      "back": "Average ≥ T ⇔ sum ≥ T·K. Slide the window and compare integer sums: no doubles. Check the first window too."
+    },
+    {
+      "id": "d06-12",
+      "type": "complexity",
+      "front": "Sum of all subarray sums: carry forward vs contribution.",
+      "back": "Carry forward: O(n²) (≈ 5·10⁹ for n = 10⁵, too slow).\nContribution: O(n) time, O(1) extra."
+    },
+    {
+      "id": "d06-13",
+      "type": "trigger",
+      "front": "Sum of all **odd-length** subarrays in O(n).",
+      "back": "Contribution again: count only the odd-length subarrays containing i. The length (i−l) + (r−i) + 1 is odd when i−l and r−i are both even or both odd."
+    }
+  ]
+}

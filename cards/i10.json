@@ -1,0 +1,89 @@
+{
+  "lesson": "i10",
+  "cards": [
+    {
+      "id": "i10-01",
+      "type": "trigger",
+      "front": "Tree question mentions **levels**, rows, \"closest to the root\", or left/right views.",
+      "back": "**BFS with a queue**, level by level: each round, save `sz = q.size()` and pop exactly `sz` nodes. O(n) time, O(width) space."
+    },
+    {
+      "id": "i10-02",
+      "type": "cloze",
+      "front": "Level-order BFS (root already pushed if non-null):\n```cpp\nwhile (!q.empty()) {\n    ____\n    for (int i = 0; i < sz; i++) {\n        TreeNode* node = q.front(); q.pop();\n        if (node->left)  q.push(node->left);\n        if (node->right) q.push(node->right);\n    }\n}\n```",
+      "back": "`int sz = q.size();`\nAt the start of a round the queue holds exactly one level; children pushed now belong to the next."
+    },
+    {
+      "id": "i10-03",
+      "type": "trap",
+      "front": "```cpp\nfor (int i = 0; i < q.size(); i++)\n```\ninside level-order BFS.",
+      "back": "`q.size()` changes as children are pushed, so levels get mixed. Save `int sz = q.size();` before the loop."
+    },
+    {
+      "id": "i10-04",
+      "type": "trap",
+      "front": "BFS pushes `node->left` and `node->right` without checking them.",
+      "back": "`nullptr` children enter the queue and `node->val` crashes later. Push only `if (node->left)` / `if (node->right)` (and only a non-null root)."
+    },
+    {
+      "id": "i10-05",
+      "type": "concept",
+      "front": "State the BST property precisely.",
+      "back": "For **every** node: all values in its left **subtree** are smaller, all in its right **subtree** are bigger. Not just the direct children."
+    },
+    {
+      "id": "i10-06",
+      "type": "concept",
+      "front": "What does in-order traversal of a BST produce?",
+      "back": "The values in **sorted** order: each node's whole left subtree (smaller) comes before it, its right subtree (bigger) after."
+    },
+    {
+      "id": "i10-07",
+      "type": "trap",
+      "front": "Validate BST by checking `left->val < node->val < right->val` at each node.",
+      "back": "Misses deeper violations (8 → left 3 → right 9: 9 is in 8's left subtree). Pass down the allowed range `(low, high)` instead."
+    },
+    {
+      "id": "i10-08",
+      "type": "cloze",
+      "front": "Validate BST with range bounds:\n```cpp\nbool ok(TreeNode* node, long long low, long long high) {\n    if (!node) return true;\n    if (node->val <= low || node->val >= high) return false;\n    return ____;\n}\n// ok(root, LLONG_MIN, LLONG_MAX)\n```",
+      "back": "`ok(node->left, low, node->val) && ok(node->right, node->val, high)`\nGoing left tightens `high`, going right tightens `low`."
+    },
+    {
+      "id": "i10-09",
+      "type": "trap",
+      "front": "Validate BST starting the range at `INT_MIN` / `INT_MAX`.",
+      "back": "A node can hold `INT_MIN` or `INT_MAX` itself and is wrongly rejected. Use `long long` bounds with `LLONG_MIN` / `LLONG_MAX`."
+    },
+    {
+      "id": "i10-10",
+      "type": "trigger",
+      "front": "\"Binary tree right side view.\"",
+      "back": "Level-order BFS, record the **last** node of each level (`i == sz - 1`). Not just right children: in `[1,2,3,4]` node 4 (under 2) is visible."
+    },
+    {
+      "id": "i10-11",
+      "type": "trigger",
+      "front": "\"k-th smallest element in a BST.\"",
+      "back": "**In-order traversal with a counter**: the k-th node visited is the answer; stop after it. O(h + k)."
+    },
+    {
+      "id": "i10-12",
+      "type": "trigger",
+      "front": "Lowest common ancestor in a **BST**.",
+      "back": "Walk down from the root: both values smaller → left; both bigger → right; otherwise they split here (or one is this node): this is the LCA. O(h), O(1) space."
+    },
+    {
+      "id": "i10-13",
+      "type": "cloze",
+      "front": "LCA in a general binary tree:\n```cpp\nTreeNode* lca(TreeNode* root, TreeNode* p, TreeNode* q) {\n    if (!root || root == p || root == q) return root;\n    TreeNode* L = lca(root->left, p, q);\n    TreeNode* R = lca(root->right, p, q);\n    if (L && R) return root;\n    return ____;\n}\n```",
+      "back": "`L ? L : R`\nPass up whatever was found; both non-null means p and q split at `root`."
+    },
+    {
+      "id": "i10-14",
+      "type": "complexity",
+      "front": "Searching for a value in a BST of height h.",
+      "back": "O(h): O(log n) if balanced, O(n) if it's a chain (e.g. values inserted in sorted order)."
+    }
+  ]
+}

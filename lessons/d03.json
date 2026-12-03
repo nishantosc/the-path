@@ -1,0 +1,15 @@
+{
+  "id": "d03",
+  "title": "Dynamic arrays and 2D traversals",
+  "phase": "1B",
+  "hours": 3.5,
+  "needs": ["c03", "d01"],
+  "problems": [
+    {"id": "d03-p1", "name": "Boundary traversal", "judge": "none", "url": "", "level": "core"},
+    {"id": "d03-p2", "name": "Spiral Matrix", "judge": "LeetCode", "url": "https://leetcode.com/problems/spiral-matrix/", "level": "core"},
+    {"id": "d03-p3", "name": "All diagonals of a rectangular matrix", "judge": "none", "url": "", "level": "core"},
+    {"id": "d03-p4", "name": "Unique elements across rows", "judge": "none", "url": "", "level": "core"},
+    {"id": "d03-p5", "name": "Triplets with even sum", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "d03-p6", "name": "All factors of each number", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

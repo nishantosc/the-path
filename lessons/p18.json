@@ -1,0 +1,15 @@
+{
+  "id": "p18",
+  "title": "Constructive and interactive problems",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["x03", "x05"],
+  "problems": [
+    {"id": "p18-p1", "name": "Permutations", "judge": "CSES", "url": "https://cses.fi/problemset/task/1070", "level": "core"},
+    {"id": "p18-p2", "name": "Two Sets", "judge": "CSES", "url": "https://cses.fi/problemset/task/1092", "level": "core"},
+    {"id": "p18-p3", "name": "Bear and Prime 100", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/679/A", "level": "core"},
+    {"id": "p18-p4", "name": "Gray Code", "judge": "CSES", "url": "https://cses.fi/problemset/task/2205", "level": "core"},
+    {"id": "p18-p5", "name": "Special Permutation", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1352/G", "level": "stretch"},
+    {"id": "p18-p6", "name": "Guess the K-th Zero (Easy version)", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1520/F1", "level": "stretch"}
+  ]
+}

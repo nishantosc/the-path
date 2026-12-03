@@ -1,0 +1,89 @@
+{
+  "lesson": "p05",
+  "cards": [
+    {
+      "id": "p05-01",
+      "type": "trigger",
+      "front": "Array with point updates and many \"minimum of a[l..r]\" queries, n, q = 2·10⁵.",
+      "back": "**Segment tree** with merge = min, identity = +∞ (`LLONG_MAX`). O(log n) per update and query. (Fenwick can't do min with updates.)"
+    },
+    {
+      "id": "p05-02",
+      "type": "trigger",
+      "front": "\"Add v to a[l..r]\" and \"sum of a[l..r]\" mixed, 2·10⁵ each.",
+      "back": "**Lazy segment tree**: a fully covered node does sum += v·len, lz += v and stops; push the tag before going below it. O(log n) each."
+    },
+    {
+      "id": "p05-03",
+      "type": "trigger",
+      "front": "With updates, repeatedly find the **first** index whose value is ≥ x.",
+      "back": "Max segment tree + **descent**: if the left child's max ≥ x go left, else go right. One root-to-leaf walk, O(log n)."
+    },
+    {
+      "id": "p05-04",
+      "type": "trigger",
+      "front": "Need point updates and prefix sums only. Fenwick or segment tree?",
+      "back": "Fenwick: same O(log n), a third of the code, smaller constant. Segment tree for min/max, gcd, descent, custom nodes, lazy range updates."
+    },
+    {
+      "id": "p05-05",
+      "type": "concept",
+      "front": "What does a segment tree need from an operation to store it?",
+      "back": "A **merge** that computes a segment's answer from its two halves, and an **identity** merge ignores (0 for sum/gcd, +∞ for min, −∞ for max)."
+    },
+    {
+      "id": "p05-06",
+      "type": "concept",
+      "front": "Lazy propagation: when do you push and when do you pull?",
+      "back": "**Push** before going down (hand the tag to both children), **pull** after coming back up (`sum[x] = sum[2x] + sum[2x+1]`)."
+    },
+    {
+      "id": "p05-07",
+      "type": "cloze",
+      "front": "Fill the blank (range query):\n```cpp\nT query(int ql, int qr, int x, int l, int r) {\n    if (qr < l || r < ql) return ID;\n    ____\n    int m = (l + r) / 2;\n    return merge(query(ql, qr, 2*x, l, m),\n                 query(ql, qr, 2*x+1, m+1, r));\n}\n```",
+      "back": "`if (ql <= l && r <= qr) return t[x];`\nFully inside: use the stored value, don't go deeper. That's what keeps it O(log n)."
+    },
+    {
+      "id": "p05-08",
+      "type": "cloze",
+      "front": "Fill the blank (lazy range add):\n```cpp\nif (qr < l || r < ql) return;\nif (ql <= l && r <= qr) { apply(x, l, r, v); return; }\n____\nint m = (l + r) / 2;\nupdate(2*x, l, m, ql, qr, v);\nupdate(2*x+1, m+1, r, ql, qr, v);\nsum[x] = sum[2*x] + sum[2*x+1];\n```",
+      "back": "`push(x, l, r);`\nHand x's pending tag to its children before working below it."
+    },
+    {
+      "id": "p05-09",
+      "type": "cloze",
+      "front": "Fill the blank (lazy apply for range add on sums):\n```cpp\nvoid apply(int x, int l, int r, long long v) {\n    ____\n    lz[x] += v;\n}\n```",
+      "back": "`sum[x] += v * (r - l + 1);`\nEvery one of the node's r − l + 1 elements grows by v. Keep it `long long`."
+    },
+    {
+      "id": "p05-10",
+      "type": "complexity",
+      "front": "Segment tree query, point update, lazy range update.",
+      "back": "O(log n) each: a query has at most ~2 partial nodes per level. Memory: 4n per array."
+    },
+    {
+      "id": "p05-11",
+      "type": "trap",
+      "front": "Recursive segment tree on n = 6 stored in `vector<long long> t(2 * n)`.",
+      "back": "Out of bounds: when n isn't a power of two, heap indexing needs up to 4n nodes. Use `4 * n`."
+    },
+    {
+      "id": "p05-12",
+      "type": "trap",
+      "front": "Min segment tree whose out-of-range case returns 0.",
+      "back": "Wrong identity: every query touching an empty side returns 0 (for non-negative data). Min needs +∞, max needs −∞."
+    },
+    {
+      "id": "p05-13",
+      "type": "trap",
+      "front": "Lazy tree: `update` pushes before descending, `query` doesn't.",
+      "back": "Query reads stale children below a tagged node. Push in **both** update and query."
+    },
+    {
+      "id": "p05-14",
+      "type": "trap",
+      "front": "Range assign + range add tags. In `push` you apply the add, then the assign.",
+      "back": "The assign wipes the add you just pushed. Tag means \"first assign, then add\": push assign first, then add."
+    }
+  ]
+}

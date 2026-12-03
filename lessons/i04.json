@@ -1,0 +1,53 @@
+{
+  "id": "i04",
+  "title": "Binary search",
+  "phase": "2",
+  "hours": 3,
+  "needs": [
+    "c04"
+  ],
+  "problems": [
+    {
+      "id": "i04-p1",
+      "name": "Binary Search",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/binary-search/",
+      "level": "core"
+    },
+    {
+      "id": "i04-p2",
+      "name": "Search Insert Position",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/search-insert-position/",
+      "level": "core"
+    },
+    {
+      "id": "i04-p3",
+      "name": "Find First and Last Position of Element in Sorted Array",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+      "level": "core"
+    },
+    {
+      "id": "i04-p4",
+      "name": "Find Minimum in Rotated Sorted Array",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+      "level": "core"
+    },
+    {
+      "id": "i04-p5",
+      "name": "Search in Rotated Sorted Array",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "level": "stretch"
+    },
+    {
+      "id": "i04-p6",
+      "name": "Find Peak Element",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/find-peak-element/",
+      "level": "stretch"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "x10",
+  "title": "DSU, contest depth",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i13"],
+  "problems": [
+    {"id": "x10-p1", "name": "Road Construction", "judge": "CSES", "url": "https://cses.fi/problemset/task/1676", "level": "core"},
+    {"id": "x10-p2", "name": "News Distribution", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1167/C", "level": "core"},
+    {"id": "x10-p3", "name": "Cow and Snacks", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1209/D", "level": "core"},
+    {"id": "x10-p4", "name": "First Contradiction", "judge": "none", "url": "", "level": "core"},
+    {"id": "x10-p5", "name": "Path Queries", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1213/G", "level": "stretch"},
+    {"id": "x10-p6", "name": "Known Differences", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

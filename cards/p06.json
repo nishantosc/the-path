@@ -1,0 +1,83 @@
+{
+  "lesson": "p06",
+  "cards": [
+    {
+      "id": "p06-01",
+      "type": "trigger",
+      "front": "Fixed array, 10⁶ \"range max\" queries (or range queries inside a binary search / two-pointer loop).",
+      "back": "**Sparse table**: O(n log n) build, O(1) per query. A segment tree would add a log factor."
+    },
+    {
+      "id": "p06-02",
+      "type": "trigger",
+      "front": "Fixed array, many \"xor of a[l..r]\" queries.",
+      "back": "Not a sparse table (x ^ x = 0 breaks overlap). Use **prefix xor**: px[r] ^ px[l−1], O(1)."
+    },
+    {
+      "id": "p06-03",
+      "type": "trigger",
+      "front": "Fixed array; for each i find the smallest s with gcd(a[i..i+s]) = G.",
+      "back": "gcd sparse table + binary search on s (gcd of a growing range only drops). O(n log n) total with O(1) queries."
+    },
+    {
+      "id": "p06-04",
+      "type": "trigger",
+      "front": "Tree with millions of LCA queries.",
+      "back": "**Euler tour + RMQ**: LCA(u, v) = shallowest node in euler[first[u]..first[v]]. O(n log n) build, O(1) per query."
+    },
+    {
+      "id": "p06-05",
+      "type": "concept",
+      "front": "Which operations can a sparse table answer in O(1), and why?",
+      "back": "**Idempotent** ones, op(x, x) = x: min, max, gcd, AND, OR. The two blocks overlap, and counting the middle twice doesn't change the result."
+    },
+    {
+      "id": "p06-06",
+      "type": "cloze",
+      "front": "Fill the blank (build):\n```cpp\nst[0] = a;\nfor (int k = 1; k <= lg[n]; k++)\n    for (int i = 0; i + (1 << k) <= n; i++)\n        st[k][i] = ____;\n```",
+      "back": "`op(st[k-1][i], st[k-1][i + (1 << (k-1))])`\nA block of length 2ᵏ is two halves of length 2ᵏ⁻¹."
+    },
+    {
+      "id": "p06-07",
+      "type": "cloze",
+      "front": "Fill the blank (query, inclusive):\n```cpp\nT query(int l, int r) const {\n    int k = lg[r - l + 1];\n    return op(st[k][l], ____);\n}\n```",
+      "back": "`st[k][r - (1 << k) + 1]`\nThe second block **ends** at r. Check: length exactly 2ᵏ → both blocks coincide."
+    },
+    {
+      "id": "p06-08",
+      "type": "output",
+      "front": "Output?\n```cpp\nvector<int> lg(14, 0);\nfor (int len = 2; len <= 13; len++)\n    lg[len] = lg[len / 2] + 1;\ncout << lg[8] << ' ' << lg[13] << ' '\n     << __lg(13);\n```",
+      "back": "`3 3 3`\n⌊log₂ 8⌋ = 3 and ⌊log₂ 13⌋ = 3: a length-13 query uses two blocks of 8 that overlap in 3 elements."
+    },
+    {
+      "id": "p06-09",
+      "type": "complexity",
+      "front": "Sparse table build and query.",
+      "back": "Build O(n log n) time and memory (~18·n entries for 2·10⁵); query O(1). Any change to the array means a full rebuild."
+    },
+    {
+      "id": "p06-10",
+      "type": "concept",
+      "front": "Euler tour of a tree with n nodes: how many entries, and what gives LCA?",
+      "back": "2n − 1 (each node on entry, plus once per return from a child). LCA(u, v) = node of minimum depth between first[u] and first[v]."
+    },
+    {
+      "id": "p06-11",
+      "type": "trap",
+      "front": "```cpp\nint k = (int)log2(r - l + 1);\n```",
+      "back": "Floating point can round wrongly at exact powers of two. Use the integer `lg` table or `__lg(len)`."
+    },
+    {
+      "id": "p06-12",
+      "type": "trap",
+      "front": "Using a sparse table with two overlapping blocks for range **sums**.",
+      "back": "The overlap is counted twice (x + x ≠ x). Use prefix sums (O(1)), or disjoint power-of-two blocks (O(log n))."
+    },
+    {
+      "id": "p06-13",
+      "type": "trap",
+      "front": "Several sparse tables (one per column, m = 5, n = 2·10⁵) of `long long`.",
+      "back": "5 · 18 · 2·10⁵ · 8 bytes ≈ 144 MB. Use `int` when the values fit."
+    }
+  ]
+}

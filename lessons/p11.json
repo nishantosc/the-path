@@ -1,0 +1,15 @@
+{
+  "id": "p11",
+  "title": "KMP, Z-function and tries",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p10"],
+  "problems": [
+    {"id": "p11-p1", "name": "Finding Periods", "judge": "CSES", "url": "https://cses.fi/problemset/task/1733", "level": "core"},
+    {"id": "p11-p2", "name": "Password", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/126/B", "level": "core"},
+    {"id": "p11-p3", "name": "Word Combinations", "judge": "CSES", "url": "https://cses.fi/problemset/task/1731", "level": "core"},
+    {"id": "p11-p4", "name": "Maximum XOR subarray", "judge": "none", "url": "", "level": "core"},
+    {"id": "p11-p5", "name": "Prefixes and Suffixes", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/432/D", "level": "stretch"},
+    {"id": "p11-p6", "name": "Vasiliy's Multiset", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/706/D", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "lesson": "L05",
+  "cards": [
+    {
+      "id": "L05-01",
+      "type": "concept",
+      "front": "Conventions for `operator+` vs `operator+=` on your struct?",
+      "back": "`+` is `const` and returns a **new** value. `+=` modifies the object and returns `*this` **by reference**, so `(a += b) += c` works like for `int`."
+    },
+    {
+      "id": "L05-02",
+      "type": "cloze",
+      "front": "Order points by x, then y, in one line:\n```cpp\nbool operator<(const Point &o) const {\n    return ____;\n}\n```",
+      "back": "`tie(x, y) < tie(o.x, o.y)`\n`tie` makes tuples of references; tuples compare field by field."
+    },
+    {
+      "id": "L05-03",
+      "type": "output",
+      "front": "```cpp\nstruct Item { string name; int price;\n  bool operator<(const Item &o) const\n  { return price < o.price; } };\nset<Item> s;\ns.insert({\"pen\", 5}); s.insert({\"cup\", 8});\ns.insert({\"ink\", 5});\ncout << s.size() << ' ' << s.count({\"zzz\", 8});\n```",
+      "back": "`2 1`\nA set treats `a`, `b` as the same key when `!(a<b) && !(b<a)`: `ink` duplicates `pen` and is dropped; `zzz,8` \"matches\" `cup`."
+    },
+    {
+      "id": "L05-04",
+      "type": "concept",
+      "front": "Does `set`/`map` ever call `operator==` to detect duplicates?",
+      "back": "No. Keys are equivalent when neither comes before the other: `!(a < b) && !(b < a)`. So the comparator must look at **every** field that distinguishes elements."
+    },
+    {
+      "id": "L05-05",
+      "type": "output",
+      "front": "`Item` compares by `price` only.\n```cpp\nmap<Item, int> stock;\nstock[{\"pen\", 5}] = 10;\nstock[{\"ink\", 5}] += 3;\ncout << stock.size() << ' '\n     << stock.begin()->first.name << ' '\n     << stock.begin()->second;\n```",
+      "back": "`1 pen 13`\n`{\"ink\",5}` finds the existing key `{\"pen\",5}`, so 3 is added to 10."
+    },
+    {
+      "id": "L05-06",
+      "type": "cloze",
+      "front": "Print a struct with `cout << s`:\n```cpp\n____ operator<<(ostream &os, const Student &s) {\n    return os << s.name << '(' << s.score << ')';\n}\n```",
+      "back": "`ostream &`\nMust be a **free** function (the stream is the left operand); return the stream by reference so `<<` chains."
+    },
+    {
+      "id": "L05-07",
+      "type": "output",
+      "front": "```cpp\npriority_queue<int> a;\npriority_queue<int, vector<int>, greater<int>> b;\nfor (int x : {4, 9, 2, 7}) { a.push(x); b.push(x); }\na.pop(); b.pop();\ncout << a.top() << ' ' << b.top();\n```",
+      "back": "`7 4`\nDefault is a max-heap (9 popped); `greater` gives a min-heap (2 popped)."
+    },
+    {
+      "id": "L05-08",
+      "type": "output",
+      "front": "```cpp\npriority_queue<pair<int,string>> c;\nc.push({2, \"b\"}); c.push({5, \"a\"});\nc.push({2, \"c\"});\nwhile (!c.empty()) {\n    cout << c.top().second; c.pop();\n}\n```",
+      "back": "`acb`\nPairs compare by `first`, then `second`; the largest is on top: (5,a), (2,c), (2,b)."
+    },
+    {
+      "id": "L05-09",
+      "type": "output",
+      "front": "```cpp\nauto cmp = [](pair<int,int> a, pair<int,int> b) {\n    return a.second > b.second;\n};\npriority_queue<pair<int,int>,\n    vector<pair<int,int>>, decltype(cmp)> pq(cmp);\npq.push({1, 30}); pq.push({2, 10}); pq.push({3, 20});\ncout << pq.top().first;\n```",
+      "back": "`2`\nThe top is the element that comes **last** in the comparator's order. \"a below b if a.second > b.second\" → smallest `.second` rises."
+    },
+    {
+      "id": "L05-10",
+      "type": "cloze",
+      "front": "A `set<int>` kept in descending order with a lambda:\n```cpp\nauto cmp = [](int a, int b) { return a > b; };\nset<int, ____> s(cmp);\n```",
+      "back": "`decltype(cmp)`\nContainers need the comparator's **type**; pass the lambda object to the constructor."
+    },
+    {
+      "id": "L05-11",
+      "type": "concept",
+      "front": "The four rules of a strict weak ordering `comp`?",
+      "back": "1. `comp(a,a)` false. 2. `comp(a,b)` ⇒ `!comp(b,a)`. 3. Transitive. 4. \"Neither before the other\" also chains. Breaking any is UB; `-D_GLIBCXX_DEBUG` catches it at run time."
+    },
+    {
+      "id": "L05-12",
+      "type": "trap",
+      "front": "Sorting doubles with a tolerance:\n```cpp\n[](double a, double b) {\n    return a < b - 1e-9;\n}\n```",
+      "back": "Breaks rule 4: \"within 1e-9\" doesn't chain (a ~ b, b ~ c, but a < c). UB in `sort`/`set`. Compare exactly, or sort integers."
+    },
+    {
+      "id": "L05-13",
+      "type": "trap",
+      "front": "`bool operator<(const P &o) { return x < o.x; }` used by `set<P>`.",
+      "back": "Missing `const`: `set` and `sort` call it on const objects → long \"discards qualifiers\" error. Write `... const { ... }`."
+    },
+    {
+      "id": "L05-14",
+      "type": "concept",
+      "front": "C++20: one line giving a struct all six comparisons?",
+      "back": "`auto operator<=>(const P &) const = default;` compares fields in declaration order. Write `operator<` by hand for custom orders like \"score descending\"."
+    },
+    {
+      "id": "L05-15",
+      "type": "trap",
+      "front": "Overloading `operator<<` as a member of `Student`.",
+      "back": "A member's left operand is the object, so you'd need `s << cout`. Make it a free function `ostream &operator<<(ostream &, const Student &)`."
+    }
+  ]
+}

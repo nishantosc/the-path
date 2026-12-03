@@ -1,0 +1,15 @@
+{
+  "id": "i03",
+  "title": "Variable sliding window",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": ["d10", "i02"],
+  "problems": [
+    {"id": "i03-p1", "name": "Longest Substring Without Repeating Characters", "judge": "LeetCode", "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/", "level": "core"},
+    {"id": "i03-p2", "name": "Minimum Size Subarray Sum", "judge": "LeetCode", "url": "https://leetcode.com/problems/minimum-size-subarray-sum/", "level": "core"},
+    {"id": "i03-p3", "name": "Fruit Into Baskets", "judge": "LeetCode", "url": "https://leetcode.com/problems/fruit-into-baskets/", "level": "core"},
+    {"id": "i03-p4", "name": "Longest Repeating Character Replacement", "judge": "LeetCode", "url": "https://leetcode.com/problems/longest-repeating-character-replacement/", "level": "core"},
+    {"id": "i03-p5", "name": "Longest substring with at most K distinct characters", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "i03-p6", "name": "Subarrays with K Different Integers", "judge": "LeetCode", "url": "https://leetcode.com/problems/subarrays-with-k-different-integers/", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "x11",
+  "title": "DP, contest depth",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i15", "i16"],
+  "problems": [
+    {"id": "x11-p1", "name": "Grid Paths", "judge": "CSES", "url": "https://cses.fi/problemset/task/1638", "level": "core"},
+    {"id": "x11-p2", "name": "Coin Combinations II", "judge": "CSES", "url": "https://cses.fi/problemset/task/1636", "level": "core"},
+    {"id": "x11-p3", "name": "Remove One Element", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1272/D", "level": "core"},
+    {"id": "x11-p4", "name": "Increasing Subsequence", "judge": "CSES", "url": "https://cses.fi/problemset/task/1145", "level": "core"},
+    {"id": "x11-p5", "name": "Riding in a Lift", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/479/E", "level": "stretch"},
+    {"id": "x11-p6", "name": "Bounded Knapsack", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

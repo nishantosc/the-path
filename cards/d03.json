@@ -1,0 +1,83 @@
+{
+  "lesson": "d03",
+  "cards": [
+    {
+      "id": "d03-01",
+      "type": "complexity",
+      "front": "`push_back` on a vector, given that a full vector reallocates and copies everything.",
+      "back": "Amortized O(1). Capacity doubles, so pushing n elements copies fewer than 2n in total (1 + 2 + 4 + ...).\nRare slow pushes, constant average."
+    },
+    {
+      "id": "d03-02",
+      "type": "concept",
+      "front": "A vector's `size()` vs `capacity()`, and what `reserve(n)` does.",
+      "back": "size: elements stored; capacity: how many fit before it must grow into a bigger block.\n`reserve(n)` allocates once up front, skipping the regrowth copies."
+    },
+    {
+      "id": "d03-03",
+      "type": "complexity",
+      "front": "`v.insert(v.begin() + i, x)` or `v.erase(v.begin() + i)`.",
+      "back": "O(n): every element after position i shifts one step.\nOnly the end is cheap: `push_back` / `pop_back` are O(1)."
+    },
+    {
+      "id": "d03-04",
+      "type": "trap",
+      "front": "```cpp\nwhile (!v.empty()) {\n    process(v[0]);\n    v.erase(v.begin());\n}\n```",
+      "back": "Each front erase shifts all remaining elements: O(n) per call, O(n²) total.\nFix: walk with an index, or build a new vector with `push_back`."
+    },
+    {
+      "id": "d03-05",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nvector<int> v = {10, 20, 30, 40};\nv.insert(v.begin() + 1, 15);\nv.erase(v.begin() + 3);\nfor (int x : v) cout << x << \" \";\n```",
+      "back": "```\n10 15 20 40\n```\nAfter the insert: 10 15 20 30 40; index 3 is 30."
+    },
+    {
+      "id": "d03-06",
+      "type": "trigger",
+      "front": "\"Keep the elements that appear exactly once, in their original order.\"",
+      "back": "Two passes: count everything into a `map` first, then walk the array again and `push_back` each x with `cnt[x] == 1`."
+    },
+    {
+      "id": "d03-07",
+      "type": "trigger",
+      "front": "Print a matrix in clockwise spiral order (or fill it spirally).",
+      "back": "Four borders `top, bottom, left, right`. Walk one side, move that border inward; loop while `top <= bottom && left <= right`."
+    },
+    {
+      "id": "d03-08",
+      "type": "cloze",
+      "front": "Spiral, after the top row (`top++`) and the right column (`right--`):\n```cpp\nif (____) {            // bottom row\n    for (int c = right; c >= left; c--)\n        res.push_back(g[bottom][c]);\n    bottom--;\n}\n```",
+      "back": "`top <= bottom`\nA row must still be left, or a single remaining row would be printed twice."
+    },
+    {
+      "id": "d03-09",
+      "type": "trap",
+      "front": "Your 4-side boundary walk is right for 3 × 4, but on a 1 × 5 matrix it prints cells twice.",
+      "back": "With one row (or one column) the \"bottom row\" is the top row again.\nHandle `n == 1` / `m == 1` first, or use the spiral's `if` checks."
+    },
+    {
+      "id": "d03-10",
+      "type": "trap",
+      "front": "Your clockwise boundary of an n × m matrix prints 4 cells too many.",
+      "back": "The corners are printed twice. Start the right column at row 1, the bottom row at column m − 2, etc.\nCheck: the ring has `2(n + m) − 4` cells (n, m ≥ 2)."
+    },
+    {
+      "id": "d03-11",
+      "type": "concept",
+      "front": "What is constant along an anti-diagonal (top-right to bottom-left)? How many are there?",
+      "back": "`i + j` is constant (0 to n + m − 2), so there are n + m − 1. From `(i, j)` the next cell is `(i + 1, j − 1)`."
+    },
+    {
+      "id": "d03-12",
+      "type": "trap",
+      "front": "```cpp\nfor (int i = 0; i < (int)g.size(); i++)\n  for (int j = 0; j < (int)g[0].size(); j++)\n    sum += g[i][j];\n```\n`g` is jagged.",
+      "back": "Rows can have different lengths: `g[0].size()` reads past short rows and skips cells of long ones.\nFix: `j < (int)g[i].size()`."
+    },
+    {
+      "id": "d03-13",
+      "type": "complexity",
+      "front": "Spiral traversal of an n × m matrix.",
+      "back": "O(n·m) time: every cell visited once. O(1) extra besides the output."
+    }
+  ]
+}

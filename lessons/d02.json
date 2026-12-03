@@ -1,0 +1,14 @@
+{
+  "id": "d02",
+  "title": "Constraints, TLE and memory",
+  "phase": "1B",
+  "hours": 3,
+  "needs": ["d01", "c05"],
+  "problems": [
+    {"id": "d02-p1", "name": "Read the constraints", "judge": "none", "url": "", "level": "core"},
+    {"id": "d02-p2", "name": "Majority Element", "judge": "LeetCode", "url": "https://leetcode.com/problems/majority-element/", "level": "core"},
+    {"id": "d02-p3", "name": "Majority or not", "judge": "none", "url": "", "level": "core"},
+    {"id": "d02-p4", "name": "Space detective", "judge": "none", "url": "", "level": "core"},
+    {"id": "d02-p5", "name": "Majority Element II", "judge": "LeetCode", "url": "https://leetcode.com/problems/majority-element-ii/", "level": "stretch"}
+  ]
+}

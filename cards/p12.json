@@ -1,0 +1,89 @@
+{
+  "lesson": "p12",
+  "cards": [
+    {
+      "id": "p12-01",
+      "type": "trigger",
+      "front": "Directed graph with cycles; you want a DP (longest path, max coins collected on a walk that may revisit).",
+      "back": "**SCC + condensation**: contract each SCC to one vertex (summing its values); the result is a DAG. DP in topological order."
+    },
+    {
+      "id": "p12-02",
+      "type": "trigger",
+      "front": "\"Which single road, if removed, disconnects the network?\" (undirected, n = 10⁵)",
+      "back": "**Bridges** via one low-link DFS: tree edge v–u is a bridge iff `low[u] > tin[v]`. O(n + m)."
+    },
+    {
+      "id": "p12-03",
+      "type": "trigger",
+      "front": "\"Which single city, if removed, disconnects the network?\"",
+      "back": "**Articulation points**: non-root v if some child has `low[u] ≥ tin[v]`; the root if it has ≥ 2 DFS children."
+    },
+    {
+      "id": "p12-04",
+      "type": "trigger",
+      "front": "Count paths from 1 to n in a DAG, mod 10⁹+7.",
+      "back": "Topological order (Kahn), `ways[1] = 1`, push `ways[u] += ways[v]` along each edge v→u."
+    },
+    {
+      "id": "p12-05",
+      "type": "concept",
+      "front": "Kosaraju's two passes?",
+      "back": "1) DFS the graph, record finish order. 2) On the **reversed** graph, take vertices latest-finish first; each unlabelled one starts a DFS that collects exactly one SCC."
+    },
+    {
+      "id": "p12-06",
+      "type": "concept",
+      "front": "In what order does Kosaraju number the SCCs?",
+      "back": "Topological order of the condensation: every edge goes from a smaller SCC number to a larger or equal one. So DAG DP can just loop over the numbers."
+    },
+    {
+      "id": "p12-07",
+      "type": "cloze",
+      "front": "Fill the blank (Kosaraju pass 2):\n```cpp\nfor (int v = 0; v < n; v++)\n    if (!seen[v]) dfs1(v);  // finish order\nfor (____)\n    if (comp[order[i]] == -1) {\n        dfs2(order[i]);  // on reversed graph\n        k++;\n    }\n```",
+      "back": "`int i = n - 1; i >= 0; i--`\nLatest finish first: that vertex lies in a source SCC, which is a sink in the reversed graph."
+    },
+    {
+      "id": "p12-08",
+      "type": "cloze",
+      "front": "Fill the blank (low-link DFS):\n```cpp\nfor (auto [u, id] : adj[v]) {\n    if (id == pe) continue;\n    if (tin[u]) { ____; continue; }\n    dfs(u, id);\n    low[v] = min(low[v], low[u]);\n    ...\n}\n```",
+      "back": "`low[v] = min(low[v], tin[u])`\nBack edge: use `tin[u]`. `low[u]` is still being computed (u is an ancestor on the stack)."
+    },
+    {
+      "id": "p12-09",
+      "type": "concept",
+      "front": "Low-link DFS from vertex 1 on edges 1-2, 1-3, 1-4, 3-4, 4-5. Which edges are bridges, which vertices are cut vertices?",
+      "back": "Bridges: 1-2 and 4-5. Cut vertices: 1 (root with 2 DFS children) and 4 (low[5] = 5 ≥ tin[4])."
+    },
+    {
+      "id": "p12-10",
+      "type": "complexity",
+      "front": "Kosaraju SCC and the low-link bridge/cut-vertex DFS.",
+      "back": "Both O(n + m): each vertex and edge is handled a constant number of times."
+    },
+    {
+      "id": "p12-11",
+      "type": "trap",
+      "front": "Bridge DFS that skips the edge back to the parent by checking `u == parent`.",
+      "back": "With two parallel edges u–v, neither is a bridge, but skipping the parent vertex ignores the second edge and reports a bridge. Skip by **edge id**."
+    },
+    {
+      "id": "p12-12",
+      "type": "trap",
+      "front": "Counting paths in the condensation DAG built with one DAG edge per original edge.",
+      "back": "Duplicate DAG edges count one connection several times. Deduplicate (sort + unique) first. Harmless for max/min DP."
+    },
+    {
+      "id": "p12-13",
+      "type": "trap",
+      "front": "The DFS root has one child u with `low[u] ≥ tin[root]`. Cut vertex?",
+      "back": "No. That condition always holds at the root. The root is a cut vertex only with **2 or more** DFS children."
+    },
+    {
+      "id": "p12-14",
+      "type": "trap",
+      "front": "Recursive Kosaraju crashes locally on Windows at depth 10⁵.",
+      "back": "Small default stack. Test with `g++ ... -Wl,--stack=268435456`; on a judge with a small stack, use an explicit stack."
+    }
+  ]
+}

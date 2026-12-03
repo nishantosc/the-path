@@ -1,0 +1,89 @@
+{
+  "lesson": "p23",
+  "cards": [
+    {
+      "id": "p23-01",
+      "type": "trigger",
+      "front": "dp[i] = min over j < i of (dp[j] + f[j]·s[i]): a product of a j-thing and an i-thing.",
+      "back": "**Convex hull trick:** state j is the line y = f[j]·X + dp[j]; dp[i] = lowest line at X = s[i]."
+    },
+    {
+      "id": "p23-02",
+      "type": "trigger",
+      "front": "Lines for CHT, but slopes **and** query points arrive in arbitrary order.",
+      "back": "**Li Chao tree** over the (known) query points: one line per node, O(log C) insert and query, no sorting assumptions."
+    },
+    {
+      "id": "p23-03",
+      "type": "trigger",
+      "front": "Layered DP \"split into exactly k groups\", O(k·n²), and opt(i) never moves left as i grows.",
+      "back": "**Divide-and-conquer optimization:** solve mid by trying j in [optl, optr], recurse left with [optl, opt], right with [opt, optr]. O(k·n log n)."
+    },
+    {
+      "id": "p23-04",
+      "type": "concept",
+      "front": "Step 0 classification: what are the three shapes of cost(j, i) and their tools?",
+      "back": "A(j) + B(i) → running min (window: monotonic deque).\nProduct f[j]·s[i] → CHT / Li Chao.\nNeither, but opt monotone → D&C (interval DP: Knuth)."
+    },
+    {
+      "id": "p23-05",
+      "type": "cloze",
+      "front": "Deque CHT query (x non-decreasing):\n```cpp\nlong long query(long long x) {\n    while (dq.size() >= 2 && ____)\n        dq.pop_front();\n    return dq[0].eval(x);\n}\n```",
+      "back": "`dq[0].eval(x) >= dq[1].eval(x)`\nOnce the second line is as good at x, it stays so for all larger x."
+    },
+    {
+      "id": "p23-06",
+      "type": "cloze",
+      "front": "Useless middle line b (slopes a.m > b.m > c.m):\n```cpp\nreturn (__int128)(c.c - a.c) * (a.m - b.m)\n    ____ (__int128)(b.c - a.c) * (a.m - c.m);\n```",
+      "back": "`<=`\nc overtakes a no later than b does, so b is never strictly lowest. Cross-multiplied intersections, no division."
+    },
+    {
+      "id": "p23-07",
+      "type": "cloze",
+      "front": "D&C layer:\n```cpp\nfor (int j = optl;\n     j <= min(mid - 1, optr); j++) {\n    long long v = prv[j] + cost(j, mid);\n    if (v < best) { best = v; opt = j; }\n}\ncur[mid] = best;\ncompute(l, mid - 1, optl, opt);\n____;\n```",
+      "back": "`compute(mid + 1, r, opt, optr)`\nRight half: its best split can only be ≥ opt."
+    },
+    {
+      "id": "p23-08",
+      "type": "cloze",
+      "front": "Li Chao insert at node x, range [l, r], midpoint m:\n```cpp\nbool winLeft = nw.eval(xs[l]) < t[x].eval(xs[l]);\nbool winMid = nw.eval(xs[m]) < t[x].eval(xs[m]);\nif (winMid) swap(t[x], nw);\nif (l == r) return;\nif (____) insert(nw, 2 * x, l, m);\nelse insert(nw, 2 * x + 1, m + 1, r);\n```",
+      "back": "`winLeft != winMid`\nThe loser can win on only one side (lines cross once); left if the winner changes between l and m."
+    },
+    {
+      "id": "p23-09",
+      "type": "complexity",
+      "front": "Deque CHT, Li Chao tree, and D&C optimization costs.",
+      "back": "Deque CHT: O(n) total (each line pushed/popped once).\nLi Chao: O(log C) per insert/query.\nD&C: O(n log n) per layer, O(k·n log n) total."
+    },
+    {
+      "id": "p23-10",
+      "type": "concept",
+      "front": "dp[i] = min_j (dp[j] + (h[i] − h[j])²). Slope and intercept of line j?",
+      "back": "Slope −2h[j], intercept dp[j] + h[j]², queried at X = h[i]; add h[i]² after the query."
+    },
+    {
+      "id": "p23-11",
+      "type": "trap",
+      "front": "Useless-line test written with `double` intersection points.",
+      "back": "Intercepts reach 10^18; doubles have ~16 digits and will keep/drop wrong lines. Cross-multiply in `__int128`."
+    },
+    {
+      "id": "p23-12",
+      "type": "trap",
+      "front": "Deque CHT `add` with two lines of equal slope.",
+      "back": "The intersection formula divides by zero (or misbehaves). Handle first: keep only the lower intercept."
+    },
+    {
+      "id": "p23-13",
+      "type": "trap",
+      "front": "D&C optimization used because \"it looks monotone\".",
+      "back": "If opt isn't monotone it silently gives wrong answers. Print opt(i) from a brute force on random input; check it never decreases."
+    },
+    {
+      "id": "p23-14",
+      "type": "trap",
+      "front": "Deque CHT needs MAX, or slopes increase.",
+      "back": "Transform first: negate slopes/queries/whole line so it becomes MIN with decreasing slopes and increasing queries. Write the transform down."
+    }
+  ]
+}

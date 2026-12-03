@@ -1,0 +1,14 @@
+{
+  "id": "d10",
+  "title": "Strings in C++",
+  "phase": "1B",
+  "hours": 3,
+  "needs": ["c03", "d06"],
+  "problems": [
+    {"id": "d10-p1", "name": "Longest word", "judge": "none", "url": "", "level": "core"},
+    {"id": "d10-p2", "name": "Reverse Words in a String", "judge": "LeetCode", "url": "https://leetcode.com/problems/reverse-words-in-a-string/", "level": "core"},
+    {"id": "d10-p3", "name": "Permutation in String", "judge": "LeetCode", "url": "https://leetcode.com/problems/permutation-in-string/", "level": "core"},
+    {"id": "d10-p4", "name": "Find All Anagrams in a String", "judge": "LeetCode", "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/", "level": "core"},
+    {"id": "d10-p5", "name": "Minimum Window Substring", "judge": "LeetCode", "url": "https://leetcode.com/problems/minimum-window-substring/", "level": "stretch"}
+  ]
+}

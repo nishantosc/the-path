@@ -1,0 +1,284 @@
+{
+ "id": "j13",
+ "title": "Re-solve the syllabus in Java",
+ "phase": "J",
+ "hours": 3,
+ "needs": [
+  "j12"
+ ],
+ "problems": [
+  {
+   "id": "j13-d01-p1",
+   "name": "Count of factors",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d01-p2",
+   "name": "Is it prime?",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d01-p3",
+   "name": "Loop detective",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d02-p1",
+   "name": "Read the constraints",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d02-p2",
+   "name": "Majority Element",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/majority-element/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d02-p3",
+   "name": "Majority or not",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d03-p1",
+   "name": "Boundary traversal",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d03-p2",
+   "name": "Spiral Matrix",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/spiral-matrix/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d03-p3",
+   "name": "All diagonals of a rectangular matrix",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d04-p1",
+   "name": "Static Range Sum Queries",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/1646",
+   "level": "core"
+  },
+  {
+   "id": "j13-d04-p2",
+   "name": "Sum of even-indexed elements in a range",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d04-p3",
+   "name": "Find Pivot Index",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/find-pivot-index/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d05-p1",
+   "name": "Count AG pairs",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d05-p2",
+   "name": "Print all subarrays",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d05-p3",
+   "name": "Count subarrays with sum K",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d06-p1",
+   "name": "Count equal pairs",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d06-p2",
+   "name": "Sum of all subarray sums",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d06-p3",
+   "name": "Maximum Average Subarray I",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d07-p1",
+   "name": "Powers by hand",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d07-p2",
+   "name": "A, B and modulo",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d07-p3",
+   "name": "Pair sum divisible by M",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d08-p1",
+   "name": "First missing positive (positives only)",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d08-p2",
+   "name": "First Missing Positive",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/first-missing-positive/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d08-p3",
+   "name": "Maximum Subarray",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/maximum-subarray/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d09-p1",
+   "name": "Best Time to Buy and Sell Stock",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d09-p2",
+   "name": "Best Time to Buy and Sell Stock II",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d09-p3",
+   "name": "Trapping Rain Water",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/trapping-rain-water/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d10-p1",
+   "name": "Longest word",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d10-p2",
+   "name": "Reverse Words in a String",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d10-p3",
+   "name": "Permutation in String",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/permutation-in-string/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d11-p1",
+   "name": "Valid Palindrome",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/valid-palindrome/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d11-p2",
+   "name": "Palindrome queries",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d11-p3",
+   "name": "Longest Palindromic Substring",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+   "level": "core"
+  },
+  {
+   "id": "j13-d12-p1",
+   "name": "Print 1 to N and N to 1",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d12-p2",
+   "name": "Sum of digits",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d12-p3",
+   "name": "Weird Algorithm",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/1068",
+   "level": "core"
+  },
+  {
+   "id": "j13-d13-p1",
+   "name": "Count and indices of K",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d13-p2",
+   "name": "Palindrome using recursion",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "j13-d13-p3",
+   "name": "Pow(x, n)",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/powx-n/",
+   "level": "core"
+  }
+ ]
+}

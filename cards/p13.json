@@ -1,0 +1,89 @@
+{
+  "lesson": "p13",
+  "cards": [
+    {
+      "id": "p13-01",
+      "type": "trigger",
+      "front": "n ≤ 10¹⁸, f(n) = c₁f(n−1) + … + cₖf(n−k), k small. Print f(n) mod p.",
+      "back": "**Matrix exponentiation**: state (f(n), …, f(n−k+1)), first row c₁..cₖ, shift rows below. M^n by square-and-multiply: O(k³ log n)."
+    },
+    {
+      "id": "p13-02",
+      "type": "trigger",
+      "front": "Count walks from 1 to n using **exactly** k edges, k ≤ 10⁹, n ≤ 100.",
+      "back": "Adjacency matrix power: Aᵏ[i][j] = number of walks with k edges. O(n³ log k)."
+    },
+    {
+      "id": "p13-03",
+      "type": "trigger",
+      "front": "Cheapest walk from i to j using exactly k edges, k huge.",
+      "back": "Matrix power in the **(min, +)** semiring: C[i][j] = min over l of A[i][l] + B[l][j]. Identity: 0 on diagonal, INF elsewhere."
+    },
+    {
+      "id": "p13-04",
+      "type": "trigger",
+      "front": "The answer x is pinned down by several conditions \"x ≡ aᵢ (mod mᵢ)\".",
+      "back": "**CRT**: merge congruences one at a time with extended Euclid; unique mod the lcm, or no solution if g ∤ (a₂ − a₁)."
+    },
+    {
+      "id": "p13-05",
+      "type": "trigger",
+      "front": "Count x in 1..n with gcd(x, n) = 1, n ≤ 10¹².",
+      "back": "**Euler's totient** φ(n) = n · Π(1 − 1/p) over distinct primes p | n. Trial division: O(√n)."
+    },
+    {
+      "id": "p13-06",
+      "type": "cloze",
+      "front": "Fill the blank (totient of one n):\n```cpp\nll r = n;\nfor (ll p = 2; p * p <= n; p++)\n    if (n % p == 0) {\n        while (n % p == 0) n /= p;\n        ____\n    }\nif (n > 1) r -= r / n;\n```",
+      "back": "`r -= r / p;`\nThat's \"multiply by (1 − 1/p)\" in integers; exact since p divides r here."
+    },
+    {
+      "id": "p13-07",
+      "type": "cloze",
+      "front": "Fill the blank (matrix power):\n```cpp\nMat R = identity(n);\nfor (; e > 0; e >>= 1) {\n    if (e & 1) R = mul(R, A);\n    ____\n}\nreturn R;\n```",
+      "back": "`A = mul(A, A);`\nSame square-and-multiply as fast power; works because matrix multiplication is associative."
+    },
+    {
+      "id": "p13-08",
+      "type": "cloze",
+      "front": "Fill the blank (φ sieve):\n```cpp\niota(ph.begin(), ph.end(), 0);\nfor (int p = 2; p <= N; p++)\n    if (ph[p] == p)   // p is prime\n        for (int k = p; k <= N; k += p)\n            ____;\n```",
+      "back": "`ph[k] -= ph[k] / p`\nApply the factor (1 − 1/p) to every multiple of p. O(N log log N)."
+    },
+    {
+      "id": "p13-09",
+      "type": "output",
+      "front": "`crtMerge` from the template. Output?\n```cpp\nll a = 2, m = 3;\nbool ok1 = crtMerge(a, m, 3, 5);\ncout << ok1 << ' ' << a << ' ' << m << ' ';\nll b = 1, n = 4;\ncout << crtMerge(b, n, 2, 6);\n```",
+      "back": "`1 8 15 0`\nx ≡ 8 (mod 15). The second fails: gcd(4, 6) = 2 doesn't divide 2 − 1 (odd vs even)."
+    },
+    {
+      "id": "p13-10",
+      "type": "concept",
+      "front": "f(n) = 2f(n−1) + 3f(n−3) + 5. How do you fit the \"+5\" into a matrix?",
+      "back": "Add a constant 1 to the state: (f(n), f(n−1), f(n−2), 1). First row (2, 0, 3, 5); the last row keeps the 1. A 4×4 matrix."
+    },
+    {
+      "id": "p13-11",
+      "type": "complexity",
+      "front": "Matrix power of a k×k matrix to exponent n.",
+      "back": "O(k³ log n). k = 100: 10⁶ · 60 ≈ 6·10⁷, fine. k = 500 is too slow: look for a smaller state."
+    },
+    {
+      "id": "p13-12",
+      "type": "trap",
+      "front": "Start vector is v(2) = (T(2), T(1), T(0)); you compute Mⁿ · v(2) to get T(n).",
+      "back": "Off by two: you need M^(n−2). Test n = 0, 1, 2, 3 against a plain loop."
+    },
+    {
+      "id": "p13-13",
+      "type": "trap",
+      "front": "Counting walks: reading edges with `A[a][b] = 1`.",
+      "back": "Parallel edges are separate walks: use `A[a][b]++`. (For (min, +), keep the cheapest edge.)"
+    },
+    {
+      "id": "p13-14",
+      "type": "trap",
+      "front": "(min, +) matrix power using the usual identity (1 on the diagonal, 0 elsewhere).",
+      "back": "Wrong identity: it must be 0 on the diagonal and INF elsewhere. Also skip INF entries, or INF + INF overflows."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t03",
+  "title": "Practice routine and mock interviews",
+  "phase": "T",
+  "hours": 3,
+  "needs": [
+    "t01"
+  ],
+  "problems": [
+    {
+      "id": "t03-p1",
+      "name": "Set up your system",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t03-p2",
+      "name": "Your first self-mock",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "level": "core"
+    },
+    {
+      "id": "t03-p3",
+      "name": "A re-solve cycle",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/container-with-most-water/",
+      "level": "core"
+    },
+    {
+      "id": "t03-p4",
+      "name": "A peer mock, both roles",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t03-p5",
+      "name": "A virtual contest",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

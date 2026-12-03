@@ -1,0 +1,53 @@
+{
+  "lesson": "t02",
+  "cards": [
+    {
+      "id": "t02-01",
+      "type": "concept",
+      "front": "The four kinds of internship open to a first-year?",
+      "back": "Big-tech early-career programs, startups (most realistic), research (own college or institute summer programs), open source (e.g. GSoC, or merged PRs)."
+    },
+    {
+      "id": "t02-02",
+      "type": "concept",
+      "front": "Typical timeline: when do big-tech early programs vs startups hire?",
+      "back": "Big-tech early programs: applications ~Sep–Jan, interviews ~Nov–Mar. Startups: rolling, mostly ~Feb–May. Always confirm dates on the official page."
+    },
+    {
+      "id": "t02-03",
+      "type": "concept",
+      "front": "Resume formula for a project bullet?",
+      "back": "**Action verb + what it does + what you used + a concrete detail or number**, with a link to the repo."
+    },
+    {
+      "id": "t02-04",
+      "type": "concept",
+      "front": "Key rules for a first-year's resume?",
+      "back": "One page, single column, PDF; links at top; 2–3 projects (most important); verifiable CP numbers. No photo, DOB, objective or skill bars; list only skills you can defend."
+    },
+    {
+      "id": "t02-05",
+      "type": "concept",
+      "front": "What makes a good cold message asking for a referral?",
+      "back": "Under 120 words, personalised first line, a specific role (link/job ID), one line why you fit, resume link, a small ask. One follow-up after ~a week, then stop."
+    },
+    {
+      "id": "t02-06",
+      "type": "concept",
+      "front": "What should a cold email to a professor include?",
+      "back": "One honest, specific sentence about *their* paper or project, what you can do (C++, algorithms, experiments), resume attached, and a small ask (10 minutes to talk)."
+    },
+    {
+      "id": "t02-07",
+      "type": "concept",
+      "front": "Usual shape of early-career/startup intern interviews?",
+      "back": "Online assessment (1–3 problems, 60–90 min) → 1–2 technical interviews (~45 min, DSA out loud, maybe OOP) → sometimes a project chat. Startups may give a take-home."
+    },
+    {
+      "id": "t02-08",
+      "type": "trap",
+      "front": "An \"internship\" offer that asks you to pay a fee, or for a certificate.",
+      "back": "A real internship never charges you. Walk away."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "lesson": "L10",
+  "cards": [
+    {
+      "id": "L10-01",
+      "type": "concept",
+      "front": "What does \"undefined behavior\" mean, and why can it get *worse* with `-O2`?",
+      "back": "The standard puts no requirement on what happens. The optimizer may **assume UB never happens** and reason from that, e.g. delete a loop's exit test, so the program can change behaviour with flags."
+    },
+    {
+      "id": "L10-02",
+      "type": "trap",
+      "front": "```cpp\nfor (int i = 0; i < 4; i++)\n    cout << i * 1000000000 << '\\n';\n```",
+      "back": "`3·10^9` overflows `int` (UB). At `-O2` g++ assumes no overflow, drops the `i < 4` check, and the loop **never stops**.\nFix: `1LL * i * 1000000000`."
+    },
+    {
+      "id": "L10-03",
+      "type": "output",
+      "front": "```cpp\nunsigned u = 0;\nu--;\nstring s = \"abc\";\ncout << (u == UINT_MAX) << ' ' << (int)s[3];\n```",
+      "back": "`1 0`\nBoth **defined**: unsigned arithmetic wraps; `s[s.size()]` on a `std::string` returns `'\\0'`."
+    },
+    {
+      "id": "L10-04",
+      "type": "trap",
+      "front": "```cpp\nint x = 2000000000;\nlong long y = x + x;\n```",
+      "back": "UB: `x + x` is computed in `int` and overflows **before** conversion to `long long`.\nFix: `1LL * x + x` or make `x` a `long long`."
+    },
+    {
+      "id": "L10-05",
+      "type": "output",
+      "front": "```cpp\nint m = 2000000000;\nlong long z = 1LL * m * 2;\ncout << z;\n```",
+      "back": "`4000000000`\n`1LL *` makes the whole product `long long` from the first multiplication: defined."
+    },
+    {
+      "id": "L10-06",
+      "type": "concept",
+      "front": "What does `-D_GLIBCXX_DEBUG` catch, and its cost?",
+      "back": "A checked STL: out-of-bounds `v[i]`, dead iterators, broken comparators, `lower_bound` on unsorted data. Much slower: local testing only, never for timing."
+    },
+    {
+      "id": "L10-07",
+      "type": "concept",
+      "front": "`-fsanitize=address,undefined`: what does it add, and the Windows catch?",
+      "back": "ASan: raw array / heap / stack memory errors; UBSan: signed overflow, bad shifts, with file:line. MinGW can't link them: use WSL, or `-fsanitize=undefined -fsanitize-undefined-trap-on-error` (dies with \"Illegal instruction\")."
+    },
+    {
+      "id": "L10-08",
+      "type": "trap",
+      "front": "`assert(x < n);` compiles with older g++ but fails with g++ 16 using only `<bits/stdc++.h>`.",
+      "back": "g++ 16's `<bits/stdc++.h>` no longer includes `<cassert>`. Add `#include <cassert>` explicitly. (`-DNDEBUG` removes asserts.)"
+    },
+    {
+      "id": "L10-09",
+      "type": "trigger",
+      "front": "WA you can't find by staring, and you can write a slow solution.",
+      "back": "Stress test: `brute.cpp` (obviously correct, any speed) + `gen.cpp` (**small** random test from a seed) + a loop comparing outputs until the first mismatch."
+    },
+    {
+      "id": "L10-10",
+      "type": "trap",
+      "front": "Stress-test generator producing `n` up to 10^5.",
+      "back": "You can't read a huge failing case. Keep n tiny (1–5) so the smallest failing test explains the bug. Also seed from `argv[1]`, or every round is identical."
+    },
+    {
+      "id": "L10-11",
+      "type": "cloze",
+      "front": "Max subarray sum (non-empty), Kadane:\n```cpp\nlong long best = LLONG_MIN, cur = 0;\nfor (long long x : a) {\n    cur = ____;\n    best = max(best, cur);\n}\n```",
+      "back": "`max(cur + x, x)`\nExtend or start fresh at `x`. `max(cur + x, 0LL)` with `best = 0` silently allows the empty subarray (all-negative input → 0)."
+    },
+    {
+      "id": "L10-12",
+      "type": "cloze",
+      "front": "Debug macro printing the expression and its value to stderr:\n```cpp\n#define dbg(x) cerr << ____ << \" = \" << (x) << '\\n'\n```",
+      "back": "`#x`\nThe `#` operator stringifies the argument: `dbg(cur)` prints `cur = -4`."
+    },
+    {
+      "id": "L10-13",
+      "type": "concept",
+      "front": "Interview: `new`/`delete` vs `malloc`/`free`?",
+      "back": "`new` allocates **and** runs the constructor; `delete` runs the destructor and frees. `malloc`/`free` handle raw bytes only. Never mix them; `new[]` pairs with `delete[]`."
+    },
+    {
+      "id": "L10-14",
+      "type": "concept",
+      "front": "Interview: `unique_ptr` vs `shared_ptr`?",
+      "back": "`unique_ptr`: single owner, zero overhead, movable not copyable. `shared_ptr`: shared ownership via a reference count (extra memory, atomic updates), freed when the last owner dies; `weak_ptr` breaks cycles."
+    },
+    {
+      "id": "L10-15",
+      "type": "concept",
+      "front": "Interview: overloading vs overriding?",
+      "back": "Overloading: same name, different parameters, chosen at compile time. Overriding: a derived class replaces a **virtual** function with the same signature, chosen at run time (mark it `override`)."
+    }
+  ]
+}

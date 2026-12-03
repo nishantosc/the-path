@@ -1,0 +1,83 @@
+{
+  "lesson": "i09",
+  "cards": [
+    {
+      "id": "i09-01",
+      "type": "concept",
+      "front": "The three-step recursive mindset for any binary-tree problem.",
+      "back": "1. **Base case**: answer for `nullptr` (empty tree).\n2. **Trust**: assume the function works on the left and right subtrees.\n3. **Combine**: build this node's answer from the two child answers and `node->val`."
+    },
+    {
+      "id": "i09-02",
+      "type": "cloze",
+      "front": "Maximum depth (nodes on the longest root-to-leaf path):\n```cpp\nint maxDepth(TreeNode* root) {\n    if (root == nullptr) return 0;\n    return ____;\n}\n```",
+      "back": "`1 + max(maxDepth(root->left), maxDepth(root->right))`\nThis node adds 1 to the deeper subtree."
+    },
+    {
+      "id": "i09-03",
+      "type": "output",
+      "front": "Tree `[1,2,3,4,5]` (2 has children 4, 5).\n```cpp\nvoid dfs(TreeNode* n) {\n    if (!n) return;\n    dfs(n->left);\n    dfs(n->right);\n    cout << n->val << ' ';\n}\n// dfs(root)\n```",
+      "back": "```\n4 5 2 3 1\n```\nPost-order: a node is printed after both its children."
+    },
+    {
+      "id": "i09-04",
+      "type": "concept",
+      "front": "When do you want **post-order** and when **pre-order** in a tree DFS?",
+      "back": "Post-order: a node needs its children's answers first (depth, height, diameter, balanced).\nPre-order: information flows **down** from parent to child (path sum's \"still needed\")."
+    },
+    {
+      "id": "i09-05",
+      "type": "trigger",
+      "front": "A tree function must **return** one thing to the parent, but the question asks for something else (e.g. diameter).",
+      "back": "**Return one, update another**: return what the parent needs (height) and update a separate `best` at every node (`best = max(best, hl + hr)`)."
+    },
+    {
+      "id": "i09-06",
+      "type": "cloze",
+      "front": "Diameter (edges on the longest path):\n```cpp\nint best = 0;\nint height(TreeNode* node) {\n    if (!node) return 0;\n    int hl = height(node->left);\n    int hr = height(node->right);\n    ____\n    return 1 + max(hl, hr);\n}\n```",
+      "back": "`best = max(best, hl + hr);`\nThe longest path bending at this node has `hl + hr` edges."
+    },
+    {
+      "id": "i09-07",
+      "type": "trap",
+      "front": "Diameter function that returns `hl + hr` up to the parent.",
+      "back": "The parent needs a **height** to build longer paths through itself; a subtree's diameter doesn't say how deep it goes. Return `1 + max(hl, hr)`, record `hl + hr` on the side."
+    },
+    {
+      "id": "i09-08",
+      "type": "trap",
+      "front": "LeetCode tree solution keeps `best` as a global that is never reset.",
+      "back": "The same `Solution` object can run several tests, so old answers leak in. Make `best` a member and reset it at the start of the public function."
+    },
+    {
+      "id": "i09-09",
+      "type": "trap",
+      "front": "Path Sum treats a node with one child as a leaf.",
+      "back": "A leaf has `!node->left && !node->right`. Checking \"rest == 0\" at a one-child node accepts paths that don't end at a leaf."
+    },
+    {
+      "id": "i09-10",
+      "type": "concept",
+      "front": "Max depth vs diameter: what does each count?",
+      "back": "Max depth counts **nodes** on a path; diameter counts **edges**. Check the sample to see which one a problem wants."
+    },
+    {
+      "id": "i09-11",
+      "type": "trigger",
+      "front": "\"Is the tree height-balanced?\" in one O(n) pass.",
+      "back": "Post-order height function returning **−1 as an \"unbalanced\" signal**: if a child returns −1 or `abs(hl - hr) > 1`, return −1. Calling a separate height at every node would be O(n²) on a chain."
+    },
+    {
+      "id": "i09-12",
+      "type": "trigger",
+      "front": "\"Is there a root-to-leaf path summing to target?\"",
+      "back": "Pass **down** the remaining target: `rest = target - node->val`; at a leaf check `rest == 0`, else recurse into either child with `||`. Can't stop early: values may be negative."
+    },
+    {
+      "id": "i09-13",
+      "type": "complexity",
+      "front": "Recursive DFS on a binary tree with n nodes and height h.",
+      "back": "O(n) time (each node once), O(h) stack space: O(log n) if balanced, O(n) for a chain."
+    }
+  ]
+}

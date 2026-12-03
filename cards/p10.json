@@ -1,0 +1,83 @@
+{
+  "lesson": "p10",
+  "cards": [
+    {
+      "id": "p10-01",
+      "type": "trigger",
+      "front": "Millions of \"is substring A equal to substring B?\" checks on strings up to 10⁶.",
+      "back": "**Polynomial rolling hash**: O(n) prefix hashes, then each substring hash and comparison in O(1)."
+    },
+    {
+      "id": "p10-02",
+      "type": "trigger",
+      "front": "Longest substring common to s and t (lengths ~10⁵), and you can't recall suffix structures.",
+      "back": "Binary search on length L (if L works, L−1 does). Check: sorted hashes of s's length-L windows, look up each of t's. O(n log² n)."
+    },
+    {
+      "id": "p10-03",
+      "type": "trigger",
+      "front": "Count distinct substrings of a string with n ≤ 5000.",
+      "back": "For each length L, collect the hashes of all length-L windows, sort, count unique values. O(n² log n)."
+    },
+    {
+      "id": "p10-04",
+      "type": "concept",
+      "front": "Why use mod 2⁶¹ − 1 with a **random** base?",
+      "back": "Huge prime (≈2.3·10¹⁸): collision chance per comparison ≤ length/M, about 4·10⁻¹³ even for length 10⁶. Random base (seeded from the clock): no prepared anti-hash test can target you. Multiply via `unsigned __int128`."
+    },
+    {
+      "id": "p10-05",
+      "type": "cloze",
+      "front": "Fill the blank (hash of s[l..r−1]):\n```cpp\null get(int l, int r) {\n    return ____;\n}\n```",
+      "back": "`(h[r] + MOD - mul(h[l], p[r - l])) % MOD`\nShift prefix h[l] by r − l places and subtract; add MOD first to avoid unsigned underflow."
+    },
+    {
+      "id": "p10-06",
+      "type": "cloze",
+      "front": "Fill the blank (prefix hashes):\n```cpp\nfor (size_t i = 0; i < s.size(); i++) {\n    h[i + 1] = ____;\n    p[i + 1] = mul(p[i], BASE);\n}\n```",
+      "back": "`(mul(h[i], BASE) + (unsigned char)s[i]) % MOD`\nRead the string like a number in base B, digit by digit. Char codes are ≥ 1."
+    },
+    {
+      "id": "p10-07",
+      "type": "cloze",
+      "front": "Fill the blank (LCP of suffixes i and j):\n```cpp\nint lo = 0, hi = min(n - i, n - j);\nwhile (lo < hi) {\n    int mid = (lo + hi + 1) / 2;\n    if (____) lo = mid;\n    else hi = mid - 1;\n}\n```",
+      "back": "`H.get(i, i + mid) == H.get(j, j + mid)`\nEqual prefixes of length mid → LCP ≥ mid. O(log n) checks."
+    },
+    {
+      "id": "p10-08",
+      "type": "output",
+      "front": "Toy hash: base 10, no mod, a = 1, b = 2. Output?\n```cpp\nstring t = \"abab\";\nlong long h[5] = {0};\nfor (int i = 0; i < 4; i++)\n    h[i + 1] = h[i] * 10 + (t[i] - 'a' + 1);\nfor (int i = 0; i + 2 <= 4; i++)\n    cout << h[i + 2] - h[i] * 100 << ' ';\n```",
+      "back": "`12 21 12 `\nWindow hashes of \"ab\", \"ba\", \"ab\": pattern \"ab\" (12) matches twice."
+    },
+    {
+      "id": "p10-09",
+      "type": "concept",
+      "front": "How do you compare s[a..a+L) and s[b..b+L) lexicographically with hashes?",
+      "back": "Binary search their LCP. If LCP = L they're equal; otherwise compare `s[a+LCP]` with `s[b+LCP]`. O(log n)."
+    },
+    {
+      "id": "p10-10",
+      "type": "complexity",
+      "front": "Pattern matching (count occurrences of p in t) with hashing.",
+      "back": "O(n + m): build prefix hashes, then one O(1) window comparison per position."
+    },
+    {
+      "id": "p10-11",
+      "type": "trap",
+      "front": "Single mod 10⁹+7, comparing 10⁶ substring hashes to find duplicates.",
+      "back": "Birthday paradox: collisions are likely after ~√M ≈ 3·10⁴ hashes. Use 2⁶¹ − 1 (or a pair of mods)."
+    },
+    {
+      "id": "p10-12",
+      "type": "trap",
+      "front": "Hash with characters mapped as `s[i] - 'a'`.",
+      "back": "'a' becomes 0, so \"a\", \"aa\", \"aaa\" all hash to 0. Use values ≥ 1 (raw `unsigned char` code)."
+    },
+    {
+      "id": "p10-13",
+      "type": "trap",
+      "front": "Fixed base 131 and mod 10⁹+7 on Codeforces.",
+      "back": "Gets hacked with crafted colliding strings. Seed a random base from the clock at program start."
+    }
+  ]
+}

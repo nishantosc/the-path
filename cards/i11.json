@@ -1,0 +1,89 @@
+{
+ "lesson": "i11",
+ "cards": [
+  {
+   "id": "i11-01",
+   "type": "trigger",
+   "front": "Find the K largest (or the Kth largest) of n numbers.",
+   "back": "Min-heap capped at size K: push each number, pop when size > K.\n`top()` is the Kth largest. O(n log K)."
+  },
+  {
+   "id": "i11-02",
+   "type": "trigger",
+   "front": "You keep needing the current max (or min) while items keep arriving and leaving.",
+   "back": "`priority_queue`: `top()` O(1), `push`/`pop` O(log n). Re-sorting each time would cost O(n log n)."
+  },
+  {
+   "id": "i11-03",
+   "type": "trigger",
+   "front": "Merge k sorted linked lists into one.",
+   "back": "Min-heap of the current heads `{val, node}`, one per list. Pop the smallest, attach it, push its `next`. O(N log k)."
+  },
+  {
+   "id": "i11-04",
+   "type": "trigger",
+   "front": "Median of a stream, asked after every insertion.",
+   "back": "Two heaps: max-heap `lo` (small half), min-heap `hi` (large half), `|lo| = |hi|` or `|hi| + 1`.\nMedian: `lo.top()` or the average of both tops."
+  },
+  {
+   "id": "i11-05",
+   "type": "output",
+   "front": "Output?\n```cpp\npriority_queue<int> pq;\npq.push(5); pq.push(1); pq.push(8);\ncout << pq.top() << ' ';\npq.pop();\ncout << pq.top() << ' ' << pq.size();\n```",
+   "back": "```\n8 5 2\n```\nDefault `priority_queue` is a max-heap."
+  },
+  {
+   "id": "i11-06",
+   "type": "cloze",
+   "front": "Declare a min-heap of ints.\n```cpp\npriority_queue<int, ____> mn;\n```",
+   "back": "`vector<int>, greater<int>`\n\nThe middle argument is the storage; `greater<int>` flips the order so the smallest is on top."
+  },
+  {
+   "id": "i11-07",
+   "type": "cloze",
+   "front": "Kth largest element, top-K template.\n```cpp\nint kth(vector<int>& a, int k) {\n  priority_queue<int, vector<int>, greater<int>> pq;\n  for (int x : a) {\n    pq.push(x);\n    ____\n  }\n  return pq.top();\n}\n```",
+   "back": "`if ((int)pq.size() > k) pq.pop();`\n\nKick out the smallest; the heap keeps the k largest, so `top()` is the kth largest."
+  },
+  {
+   "id": "i11-08",
+   "type": "output",
+   "front": "Output?\n```cpp\npriority_queue<pair<int,string>> pq;\npq.push({3, \"a\"}); pq.push({3, \"b\"});\npq.push({1, \"z\"});\ncout << pq.top().first << pq.top().second;\n```",
+   "back": "```\n3b\n```\nTie on `.first`, so `.second` decides: \"b\" > \"a\"."
+  },
+  {
+   "id": "i11-09",
+   "type": "trap",
+   "front": "```cpp\nint x = pq.pop();\n```",
+   "back": "Doesn't compile: `pop()` returns `void`. Read `top()` first, then `pop()`."
+  },
+  {
+   "id": "i11-10",
+   "type": "trap",
+   "front": "Top-K **largest** using `priority_queue<int>` capped at size K.",
+   "back": "That's a max-heap, so popping throws away the largest values. Use a min-heap (`greater<int>`): the smallest of the K sits on top and gets kicked out."
+  },
+  {
+   "id": "i11-11",
+   "type": "complexity",
+   "front": "Top-K with a heap capped at size K, over n items.",
+   "back": "O(n log K) time, O(K) space: every push/pop costs log of the heap size, which never exceeds K + 1."
+  },
+  {
+   "id": "i11-12",
+   "type": "concept",
+   "front": "Top K Frequent Elements: after counting, what do you push into the heap?",
+   "back": "`{count, value}`: pairs compare by `.first`, so the score goes first."
+  },
+  {
+   "id": "i11-13",
+   "type": "cloze",
+   "front": "Find Median from Data Stream: `addNum`.\n```cpp\npriority_queue<int> lo;\npriority_queue<int, vector<int>, greater<int>> hi;\nvoid addNum(int x) {\n  lo.push(x);\n  ____\n  if (hi.size() > lo.size())\n    { lo.push(hi.top()); hi.pop(); }\n}\n```",
+   "back": "`hi.push(lo.top()); lo.pop();`\n\nMoves the largest of the small half up, so every element of `lo` is ≤ every element of `hi`."
+  },
+  {
+   "id": "i11-14",
+   "type": "trap",
+   "front": "Calling `pq.top()` without a check.",
+   "back": "On an empty heap `top()` is undefined behaviour (often a crash). Check `!pq.empty()` first."
+  }
+ ]
+}

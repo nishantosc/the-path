@@ -1,0 +1,53 @@
+{
+  "lesson": "t03",
+  "cards": [
+    {
+      "id": "t03-01",
+      "type": "concept",
+      "front": "The three kinds of practice, and what each trains?",
+      "back": "**Pattern** (one topic): how to apply a technique. **Mixed** (tags hidden): recognising which pattern applies. **Contests/timed**: speed, nerves, decisions under a clock."
+    },
+    {
+      "id": "t03-02",
+      "type": "concept",
+      "front": "Why isn't pattern practice alone enough?",
+      "back": "In an interview nobody tells you the topic. Without mixed practice you ace problems when you know the chapter and freeze when you don't."
+    },
+    {
+      "id": "t03-03",
+      "type": "concept",
+      "front": "The re-solve rule?",
+      "back": "Any problem you needed help for goes on a list: re-solve from scratch, no peeking, ~3 days later, then again ~a week after. Fail again → write the one missed idea, reset."
+    },
+    {
+      "id": "t03-04",
+      "type": "concept",
+      "front": "What's in a mistakes-journal entry, and which line matters most?",
+      "back": "Date, problem, what happened, root cause, **lesson**, re-solve date. The lesson (the general rule, e.g. \"left pointer never moves backwards\") is the point."
+    },
+    {
+      "id": "t03-05",
+      "type": "concept",
+      "front": "How do you run a weekly self-mock?",
+      "back": "1 unseen medium, 35-minute timer, talk aloud and record, plain editor, trace by hand before submitting, then score with the rubric and listen back."
+    },
+    {
+      "id": "t03-06",
+      "type": "concept",
+      "front": "The five rubric areas for scoring a mock (1–4 each)?",
+      "back": "Understanding, Approach, Code, Testing, Communication. Total /20; aim ~10 → 16+. Your lowest area is next week's focus."
+    },
+    {
+      "id": "t03-07",
+      "type": "concept",
+      "front": "What does a good upsolve look like?",
+      "back": "Note what you tried → read only the key observation, retry 20 min → read the rest, close it, code it yourself → journal the missed observation → add to re-solve list."
+    },
+    {
+      "id": "t03-08",
+      "type": "trap",
+      "front": "Re-solving by typing out the code you remember.",
+      "back": "That's recall, not solving. Re-derive the idea first, say it out loud, then code."
+    }
+  ]
+}

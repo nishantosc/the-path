@@ -1,0 +1,71 @@
+{
+  "lesson": "c03",
+  "cards": [
+    {
+      "id": "c03-01",
+      "type": "trigger",
+      "front": "\"How often does each letter appear?\" or \"do two strings have the same letters?\"",
+      "back": "Frequency array: `int cnt[26] = {};` and one pass `cnt[c - 'a']++`.\nTwo strings are anagrams iff their 26 counts match."
+    },
+    {
+      "id": "c03-02",
+      "type": "cloze",
+      "front": "Count lowercase letters of `s`:\n```cpp\nint cnt[26] = {};\nfor (char c : s) cnt[____]++;\n```",
+      "back": "`c - 'a'`\nLetters have consecutive codes, so `'a'..'z'` map to indices 0..25."
+    },
+    {
+      "id": "c03-03",
+      "type": "trap",
+      "front": "```cpp\nfor (char c : s) cnt[c - 'a']++;\n```\n`s` is `\"Hello\"`. What goes wrong?",
+      "back": "`'H' - 'a'` is negative: out-of-bounds write, memory corrupted.\nFix: `tolower(c)` first, or check the character range."
+    },
+    {
+      "id": "c03-04",
+      "type": "trigger",
+      "front": "A function only reads a big vector or string, and is called many times.",
+      "back": "Pass by const reference: `int total(const vector<int> &v)`.\nNo copy, and it can't be modified by accident. Use `&` (no const) to modify."
+    },
+    {
+      "id": "c03-05",
+      "type": "complexity",
+      "front": "`int f(vector<int> v)` is called 10⁵ times on a 10⁵-element vector. Cost of the copies?",
+      "back": "10⁵ × 10⁵ = 10¹⁰ steps: TLE.\nEach by-value call copies the whole vector; `const &` makes it free."
+    },
+    {
+      "id": "c03-06",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nstring a = \"Zoo\", b = \"apple\", c = \"app\";\ncout << (a < b) << (c < b);\n```",
+      "back": "```\n11\n```\nDictionary order by char code: `'Z'` (90) < `'a'` (97), and a prefix comes first."
+    },
+    {
+      "id": "c03-07",
+      "type": "trap",
+      "front": "```cpp\nfor (char c : t) s = s + c;\n```\nWhy is this slow for long strings?",
+      "back": "`s + c` builds a brand-new string every iteration (quadratic).\nFix: `s += c;` appends in place."
+    },
+    {
+      "id": "c03-08",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nchar c = 'd';\ncout << c - 'a' << \" \" << char(c - 'a' + 'A');\n```",
+      "back": "```\n3 D\n```\n`c - 'a'` is the alphabet position; adding `'A'` shifts to uppercase."
+    },
+    {
+      "id": "c03-09",
+      "type": "output",
+      "front": "What does this print?\n```cpp\ncout << to_string(42) + \"1\" << \" \"\n     << stoi(\"123\") + 1;\n```",
+      "back": "```\n421 124\n```\n`to_string` gives text (so `+` concatenates); `stoi` gives a number."
+    },
+    {
+      "id": "c03-10",
+      "type": "cloze",
+      "front": "Most frequent letter; ties go to the smaller letter.\n```cpp\nint best = 0;\nfor (int i = 1; i < 26; i++)\n    if (cnt[i] ____ cnt[best]) best = i;\n```",
+      "back": "`>`\nStrict: a later letter with an equal count does not replace the earlier one."
+    },
+    {
+      "id": "c03-11",
+      "type": "complexity",
+      "front": "Most frequent letter of s with a frequency array: time and extra memory?",
+      "back": "O(|s| + 26) time, O(26) memory: one pass to count, one pass over the 26 counters.\n(Scanning s once per letter would be 26 passes.)"
+    }
+  ]
+}

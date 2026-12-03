@@ -1,0 +1,47 @@
+{
+  "id": "i13",
+  "title": "Graphs II: ordering and connectivity",
+  "phase": "2",
+  "hours": 4,
+  "needs": [
+    "i11",
+    "i12"
+  ],
+  "problems": [
+    {
+      "id": "i13-p1",
+      "name": "Course Schedule",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/course-schedule/",
+      "level": "core"
+    },
+    {
+      "id": "i13-p2",
+      "name": "Number of Provinces",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/number-of-provinces/",
+      "level": "core"
+    },
+    {
+      "id": "i13-p3",
+      "name": "Redundant Connection",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/redundant-connection/",
+      "level": "core"
+    },
+    {
+      "id": "i13-p4",
+      "name": "Network Delay Time",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/network-delay-time/",
+      "level": "core"
+    },
+    {
+      "id": "i13-p5",
+      "name": "Shortest Routes I",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1671",
+      "level": "stretch"
+    }
+  ]
+}

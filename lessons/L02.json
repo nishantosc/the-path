@@ -1,0 +1,15 @@
+{
+  "id": "L02",
+  "title": "const, scope and lifetime",
+  "phase": "L",
+  "hours": 2.5,
+  "needs": ["L01"],
+  "problems": [
+    {"id": "L02-p1", "name": "Predict: who starts at zero?", "judge": "none", "url": "", "level": "core"},
+    {"id": "L02-p2", "name": "Predict: statics and shadows", "judge": "none", "url": "", "level": "core"},
+    {"id": "L02-p3", "name": "Make it const-correct", "judge": "none", "url": "", "level": "core"},
+    {"id": "L02-p4", "name": "Distinct values per test", "judge": "none", "url": "", "level": "core"},
+    {"id": "L02-p5", "name": "Predict: a longer lifetime trace", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "L02-p6", "name": "Which lines compile?", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

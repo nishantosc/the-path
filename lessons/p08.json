@@ -1,0 +1,16 @@
+{
+  "id": "p08",
+  "title": "Tree DP and rerooting",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["x06", "x11"],
+  "problems": [
+    {"id": "p08-p1", "name": "Subordinates", "judge": "CSES", "url": "https://cses.fi/problemset/task/1674", "level": "core"},
+    {"id": "p08-p2", "name": "Tree Matching", "judge": "CSES", "url": "https://cses.fi/problemset/task/1130", "level": "core"},
+    {"id": "p08-p3", "name": "Tree Diameter", "judge": "CSES", "url": "https://cses.fi/problemset/task/1131", "level": "core"},
+    {"id": "p08-p4", "name": "Tree Distances I", "judge": "CSES", "url": "https://cses.fi/problemset/task/1132", "level": "core"},
+    {"id": "p08-p5", "name": "Choosing Capital for Treeland", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/219/D", "level": "stretch"},
+    {"id": "p08-p6", "name": "Tree with Maximum Cost", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1092/F", "level": "stretch"},
+    {"id": "p08-p7", "name": "Tree Painting", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1187/E", "level": "stretch"}
+  ]
+}

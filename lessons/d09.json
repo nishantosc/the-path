@@ -1,0 +1,15 @@
+{
+  "id": "d09",
+  "title": "Classic array problems II: stocks, rain water, matrices, intervals",
+  "phase": "1B",
+  "hours": 4,
+  "needs": ["d06", "d08"],
+  "problems": [
+    {"id": "d09-p1", "name": "Best Time to Buy and Sell Stock", "judge": "LeetCode", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", "level": "core"},
+    {"id": "d09-p2", "name": "Best Time to Buy and Sell Stock II", "judge": "LeetCode", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/", "level": "core"},
+    {"id": "d09-p3", "name": "Trapping Rain Water", "judge": "LeetCode", "url": "https://leetcode.com/problems/trapping-rain-water/", "level": "core"},
+    {"id": "d09-p4", "name": "Merge Intervals", "judge": "LeetCode", "url": "https://leetcode.com/problems/merge-intervals/", "level": "core"},
+    {"id": "d09-p5", "name": "Search a 2D Matrix II", "judge": "LeetCode", "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/", "level": "stretch"},
+    {"id": "d09-p6", "name": "Sum of all submatrix sums", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

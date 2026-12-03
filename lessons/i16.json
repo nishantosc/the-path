@@ -1,0 +1,46 @@
+{
+  "id": "i16",
+  "title": "Dynamic programming II",
+  "phase": "2",
+  "hours": 4,
+  "needs": [
+    "i15"
+  ],
+  "problems": [
+    {
+      "id": "i16-p1",
+      "name": "Unique Paths",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/unique-paths/",
+      "level": "core"
+    },
+    {
+      "id": "i16-p2",
+      "name": "Minimum Path Sum",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/minimum-path-sum/",
+      "level": "core"
+    },
+    {
+      "id": "i16-p3",
+      "name": "Partition Equal Subset Sum",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+      "level": "core"
+    },
+    {
+      "id": "i16-p4",
+      "name": "Word Break",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/word-break/",
+      "level": "core"
+    },
+    {
+      "id": "i16-p5",
+      "name": "Edit Distance",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/edit-distance/",
+      "level": "stretch"
+    }
+  ]
+}

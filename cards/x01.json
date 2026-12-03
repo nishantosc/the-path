@@ -1,0 +1,95 @@
+{
+ "lesson": "x01",
+ "cards": [
+  {
+   "id": "x01-01",
+   "type": "trigger",
+   "front": "Values up to 10⁹, but only their order or equality matters, and you'd like array indices.",
+   "back": "Coordinate compression: sort, `unique` + `erase`, then `lower_bound` gives each value its rank 0..k−1."
+  },
+  {
+   "id": "x01-02",
+   "type": "trigger",
+   "front": "Count pairs i < j satisfying an equation mixing a_i, a_j, i and j.",
+   "back": "Move i-terms to one side, j-terms to the other, so it reads key(i) = key(j). Scan and count earlier equal keys."
+  },
+  {
+   "id": "x01-03",
+   "type": "cloze",
+   "front": "Coordinate compression.\n```cpp\nvector<int> vals = a;\nsort(vals.begin(), vals.end());\nvals.erase(____, vals.end());\nfor (int& x : a)\n  x = lower_bound(vals.begin(), vals.end(), x)\n      - vals.begin();\n```",
+   "back": "`unique(vals.begin(), vals.end())`\n\n`unique` packs the distinct values to the front and returns the new end; `erase` cuts the leftovers."
+  },
+  {
+   "id": "x01-04",
+   "type": "output",
+   "front": "Output?\n```cpp\nvector<int> a = {100, 5, 100, 70};\nvector<int> vals = a;\nsort(vals.begin(), vals.end());\nvals.erase(unique(vals.begin(), vals.end()), vals.end());\nfor (int x : a)\n  cout << lower_bound(vals.begin(), vals.end(), x)\n          - vals.begin() << ' ';\n```",
+   "back": "```\n2 0 2 1\n```"
+  },
+  {
+   "id": "x01-05",
+   "type": "concept",
+   "front": "After compressing, can you still compute a difference like 100 − 70?",
+   "back": "No: compression keeps order and equality only. Keep `vals` and map back: `vals[2] − vals[1]`."
+  },
+  {
+   "id": "x01-06",
+   "type": "concept",
+   "front": "Why can a plain `unordered_map<int,int>` get TLE on Codeforces but not on LeetCode?",
+   "back": "Its int hash is the identity and bucket counts are known primes, so hackers send keys that share one bucket: O(n) per operation. LeetCode tests aren't adversarial."
+  },
+  {
+   "id": "x01-07",
+   "type": "concept",
+   "front": "Three hack-safe choices instead of a plain `unordered_map` on Codeforces?",
+   "back": "1. `map` (O(log n)).\n2. Sort + compression + plain arrays.\n3. `unordered_map` with a random-seeded custom hash (splitmix64)."
+  },
+  {
+   "id": "x01-08",
+   "type": "cloze",
+   "front": "Custom hash for `unordered_map` (inside `struct SplitMix`, with `mix` = splitmix64).\n```cpp\nsize_t operator()(uint64_t x) const {\n  static const uint64_t SEED =\n    chrono::steady_clock::now().time_since_epoch().count();\n  return ____;\n}\n```",
+   "back": "`mix(x + SEED)`\n\nA seed that changes every run means hackers can't predict the buckets."
+  },
+  {
+   "id": "x01-09",
+   "type": "trigger",
+   "front": "Sorting where \"ties keep input order\".",
+   "back": "`stable_sort`, or add the index as a second key."
+  },
+  {
+   "id": "x01-10",
+   "type": "cloze",
+   "front": "Sort indices by `a`, bigger first, ties in input order.\n```cpp\nvector<int> idx(n);\niota(idx.begin(), idx.end(), 0);\nstable_sort(idx.begin(), idx.end(), [&](int i, int j) {\n  return ____;\n});\n```",
+   "back": "`a[i] > a[j]`\n\nStrict \"must i come before j?\"; `stable_sort` keeps tied indices in order."
+  },
+  {
+   "id": "x01-11",
+   "type": "trap",
+   "front": "Comparator `return a[i] >= a[j];`",
+   "back": "Not strict: it breaks `sort`'s assumptions and with many equal elements can run past the array. Use `>`; handle ties with `stable_sort` or the index."
+  },
+  {
+   "id": "x01-12",
+   "type": "trap",
+   "front": "Counting pairs in an `int` for n = 2·10⁵.",
+   "back": "Up to ~2·10¹⁰ pairs: overflow. Use `long long`."
+  },
+  {
+   "id": "x01-13",
+   "type": "trap",
+   "front": "A global `cnt[10⁶]` cleared with `memset` for each of 10⁴ test cases.",
+   "back": "10¹⁰ work: TLE. Zero only the entries this test touched (loop over its elements), or use a local map."
+  },
+  {
+   "id": "x01-14",
+   "type": "concept",
+   "front": "Count i < j with `j − i = a_i + a_j`. What do you store, and what do you ask?",
+   "back": "Rewrite as `a_i + i = j − a_j`. At j, ask `cnt[j − a_j]` **before** inserting `a_j + j`."
+  },
+  {
+   "id": "x01-15",
+   "type": "complexity",
+   "front": "Counting sort with all values in [0, V).",
+   "back": "O(n + V): count each value, then write the values out in order. No comparisons."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "p22",
+  "title": "Ordered set and advanced segment trees",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p04", "p05"],
+  "problems": [
+    {"id": "p22-p1", "name": "Josephus Problem II", "judge": "CSES", "url": "https://cses.fi/problemset/task/2163", "level": "core"},
+    {"id": "p22-p2", "name": "Count at most x", "judge": "none", "url": "", "level": "core"},
+    {"id": "p22-p3", "name": "K-th smallest in a range", "judge": "none", "url": "", "level": "core"},
+    {"id": "p22-p4", "name": "Rank and select with duplicates", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "p22-p5", "name": "Distinct values online", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

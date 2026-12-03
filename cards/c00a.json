@@ -1,0 +1,95 @@
+{
+  "lesson": "c00a",
+  "cards": [
+    {
+      "id": "c00a-01",
+      "type": "output",
+      "front": "What does this print?\n```cpp\ncout << 7 / 2 << \" \" << 7.0 / 2 << \" \" << 7 % 2;\n```",
+      "back": "```\n3 3.5 1\n```\nint / int truncates; one double operand makes it a double division."
+    },
+    {
+      "id": "c00a-02",
+      "type": "output",
+      "front": "What does this print (no `fixed`)?\n```cpp\ncout << setprecision(3) << 3.14159\n     << \" \" << 1234.5;\n```",
+      "back": "```\n3.14 1.23e+03\n```\nWithout `fixed`, `setprecision(3)` means 3 *significant* digits."
+    },
+    {
+      "id": "c00a-03",
+      "type": "trap",
+      "front": "```cpp\nint a = 1000000, b = 1000000;\nlong long big = a * b;\n```\nWhat goes wrong?",
+      "back": "`a * b` is computed in `int` and overflows (UB) *before* the store.\nFix: `long long big = 1LL * a * b;`"
+    },
+    {
+      "id": "c00a-04",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nint x = 'A' + 1;\nchar c = 'A' + 2;\ncout << x << c;\n```",
+      "back": "```\n66C\n```\n`'A'` is 65: an `int` prints the number, a `char` prints the letter."
+    },
+    {
+      "id": "c00a-05",
+      "type": "output",
+      "front": "What does this print?\n```cpp\ndouble r = 17 / 5;\nint t = -3.99;\ncout << r << \" \" << t;\n```",
+      "back": "```\n3 -3\n```\n`17 / 5` is int division before the store; double to int truncates toward zero."
+    },
+    {
+      "id": "c00a-06",
+      "type": "trap",
+      "front": "Input: `3` then `hello world`.\n```cpp\nint n; string line;\ncin >> n; getline(cin, line);\n```\nWhy is `line` empty?",
+      "back": "The newline after `3` is still in the input; `getline` reads that empty rest of line.\nFix: `cin >> ws;` before `getline`."
+    },
+    {
+      "id": "c00a-07",
+      "type": "output",
+      "front": "What does this print?\n```cpp\ncout << -7 / 2 << \" \" << -7 % 3\n     << \" \" << 7 % -3;\n```",
+      "back": "```\n-3 -1 1\n```\nDivision cuts toward zero; `%` takes the sign of the left side."
+    },
+    {
+      "id": "c00a-08",
+      "type": "trap",
+      "front": "```cpp\nif (x % 2 == 1) cout << \"odd\";\n```\nWhich numbers does this miss?",
+      "back": "Negative odd numbers: `-3 % 2` is `-1`.\nFix: `if (x % 2 != 0)`."
+    },
+    {
+      "id": "c00a-09",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nint i = 5;\nint a = i++ + 10;\nint b = --i * 2;\ncout << a << \" \" << b << \" \" << i;\n```",
+      "back": "```\n15 10 5\n```\n`i++` yields the old 5 (i becomes 6); `--i` makes i 5 and yields 5."
+    },
+    {
+      "id": "c00a-10",
+      "type": "trap",
+      "front": "With `x = 4` this prints `odd`. Why?\n```cpp\nif (x & 1 == 0) cout << \"even\";\nelse cout << \"odd\";\n```",
+      "back": "`==` binds tighter than `&`: it is `x & (1 == 0)` = `x & 0` = 0, always false.\nFix: `if ((x & 1) == 0)`."
+    },
+    {
+      "id": "c00a-11",
+      "type": "trigger",
+      "front": "You must divide `x / y` inside a condition, but `y` may be 0.",
+      "back": "Short-circuit guard: `if (y != 0 && x / y > 1)`.\nIf the left side of `&&` is false, the right side never runs."
+    },
+    {
+      "id": "c00a-12",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nint k = 1;\nswitch (k) {\n  case 0: cout << \"zero \";\n  case 1: cout << \"one \";\n  case 2: cout << \"two \";\n  default: cout << \"many \";\n}\n```",
+      "back": "```\none two many\n```\nNo `break`: it jumps to `case 1` and falls through everything below."
+    },
+    {
+      "id": "c00a-13",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nfor (int i = 1; i <= 3; i++)\n  for (int j = 1; j <= 3; j++) {\n    if (j == 2) break;\n    cout << i << j << \" \";\n  }\n```",
+      "back": "```\n11 21 31\n```\n`break` leaves only the innermost loop."
+    },
+    {
+      "id": "c00a-14",
+      "type": "trigger",
+      "front": "Any pattern-printing question (triangle, pyramid, hollow square).",
+      "back": "Decide 3 things: **rows** (outer `i`), **columns** on row `i` (inner `j`), and what **cell (i, j)** prints.\nMake a small table for n = 4 before coding."
+    },
+    {
+      "id": "c00a-15",
+      "type": "cloze",
+      "front": "Pyramid, row `i`: n - i spaces, then the stars.\n```cpp\nfor (int i = 1; i <= n; i++) {\n  for (int j = 1; j <= n - i; j++)\n    cout << ' ';\n  for (int j = 1; j <= ____; j++)\n    cout << '*';\n  cout << '\\n';\n}\n```",
+      "back": "`2 * i - 1`\nRows have 1, 3, 5, ... stars: odd numbers grow by 2 per row."
+    }
+  ]
+}

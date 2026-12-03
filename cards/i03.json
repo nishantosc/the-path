@@ -1,0 +1,83 @@
+{
+  "lesson": "i03",
+  "cards": [
+    {
+      "id": "i03-01",
+      "type": "trigger",
+      "front": "\"Longest / shortest **contiguous** subarray or substring such that …\", condition only breaks as the window grows.",
+      "back": "**Variable sliding window**: expand `r` every step, shrink `l` as needed. Both only move right: O(n)."
+    },
+    {
+      "id": "i03-02",
+      "type": "concept",
+      "front": "What property must a condition have for the variable sliding window to work?",
+      "back": "**Monotone validity**: shrinking a valid window keeps it valid, growing an invalid one keeps it invalid. Then `l` never has to move back."
+    },
+    {
+      "id": "i03-03",
+      "type": "cloze",
+      "front": "Longest valid window:\n```cpp\nint l = 0, best = 0;\nfor (int r = 0; r < n; r++) {\n    add(a[r]);\n    while (!valid()) { remove(a[l]); l++; }\n    ____\n}\n```",
+      "back": "`best = max(best, r - l + 1);`\nRecord **after** the while: the window is valid again here."
+    },
+    {
+      "id": "i03-04",
+      "type": "cloze",
+      "front": "Shortest valid window:\n```cpp\nint l = 0, best = INT_MAX;\nfor (int r = 0; r < n; r++) {\n    add(a[r]);\n    while (valid()) {\n        ____\n        remove(a[l]); l++;\n    }\n}\n```",
+      "back": "`best = min(best, r - l + 1);`\nRecord **inside** the while, while the window is still valid, before shrinking."
+    },
+    {
+      "id": "i03-05",
+      "type": "cloze",
+      "front": "Longest substring without repeating characters:\n```cpp\nint cnt[128] = {}, l = 0, best = 0;\nfor (int r = 0; r < (int)s.size(); r++) {\n    cnt[s[r]]++;\n    while (____) cnt[s[l++]]--;\n    best = max(best, r - l + 1);\n}\n```",
+      "back": "`cnt[s[r]] > 1`\nOnly the new character can be repeated; shrink until it appears once."
+    },
+    {
+      "id": "i03-06",
+      "type": "cloze",
+      "front": "\"At most K distinct\" state updates:\n```cpp\nif (cnt[s[r] - 'a']++ == 0) distinct++;\nwhile (distinct > k) {\n    if (____) distinct--;\n    l++;\n}\n```",
+      "back": "`--cnt[s[l] - 'a'] == 0`\n`distinct` changes only when a count goes 0 → 1 or 1 → 0."
+    },
+    {
+      "id": "i03-07",
+      "type": "trap",
+      "front": "Shrinking with `if (!valid()) { remove(a[l]); l++; }` instead of `while`.",
+      "back": "One step may not fix the window (\"abcb\": adding the second b needs `a` **and** the first `b` dropped). Shrink in a `while`."
+    },
+    {
+      "id": "i03-08",
+      "type": "trap",
+      "front": "Sliding window for \"shortest subarray with sum ≥ target\" when numbers can be **negative**.",
+      "back": "Not monotone: shrinking can raise the sum, growing can lower it, so the window skips answers. Needs prefix sums + a monotonic deque (harder). (For sum **exactly** K with negatives: prefix sums + a hash map.)"
+    },
+    {
+      "id": "i03-09",
+      "type": "trap",
+      "front": "Shortest-window template returns `INT_MAX` on some test.",
+      "back": "No window was ever valid. Map it to the problem's \"no answer\" value: `return best == INT_MAX ? 0 : best;`"
+    },
+    {
+      "id": "i03-10",
+      "type": "complexity",
+      "front": "Variable sliding window with a `while` inside the `for`.",
+      "back": "O(n) total: `l` only moves right and never passes n, so all `while` iterations together are at most n."
+    },
+    {
+      "id": "i03-11",
+      "type": "trigger",
+      "front": "**Count** subarrays with **exactly** K distinct values.",
+      "back": "Exactly K isn't monotone, at most K is: **exactly(K) = atMost(K) − atMost(K−1)**. In `atMost`, add `r - l + 1` (valid subarrays ending at r) each step."
+    },
+    {
+      "id": "i03-12",
+      "type": "trigger",
+      "front": "\"Fruit Into Baskets\": longest run you can pick holding only 2 fruit types.",
+      "back": "**Longest window with at most K = 2 distinct values**: count map + `distinct`, shrink while `distinct > 2`."
+    },
+    {
+      "id": "i03-13",
+      "type": "concept",
+      "front": "Longest Repeating Character Replacement: when is window `[l, r]` valid?",
+      "back": "`(r - l + 1) - maxCount <= k`: keep the most frequent letter, change the rest. Shrinking never increases the changes needed, so it's monotone."
+    }
+  ]
+}

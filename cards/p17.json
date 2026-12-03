@@ -1,0 +1,89 @@
+{
+  "lesson": "p17",
+  "cards": [
+    {
+      "id": "p17-01",
+      "type": "trigger",
+      "front": "Offline range queries; adding/removing one element to a window is O(1), but merging two halves is hard (e.g. equal pairs in [l, r]).",
+      "back": "**Mo's algorithm:** sort queries by (l / B, r) with B = √n, slide a window with add/remove. O((n + q)√n)."
+    },
+    {
+      "id": "p17-02",
+      "type": "trigger",
+      "front": "Offline \"number of distinct values in [l, r]\", want O(log n) per query.",
+      "back": "**Sweep by right end:** sort queries by r; Fenwick tree with a 1 only at each value's *last* occurrence so far. Answer = sum over [l, r]."
+    },
+    {
+      "id": "p17-03",
+      "type": "trigger",
+      "front": "For every subtree: \"how many distinct colours?\" (a set per subtree).",
+      "back": "**Small-to-large merging:** build the parent's set from children, always pouring the smaller set into the larger (swap first). O(n log² n) with `std::set`."
+    },
+    {
+      "id": "p17-04",
+      "type": "trigger",
+      "front": "Range update + range query where a segment tree can't combine children (e.g. \"count elements ≥ x after range adds\").",
+      "back": "**Sqrt decomposition:** blocks of √n, each with a summary (here a sorted copy + lazy addend). Partial blocks by hand, whole blocks by summary."
+    },
+    {
+      "id": "p17-05",
+      "type": "cloze",
+      "front": "Mo's query order:\n```cpp\nsort(order.begin(), order.end(),\n     [&](int x, int y) {\n    if (L[x] / B != L[y] / B)\n        return L[x] / B < L[y] / B;\n    return ____;\n});\n```",
+      "back": "`R[x] < R[y]`\nWithin one block of l, r only increases, so curR moves ≤ n per block."
+    },
+    {
+      "id": "p17-06",
+      "type": "cloze",
+      "front": "Mo's main loop (window [curL, curR]):\n```cpp\nwhile (curR < R[id]) add(++curR);\nwhile (curL > L[id]) add(--curL);\nwhile (curR > R[id]) remove(curR--);\nwhile (curL < L[id]) ____;\nans[id] = cur;\n```",
+      "back": "`remove(curL++)`\nRemove element curL, then move the left end right."
+    },
+    {
+      "id": "p17-07",
+      "type": "cloze",
+      "front": "Mo's for \"equal pairs in window\":\n```cpp\nauto add = [&](int i) {\n    ____;\n    cnt[a[i]]++;\n};\n```",
+      "back": "`cur += cnt[a[i]]`\nThe new element pairs with every equal element already in the window."
+    },
+    {
+      "id": "p17-08",
+      "type": "cloze",
+      "front": "Small-to-large: merge child set c into parent p.\n```cpp\nif (s[p].size() < s[c].size())\n    ____;\nfor (auto x : s[c]) s[p].insert(x);\ns[c].clear();\n```",
+      "back": "`swap(s[p], s[c])`\nO(1), and guarantees the smaller set is the one poured."
+    },
+    {
+      "id": "p17-09",
+      "type": "complexity",
+      "front": "Mo's algorithm with block size B = √n, n elements, q queries.",
+      "back": "O((n + q)√n): curR moves ≤ n per l-block (√n blocks); curL moves ≤ B per query."
+    },
+    {
+      "id": "p17-10",
+      "type": "complexity",
+      "front": "Small-to-large merging of sets over a tree of n vertices.",
+      "back": "Each element moves O(log n) times (its set at least doubles each move): O(n log n) inserts, O(n log² n) with `std::set`."
+    },
+    {
+      "id": "p17-11",
+      "type": "trap",
+      "front": "Mo's loop runs the two `remove` loops before the two `add` loops.",
+      "back": "The window can go \"negative\" (curL > curR + 1) and remove() hits elements never added. Grow first, then shrink."
+    },
+    {
+      "id": "p17-12",
+      "type": "trap",
+      "front": "Mo's used where each query's l, r is decoded with the previous answer.",
+      "back": "Mo's is offline: it needs all queries up front to reorder them. Use blocks or a real data structure instead."
+    },
+    {
+      "id": "p17-13",
+      "type": "trap",
+      "front": "Small-to-large written as `s[p] = s[c];` when the child is bigger.",
+      "back": "That copies the whole set, O(size). Use `swap(s[p], s[c])`, which is O(1)."
+    },
+    {
+      "id": "p17-14",
+      "type": "concept",
+      "front": "Sqrt decomposition: cost of one range query and one point update with B = √n.",
+      "back": "Query: ≤ 2B for the partial blocks + n/B whole-block summaries = O(√n).\nPoint update: rebuild one block's summary, O(B)."
+    }
+  ]
+}

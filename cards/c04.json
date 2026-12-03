@@ -1,0 +1,89 @@
+{
+  "lesson": "c04",
+  "cards": [
+    {
+      "id": "c04-01",
+      "type": "trigger",
+      "front": "Order items by score (highest first), ties broken alphabetically by name.",
+      "back": "`vector<pair<int,string>>` + `sort` with a lambda: compare scores if they differ, otherwise compare names.\nHandle ties explicitly."
+    },
+    {
+      "id": "c04-02",
+      "type": "cloze",
+      "front": "Higher score first, then name A→Z:\n```cpp\nsort(st.begin(), st.end(),\n  [](const pair<int,string> &a,\n     const pair<int,string> &b) {\n    if (a.first != b.first) return ____;\n    return a.second < b.second;\n});\n```",
+      "back": "`a.first > b.first`\nThe comparator returns true when `a` must come *before* `b`; `>` puts higher scores first."
+    },
+    {
+      "id": "c04-03",
+      "type": "trap",
+      "front": "```cpp\nsort(v.begin(), v.end(), [](int a, int b) {\n    return a <= b;\n});\n```",
+      "back": "A comparator must mean \"strictly before\"; with `<=` an element comes before itself and `sort` can crash or loop.\nFix: `return a < b;`"
+    },
+    {
+      "id": "c04-04",
+      "type": "trap",
+      "front": "```cpp\nlong long s =\n    accumulate(v.begin(), v.end(), 0);\n```\n10⁵ values of 10⁹. What goes wrong?",
+      "back": "`accumulate` sums in the type of the start value: `0` is `int`, so it overflows.\nFix: start with `0LL`."
+    },
+    {
+      "id": "c04-05",
+      "type": "trigger",
+      "front": "Remove duplicate values from a vector (order doesn't matter).",
+      "back": "```cpp\nsort(v.begin(), v.end());\nv.erase(unique(v.begin(), v.end()), v.end());\n```\n`unique` only drops *adjacent* duplicates and doesn't shrink: sort first, erase the tail."
+    },
+    {
+      "id": "c04-06",
+      "type": "output",
+      "front": "What does this print (no sort)?\n```cpp\nvector<int> v = {2, 2, 1, 2};\nv.erase(unique(v.begin(), v.end()), v.end());\nfor (int x : v) cout << x << \" \";\n```",
+      "back": "```\n2 1 2\n```\nOnly adjacent duplicates are removed."
+    },
+    {
+      "id": "c04-07",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nvector<int> v = {1, 4, 4, 8};\nauto lb = lower_bound(v.begin(), v.end(), 4);\nauto ub = upper_bound(v.begin(), v.end(), 4);\ncout << lb - v.begin() << \" \" << ub - v.begin();\n```",
+      "back": "```\n1 3\n```\n`lower_bound`: first element `>= x`; `upper_bound`: first element `> x`."
+    },
+    {
+      "id": "c04-08",
+      "type": "trigger",
+      "front": "How many times does x appear in a **sorted** vector? Need it fast.",
+      "back": "`upper_bound(..., x) - lower_bound(..., x)`, O(log n).\nBoth return positions; their difference is the count."
+    },
+    {
+      "id": "c04-09",
+      "type": "trap",
+      "front": "```cpp\nint i = lower_bound(v.begin(), v.end(), x)\n        - v.begin();\ncout << v[i];\n```\nEvery element is smaller than x.",
+      "back": "`i == v.size()`: reading `v[i]` is out of bounds.\nCheck `i < (int)v.size()` before reading. (And `v` must be sorted.)"
+    },
+    {
+      "id": "c04-10",
+      "type": "complexity",
+      "front": "`sort` on n = 2·10⁵ elements.",
+      "back": "O(n log n): about 3.5 million steps, instant."
+    },
+    {
+      "id": "c04-11",
+      "type": "concept",
+      "front": "What does the range `v.begin() + 1, v.begin() + 3` cover?",
+      "back": "Indices 1 and 2. The end position is excluded, just like `v.end()` points one *past* the last element."
+    },
+    {
+      "id": "c04-12",
+      "type": "concept",
+      "front": "How do two `pair`s compare?",
+      "back": "By `first`; if those tie, by `second`.\nSo sorting a `vector<pair<int,int>>` sorts by first, then second, with no comparator."
+    },
+    {
+      "id": "c04-13",
+      "type": "trap",
+      "front": "```cpp\nlong long x = 7;\nlong long y = min(x, 5);\n```",
+      "back": "Compile error: `min` needs both arguments of the same type, and `5` is an `int`.\nFix: `min(x, 5LL)`."
+    },
+    {
+      "id": "c04-14",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nvector<int> v = {4, 1, 4, 2, 4};\ncout << count(v.begin(), v.end(), 4) << \" \"\n     << *min_element(v.begin(), v.end()) << \" \"\n     << max_element(v.begin(), v.end()) - v.begin();\n```",
+      "back": "```\n3 1 0\n```\n`*` reads the value at a position; subtracting `begin()` gives the index (the first max)."
+    }
+  ]
+}

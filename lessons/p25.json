@@ -1,0 +1,14 @@
+{
+  "id": "p25",
+  "title": "Heavy-light and centroid decomposition",
+  "phase": "3",
+  "hours": 4.5,
+  "needs": ["x06", "p05", "p08"],
+  "problems": [
+    {"id": "p25-p1", "name": "Path Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1138", "level": "core"},
+    {"id": "p25-p2", "name": "Path Queries II", "judge": "CSES", "url": "https://cses.fi/problemset/task/2134", "level": "core"},
+    {"id": "p25-p3", "name": "Fixed-Length Paths I", "judge": "CSES", "url": "https://cses.fi/problemset/task/2080", "level": "core"},
+    {"id": "p25-p4", "name": "Fixed-Length Paths II", "judge": "CSES", "url": "https://cses.fi/problemset/task/2081", "level": "stretch"},
+    {"id": "p25-p5", "name": "Water Tree", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/343/D", "level": "stretch"}
+  ]
+}

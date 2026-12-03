@@ -1,0 +1,95 @@
+{
+  "lesson": "i18",
+  "cards": [
+    {
+      "id": "i18-01",
+      "type": "trigger",
+      "front": "\"Count pairs i < j with a[i] > a[j]\" (inversions), n up to 2·10⁵.",
+      "back": "**Merge sort with a counting hook**: when you take `a[j]` from the right half, add `mid - i + 1` (it beats every waiting left element). O(n log n); count in `long long`."
+    },
+    {
+      "id": "i18-02",
+      "type": "trigger",
+      "front": "\"Find the k-th largest element\", follow-up: better than sorting, no heap.",
+      "back": "**Quickselect**: partition around a random pivot, keep only the side containing index `n - k`. Average O(n), worst O(n²). (Heap: O(n log k), never degrades.)"
+    },
+    {
+      "id": "i18-03",
+      "type": "trigger",
+      "front": "\"Sort an array of 0s, 1s and 2s in one pass, O(1) space\" (Sort Colors).",
+      "back": "**3-way partition (Dutch national flag)** with pivot value 1: zeros swap to the `lt` block, twos to the `gt` block, ones stay in the middle."
+    },
+    {
+      "id": "i18-04",
+      "type": "cloze",
+      "front": "Merge step of merge sort on `a[lo..hi]`, halves `[lo, mid]` and `[mid+1, hi]`:\n```cpp\nint i = lo, j = mid + 1, k = lo;\nwhile (i <= mid && j <= hi)\n    tmp[k++] = ____;\nwhile (i <= mid) tmp[k++] = a[i++];\nwhile (j <= hi)  tmp[k++] = a[j++];\nfor (k = lo; k <= hi; k++) a[k] = tmp[k];\n```",
+      "back": "`(a[i] <= a[j]) ? a[i++] : a[j++]`\nTake the smaller front card; `<=` takes the left on ties, keeping the sort stable."
+    },
+    {
+      "id": "i18-05",
+      "type": "cloze",
+      "front": "Inversion count inside the merge:\n```cpp\nwhile (i <= mid && j <= hi) {\n    if (a[i] <= a[j]) tmp[k++] = a[i++];\n    else {\n        ____\n        tmp[k++] = a[j++];\n    }\n}\n```",
+      "back": "`cnt += mid - i + 1;`\n`a[j]` is smaller than all of `a[i..mid]`, which came before it in the array."
+    },
+    {
+      "id": "i18-06",
+      "type": "cloze",
+      "front": "3-way partition of `a[lo..hi]` around value `p`:\n```cpp\nint lt = lo, i = lo, gt = hi;\nwhile (i <= gt) {\n    if (a[i] < p)      swap(a[lt++], a[i++]);\n    else if (a[i] > p) ____;\n    else               i++;\n}\n```",
+      "back": "`swap(a[i], a[gt--])`\nDon't move `i`: the value just brought from `gt` hasn't been examined yet."
+    },
+    {
+      "id": "i18-07",
+      "type": "complexity",
+      "front": "Merge sort: time (best / average / worst) and extra space.",
+      "back": "O(n log n) in every case: log n levels, each merging n elements. O(n) extra space for `tmp`. Stable."
+    },
+    {
+      "id": "i18-08",
+      "type": "complexity",
+      "front": "Quicksort with a fixed pivot `a[hi]` vs a random pivot.",
+      "back": "Fixed `a[hi]` on sorted input: every split is n−1 / 0 → **O(n²)**. Random pivot: expected O(n log n). No `tmp`, only the recursion stack."
+    },
+    {
+      "id": "i18-09",
+      "type": "trap",
+      "front": "Quicksort with a random pivot and Lomuto partition on 50 000 equal values.",
+      "back": "O(n²): Lomuto sends all equal values to one side, so each call removes one element. Use the **3-way partition** and never recurse into the `== p` block."
+    },
+    {
+      "id": "i18-10",
+      "type": "trap",
+      "front": "Merge sort recursing on `[lo, mid - 1]` and `[mid, hi]` with `mid = (lo + hi) / 2`.",
+      "back": "On two elements `mid == lo`, so `[mid, hi]` is the same range again: infinite recursion. Use `[lo, mid]` and `[mid + 1, hi]`."
+    },
+    {
+      "id": "i18-11",
+      "type": "trap",
+      "front": "Merge using `a[i] < a[j]` instead of `a[i] <= a[j]`.",
+      "back": "Ties take from the right first: the sort is no longer stable, and an inversion count also counts equal pairs (not inversions)."
+    },
+    {
+      "id": "i18-12",
+      "type": "concept",
+      "front": "Which are stable: merge sort, quicksort, `std::sort`?",
+      "back": "Only merge sort (with `<=`). Quicksort and `std::sort` (introsort) swap across long distances. Use `std::stable_sort` when you need stability."
+    },
+    {
+      "id": "i18-13",
+      "type": "concept",
+      "front": "Why is quickselect average O(n) while quicksort is O(n log n)?",
+      "back": "Quicksort recurses into both sides, so each level touches n elements. Quickselect keeps one side: n + n/2 + n/4 + … ≤ 2n."
+    },
+    {
+      "id": "i18-14",
+      "type": "trigger",
+      "front": "Sort 10⁷ values that are all small integers in [0, K] (e.g. scores 0–100).",
+      "back": "**Counting sort**: count each value, write them back in order. O(n + K), no comparisons."
+    },
+    {
+      "id": "i18-15",
+      "type": "trigger",
+      "front": "\"Merge sorted `nums2` into `nums1`, which has free space at its end.\"",
+      "back": "**Merge from the back**: write the larger of `nums1[i]`, `nums2[j]` at `k = m + n - 1` moving left; stop when `nums2` is used up. O(m + n), O(1) extra."
+    }
+  ]
+}

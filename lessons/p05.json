@@ -1,0 +1,14 @@
+{
+  "id": "p05",
+  "title": "Segment tree and lazy propagation",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p04", "i09"],
+  "problems": [
+    {"id": "p05-p1", "name": "Dynamic Range Minimum Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1649", "level": "core"},
+    {"id": "p05-p2", "name": "Hotel Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1143", "level": "core"},
+    {"id": "p05-p3", "name": "Range Updates and Sums", "judge": "CSES", "url": "https://cses.fi/problemset/task/1735", "level": "core"},
+    {"id": "p05-p4", "name": "Xenia and Bit Operations", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/339/D", "level": "stretch"},
+    {"id": "p05-p5", "name": "Ant colony", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/474/F", "level": "stretch"}
+  ]
+}

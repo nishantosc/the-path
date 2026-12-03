@@ -1,0 +1,15 @@
+{
+  "id": "p06",
+  "title": "Sparse table and O(1) range minimum",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p05", "x02", "x03", "x06"],
+  "problems": [
+    {"id": "p06-p1", "name": "Static Range Minimum Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1647", "level": "core"},
+    {"id": "p06-p2", "name": "Range Xor Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1650", "level": "core"},
+    {"id": "p06-p3", "name": "Array Stabilization (GCD version)", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1547/F", "level": "core"},
+    {"id": "p06-p4", "name": "R2D2 and Droid Army", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/514/D", "level": "stretch"},
+    {"id": "p06-p5", "name": "Friends and Subsequences", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/689/D", "level": "stretch"},
+    {"id": "p06-p6", "name": "LCA with Euler tour and RMQ", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

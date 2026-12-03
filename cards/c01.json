@@ -1,0 +1,77 @@
+{
+  "lesson": "c01",
+  "cards": [
+    {
+      "id": "c01-01",
+      "type": "concept",
+      "front": "What do these two template lines do?\n```cpp\nios::sync_with_stdio(false);\ncin.tie(nullptr);\n```",
+      "back": "The first stops `cin`/`cout` syncing with C's `scanf`/`printf`; the second stops `cout` being flushed before every `cin`.\nTogether: much faster I/O (10⁶ numbers in a fraction of a second)."
+    },
+    {
+      "id": "c01-02",
+      "type": "trap",
+      "front": "After `ios::sync_with_stdio(false);` you print some lines with `printf` and others with `cout`.",
+      "back": "They now have separate buffers, so output can appear in the wrong order.\nFix: use only `cin`/`cout`."
+    },
+    {
+      "id": "c01-03",
+      "type": "trap",
+      "front": "```cpp\nfor (int i = 0; i < n; i++)\n    cout << ans[i] << endl;\n```\nn = 10⁶. What's the risk?",
+      "back": "`endl` flushes the buffer every line: slow, can TLE.\nFix: `cout << ans[i] << '\\n';`"
+    },
+    {
+      "id": "c01-04",
+      "type": "trigger",
+      "front": "Input starts with `t`, then `t` independent test cases.",
+      "back": "```cpp\nint t; cin >> t;\nwhile (t--) {\n    // declare this test's variables here\n    // read, solve, print with '\\n'\n}\n```"
+    },
+    {
+      "id": "c01-05",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nint t = 3;\nwhile (t--) cout << t;\n```",
+      "back": "```\n210\n```\n`t--` tests the old value, then decrements: the body runs exactly 3 times."
+    },
+    {
+      "id": "c01-06",
+      "type": "trap",
+      "front": "```cpp\nint cnt = 0;\nint t; cin >> t;\nwhile (t--) { /* cnt++ on matches */ }\n```\nTest 2's answer is too big. Why?",
+      "back": "`cnt` isn't reset, so it carries over from the previous test.\nFix: declare `int cnt = 0;` *inside* `while (t--)`."
+    },
+    {
+      "id": "c01-07",
+      "type": "trigger",
+      "front": "Input: `n m`, then n rows of `#` and `.` with no spaces.",
+      "back": "Read each row as a string:\n```cpp\nvector<string> g(n);\nfor (int i = 0; i < n; i++) cin >> g[i];\n```\n`g[i][j]` is row i, column j."
+    },
+    {
+      "id": "c01-08",
+      "type": "trap",
+      "front": "Your answer is right, but you left `cout << \"debug \" << x;` in the code.",
+      "back": "Wrong Answer: the judge compares all of standard output.\nPrint debug info with `cerr`; judges ignore it."
+    },
+    {
+      "id": "c01-09",
+      "type": "concept",
+      "front": "```\ng++ -std=c++17 -O2 -Wall -o a a.cpp\n./a < in.txt\n```\nWhat do `-O2`, `-Wall` and `< in.txt` do?",
+      "back": "`-O2`: optimize, like the judge does.\n`-Wall`: warn about likely bugs (read them!).\n`< in.txt`: feed the saved sample as input instead of retyping it."
+    },
+    {
+      "id": "c01-10",
+      "type": "concept",
+      "front": "In what order should you read a contest statement?",
+      "back": "Story (the task in one plain sentence), Input (which shape), Output (exact strings), Constraints (long long? fast method?), then trace Sample 1 by hand."
+    },
+    {
+      "id": "c01-11",
+      "type": "cloze",
+      "front": "Watermelon: can w split into two even, positive parts?\n```cpp\nif (w % 2 == 0 && ____) cout << \"YES\\n\";\nelse cout << \"NO\\n\";\n```",
+      "back": "`w > 2`\nw = 2 is even but only splits into 1 + 1 or 2 + 0; each part must be at least 2."
+    },
+    {
+      "id": "c01-12",
+      "type": "cloze",
+      "front": "Split n into round numbers (7009 → 9, 7000).\n```cpp\nint p = 1;\nwhile (n > 0) {\n    int d = n % 10;\n    if (d != 0) parts.push_back(____);\n    n /= 10; p *= 10;\n}\n```",
+      "back": "`d * p`\n`p` is the place value (1, 10, 100, ...) of the digit `d` just peeled off."
+    }
+  ]
+}

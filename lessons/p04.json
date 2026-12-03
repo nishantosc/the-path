@@ -1,0 +1,15 @@
+{
+  "id": "p04",
+  "title": "Fenwick tree (BIT)",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["d04", "x01", "x12"],
+  "problems": [
+    {"id": "p04-p1", "name": "Dynamic Range Sum Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1648", "level": "core"},
+    {"id": "p04-p2", "name": "Range Update Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1651", "level": "core"},
+    {"id": "p04-p3", "name": "List Removals", "judge": "CSES", "url": "https://cses.fi/problemset/task/1749", "level": "core"},
+    {"id": "p04-p4", "name": "Salary Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1144", "level": "core"},
+    {"id": "p04-p5", "name": "Enemy is weak", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/61/E", "level": "stretch"},
+    {"id": "p04-p6", "name": "Moving Points", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1311/F", "level": "stretch"}
+  ]
+}

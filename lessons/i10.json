@@ -1,0 +1,53 @@
+{
+  "id": "i10",
+  "title": "Trees II: BFS and BSTs",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": [
+    "i09"
+  ],
+  "problems": [
+    {
+      "id": "i10-p1",
+      "name": "Binary Tree Level Order Traversal",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "level": "core"
+    },
+    {
+      "id": "i10-p2",
+      "name": "Binary Tree Right Side View",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+      "level": "core"
+    },
+    {
+      "id": "i10-p3",
+      "name": "Validate Binary Search Tree",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "level": "core"
+    },
+    {
+      "id": "i10-p4",
+      "name": "Kth Smallest Element in a BST",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+      "level": "core"
+    },
+    {
+      "id": "i10-p5",
+      "name": "Lowest Common Ancestor of a Binary Search Tree",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+      "level": "stretch"
+    },
+    {
+      "id": "i10-p6",
+      "name": "Lowest Common Ancestor of a Binary Tree",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "level": "stretch"
+    }
+  ]
+}

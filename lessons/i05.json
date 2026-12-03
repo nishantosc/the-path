@@ -1,0 +1,47 @@
+{
+  "id": "i05",
+  "title": "Binary search on the answer",
+  "phase": "2",
+  "hours": 3,
+  "needs": [
+    "i04",
+    "c02"
+  ],
+  "problems": [
+    {
+      "id": "i05-p1",
+      "name": "Sqrt(x)",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/sqrtx/",
+      "level": "core"
+    },
+    {
+      "id": "i05-p2",
+      "name": "Koko Eating Bananas",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/koko-eating-bananas/",
+      "level": "core"
+    },
+    {
+      "id": "i05-p3",
+      "name": "Capacity To Ship Packages Within D Days",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+      "level": "core"
+    },
+    {
+      "id": "i05-p4",
+      "name": "Split Array Largest Sum",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/split-array-largest-sum/",
+      "level": "stretch"
+    },
+    {
+      "id": "i05-p5",
+      "name": "Spread out the cows",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

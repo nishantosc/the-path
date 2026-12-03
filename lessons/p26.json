@@ -1,0 +1,14 @@
+{
+  "id": "p26",
+  "title": "FFT and NTT: fast polynomial multiplication",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p01", "x12"],
+  "problems": [
+    {"id": "p26-p1", "name": "Big number multiplication", "judge": "none", "url": "", "level": "core"},
+    {"id": "p26-p2", "name": "Pair sums", "judge": "none", "url": "", "level": "core"},
+    {"id": "p26-p3", "name": "Nikita and Order Statistics", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/993/E", "level": "core"},
+    {"id": "p26-p4", "name": "Lucky Tickets", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1096/G", "level": "stretch"},
+    {"id": "p26-p5", "name": "Fuzzy Search", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/528/D", "level": "stretch"}
+  ]
+}

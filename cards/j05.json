@@ -1,0 +1,16 @@
+{
+  "lesson": "j05",
+  "cards": [
+    {"id": "j05-01", "type": "output", "front": "```java\nstatic void addTen(int x) { x = x + 10; }\n// main:\nint n = 5;\naddTen(n);\nSystem.out.println(n);\n```", "back": "`5`\n\nJava passes a copy of the primitive; only the copy changed. Return the new value instead: `n = addTen(n);`."},
+    {"id": "j05-02", "type": "output", "front": "```java\nstatic void f(int x, int[] a) {\n    x = 100; a[0] = 100;\n    a = new int[]{5}; a[0] = 5;\n}\n// main: int x = 1; int[] a = {1};\n//       f(x, a);\n//       System.out.println(x + \" \" + a[0]);\n```", "back": "`1 100`\n\n`a[0] = 100` changes the shared array; after `a = new int[]{5}` the local arrow points elsewhere."},
+    {"id": "j05-03", "type": "concept", "front": "Is Java pass-by-reference for arrays and objects?", "back": "No. Always pass-by-value: the method gets a **copy of the reference**. Changing through the arrow is visible; changing the arrow is not."},
+    {"id": "j05-04", "type": "trap", "front": "```java\nstatic int f(int x)    { return x; }\nstatic double f(int x) { return x; }\n```", "back": "Compile error: overloads must differ in the **parameter list** (number or types). Return type alone isn't enough."},
+    {"id": "j05-05", "type": "output", "front": "```java\nstatic int add(int a, int b) { return a + b; }\nstatic int add(int a, int b, int c) { return a + b + c; }\nstatic double add(double a, double b) { return a + b; }\n// main:\nSystem.out.println(add(2, 3) + \" \" + add(2, 3, 4)\n                   + \" \" + add(2.5, 1.0));\n```", "back": "`5 9 3.5`\n\nThe compiler picks the overload by the argument types and count."},
+    {"id": "j05-06", "type": "trap", "front": "```java\nstatic int sign(int x) {\n    if (x > 0) return 1;\n    else if (x < 0) return -1;\n}\n```", "back": "Compile error: missing return when `x == 0`. Every path must return. (C++ compiles it with a warning: undefined behaviour.)"},
+    {"id": "j05-07", "type": "output", "front": "```java\nstatic int counter() {\n    int count = 0;\n    return ++count;\n}\n// main:\nSystem.out.println(counter() + \" \" + counter());\n```", "back": "`1 1`\n\nEach call gets fresh local variables."},
+    {"id": "j05-08", "type": "concept", "front": "```java\nfor (int i = 0; i < 2; i++) { int sq = i * i; }\nSystem.out.println(i);\n```\nWhat happens?", "back": "Compile error: `i` exists only inside the loop where it was declared."},
+    {"id": "j05-09", "type": "trap", "front": "```java\nstatic int bad(int n) { return n + bad(n - 1); }\n```\nWhat does Java report when you call `bad(5)`?", "back": "`java.lang.StackOverflowError`: no base case, frames fill the stack. (C++ just segfaults with no message.)"},
+    {"id": "j05-10", "type": "concept", "front": "How do you let a method change the caller's `int`: Java vs C++?", "back": "Java: impossible; return the value.\nC++: pass by reference, `void f(int &x)`."},
+    {"id": "j05-11", "type": "concept", "front": "Array parameters: Java `int[] a` vs C++ `int a[]`?", "back": "Java gets a reference copy and knows `a.length`.\nC++ `int a[]` decays to a pointer: pass the size, or use `vector<int>& v` (not by value: that copies)."}
+  ]
+}

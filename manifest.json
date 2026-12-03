@@ -1,0 +1,4969 @@
+{
+ "phases": [
+  {
+   "id": "1A",
+   "title": "C++ for problem solving",
+   "when": "Days 1–3 · recap and brush-up",
+   "lessons": [
+    "s00",
+    "c00a",
+    "c00b",
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ]
+  },
+  {
+   "id": "1B",
+   "title": "Uni DSA syllabus",
+   "when": "Days 4–14 · in C++",
+   "lessons": [
+    "d01",
+    "d02",
+    "d03",
+    "d04",
+    "d05",
+    "d06",
+    "d07",
+    "d08",
+    "d09",
+    "d10",
+    "d11",
+    "d12",
+    "d13"
+   ]
+  },
+  {
+   "id": "J",
+   "title": "Java for the exam",
+   "when": "Days 15–20 · before your uni exam",
+   "lessons": [
+    "j01",
+    "j02",
+    "j03",
+    "j04",
+    "j05",
+    "j06",
+    "j07",
+    "j08",
+    "j09",
+    "j10",
+    "j11",
+    "j12",
+    "j13"
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Core DSA",
+   "when": "Weeks 4–13 · interview lesson, then contest depth",
+   "lessons": [
+    "i01",
+    "x01",
+    "i18",
+    "i02",
+    "i03",
+    "x02",
+    "i04",
+    "i05",
+    "x03",
+    "i06",
+    "x04",
+    "i07",
+    "i08",
+    "x05",
+    "i09",
+    "i10",
+    "x06",
+    "i19",
+    "i11",
+    "i14",
+    "x07",
+    "i12",
+    "x08",
+    "i13",
+    "x09",
+    "x10",
+    "i15",
+    "i16",
+    "x11",
+    "i17",
+    "x12"
+   ]
+  },
+  {
+   "id": "L",
+   "title": "C++ language",
+   "when": "One lesson every ~3 core lessons",
+   "lessons": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10"
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Internship track",
+   "when": "From week 6 · alongside Core DSA",
+   "lessons": [
+    "t01",
+    "t02",
+    "t03",
+    "t04"
+   ]
+  },
+  {
+   "id": "3",
+   "title": "ICPC topics",
+   "when": "Months 4–7 · toward Codeforces 1800–2000",
+   "lessons": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p24",
+    "p25",
+    "p26",
+    "p19"
+   ]
+  },
+  {
+   "id": "R",
+   "title": "ICPC roadmaps",
+   "when": "Overview of the ICPC phases",
+   "lessons": [
+    "r03",
+    "r04"
+   ],
+   "nextUp": false,
+   "track": false
+  }
+ ],
+ "lessons": {
+  "s00": {
+   "title": "How to use the Path",
+   "hours": 0.5,
+   "file": "lessons/s00.md",
+   "problems": [],
+   "cards": true
+  },
+  "c00a": {
+   "title": "C++ basics recap, part 1",
+   "hours": 1,
+   "file": "lessons/c00a.md",
+   "problems": [
+    {
+     "id": "c00a-p1",
+     "name": "Division three ways",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00a-p2",
+     "name": "Number staircase",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00a-p3",
+     "name": "Grade switch",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00a-p4",
+     "name": "Safe division",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00a-p5",
+     "name": "Sum of squares",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00a-p6",
+     "name": "Factorial off by one",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "c00b": {
+   "title": "C++ basics recap, part 2",
+   "hours": 1,
+   "file": "lessons/c00b.md",
+   "problems": [
+    {
+     "id": "c00b-p1",
+     "name": "Value and reference",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00b-p2",
+     "name": "Before and after the call",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00b-p3",
+     "name": "String surgery",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00b-p4",
+     "name": "Digit sum",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00b-p5",
+     "name": "Size five plus one",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "c00b-p6",
+     "name": "The copy that changed nothing",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "c00b-p7",
+     "name": "Missing the base case",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "c01": {
+   "title": "Your contest setup",
+   "hours": 2.5,
+   "file": "lessons/c01.md",
+   "problems": [
+    {
+     "id": "c01-p1",
+     "name": "Watermelon",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/4/A",
+     "level": "core"
+    },
+    {
+     "id": "c01-p2",
+     "name": "Way Too Long Words",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/71/A",
+     "level": "core"
+    },
+    {
+     "id": "c01-p3",
+     "name": "Beautiful Matrix",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/263/A",
+     "level": "core"
+    },
+    {
+     "id": "c01-p4",
+     "name": "Weird Algorithm",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1068",
+     "level": "core"
+    },
+    {
+     "id": "c01-p5",
+     "name": "Sum of Round Numbers",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1352/A",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "c02": {
+   "title": "Numbers that don't lie",
+   "hours": 2.5,
+   "file": "lessons/c02.md",
+   "problems": [
+    {
+     "id": "c02-p1",
+     "name": "Missing Number",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1083",
+     "level": "core"
+    },
+    {
+     "id": "c02-p2",
+     "name": "Calculating Function",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/486/A",
+     "level": "core"
+    },
+    {
+     "id": "c02-p3",
+     "name": "Even Odds",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/318/A",
+     "level": "core"
+    },
+    {
+     "id": "c02-p4",
+     "name": "Increasing Array",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1094",
+     "level": "core"
+    },
+    {
+     "id": "c02-p5",
+     "name": "True remainder",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "c03": {
+   "title": "vector and string, properly",
+   "hours": 3,
+   "file": "lessons/c03.md",
+   "problems": [
+    {
+     "id": "c03-p1",
+     "name": "Repetitions",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1069",
+     "level": "core"
+    },
+    {
+     "id": "c03-p2",
+     "name": "Boy or Girl",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/236/A",
+     "level": "core"
+    },
+    {
+     "id": "c03-p3",
+     "name": "Petya and Strings",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/112/A",
+     "level": "core"
+    },
+    {
+     "id": "c03-p4",
+     "name": "Pangram",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/520/A",
+     "level": "core"
+    },
+    {
+     "id": "c03-p5",
+     "name": "String Task",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/118/A",
+     "level": "stretch"
+    },
+    {
+     "id": "c03-p6",
+     "name": "Beautiful Year",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/271/A",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "c04": {
+   "title": "Sorting and the algorithm toolbox",
+   "hours": 3,
+   "file": "lessons/c04.md",
+   "problems": [
+    {
+     "id": "c04-p1",
+     "name": "Helpful Maths",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/339/A",
+     "level": "core"
+    },
+    {
+     "id": "c04-p2",
+     "name": "Twins",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/160/A",
+     "level": "core"
+    },
+    {
+     "id": "c04-p3",
+     "name": "Distinct Numbers",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1621",
+     "level": "core"
+    },
+    {
+     "id": "c04-p4",
+     "name": "Stick Lengths",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1074",
+     "level": "core"
+    },
+    {
+     "id": "c04-p5",
+     "name": "Worms",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/474/B",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "c05": {
+   "title": "map, set and unordered_map",
+   "hours": 3,
+   "file": "lessons/c05.md",
+   "problems": [
+    {
+     "id": "c05-p1",
+     "name": "Is your horseshoe on the other hoof?",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/228/A",
+     "level": "core"
+    },
+    {
+     "id": "c05-p2",
+     "name": "I Wanna Be the Guy",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/469/A",
+     "level": "core"
+    },
+    {
+     "id": "c05-p3",
+     "name": "Football",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/43/A",
+     "level": "core"
+    },
+    {
+     "id": "c05-p4",
+     "name": "Registration system",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/4/C",
+     "level": "core"
+    },
+    {
+     "id": "c05-p5",
+     "name": "Sum of Two Values",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1640",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d01": {
+   "title": "Counting work: Big O",
+   "hours": 3,
+   "file": "lessons/d01.md",
+   "problems": [
+    {
+     "id": "d01-p1",
+     "name": "Count of factors",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d01-p2",
+     "name": "Is it prime?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d01-p3",
+     "name": "Loop detective",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d01-p4",
+     "name": "Perfect number",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d01-p5",
+     "name": "Trailing Zeros",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1618",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d02": {
+   "title": "Constraints, TLE and memory",
+   "hours": 3,
+   "file": "lessons/d02.md",
+   "problems": [
+    {
+     "id": "d02-p1",
+     "name": "Read the constraints",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d02-p2",
+     "name": "Majority Element",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/majority-element/",
+     "level": "core"
+    },
+    {
+     "id": "d02-p3",
+     "name": "Majority or not",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d02-p4",
+     "name": "Space detective",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d02-p5",
+     "name": "Majority Element II",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/majority-element-ii/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d03": {
+   "title": "Dynamic arrays and 2D traversals",
+   "hours": 3.5,
+   "file": "lessons/d03.md",
+   "problems": [
+    {
+     "id": "d03-p1",
+     "name": "Boundary traversal",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d03-p2",
+     "name": "Spiral Matrix",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/spiral-matrix/",
+     "level": "core"
+    },
+    {
+     "id": "d03-p3",
+     "name": "All diagonals of a rectangular matrix",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d03-p4",
+     "name": "Unique elements across rows",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d03-p5",
+     "name": "Triplets with even sum",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "d03-p6",
+     "name": "All factors of each number",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d04": {
+   "title": "Prefix sums",
+   "hours": 3,
+   "file": "lessons/d04.md",
+   "problems": [
+    {
+     "id": "d04-p1",
+     "name": "Static Range Sum Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1646",
+     "level": "core"
+    },
+    {
+     "id": "d04-p2",
+     "name": "Sum of even-indexed elements in a range",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d04-p3",
+     "name": "Find Pivot Index",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/find-pivot-index/",
+     "level": "core"
+    },
+    {
+     "id": "d04-p4",
+     "name": "Special index (Ways to Make a Fair Array)",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/ways-to-make-a-fair-array/",
+     "level": "core"
+    },
+    {
+     "id": "d04-p5",
+     "name": "Continuous sum queries",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d05": {
+   "title": "Subarrays and carry forward",
+   "hours": 2.5,
+   "file": "lessons/d05.md",
+   "problems": [
+    {
+     "id": "d05-p1",
+     "name": "Count AG pairs",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d05-p2",
+     "name": "Print all subarrays",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d05-p3",
+     "name": "Count subarrays with sum K",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d05-p4",
+     "name": "Leaders in an array",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d05-p5",
+     "name": "Smallest subarray containing min and max",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d06": {
+   "title": "Contribution technique and sliding window",
+   "hours": 3,
+   "file": "lessons/d06.md",
+   "problems": [
+    {
+     "id": "d06-p1",
+     "name": "Count equal pairs",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d06-p2",
+     "name": "Sum of all subarray sums",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d06-p3",
+     "name": "Maximum Average Subarray I",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+     "level": "core"
+    },
+    {
+     "id": "d06-p4",
+     "name": "Windows with average at least T",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d06-p5",
+     "name": "Sum of All Odd Length Subarrays",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/sum-of-all-odd-length-subarrays/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d07": {
+   "title": "Modular arithmetic",
+   "hours": 3,
+   "file": "lessons/d07.md",
+   "problems": [
+    {
+     "id": "d07-p1",
+     "name": "Powers by hand",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d07-p2",
+     "name": "A, B and modulo",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d07-p3",
+     "name": "Pair sum divisible by M",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d07-p4",
+     "name": "Pairs of Songs With Total Durations Divisible by 60",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60/",
+     "level": "core"
+    },
+    {
+     "id": "d07-p5",
+     "name": "Subarray Sums Divisible by K",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/subarray-sums-divisible-by-k/",
+     "level": "stretch"
+    },
+    {
+     "id": "d07-p6",
+     "name": "Exponentiation",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1095",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d08": {
+   "title": "Classic array problems I: first missing positive and Kadane",
+   "hours": 3.5,
+   "file": "lessons/d08.md",
+   "problems": [
+    {
+     "id": "d08-p1",
+     "name": "First missing positive (positives only)",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d08-p2",
+     "name": "First Missing Positive",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/first-missing-positive/",
+     "level": "core"
+    },
+    {
+     "id": "d08-p3",
+     "name": "Maximum Subarray",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/maximum-subarray/",
+     "level": "core"
+    },
+    {
+     "id": "d08-p4",
+     "name": "Maximum Subarray Sum",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1643",
+     "level": "core"
+    },
+    {
+     "id": "d08-p5",
+     "name": "Maximum subarray with indices",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "d08-p6",
+     "name": "Maximum Sum Circular Subarray",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d09": {
+   "title": "Classic array problems II: stocks, rain water, matrices, intervals",
+   "hours": 4,
+   "file": "lessons/d09.md",
+   "problems": [
+    {
+     "id": "d09-p1",
+     "name": "Best Time to Buy and Sell Stock",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+     "level": "core"
+    },
+    {
+     "id": "d09-p2",
+     "name": "Best Time to Buy and Sell Stock II",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+     "level": "core"
+    },
+    {
+     "id": "d09-p3",
+     "name": "Trapping Rain Water",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/trapping-rain-water/",
+     "level": "core"
+    },
+    {
+     "id": "d09-p4",
+     "name": "Merge Intervals",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/merge-intervals/",
+     "level": "core"
+    },
+    {
+     "id": "d09-p5",
+     "name": "Search a 2D Matrix II",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+     "level": "stretch"
+    },
+    {
+     "id": "d09-p6",
+     "name": "Sum of all submatrix sums",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d10": {
+   "title": "Strings in C++",
+   "hours": 3,
+   "file": "lessons/d10.md",
+   "problems": [
+    {
+     "id": "d10-p1",
+     "name": "Longest word",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d10-p2",
+     "name": "Reverse Words in a String",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+     "level": "core"
+    },
+    {
+     "id": "d10-p3",
+     "name": "Permutation in String",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/permutation-in-string/",
+     "level": "core"
+    },
+    {
+     "id": "d10-p4",
+     "name": "Find All Anagrams in a String",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+     "level": "core"
+    },
+    {
+     "id": "d10-p5",
+     "name": "Minimum Window Substring",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/minimum-window-substring/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d11": {
+   "title": "Palindromes and runs",
+   "hours": 3,
+   "file": "lessons/d11.md",
+   "problems": [
+    {
+     "id": "d11-p1",
+     "name": "Valid Palindrome",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/valid-palindrome/",
+     "level": "core"
+    },
+    {
+     "id": "d11-p2",
+     "name": "Palindrome queries",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d11-p3",
+     "name": "Longest Palindromic Substring",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+     "level": "core"
+    },
+    {
+     "id": "d11-p4",
+     "name": "Longest consecutive ones with one flip",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d11-p5",
+     "name": "Max Consecutive Ones III",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+     "level": "stretch"
+    },
+    {
+     "id": "d11-p6",
+     "name": "Longest consecutive ones with one swap",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d12": {
+   "title": "Recursion I: thinking recursively",
+   "hours": 3,
+   "file": "lessons/d12.md",
+   "problems": [
+    {
+     "id": "d12-p1",
+     "name": "Print 1 to N and N to 1",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d12-p2",
+     "name": "Sum of digits",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d12-p3",
+     "name": "Weird Algorithm",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1068",
+     "level": "core"
+    },
+    {
+     "id": "d12-p4",
+     "name": "Fibonacci Number",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/fibonacci-number/",
+     "level": "core"
+    },
+    {
+     "id": "d12-p5",
+     "name": "Count the calls",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d13": {
+   "title": "Recursion II: power and patterns",
+   "hours": 3.5,
+   "file": "lessons/d13.md",
+   "problems": [
+    {
+     "id": "d13-p1",
+     "name": "Count and indices of K",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d13-p2",
+     "name": "Palindrome using recursion",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d13-p3",
+     "name": "Pow(x, n)",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/powx-n/",
+     "level": "core"
+    },
+    {
+     "id": "d13-p4",
+     "name": "Tower of Hanoi",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d13-p5",
+     "name": "Exponentiation",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1095",
+     "level": "stretch"
+    },
+    {
+     "id": "d13-p6",
+     "name": "Trace the nested call",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "j01": {
+   "title": "Java 01 · Basic Output",
+   "hours": 1.5,
+   "file": "java/01-basic-output.md",
+   "problems": [],
+   "cards": true
+  },
+  "j02": {
+   "title": "Java 02 · Data Types, Input & Operators",
+   "hours": 1.5,
+   "file": "java/02-data-types-input-operators.md",
+   "problems": [],
+   "cards": true
+  },
+  "j03": {
+   "title": "Java 03 · if-else and switch",
+   "hours": 1.5,
+   "file": "java/03-if-else-and-switch.md",
+   "problems": [],
+   "cards": true
+  },
+  "j04": {
+   "title": "Java 04 · Loops and Pattern Printing",
+   "hours": 2,
+   "file": "java/04-loops-and-patterns.md",
+   "problems": [],
+   "cards": true
+  },
+  "j05": {
+   "title": "Java 05 · Functions and Recursion",
+   "hours": 2,
+   "file": "java/05-functions-and-recursion.md",
+   "problems": [],
+   "cards": true
+  },
+  "j06": {
+   "title": "Java 06 · Strings and StringBuilder",
+   "hours": 2,
+   "file": "java/06-strings-and-stringbuilder.md",
+   "problems": [],
+   "cards": true
+  },
+  "j07": {
+   "title": "Java 07 · 1D Arrays",
+   "hours": 1.5,
+   "file": "java/07-1d-arrays.md",
+   "problems": [],
+   "cards": true
+  },
+  "j08": {
+   "title": "Java 08 · 2D Arrays",
+   "hours": 1.5,
+   "file": "java/08-2d-arrays.md",
+   "problems": [],
+   "cards": true
+  },
+  "j09": {
+   "title": "Java 09 · ArrayList and 2D ArrayList",
+   "hours": 2,
+   "file": "java/09-arraylist.md",
+   "problems": [],
+   "cards": true
+  },
+  "j10": {
+   "title": "Java 10 · Java for DSA",
+   "hours": 2,
+   "file": "java/10-java-for-dsa.md",
+   "problems": [],
+   "cards": true
+  },
+  "j11": {
+   "title": "Java 11 · OOP Essentials",
+   "hours": 2,
+   "file": "java/11-oop-essentials.md",
+   "problems": [],
+   "cards": true
+  },
+  "j12": {
+   "title": "Java 12 · Java vs C++ Cheatsheet",
+   "hours": 0.5,
+   "file": "java/12-java-vs-cpp-cheatsheet.md",
+   "problems": [],
+   "cards": true
+  },
+  "j13": {
+   "title": "Java 13 · Re-solve the syllabus in Java",
+   "hours": 3,
+   "file": "java/13-resolve-in-java.md",
+   "problems": [
+    {
+     "id": "j13-d01-p1",
+     "name": "Count of factors",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d01-p2",
+     "name": "Is it prime?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d01-p3",
+     "name": "Loop detective",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d02-p1",
+     "name": "Read the constraints",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d02-p2",
+     "name": "Majority Element",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/majority-element/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d02-p3",
+     "name": "Majority or not",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d03-p1",
+     "name": "Boundary traversal",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d03-p2",
+     "name": "Spiral Matrix",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/spiral-matrix/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d03-p3",
+     "name": "All diagonals of a rectangular matrix",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d04-p1",
+     "name": "Static Range Sum Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1646",
+     "level": "core"
+    },
+    {
+     "id": "j13-d04-p2",
+     "name": "Sum of even-indexed elements in a range",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d04-p3",
+     "name": "Find Pivot Index",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/find-pivot-index/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d05-p1",
+     "name": "Count AG pairs",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d05-p2",
+     "name": "Print all subarrays",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d05-p3",
+     "name": "Count subarrays with sum K",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d06-p1",
+     "name": "Count equal pairs",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d06-p2",
+     "name": "Sum of all subarray sums",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d06-p3",
+     "name": "Maximum Average Subarray I",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d07-p1",
+     "name": "Powers by hand",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d07-p2",
+     "name": "A, B and modulo",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d07-p3",
+     "name": "Pair sum divisible by M",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d08-p1",
+     "name": "First missing positive (positives only)",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d08-p2",
+     "name": "First Missing Positive",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/first-missing-positive/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d08-p3",
+     "name": "Maximum Subarray",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/maximum-subarray/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d09-p1",
+     "name": "Best Time to Buy and Sell Stock",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d09-p2",
+     "name": "Best Time to Buy and Sell Stock II",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d09-p3",
+     "name": "Trapping Rain Water",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/trapping-rain-water/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d10-p1",
+     "name": "Longest word",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d10-p2",
+     "name": "Reverse Words in a String",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d10-p3",
+     "name": "Permutation in String",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/permutation-in-string/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d11-p1",
+     "name": "Valid Palindrome",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/valid-palindrome/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d11-p2",
+     "name": "Palindrome queries",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d11-p3",
+     "name": "Longest Palindromic Substring",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d12-p1",
+     "name": "Print 1 to N and N to 1",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d12-p2",
+     "name": "Sum of digits",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d12-p3",
+     "name": "Weird Algorithm",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1068",
+     "level": "core"
+    },
+    {
+     "id": "j13-d13-p1",
+     "name": "Count and indices of K",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d13-p2",
+     "name": "Palindrome using recursion",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d13-p3",
+     "name": "Pow(x, n)",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/powx-n/",
+     "level": "core"
+    }
+   ],
+   "cards": false
+  },
+  "i01": {
+   "title": "Hashing patterns",
+   "hours": 3,
+   "file": "lessons/i01.md",
+   "problems": [
+    {
+     "id": "i01-p1",
+     "name": "Contains Duplicate",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/contains-duplicate/",
+     "level": "core"
+    },
+    {
+     "id": "i01-p2",
+     "name": "Valid Anagram",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/valid-anagram/",
+     "level": "core"
+    },
+    {
+     "id": "i01-p3",
+     "name": "Two Sum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/two-sum/",
+     "level": "core"
+    },
+    {
+     "id": "i01-p4",
+     "name": "Group Anagrams",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/group-anagrams/",
+     "level": "core"
+    },
+    {
+     "id": "i01-p5",
+     "name": "Top K Frequent Elements",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+     "level": "stretch"
+    },
+    {
+     "id": "i01-p6",
+     "name": "Longest Consecutive Sequence",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x01": {
+   "title": "Hashing and sorting, contest depth",
+   "hours": 3.5,
+   "file": "lessons/x01.md",
+   "problems": [
+    {
+     "id": "x01-p1",
+     "name": "Compress and rank",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "x01-p2",
+     "name": "Equalize the Array",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1490/F",
+     "level": "core"
+    },
+    {
+     "id": "x01-p3",
+     "name": "Same Differences",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1520/D",
+     "level": "core"
+    },
+    {
+     "id": "x01-p4",
+     "name": "Pair of Topics",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1324/D",
+     "level": "core"
+    },
+    {
+     "id": "x01-p5",
+     "name": "Subarray Sums II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1661",
+     "level": "stretch"
+    },
+    {
+     "id": "x01-p6",
+     "name": "Subarray Divisibility",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1662",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i18": {
+   "title": "Sorting algorithms and quickselect",
+   "hours": 4,
+   "file": "lessons/i18.md",
+   "problems": [
+    {
+     "id": "i18-p1",
+     "name": "Merge Sorted Array",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/merge-sorted-array/",
+     "level": "core"
+    },
+    {
+     "id": "i18-p2",
+     "name": "Sort Colors",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/sort-colors/",
+     "level": "core"
+    },
+    {
+     "id": "i18-p3",
+     "name": "Sort an Array",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/sort-an-array/",
+     "level": "core"
+    },
+    {
+     "id": "i18-p4",
+     "name": "Kth Largest Element in an Array (quickselect)",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+     "level": "core"
+    },
+    {
+     "id": "i18-p5",
+     "name": "Count of Smaller Numbers After Self",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+     "level": "stretch"
+    },
+    {
+     "id": "i18-p6",
+     "name": "Reverse Pairs",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/reverse-pairs/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i02": {
+   "title": "Two pointers",
+   "hours": 3,
+   "file": "lessons/i02.md",
+   "problems": [
+    {
+     "id": "i02-p1",
+     "name": "Two Sum II - Input Array Is Sorted",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+     "level": "core"
+    },
+    {
+     "id": "i02-p2",
+     "name": "Reverse String",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/reverse-string/",
+     "level": "core"
+    },
+    {
+     "id": "i02-p3",
+     "name": "Remove Duplicates from Sorted Array",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+     "level": "core"
+    },
+    {
+     "id": "i02-p4",
+     "name": "3Sum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/3sum/",
+     "level": "core"
+    },
+    {
+     "id": "i02-p5",
+     "name": "Container With Most Water",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/container-with-most-water/",
+     "level": "stretch"
+    },
+    {
+     "id": "i02-p6",
+     "name": "Squares of a Sorted Array",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i03": {
+   "title": "Variable sliding window",
+   "hours": 3.5,
+   "file": "lessons/i03.md",
+   "problems": [
+    {
+     "id": "i03-p1",
+     "name": "Longest Substring Without Repeating Characters",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+     "level": "core"
+    },
+    {
+     "id": "i03-p2",
+     "name": "Minimum Size Subarray Sum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/minimum-size-subarray-sum/",
+     "level": "core"
+    },
+    {
+     "id": "i03-p3",
+     "name": "Fruit Into Baskets",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/fruit-into-baskets/",
+     "level": "core"
+    },
+    {
+     "id": "i03-p4",
+     "name": "Longest Repeating Character Replacement",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+     "level": "core"
+    },
+    {
+     "id": "i03-p5",
+     "name": "Longest substring with at most K distinct characters",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "i03-p6",
+     "name": "Subarrays with K Different Integers",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/subarrays-with-k-different-integers/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x02": {
+   "title": "Two pointers and windows, contest depth",
+   "hours": 3.5,
+   "file": "lessons/x02.md",
+   "problems": [
+    {
+     "id": "x02-p1",
+     "name": "Books",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/279/B",
+     "level": "core"
+    },
+    {
+     "id": "x02-p2",
+     "name": "Subarray Sums I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1660",
+     "level": "core"
+    },
+    {
+     "id": "x02-p3",
+     "name": "Apartments",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1084",
+     "level": "core"
+    },
+    {
+     "id": "x02-p4",
+     "name": "Subarray Distinct Values",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2428",
+     "level": "core"
+    },
+    {
+     "id": "x02-p5",
+     "name": "Subarrays with small spread",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "x02-p6",
+     "name": "Sliding Median",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1076",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i04": {
+   "title": "Binary search",
+   "hours": 3,
+   "file": "lessons/i04.md",
+   "problems": [
+    {
+     "id": "i04-p1",
+     "name": "Binary Search",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/binary-search/",
+     "level": "core"
+    },
+    {
+     "id": "i04-p2",
+     "name": "Search Insert Position",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/search-insert-position/",
+     "level": "core"
+    },
+    {
+     "id": "i04-p3",
+     "name": "Find First and Last Position of Element in Sorted Array",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+     "level": "core"
+    },
+    {
+     "id": "i04-p4",
+     "name": "Find Minimum in Rotated Sorted Array",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+     "level": "core"
+    },
+    {
+     "id": "i04-p5",
+     "name": "Search in Rotated Sorted Array",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+     "level": "stretch"
+    },
+    {
+     "id": "i04-p6",
+     "name": "Find Peak Element",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/find-peak-element/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i05": {
+   "title": "Binary search on the answer",
+   "hours": 3,
+   "file": "lessons/i05.md",
+   "problems": [
+    {
+     "id": "i05-p1",
+     "name": "Sqrt(x)",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/sqrtx/",
+     "level": "core"
+    },
+    {
+     "id": "i05-p2",
+     "name": "Koko Eating Bananas",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/koko-eating-bananas/",
+     "level": "core"
+    },
+    {
+     "id": "i05-p3",
+     "name": "Capacity To Ship Packages Within D Days",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+     "level": "core"
+    },
+    {
+     "id": "i05-p4",
+     "name": "Split Array Largest Sum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/split-array-largest-sum/",
+     "level": "stretch"
+    },
+    {
+     "id": "i05-p5",
+     "name": "Spread out the cows",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x03": {
+   "title": "Binary search, contest depth",
+   "hours": 3.5,
+   "file": "lessons/x03.md",
+   "problems": [
+    {
+     "id": "x03-p1",
+     "name": "Factory Machines",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1620",
+     "level": "core"
+    },
+    {
+     "id": "x03-p2",
+     "name": "Maximum Median",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1201/C",
+     "level": "core"
+    },
+    {
+     "id": "x03-p3",
+     "name": "Multiplication Table",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2422",
+     "level": "core"
+    },
+    {
+     "id": "x03-p4",
+     "name": "Cutting ropes",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "x03-p5",
+     "name": "Devu and his Brother",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/439/D",
+     "level": "stretch"
+    },
+    {
+     "id": "x03-p6",
+     "name": "Fair split",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i06": {
+   "title": "Stacks and monotonic stacks",
+   "hours": 3,
+   "file": "lessons/i06.md",
+   "problems": [
+    {
+     "id": "i06-p1",
+     "name": "Valid Parentheses",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/valid-parentheses/",
+     "level": "core"
+    },
+    {
+     "id": "i06-p2",
+     "name": "Min Stack",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/min-stack/",
+     "level": "core"
+    },
+    {
+     "id": "i06-p3",
+     "name": "Next Greater Element I",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/next-greater-element-i/",
+     "level": "core"
+    },
+    {
+     "id": "i06-p4",
+     "name": "Daily Temperatures",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/daily-temperatures/",
+     "level": "core"
+    },
+    {
+     "id": "i06-p5",
+     "name": "Largest Rectangle in Histogram",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x04": {
+   "title": "Monotonic structures, contest depth",
+   "hours": 3.5,
+   "file": "lessons/x04.md",
+   "problems": [
+    {
+     "id": "x04-p1",
+     "name": "Sliding Window Maximum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/sliding-window-maximum/",
+     "level": "core"
+    },
+    {
+     "id": "x04-p2",
+     "name": "Nearest Smaller Values",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1645",
+     "level": "core"
+    },
+    {
+     "id": "x04-p3",
+     "name": "Sum of Subarray Minimums",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+     "level": "core"
+    },
+    {
+     "id": "x04-p4",
+     "name": "Maximum Building I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1147",
+     "level": "core"
+    },
+    {
+     "id": "x04-p5",
+     "name": "Mike and Feet",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/547/B",
+     "level": "stretch"
+    },
+    {
+     "id": "x04-p6",
+     "name": "Imbalanced Array",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/817/D",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i07": {
+   "title": "Linked lists",
+   "hours": 3.5,
+   "file": "lessons/i07.md",
+   "problems": [
+    {
+     "id": "i07-p1",
+     "name": "Reverse Linked List",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/reverse-linked-list/",
+     "level": "core"
+    },
+    {
+     "id": "i07-p2",
+     "name": "Middle of the Linked List",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+     "level": "core"
+    },
+    {
+     "id": "i07-p3",
+     "name": "Merge Two Sorted Lists",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+     "level": "core"
+    },
+    {
+     "id": "i07-p4",
+     "name": "Linked List Cycle",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/linked-list-cycle/",
+     "level": "core"
+    },
+    {
+     "id": "i07-p5",
+     "name": "Remove Nth Node From End of List",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i08": {
+   "title": "Backtracking",
+   "hours": 3.5,
+   "file": "lessons/i08.md",
+   "problems": [
+    {
+     "id": "i08-p1",
+     "name": "Subsets",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/subsets/",
+     "level": "core"
+    },
+    {
+     "id": "i08-p2",
+     "name": "Permutations",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/permutations/",
+     "level": "core"
+    },
+    {
+     "id": "i08-p3",
+     "name": "Combination Sum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/combination-sum/",
+     "level": "core"
+    },
+    {
+     "id": "i08-p4",
+     "name": "Generate Parentheses",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/generate-parentheses/",
+     "level": "core"
+    },
+    {
+     "id": "i08-p5",
+     "name": "Word Search",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/word-search/",
+     "level": "stretch"
+    },
+    {
+     "id": "i08-p6",
+     "name": "N-Queens",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/n-queens/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x05": {
+   "title": "Search and brute force, contest depth",
+   "hours": 3.5,
+   "file": "lessons/x05.md",
+   "problems": [
+    {
+     "id": "x05-p1",
+     "name": "Preparing Olympiad",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/550/B",
+     "level": "core"
+    },
+    {
+     "id": "x05-p2",
+     "name": "Petr and a Combination Lock",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1097/B",
+     "level": "core"
+    },
+    {
+     "id": "x05-p3",
+     "name": "Creating Strings",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1622",
+     "level": "core"
+    },
+    {
+     "id": "x05-p4",
+     "name": "Meet in the Middle",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1628",
+     "level": "core"
+    },
+    {
+     "id": "x05-p5",
+     "name": "Grid Path Description",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1625",
+     "level": "stretch"
+    },
+    {
+     "id": "x05-p6",
+     "name": "Maximum Subsequence",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/888/E",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i09": {
+   "title": "Trees I: DFS thinking",
+   "hours": 3.5,
+   "file": "lessons/i09.md",
+   "problems": [
+    {
+     "id": "i09-p1",
+     "name": "Maximum Depth of Binary Tree",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+     "level": "core"
+    },
+    {
+     "id": "i09-p2",
+     "name": "Same Tree",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/same-tree/",
+     "level": "core"
+    },
+    {
+     "id": "i09-p3",
+     "name": "Invert Binary Tree",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/invert-binary-tree/",
+     "level": "core"
+    },
+    {
+     "id": "i09-p4",
+     "name": "Path Sum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/path-sum/",
+     "level": "core"
+    },
+    {
+     "id": "i09-p5",
+     "name": "Diameter of Binary Tree",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+     "level": "stretch"
+    },
+    {
+     "id": "i09-p6",
+     "name": "Balanced Binary Tree",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/balanced-binary-tree/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i10": {
+   "title": "Trees II: BFS and BSTs",
+   "hours": 3.5,
+   "file": "lessons/i10.md",
+   "problems": [
+    {
+     "id": "i10-p1",
+     "name": "Binary Tree Level Order Traversal",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+     "level": "core"
+    },
+    {
+     "id": "i10-p2",
+     "name": "Binary Tree Right Side View",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+     "level": "core"
+    },
+    {
+     "id": "i10-p3",
+     "name": "Validate Binary Search Tree",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+     "level": "core"
+    },
+    {
+     "id": "i10-p4",
+     "name": "Kth Smallest Element in a BST",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+     "level": "core"
+    },
+    {
+     "id": "i10-p5",
+     "name": "Lowest Common Ancestor of a Binary Search Tree",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+     "level": "stretch"
+    },
+    {
+     "id": "i10-p6",
+     "name": "Lowest Common Ancestor of a Binary Tree",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x06": {
+   "title": "Trees, contest depth",
+   "hours": 4,
+   "file": "lessons/x06.md",
+   "problems": [
+    {
+     "id": "x06-p1",
+     "name": "Subordinates",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1674",
+     "level": "core"
+    },
+    {
+     "id": "x06-p2",
+     "name": "Company Queries I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1687",
+     "level": "core"
+    },
+    {
+     "id": "x06-p3",
+     "name": "Company Queries II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1688",
+     "level": "core"
+    },
+    {
+     "id": "x06-p4",
+     "name": "Distance Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1135",
+     "level": "core"
+    },
+    {
+     "id": "x06-p5",
+     "name": "Military Problem",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1006/E",
+     "level": "stretch"
+    },
+    {
+     "id": "x06-p6",
+     "name": "Linova and Kingdom",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1336/A",
+     "level": "stretch"
+    },
+    {
+     "id": "x06-p7",
+     "name": "Tree Queries",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1328/E",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i19": {
+   "title": "Tries and design problems",
+   "hours": 4,
+   "file": "lessons/i19.md",
+   "problems": [
+    {
+     "id": "i19-p1",
+     "name": "Implement Trie (Prefix Tree)",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+     "level": "core"
+    },
+    {
+     "id": "i19-p2",
+     "name": "Design Add and Search Words Data Structure",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+     "level": "core"
+    },
+    {
+     "id": "i19-p3",
+     "name": "LRU Cache",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/lru-cache/",
+     "level": "core"
+    },
+    {
+     "id": "i19-p4",
+     "name": "Time Based Key-Value Store",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/time-based-key-value-store/",
+     "level": "core"
+    },
+    {
+     "id": "i19-p5",
+     "name": "Design a hit counter",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "i19-p6",
+     "name": "Word Search II",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/word-search-ii/",
+     "level": "stretch"
+    },
+    {
+     "id": "i19-p7",
+     "name": "LFU Cache",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/lfu-cache/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i11": {
+   "title": "Heaps and top-K",
+   "hours": 3,
+   "file": "lessons/i11.md",
+   "problems": [
+    {
+     "id": "i11-p1",
+     "name": "Last Stone Weight",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/last-stone-weight/",
+     "level": "core"
+    },
+    {
+     "id": "i11-p2",
+     "name": "Kth Largest Element in an Array",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+     "level": "core"
+    },
+    {
+     "id": "i11-p3",
+     "name": "Top K Frequent Elements",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+     "level": "core"
+    },
+    {
+     "id": "i11-p4",
+     "name": "Merge k Sorted Lists",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+     "level": "core"
+    },
+    {
+     "id": "i11-p5",
+     "name": "Find Median from Data Stream",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i14": {
+   "title": "Greedy and intervals",
+   "hours": 3,
+   "file": "lessons/i14.md",
+   "problems": [
+    {
+     "id": "i14-p1",
+     "name": "Jump Game",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/jump-game/",
+     "level": "core"
+    },
+    {
+     "id": "i14-p2",
+     "name": "Merge Intervals",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/merge-intervals/",
+     "level": "core"
+    },
+    {
+     "id": "i14-p3",
+     "name": "Insert Interval",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/insert-interval/",
+     "level": "core"
+    },
+    {
+     "id": "i14-p4",
+     "name": "Meeting Rooms",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "i14-p5",
+     "name": "Gas Station",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/gas-station/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x07": {
+   "title": "Greedy and heaps, contest depth",
+   "hours": 4,
+   "file": "lessons/x07.md",
+   "problems": [
+    {
+     "id": "x07-p1",
+     "name": "Largest Number",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/largest-number/",
+     "level": "core"
+    },
+    {
+     "id": "x07-p2",
+     "name": "Tasks and Deadlines",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1630",
+     "level": "core"
+    },
+    {
+     "id": "x07-p3",
+     "name": "Course Schedule III",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/course-schedule-iii/",
+     "level": "core"
+    },
+    {
+     "id": "x07-p4",
+     "name": "Potions (Hard Version)",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1526/C2",
+     "level": "core"
+    },
+    {
+     "id": "x07-p5",
+     "name": "Movie Festival II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1632",
+     "level": "stretch"
+    },
+    {
+     "id": "x07-p6",
+     "name": "Buy Low, Sell High",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i12": {
+   "title": "Graphs I: BFS and DFS",
+   "hours": 4,
+   "file": "lessons/i12.md",
+   "problems": [
+    {
+     "id": "i12-p1",
+     "name": "Flood Fill",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/flood-fill/",
+     "level": "core"
+    },
+    {
+     "id": "i12-p2",
+     "name": "Counting Rooms",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1192",
+     "level": "core"
+    },
+    {
+     "id": "i12-p3",
+     "name": "Rotting Oranges",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/rotting-oranges/",
+     "level": "core"
+    },
+    {
+     "id": "i12-p4",
+     "name": "Shortest Path in Binary Matrix",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+     "level": "core"
+    },
+    {
+     "id": "i12-p5",
+     "name": "Labyrinth",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1193",
+     "level": "stretch"
+    },
+    {
+     "id": "i12-p6",
+     "name": "Clone Graph",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/clone-graph/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x08": {
+   "title": "Graph traversal, contest depth",
+   "hours": 4,
+   "file": "lessons/x08.md",
+   "problems": [
+    {
+     "id": "x08-p1",
+     "name": "Building Roads",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1666",
+     "level": "core"
+    },
+    {
+     "id": "x08-p2",
+     "name": "Building Teams",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1668",
+     "level": "core"
+    },
+    {
+     "id": "x08-p3",
+     "name": "Two Buttons",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/520/B",
+     "level": "core"
+    },
+    {
+     "id": "x08-p4",
+     "name": "Round Trip II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1678",
+     "level": "core"
+    },
+    {
+     "id": "x08-p5",
+     "name": "Labyrinth",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1063/B",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i13": {
+   "title": "Graphs II: ordering and connectivity",
+   "hours": 4,
+   "file": "lessons/i13.md",
+   "problems": [
+    {
+     "id": "i13-p1",
+     "name": "Course Schedule",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/course-schedule/",
+     "level": "core"
+    },
+    {
+     "id": "i13-p2",
+     "name": "Number of Provinces",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/number-of-provinces/",
+     "level": "core"
+    },
+    {
+     "id": "i13-p3",
+     "name": "Redundant Connection",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/redundant-connection/",
+     "level": "core"
+    },
+    {
+     "id": "i13-p4",
+     "name": "Network Delay Time",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/network-delay-time/",
+     "level": "core"
+    },
+    {
+     "id": "i13-p5",
+     "name": "Shortest Routes I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1671",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x09": {
+   "title": "Shortest paths and MST",
+   "hours": 4,
+   "file": "lessons/x09.md",
+   "problems": [
+    {
+     "id": "x09-p1",
+     "name": "Shortest Routes II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1672",
+     "level": "core"
+    },
+    {
+     "id": "x09-p2",
+     "name": "Road Reparation",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1675",
+     "level": "core"
+    },
+    {
+     "id": "x09-p3",
+     "name": "Flight Discount",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1195",
+     "level": "core"
+    },
+    {
+     "id": "x09-p4",
+     "name": "Make It Connected",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1095/F",
+     "level": "core"
+    },
+    {
+     "id": "x09-p5",
+     "name": "Cycle Finding",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1197",
+     "level": "stretch"
+    },
+    {
+     "id": "x09-p6",
+     "name": "High Score",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1673",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x10": {
+   "title": "DSU, contest depth",
+   "hours": 4,
+   "file": "lessons/x10.md",
+   "problems": [
+    {
+     "id": "x10-p1",
+     "name": "Road Construction",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1676",
+     "level": "core"
+    },
+    {
+     "id": "x10-p2",
+     "name": "News Distribution",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1167/C",
+     "level": "core"
+    },
+    {
+     "id": "x10-p3",
+     "name": "Cow and Snacks",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1209/D",
+     "level": "core"
+    },
+    {
+     "id": "x10-p4",
+     "name": "First Contradiction",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "x10-p5",
+     "name": "Path Queries",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1213/G",
+     "level": "stretch"
+    },
+    {
+     "id": "x10-p6",
+     "name": "Known Differences",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i15": {
+   "title": "Dynamic programming I",
+   "hours": 4,
+   "file": "lessons/i15.md",
+   "problems": [
+    {
+     "id": "i15-p1",
+     "name": "Min Cost Climbing Stairs",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+     "level": "core"
+    },
+    {
+     "id": "i15-p2",
+     "name": "House Robber",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/house-robber/",
+     "level": "core"
+    },
+    {
+     "id": "i15-p3",
+     "name": "Coin Change",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/coin-change/",
+     "level": "core"
+    },
+    {
+     "id": "i15-p4",
+     "name": "Longest Increasing Subsequence",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+     "level": "core"
+    },
+    {
+     "id": "i15-p5",
+     "name": "Dice Combinations",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1633",
+     "level": "stretch"
+    },
+    {
+     "id": "i15-p6",
+     "name": "Coin Combinations I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1635",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i16": {
+   "title": "Dynamic programming II",
+   "hours": 4,
+   "file": "lessons/i16.md",
+   "problems": [
+    {
+     "id": "i16-p1",
+     "name": "Unique Paths",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/unique-paths/",
+     "level": "core"
+    },
+    {
+     "id": "i16-p2",
+     "name": "Minimum Path Sum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/minimum-path-sum/",
+     "level": "core"
+    },
+    {
+     "id": "i16-p3",
+     "name": "Partition Equal Subset Sum",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+     "level": "core"
+    },
+    {
+     "id": "i16-p4",
+     "name": "Word Break",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/word-break/",
+     "level": "core"
+    },
+    {
+     "id": "i16-p5",
+     "name": "Edit Distance",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/edit-distance/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x11": {
+   "title": "DP, contest depth",
+   "hours": 4,
+   "file": "lessons/x11.md",
+   "problems": [
+    {
+     "id": "x11-p1",
+     "name": "Grid Paths",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1638",
+     "level": "core"
+    },
+    {
+     "id": "x11-p2",
+     "name": "Coin Combinations II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1636",
+     "level": "core"
+    },
+    {
+     "id": "x11-p3",
+     "name": "Remove One Element",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1272/D",
+     "level": "core"
+    },
+    {
+     "id": "x11-p4",
+     "name": "Increasing Subsequence",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1145",
+     "level": "core"
+    },
+    {
+     "id": "x11-p5",
+     "name": "Riding in a Lift",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/479/E",
+     "level": "stretch"
+    },
+    {
+     "id": "x11-p6",
+     "name": "Bounded Knapsack",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "i17": {
+   "title": "Bit manipulation essentials",
+   "hours": 3,
+   "file": "lessons/i17.md",
+   "problems": [
+    {
+     "id": "i17-p1",
+     "name": "Number of 1 Bits",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/number-of-1-bits/",
+     "level": "core"
+    },
+    {
+     "id": "i17-p2",
+     "name": "Missing Number",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/missing-number/",
+     "level": "core"
+    },
+    {
+     "id": "i17-p3",
+     "name": "Counting Bits",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/counting-bits/",
+     "level": "core"
+    },
+    {
+     "id": "i17-p4",
+     "name": "Subsets",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/subsets/",
+     "level": "core"
+    },
+    {
+     "id": "i17-p5",
+     "name": "Reverse Bits",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/reverse-bits/",
+     "level": "stretch"
+    },
+    {
+     "id": "i17-p6",
+     "name": "Apple Division",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1623",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "x12": {
+   "title": "Bits, contest depth",
+   "hours": 4,
+   "file": "lessons/x12.md",
+   "problems": [
+    {
+     "id": "x12-p1",
+     "name": "Rock and Lever",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1420/B",
+     "level": "core"
+    },
+    {
+     "id": "x12-p2",
+     "name": "And It's Non-Zero",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1615/B",
+     "level": "core"
+    },
+    {
+     "id": "x12-p3",
+     "name": "Range Xor Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1650",
+     "level": "core"
+    },
+    {
+     "id": "x12-p4",
+     "name": "AGAGA XOOORRR",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1516/B",
+     "level": "core"
+    },
+    {
+     "id": "x12-p5",
+     "name": "Hamiltonian Flights",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1690",
+     "level": "stretch"
+    },
+    {
+     "id": "x12-p6",
+     "name": "Little Girl and Maximum XOR",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/276/D",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L01": {
+   "title": "Memory, pointers and references",
+   "hours": 2.5,
+   "file": "lessons/L01.md",
+   "problems": [
+    {
+     "id": "L01-p1",
+     "name": "Predict: pointers and references",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L01-p2",
+     "name": "Rotate three values",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L01-p3",
+     "name": "Predict: pointer arithmetic",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L01-p4",
+     "name": "Find with pointers",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L01-p5",
+     "name": "Dangling hunt",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "L01-p6",
+     "name": "A linked list by hand",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L02": {
+   "title": "const, scope and lifetime",
+   "hours": 2.5,
+   "file": "lessons/L02.md",
+   "problems": [
+    {
+     "id": "L02-p1",
+     "name": "Predict: who starts at zero?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L02-p2",
+     "name": "Predict: statics and shadows",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L02-p3",
+     "name": "Make it const-correct",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L02-p4",
+     "name": "Distinct values per test",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L02-p5",
+     "name": "Predict: a longer lifetime trace",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "L02-p6",
+     "name": "Which lines compile?",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L03": {
+   "title": "Classes and RAII",
+   "hours": 3,
+   "file": "lessons/L03.md",
+   "problems": [
+    {
+     "id": "L03-p1",
+     "name": "Predict: members and locals",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L03-p2",
+     "name": "Predict: count the copies",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L03-p3",
+     "name": "A Stack class",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L03-p4",
+     "name": "An RAII call tracer",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L03-p5",
+     "name": "A list that frees itself",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L04": {
+   "title": "OOP in C++",
+   "hours": 2.5,
+   "file": "lessons/L04.md",
+   "problems": [
+    {
+     "id": "L04-p1",
+     "name": "Predict: which function runs?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L04-p2",
+     "name": "Payroll",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L04-p3",
+     "name": "Predict: sliced or not?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L04-p4",
+     "name": "Predict: virtual calls in constructors",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "L04-p5",
+     "name": "The missing destructor",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L05": {
+   "title": "Operator overloading and comparators",
+   "hours": 3,
+   "file": "lessons/L05.md",
+   "problems": [
+    {
+     "id": "L05-p1",
+     "name": "Predict: a set that compares too little",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L05-p2",
+     "name": "Predict: priority queues",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L05-p3",
+     "name": "A Point type",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L05-p4",
+     "name": "A modular integer",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "L05-p5",
+     "name": "Largest Number",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/largest-number/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L06": {
+   "title": "Templates",
+   "hours": 3,
+   "file": "lessons/L06.md",
+   "problems": [
+    {
+     "id": "L06-p1",
+     "name": "Predict the output: deduction",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L06-p2",
+     "name": "A generic printer",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L06-p3",
+     "name": "Min Cost Climbing Stairs",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+     "level": "core"
+    },
+    {
+     "id": "L06-p4",
+     "name": "Static Range Minimum Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1647",
+     "level": "core"
+    },
+    {
+     "id": "L06-p5",
+     "name": "A matrix template for Fibonacci",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L07": {
+   "title": "STL internals",
+   "hours": 3,
+   "file": "lessons/L07.md",
+   "problems": [
+    {
+     "id": "L07-p1",
+     "name": "Predict the output: capacity",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L07-p2",
+     "name": "Safe or undefined?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L07-p3",
+     "name": "Clean up while iterating",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L07-p4",
+     "name": "Build your own heap",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L07-p5",
+     "name": "LRU Cache",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/lru-cache/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L08": {
+   "title": "Iterators, algorithms and lambdas",
+   "hours": 3,
+   "file": "lessons/L08.md",
+   "problems": [
+    {
+     "id": "L08-p1",
+     "name": "Predict the output: captures",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L08-p2",
+     "name": "Predict the output: algorithm gotchas",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L08-p3",
+     "name": "Sort by length, then alphabetically",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L08-p4",
+     "name": "Creating Strings",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1622",
+     "level": "core"
+    },
+    {
+     "id": "L08-p5",
+     "name": "K Closest Points to Origin",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L09": {
+   "title": "Move semantics and modern C++",
+   "hours": 3,
+   "file": "lessons/L09.md",
+   "problems": [
+    {
+     "id": "L09-p1",
+     "name": "Predict the output: who gets copied?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L09-p2",
+     "name": "Predict the output: range-for",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L09-p3",
+     "name": "Finish the rule of five",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L09-p4",
+     "name": "optional and structured bindings",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L09-p5",
+     "name": "Count the transfers",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L10": {
+   "title": "Undefined behavior, debugging and C++ interview questions",
+   "hours": 4,
+   "file": "lessons/L10.md",
+   "problems": [
+    {
+     "id": "L10-p1",
+     "name": "Spot the UB",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L10-p2",
+     "name": "Catch it with the tools",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L10-p3",
+     "name": "Maximum Subarray Sum, stress-tested",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1643",
+     "level": "core"
+    },
+    {
+     "id": "L10-p4",
+     "name": "Read a backtrace",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "t01": {
+   "title": "How to solve in an interview",
+   "hours": 3,
+   "file": "lessons/t01.md",
+   "problems": [
+    {
+     "id": "t01-p1",
+     "name": "Two Sum, out loud",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/two-sum/",
+     "level": "core"
+    },
+    {
+     "id": "t01-p2",
+     "name": "Valid Palindrome, edge cases first",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/valid-palindrome/",
+     "level": "core"
+    },
+    {
+     "id": "t01-p3",
+     "name": "Merge Intervals, with a written plan",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/merge-intervals/",
+     "level": "core"
+    },
+    {
+     "id": "t01-p4",
+     "name": "Product of Array Except Self, practise getting unstuck",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/product-of-array-except-self/",
+     "level": "core"
+    },
+    {
+     "id": "t01-p5",
+     "name": "A full mock with a friend",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "t02": {
+   "title": "Landing a 1st-year internship",
+   "hours": 3,
+   "file": "lessons/t02.md",
+   "problems": [
+    {
+     "id": "t02-p1",
+     "name": "Write your one-page resume",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t02-p2",
+     "name": "Build your opportunity tracker",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t02-p3",
+     "name": "Send three tailored messages",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t02-p4",
+     "name": "Polish one project to \"resume-ready\"",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "t02-p5",
+     "name": "Your 60-second introduction",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "t03": {
+   "title": "Practice routine and mock interviews",
+   "hours": 3,
+   "file": "lessons/t03.md",
+   "problems": [
+    {
+     "id": "t03-p1",
+     "name": "Set up your system",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t03-p2",
+     "name": "Your first self-mock",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+     "level": "core"
+    },
+    {
+     "id": "t03-p3",
+     "name": "A re-solve cycle",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/container-with-most-water/",
+     "level": "core"
+    },
+    {
+     "id": "t03-p4",
+     "name": "A peer mock, both roles",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t03-p5",
+     "name": "A virtual contest",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "t04": {
+   "title": "CS basics interns get asked",
+   "hours": 4,
+   "file": "lessons/t04.md",
+   "problems": [
+    {
+     "id": "t04-p1",
+     "name": "Bank account with encapsulation",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t04-p2",
+     "name": "Animals that speak",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t04-p3",
+     "name": "Two-minute answers, out loud",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t04-p4",
+     "name": "Write the SQL",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p01": {
+   "title": "Number theory I: primes, divisors and inverses",
+   "hours": 4,
+   "file": "lessons/p01.md",
+   "problems": [
+    {
+     "id": "p01-p1",
+     "name": "Counting Divisors",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1713",
+     "level": "core"
+    },
+    {
+     "id": "p01-p2",
+     "name": "Common Divisors",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1081",
+     "level": "core"
+    },
+    {
+     "id": "p01-p3",
+     "name": "Exponentiation II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1712",
+     "level": "core"
+    },
+    {
+     "id": "p01-p4",
+     "name": "Row GCD",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1458/A",
+     "level": "core"
+    },
+    {
+     "id": "p01-p5",
+     "name": "Orac and LCM",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1349/A",
+     "level": "stretch"
+    },
+    {
+     "id": "p01-p6",
+     "name": "Two Divisors",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1366/D",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p02": {
+   "title": "Combinatorics: counting mod p",
+   "hours": 4,
+   "file": "lessons/p02.md",
+   "problems": [
+    {
+     "id": "p02-p1",
+     "name": "Binomial Coefficients",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1079",
+     "level": "core"
+    },
+    {
+     "id": "p02-p2",
+     "name": "Distributing Apples",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1716",
+     "level": "core"
+    },
+    {
+     "id": "p02-p3",
+     "name": "Creating Strings II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1715",
+     "level": "core"
+    },
+    {
+     "id": "p02-p4",
+     "name": "Christmas Party",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1717",
+     "level": "core"
+    },
+    {
+     "id": "p02-p5",
+     "name": "Two Arrays",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1288/C",
+     "level": "stretch"
+    },
+    {
+     "id": "p02-p6",
+     "name": "Close Tuples (hard version)",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1462/E2",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p03": {
+   "title": "2D prefix sums and the sweep line",
+   "hours": 3,
+   "file": "lessons/p03.md",
+   "problems": [
+    {
+     "id": "p03-p1",
+     "name": "Forest Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1652",
+     "level": "core"
+    },
+    {
+     "id": "p03-p2",
+     "name": "Restaurant Customers",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1619",
+     "level": "core"
+    },
+    {
+     "id": "p03-p3",
+     "name": "Rectangle stamps",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p03-p4",
+     "name": "Karen and Coffee",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/816/B",
+     "level": "core"
+    },
+    {
+     "id": "p03-p5",
+     "name": "Greg and Array",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/295/A",
+     "level": "stretch"
+    },
+    {
+     "id": "p03-p6",
+     "name": "Covered Points Count",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1000/C",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p04": {
+   "title": "Fenwick tree (BIT)",
+   "hours": 4,
+   "file": "lessons/p04.md",
+   "problems": [
+    {
+     "id": "p04-p1",
+     "name": "Dynamic Range Sum Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1648",
+     "level": "core"
+    },
+    {
+     "id": "p04-p2",
+     "name": "Range Update Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1651",
+     "level": "core"
+    },
+    {
+     "id": "p04-p3",
+     "name": "List Removals",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1749",
+     "level": "core"
+    },
+    {
+     "id": "p04-p4",
+     "name": "Salary Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1144",
+     "level": "core"
+    },
+    {
+     "id": "p04-p5",
+     "name": "Enemy is weak",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/61/E",
+     "level": "stretch"
+    },
+    {
+     "id": "p04-p6",
+     "name": "Moving Points",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1311/F",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p05": {
+   "title": "Segment tree and lazy propagation",
+   "hours": 4,
+   "file": "lessons/p05.md",
+   "problems": [
+    {
+     "id": "p05-p1",
+     "name": "Dynamic Range Minimum Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1649",
+     "level": "core"
+    },
+    {
+     "id": "p05-p2",
+     "name": "Hotel Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1143",
+     "level": "core"
+    },
+    {
+     "id": "p05-p3",
+     "name": "Range Updates and Sums",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1735",
+     "level": "core"
+    },
+    {
+     "id": "p05-p4",
+     "name": "Xenia and Bit Operations",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/339/D",
+     "level": "stretch"
+    },
+    {
+     "id": "p05-p5",
+     "name": "Ant colony",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/474/F",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p06": {
+   "title": "Sparse table and O(1) range minimum",
+   "hours": 4,
+   "file": "lessons/p06.md",
+   "problems": [
+    {
+     "id": "p06-p1",
+     "name": "Static Range Minimum Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1647",
+     "level": "core"
+    },
+    {
+     "id": "p06-p2",
+     "name": "Range Xor Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1650",
+     "level": "core"
+    },
+    {
+     "id": "p06-p3",
+     "name": "Array Stabilization (GCD version)",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1547/F",
+     "level": "core"
+    },
+    {
+     "id": "p06-p4",
+     "name": "R2D2 and Droid Army",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/514/D",
+     "level": "stretch"
+    },
+    {
+     "id": "p06-p5",
+     "name": "Friends and Subsequences",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/689/D",
+     "level": "stretch"
+    },
+    {
+     "id": "p06-p6",
+     "name": "LCA with Euler tour and RMQ",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p07": {
+   "title": "Bitmask DP",
+   "hours": 4,
+   "file": "lessons/p07.md",
+   "problems": [
+    {
+     "id": "p07-p1",
+     "name": "Hamiltonian Flights",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1690",
+     "level": "core"
+    },
+    {
+     "id": "p07-p2",
+     "name": "Elevator Rides",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1653",
+     "level": "core"
+    },
+    {
+     "id": "p07-p3",
+     "name": "Kefa and Dishes",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/580/D",
+     "level": "core"
+    },
+    {
+     "id": "p07-p4",
+     "name": "Bit Problem",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1654",
+     "level": "core"
+    },
+    {
+     "id": "p07-p5",
+     "name": "Grouping",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "p07-p6",
+     "name": "Counting Tilings",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2181",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p08": {
+   "title": "Tree DP and rerooting",
+   "hours": 4,
+   "file": "lessons/p08.md",
+   "problems": [
+    {
+     "id": "p08-p1",
+     "name": "Subordinates",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1674",
+     "level": "core"
+    },
+    {
+     "id": "p08-p2",
+     "name": "Tree Matching",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1130",
+     "level": "core"
+    },
+    {
+     "id": "p08-p3",
+     "name": "Tree Diameter",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1131",
+     "level": "core"
+    },
+    {
+     "id": "p08-p4",
+     "name": "Tree Distances I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1132",
+     "level": "core"
+    },
+    {
+     "id": "p08-p5",
+     "name": "Choosing Capital for Treeland",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/219/D",
+     "level": "stretch"
+    },
+    {
+     "id": "p08-p6",
+     "name": "Tree with Maximum Cost",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1092/F",
+     "level": "stretch"
+    },
+    {
+     "id": "p08-p7",
+     "name": "Tree Painting",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1187/E",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p09": {
+   "title": "Digit DP and interval DP",
+   "hours": 4,
+   "file": "lessons/p09.md",
+   "problems": [
+    {
+     "id": "p09-p1",
+     "name": "Counting Numbers",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2220",
+     "level": "core"
+    },
+    {
+     "id": "p09-p2",
+     "name": "Removal Game",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1097",
+     "level": "core"
+    },
+    {
+     "id": "p09-p3",
+     "name": "Merging stones",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p09-p4",
+     "name": "Palindrome partitioning",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p09-p5",
+     "name": "Classy Numbers",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1036/C",
+     "level": "stretch"
+    },
+    {
+     "id": "p09-p6",
+     "name": "Zuma",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/607/B",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p10": {
+   "title": "String hashing",
+   "hours": 3.5,
+   "file": "lessons/p10.md",
+   "problems": [
+    {
+     "id": "p10-p1",
+     "name": "String Matching",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1753",
+     "level": "core"
+    },
+    {
+     "id": "p10-p2",
+     "name": "Finding Borders",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1732",
+     "level": "core"
+    },
+    {
+     "id": "p10-p3",
+     "name": "Distinct substrings",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p10-p4",
+     "name": "Longest common substring",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p10-p5",
+     "name": "Good Substrings",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/271/D",
+     "level": "stretch"
+    },
+    {
+     "id": "p10-p6",
+     "name": "Compress Words",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1200/E",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p11": {
+   "title": "KMP, Z-function and tries",
+   "hours": 4,
+   "file": "lessons/p11.md",
+   "problems": [
+    {
+     "id": "p11-p1",
+     "name": "Finding Periods",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1733",
+     "level": "core"
+    },
+    {
+     "id": "p11-p2",
+     "name": "Password",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/126/B",
+     "level": "core"
+    },
+    {
+     "id": "p11-p3",
+     "name": "Word Combinations",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1731",
+     "level": "core"
+    },
+    {
+     "id": "p11-p4",
+     "name": "Maximum XOR subarray",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p11-p5",
+     "name": "Prefixes and Suffixes",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/432/D",
+     "level": "stretch"
+    },
+    {
+     "id": "p11-p6",
+     "name": "Vasiliy's Multiset",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/706/D",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p12": {
+   "title": "Advanced graphs: SCC, bridges, DAG DP",
+   "hours": 4.5,
+   "file": "lessons/p12.md",
+   "problems": [
+    {
+     "id": "p12-p1",
+     "name": "Game Routes",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1681",
+     "level": "core"
+    },
+    {
+     "id": "p12-p2",
+     "name": "Flight Routes Check",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1682",
+     "level": "core"
+    },
+    {
+     "id": "p12-p3",
+     "name": "Coin Collector",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1686",
+     "level": "core"
+    },
+    {
+     "id": "p12-p4",
+     "name": "Necessary Roads",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2076",
+     "level": "core"
+    },
+    {
+     "id": "p12-p5",
+     "name": "Necessary Cities",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2077",
+     "level": "stretch"
+    },
+    {
+     "id": "p12-p6",
+     "name": "Checkposts",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/427/C",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p20": {
+   "title": "Max flow and bipartite matching",
+   "hours": 4.5,
+   "file": "lessons/p20.md",
+   "problems": [
+    {
+     "id": "p20-p1",
+     "name": "Download Speed",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1694",
+     "level": "core"
+    },
+    {
+     "id": "p20-p2",
+     "name": "School Dance",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1696",
+     "level": "core"
+    },
+    {
+     "id": "p20-p3",
+     "name": "Police Chase",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1695",
+     "level": "core"
+    },
+    {
+     "id": "p20-p4",
+     "name": "Disjoint relay routes",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p20-p5",
+     "name": "Distinct Routes",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1711",
+     "level": "stretch"
+    },
+    {
+     "id": "p20-p6",
+     "name": "Array and Operations",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/498/C",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p21": {
+   "title": "Graph techniques II: functional graphs, Euler paths, 2-SAT",
+   "hours": 4.5,
+   "file": "lessons/p21.md",
+   "problems": [
+    {
+     "id": "p21-p1",
+     "name": "Planets Queries I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1750",
+     "level": "core"
+    },
+    {
+     "id": "p21-p2",
+     "name": "Planets Cycles",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1751",
+     "level": "core"
+    },
+    {
+     "id": "p21-p3",
+     "name": "Mail Delivery",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1691",
+     "level": "core"
+    },
+    {
+     "id": "p21-p4",
+     "name": "Giant Pizza",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1684",
+     "level": "core"
+    },
+    {
+     "id": "p21-p5",
+     "name": "Teleporters Path",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1693",
+     "level": "stretch"
+    },
+    {
+     "id": "p21-p6",
+     "name": "Doors and switches",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "p21-p7",
+     "name": "Planets Queries II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1160",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p22": {
+   "title": "Ordered set and advanced segment trees",
+   "hours": 4,
+   "file": "lessons/p22.md",
+   "problems": [
+    {
+     "id": "p22-p1",
+     "name": "Josephus Problem II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2163",
+     "level": "core"
+    },
+    {
+     "id": "p22-p2",
+     "name": "Count at most x",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p22-p3",
+     "name": "K-th smallest in a range",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p22-p4",
+     "name": "Rank and select with duplicates",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "p22-p5",
+     "name": "Distinct values online",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p23": {
+   "title": "DP optimizations: convex hull trick and divide and conquer",
+   "hours": 4.5,
+   "file": "lessons/p23.md",
+   "problems": [
+    {
+     "id": "p23-p1",
+     "name": "Monster Game I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2084",
+     "level": "core"
+    },
+    {
+     "id": "p23-p2",
+     "name": "Monster Game II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2085",
+     "level": "core"
+    },
+    {
+     "id": "p23-p3",
+     "name": "Split into k groups",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p23-p4",
+     "name": "Kalila and Dimna in the Logging Industry",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/319/C",
+     "level": "core"
+    },
+    {
+     "id": "p23-p5",
+     "name": "The Fair Nut and Rectangles",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1083/E",
+     "level": "stretch"
+    },
+    {
+     "id": "p23-p6",
+     "name": "Yet Another Minimization Problem",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/868/F",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p13": {
+   "title": "Number theory II and matrices",
+   "hours": 4,
+   "file": "lessons/p13.md",
+   "problems": [
+    {
+     "id": "p13-p1",
+     "name": "Fibonacci Numbers",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1722",
+     "level": "core"
+    },
+    {
+     "id": "p13-p2",
+     "name": "Graph Paths I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1723",
+     "level": "core"
+    },
+    {
+     "id": "p13-p3",
+     "name": "Same GCDs",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1295/D",
+     "level": "core"
+    },
+    {
+     "id": "p13-p4",
+     "name": "Remainders puzzle",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "p13-p5",
+     "name": "Magic Gems",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1117/D",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p14": {
+   "title": "Geometry basics",
+   "hours": 4,
+   "file": "lessons/p14.md",
+   "problems": [
+    {
+     "id": "p14-p1",
+     "name": "Polygon Area",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2191",
+     "level": "core"
+    },
+    {
+     "id": "p14-p2",
+     "name": "Line Segment Intersection",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2190",
+     "level": "core"
+    },
+    {
+     "id": "p14-p3",
+     "name": "Point in Polygon",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2192",
+     "level": "core"
+    },
+    {
+     "id": "p14-p4",
+     "name": "Polygon Lattice Points",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2193",
+     "level": "stretch"
+    },
+    {
+     "id": "p14-p5",
+     "name": "Convex Hull",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2195",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p15": {
+   "title": "Game theory",
+   "hours": 4,
+   "file": "lessons/p15.md",
+   "problems": [
+    {
+     "id": "p15-p1",
+     "name": "Stick Game",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1729",
+     "level": "core"
+    },
+    {
+     "id": "p15-p2",
+     "name": "Nim Game I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1730",
+     "level": "core"
+    },
+    {
+     "id": "p15-p3",
+     "name": "Nim Game II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1098",
+     "level": "core"
+    },
+    {
+     "id": "p15-p4",
+     "name": "Stair Game",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1099",
+     "level": "core"
+    },
+    {
+     "id": "p15-p5",
+     "name": "Grundy's Game",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2207",
+     "level": "stretch"
+    },
+    {
+     "id": "p15-p6",
+     "name": "Tokens on a DAG",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p16": {
+   "title": "Probability and expected value",
+   "hours": 4,
+   "file": "lessons/p16.md",
+   "problems": [
+    {
+     "id": "p16-p1",
+     "name": "Dice Probability",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1725",
+     "level": "core"
+    },
+    {
+     "id": "p16-p2",
+     "name": "Candy Lottery",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1727",
+     "level": "core"
+    },
+    {
+     "id": "p16-p3",
+     "name": "Inversion Probability",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1728",
+     "level": "core"
+    },
+    {
+     "id": "p16-p4",
+     "name": "Collect every face",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p16-p5",
+     "name": "Moving Robots",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1726",
+     "level": "stretch"
+    },
+    {
+     "id": "p16-p6",
+     "name": "Restarting chain",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p17": {
+   "title": "Sqrt decomposition and offline tricks",
+   "hours": 4,
+   "file": "lessons/p17.md",
+   "problems": [
+    {
+     "id": "p17-p1",
+     "name": "Block minimum",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p17-p2",
+     "name": "Distinct Values Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1734",
+     "level": "core"
+    },
+    {
+     "id": "p17-p3",
+     "name": "Little Elephant and Array",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/220/B",
+     "level": "core"
+    },
+    {
+     "id": "p17-p4",
+     "name": "Distinct Colors",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1139",
+     "level": "core"
+    },
+    {
+     "id": "p17-p5",
+     "name": "Add and count",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p18": {
+   "title": "Constructive and interactive problems",
+   "hours": 4,
+   "file": "lessons/p18.md",
+   "problems": [
+    {
+     "id": "p18-p1",
+     "name": "Permutations",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1070",
+     "level": "core"
+    },
+    {
+     "id": "p18-p2",
+     "name": "Two Sets",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1092",
+     "level": "core"
+    },
+    {
+     "id": "p18-p3",
+     "name": "Bear and Prime 100",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/679/A",
+     "level": "core"
+    },
+    {
+     "id": "p18-p4",
+     "name": "Gray Code",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2205",
+     "level": "core"
+    },
+    {
+     "id": "p18-p5",
+     "name": "Special Permutation",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1352/G",
+     "level": "stretch"
+    },
+    {
+     "id": "p18-p6",
+     "name": "Guess the K-th Zero (Easy version)",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1520/F1",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p24": {
+   "title": "Suffix array and LCP",
+   "hours": 4,
+   "file": "lessons/p24.md",
+   "problems": [
+    {
+     "id": "p24-p1",
+     "name": "Distinct Substrings",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2105",
+     "level": "core"
+    },
+    {
+     "id": "p24-p2",
+     "name": "Repeating Substring",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2106",
+     "level": "core"
+    },
+    {
+     "id": "p24-p3",
+     "name": "k-th distinct substring",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p24-p4",
+     "name": "Longest common substring",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p24-p5",
+     "name": "String",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/123/D",
+     "level": "stretch"
+    },
+    {
+     "id": "p24-p6",
+     "name": "Forbidden Indices",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/873/F",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p25": {
+   "title": "Heavy-light and centroid decomposition",
+   "hours": 4.5,
+   "file": "lessons/p25.md",
+   "problems": [
+    {
+     "id": "p25-p1",
+     "name": "Path Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1138",
+     "level": "core"
+    },
+    {
+     "id": "p25-p2",
+     "name": "Path Queries II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2134",
+     "level": "core"
+    },
+    {
+     "id": "p25-p3",
+     "name": "Fixed-Length Paths I",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2080",
+     "level": "core"
+    },
+    {
+     "id": "p25-p4",
+     "name": "Fixed-Length Paths II",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2081",
+     "level": "stretch"
+    },
+    {
+     "id": "p25-p5",
+     "name": "Water Tree",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/343/D",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p26": {
+   "title": "FFT and NTT: fast polynomial multiplication",
+   "hours": 4,
+   "file": "lessons/p26.md",
+   "problems": [
+    {
+     "id": "p26-p1",
+     "name": "Big number multiplication",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p26-p2",
+     "name": "Pair sums",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p26-p3",
+     "name": "Nikita and Order Statistics",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/993/E",
+     "level": "core"
+    },
+    {
+     "id": "p26-p4",
+     "name": "Lucky Tickets",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1096/G",
+     "level": "stretch"
+    },
+    {
+     "id": "p26-p5",
+     "name": "Fuzzy Search",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/528/D",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p19": {
+   "title": "ICPC training system",
+   "hours": 3,
+   "file": "lessons/p19.md",
+   "problems": [
+    {
+     "id": "p19-p1",
+     "name": "Build your stress-test kit",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p19-p2",
+     "name": "CSES sprint",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/",
+     "level": "core"
+    },
+    {
+     "id": "p19-p3",
+     "name": "Virtual contest with a full upsolve",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/contests",
+     "level": "core"
+    },
+    {
+     "id": "p19-p4",
+     "name": "Team mock regional",
+     "judge": "Codeforces Gym",
+     "url": "https://codeforces.com/gym",
+     "level": "core"
+    },
+    {
+     "id": "p19-p5",
+     "name": "Notebook version 1",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "p19-p6",
+     "name": "Rating audit",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "r03": {
+   "title": "Phase 3 roadmap: ICPC core (months 3-7)",
+   "hours": 1,
+   "file": "lessons/r03.md",
+   "problems": [],
+   "cards": true
+  },
+  "r04": {
+   "title": "Phase 4 roadmap: ICPC advanced (months 7-12)",
+   "hours": 1,
+   "file": "lessons/r04.md",
+   "problems": [],
+   "cards": true
+  }
+ },
+ "order": [
+  "s00",
+  "c00a",
+  "c00b",
+  "c01",
+  "c02",
+  "c03",
+  "c04",
+  "c05",
+  "d01",
+  "d02",
+  "d03",
+  "d04",
+  "d05",
+  "d06",
+  "d07",
+  "d08",
+  "d09",
+  "d10",
+  "d11",
+  "d12",
+  "d13",
+  "j01",
+  "j02",
+  "j03",
+  "j04",
+  "j05",
+  "j06",
+  "j07",
+  "j08",
+  "j09",
+  "j10",
+  "j11",
+  "j12",
+  "j13",
+  "i01",
+  "x01",
+  "i18",
+  "i02",
+  "i03",
+  "x02",
+  "L01",
+  "i04",
+  "i05",
+  "x03",
+  "t01",
+  "i06",
+  "x04",
+  "L02",
+  "t02",
+  "i07",
+  "i08",
+  "x05",
+  "L03",
+  "t03",
+  "i09",
+  "i10",
+  "x06",
+  "L04",
+  "t04",
+  "i19",
+  "i11",
+  "i14",
+  "x07",
+  "L05",
+  "i12",
+  "x08",
+  "i13",
+  "x09",
+  "x10",
+  "L06",
+  "i15",
+  "i16",
+  "x11",
+  "L07",
+  "i17",
+  "x12",
+  "L08",
+  "p01",
+  "p02",
+  "p03",
+  "p04",
+  "p05",
+  "p06",
+  "L09",
+  "p07",
+  "p08",
+  "p09",
+  "p10",
+  "p11",
+  "p12",
+  "L10",
+  "p20",
+  "p21",
+  "p22",
+  "p23",
+  "p13",
+  "p14",
+  "p15",
+  "p16",
+  "p17",
+  "p18",
+  "p24",
+  "p25",
+  "p26",
+  "p19"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "t02",
+  "title": "Landing a 1st-year internship",
+  "phase": "T",
+  "hours": 3,
+  "needs": [],
+  "problems": [
+    {
+      "id": "t02-p1",
+      "name": "Write your one-page resume",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t02-p2",
+      "name": "Build your opportunity tracker",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t02-p3",
+      "name": "Send three tailored messages",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t02-p4",
+      "name": "Polish one project to \"resume-ready\"",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    },
+    {
+      "id": "t02-p5",
+      "name": "Your 60-second introduction",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

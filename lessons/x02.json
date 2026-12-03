@@ -1,0 +1,15 @@
+{
+  "id": "x02",
+  "title": "Two pointers and windows, contest depth",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": ["i02", "i03", "x01"],
+  "problems": [
+    {"id": "x02-p1", "name": "Books", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/279/B", "level": "core"},
+    {"id": "x02-p2", "name": "Subarray Sums I", "judge": "CSES", "url": "https://cses.fi/problemset/task/1660", "level": "core"},
+    {"id": "x02-p3", "name": "Apartments", "judge": "CSES", "url": "https://cses.fi/problemset/task/1084", "level": "core"},
+    {"id": "x02-p4", "name": "Subarray Distinct Values", "judge": "CSES", "url": "https://cses.fi/problemset/task/2428", "level": "core"},
+    {"id": "x02-p5", "name": "Subarrays with small spread", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "x02-p6", "name": "Sliding Median", "judge": "CSES", "url": "https://cses.fi/problemset/task/1076", "level": "stretch"}
+  ]
+}

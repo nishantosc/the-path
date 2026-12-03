@@ -1,0 +1,39 @@
+{
+  "id": "t04",
+  "title": "CS basics interns get asked",
+  "phase": "T",
+  "hours": 4,
+  "needs": [
+    "c03"
+  ],
+  "problems": [
+    {
+      "id": "t04-p1",
+      "name": "Bank account with encapsulation",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t04-p2",
+      "name": "Animals that speak",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t04-p3",
+      "name": "Two-minute answers, out loud",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t04-p4",
+      "name": "Write the SQL",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

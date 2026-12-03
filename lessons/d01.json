@@ -1,0 +1,14 @@
+{
+  "id": "d01",
+  "title": "Counting work: Big O",
+  "phase": "1B",
+  "hours": 3,
+  "needs": ["c01", "c02"],
+  "problems": [
+    {"id": "d01-p1", "name": "Count of factors", "judge": "none", "url": "", "level": "core"},
+    {"id": "d01-p2", "name": "Is it prime?", "judge": "none", "url": "", "level": "core"},
+    {"id": "d01-p3", "name": "Loop detective", "judge": "none", "url": "", "level": "core"},
+    {"id": "d01-p4", "name": "Perfect number", "judge": "none", "url": "", "level": "core"},
+    {"id": "d01-p5", "name": "Trailing Zeros", "judge": "CSES", "url": "https://cses.fi/problemset/task/1618", "level": "stretch"}
+  ]
+}

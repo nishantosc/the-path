@@ -1,0 +1,54 @@
+{
+  "id": "i17",
+  "title": "Bit manipulation essentials",
+  "phase": "2",
+  "hours": 3,
+  "needs": [
+    "c02",
+    "i08"
+  ],
+  "problems": [
+    {
+      "id": "i17-p1",
+      "name": "Number of 1 Bits",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/number-of-1-bits/",
+      "level": "core"
+    },
+    {
+      "id": "i17-p2",
+      "name": "Missing Number",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/missing-number/",
+      "level": "core"
+    },
+    {
+      "id": "i17-p3",
+      "name": "Counting Bits",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/counting-bits/",
+      "level": "core"
+    },
+    {
+      "id": "i17-p4",
+      "name": "Subsets",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/subsets/",
+      "level": "core"
+    },
+    {
+      "id": "i17-p5",
+      "name": "Reverse Bits",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/reverse-bits/",
+      "level": "stretch"
+    },
+    {
+      "id": "i17-p6",
+      "name": "Apple Division",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1623",
+      "level": "stretch"
+    }
+  ]
+}

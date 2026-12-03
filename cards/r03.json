@@ -1,0 +1,53 @@
+{
+  "lesson": "r03",
+  "cards": [
+    {
+      "id": "r03-01",
+      "type": "concept",
+      "front": "The five-step loop for learning one ICPC topic?",
+      "back": "1. **Read** the core idea (~2 h). 2. **Write** the template yourself. 3. **Test** it until accepted on one easy problem. 4. **Solve** 5–10 problems, easiest first. 5. **Mix** it into Friday practice for a month."
+    },
+    {
+      "id": "r03-02",
+      "type": "concept",
+      "front": "Step 4 of the topic loop feels impossible (or trivial). What do you do?",
+      "back": "Impossible: problems too hard, drop ~200 rating points. Trivial: raise them."
+    },
+    {
+      "id": "r03-03",
+      "type": "concept",
+      "front": "Phase 3 goals (months 3–7)?",
+      "back": "Codeforces ~1600; Div. 2 A–C in most rounds; a fixed team of three with 8+ full team contests; your own tested template for every topic, findable in 10 s."
+    },
+    {
+      "id": "r03-04",
+      "type": "concept",
+      "front": "The four rules that matter more than hours (Phase 3)?",
+      "back": "Upsolve everything you were close to **within 2 days**; write templates yourself and test them; practise at R to R+200; keep the re-solve list and mistakes journal."
+    },
+    {
+      "id": "r03-05",
+      "type": "concept",
+      "front": "Why combinatorics after number theory, and DSU before MST?",
+      "back": "\"Count mod p\" needs nCr mod p, which needs modular inverses (Fermat + fast power). Kruskal = sort edges + DSU, so DSU is its core."
+    },
+    {
+      "id": "r03-06",
+      "type": "concept",
+      "front": "Contest habits to build in Phase 3?",
+      "back": "Read every problem early (A isn't always easiest); check limits → pick complexity first; test samples, n = 1, max values, one made-up case; on WA re-read the statement first; keep a stress tester ready."
+    },
+    {
+      "id": "r03-07",
+      "type": "concept",
+      "front": "What is a \"light week\", and when?",
+      "back": "Exams, internship, festivals: 1 Codeforces round + 1 team contest + 5 upsolves. Keep the streak; no new topic."
+    },
+    {
+      "id": "r03-08",
+      "type": "concept",
+      "front": "A team practice Saturday: what are its parts?",
+      "back": "5-hour past regional/Gym contest, one computer, phones away; then a 1-hour review classifying each unsolved problem (wrong idea, slow coding, bug, never read) and assigning upsolves."
+    }
+  ]
+}

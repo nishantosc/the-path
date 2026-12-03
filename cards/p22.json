@@ -1,0 +1,83 @@
+{
+  "lesson": "p22",
+  "cards": [
+    {
+      "id": "p22-01",
+      "type": "trigger",
+      "front": "Dynamic set with inserts/erases plus \"k-th smallest\" or \"how many are below x\".",
+      "back": "**`__gnu_pbds` ordered set:** `find_by_order(k)` (0-based k-th) and `order_of_key(x)` (# strictly less), both O(log n)."
+    },
+    {
+      "id": "p22-02",
+      "type": "trigger",
+      "front": "Static array, many queries \"how many of a[l..r] are ≤ x\" (online).",
+      "back": "**Merge sort tree:** segment tree whose nodes hold sorted lists; `upper_bound` in each of O(log n) nodes. O(log² n) per query."
+    },
+    {
+      "id": "p22-03",
+      "type": "trigger",
+      "front": "\"k-th smallest in a[l..r]\", queries online (each depends on the last answer).",
+      "back": "**Persistent segment tree on values:** version i = counts of a[0..i−1]. Walk versions r and l−1 side by side using count differences. O(log n)."
+    },
+    {
+      "id": "p22-04",
+      "type": "cloze",
+      "front": "Ordered set type alias:\n```cpp\ntemplate <class T>\nusing ordered_set = tree<T, null_type,\n    less<T>, rb_tree_tag,\n    ____>;\n```",
+      "back": "`tree_order_statistics_node_update`\nKeeps subtree sizes, enabling `find_by_order` / `order_of_key`."
+    },
+    {
+      "id": "p22-05",
+      "type": "output",
+      "front": "```cpp\nordered_set<int> s;\nfor (int x : {3, 8, 15}) s.insert(x);\ncout << *s.find_by_order(1) << ' '\n     << s.order_of_key(8) << ' '\n     << s.order_of_key(100);\n```",
+      "back": "```\n8 1 3\n```\nfind_by_order is 0-based; order_of_key counts elements strictly less."
+    },
+    {
+      "id": "p22-06",
+      "type": "cloze",
+      "front": "Merge sort tree, whole node inside the query:\n```cpp\nif (ql <= l && r <= qr)\n    return ____ - t[x].begin();\n```",
+      "back": "`upper_bound(t[x].begin(), t[x].end(), v)`\nNumber of elements ≤ v in this node's sorted list."
+    },
+    {
+      "id": "p22-07",
+      "type": "cloze",
+      "front": "Persistent k-th smallest between versions a and b:\n```cpp\nwhile (l < r) {\n    int mid = (l + r) / 2;\n    int left = ____;\n    if (k <= left) { a = t[a].l; b = t[b].l; r = mid; }\n    else { k -= left; a = t[a].r;\n           b = t[b].r; l = mid + 1; }\n}\n```",
+      "back": "`t[t[b].l].cnt - t[t[a].l].cnt`\nElements of the range in the left child = count difference of the two versions."
+    },
+    {
+      "id": "p22-08",
+      "type": "concept",
+      "front": "Path copying: how many new nodes per insertion into a persistent tree over m values?",
+      "back": "One per level of the root-to-leaf path: ≈ log₂ m + 1. Other children point to the old, shared subtrees."
+    },
+    {
+      "id": "p22-09",
+      "type": "complexity",
+      "front": "Merge sort tree on n elements: build memory/time and query time.",
+      "back": "O(n log n) build time and memory (each element once per level); O(log² n) per query (log n nodes × binary search)."
+    },
+    {
+      "id": "p22-10",
+      "type": "trap",
+      "front": "Using `less_equal<T>` in the ordered set to allow duplicates.",
+      "back": "`erase`, `find`, `lower_bound` break. Store `(value, unique id)` pairs; count < x with `order_of_key({x, INT_MIN})`."
+    },
+    {
+      "id": "p22-11",
+      "type": "trap",
+      "front": "`*s.find_by_order(k)` where k may equal `s.size()`.",
+      "back": "Returns `end()`; dereferencing is UB. Check `k < s.size()` first, and remember it's 0-based (\"k-th\" in statements is usually 1-based)."
+    },
+    {
+      "id": "p22-12",
+      "type": "trap",
+      "front": "Persistent tree query for 1-based [l, r] using `root[r]` and `root[l]`.",
+      "back": "Off by one: with root[i] = first i elements, the range is `root[r]` minus `root[l - 1]`."
+    },
+    {
+      "id": "p22-13",
+      "type": "trap",
+      "front": "Persistent value tree built directly on values up to 10^9 (some negative).",
+      "back": "Compress values to 0..m−1 first, and map the answer back with `vals[idx]`."
+    }
+  ]
+}

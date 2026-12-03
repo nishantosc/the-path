@@ -1,0 +1,14 @@
+{
+  "id": "p13",
+  "title": "Number theory II and matrices",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p01", "x12"],
+  "problems": [
+    {"id": "p13-p1", "name": "Fibonacci Numbers", "judge": "CSES", "url": "https://cses.fi/problemset/task/1722", "level": "core"},
+    {"id": "p13-p2", "name": "Graph Paths I", "judge": "CSES", "url": "https://cses.fi/problemset/task/1723", "level": "core"},
+    {"id": "p13-p3", "name": "Same GCDs", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1295/D", "level": "core"},
+    {"id": "p13-p4", "name": "Remainders puzzle", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "p13-p5", "name": "Magic Gems", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1117/D", "level": "stretch"}
+  ]
+}

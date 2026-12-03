@@ -1,0 +1,15 @@
+{
+  "id": "p24",
+  "title": "Suffix array and LCP",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p10", "p11", "x04"],
+  "problems": [
+    {"id": "p24-p1", "name": "Distinct Substrings", "judge": "CSES", "url": "https://cses.fi/problemset/task/2105", "level": "core"},
+    {"id": "p24-p2", "name": "Repeating Substring", "judge": "CSES", "url": "https://cses.fi/problemset/task/2106", "level": "core"},
+    {"id": "p24-p3", "name": "k-th distinct substring", "judge": "none", "url": "", "level": "core"},
+    {"id": "p24-p4", "name": "Longest common substring", "judge": "none", "url": "", "level": "core"},
+    {"id": "p24-p5", "name": "String", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/123/D", "level": "stretch"},
+    {"id": "p24-p6", "name": "Forbidden Indices", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/873/F", "level": "stretch"}
+  ]
+}

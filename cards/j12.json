@@ -1,0 +1,17 @@
+{
+  "lesson": "j12",
+  "cards": [
+    {"id": "j12-01", "type": "concept", "front": "64-bit integer type and literal: Java vs C++?", "back": "Java: `long`, literal `5L` (always 64-bit).\nC++: `long long`, literal `5LL` (`long` may be 32-bit, e.g. on Windows)."},
+    {"id": "j12-02", "type": "output", "front": "```java\nchar c = 'a';\nSystem.out.println(c + 1);\nSystem.out.println((char) (c + 1));\nSystem.out.println(\"\" + c + 1);\n```", "back": "```\n98\nb\na1\n```\n`char + int` is an int; cast for a char; after a String, `+` concatenates."},
+    {"id": "j12-03", "type": "output", "front": "```java\nint sum = 7, n = 2;\ndouble avg1 = sum / n;\ndouble avg2 = (double) sum / n;\nSystem.out.println(avg1 + \" \" + avg2);\n```", "back": "`3.0 3.5`\n\nint / int divides first, then widens. Same rule in C++."},
+    {"id": "j12-04", "type": "concept", "front": "Custom sort comparator: what does it return in Java vs C++?", "back": "Java: an int, negative / zero / positive (`Integer.compare(x[0], y[0])`).\nC++: a `bool`, true if x comes before y (`x[0] < y[0]`)."},
+    {"id": "j12-05", "type": "concept", "front": "Integer division by 0: Java vs C++? And `double` / 0 in Java?", "back": "Java int: `ArithmeticException`. C++: undefined behaviour (often a crash).\nJava double / 0: `Infinity`."},
+    {"id": "j12-06", "type": "trap", "front": "```java\nint[] a;\na[0] = 1;\nArrayList<Integer> v = null;\nv.add(1);\n```", "back": "`a[0] = 1` is a compile error (a not initialized: no array yet); `v.add(1)` throws `NullPointerException`.\n\nFix: `new int[5]`, `new ArrayList<>()`. (C++ `vector<int> v;` is ready to use.)"},
+    {"id": "j12-07", "type": "concept", "front": "Java `HashMap` / `TreeMap` / `HashSet` / `TreeSet` in C++?", "back": "`unordered_map` / `map` / `unordered_set` / `set`.\nHash: O(1) average. Tree (sorted): O(log n)."},
+    {"id": "j12-08", "type": "concept", "front": "Increment a count for key k: Java vs C++?", "back": "Java: `m.merge(k, 1, Integer::sum)` or `m.put(k, m.getOrDefault(k, 0) + 1)`.\nC++: `m[k]++;` (a missing key starts at 0)."},
+    {"id": "j12-09", "type": "concept", "front": "Swap two `int` variables inside a helper function: Java vs C++?", "back": "Java: impossible (primitives are copied); return values or use a 1-element array.\nC++: `void f(int& a, int& b)` or `swap(a, b)`."},
+    {"id": "j12-10", "type": "concept", "front": "Last element and remove-last: `ArrayList` vs `vector`?", "back": "Java: `v.get(v.size() - 1)`, `v.remove(v.size() - 1)`.\nC++: `v.back()`, `v.pop_back()`."},
+    {"id": "j12-11", "type": "concept", "front": "Sort a list descending: Java vs C++?", "back": "Java: `Collections.sort(v, Collections.reverseOrder());`\nC++: `sort(v.rbegin(), v.rend());`"},
+    {"id": "j12-12", "type": "concept", "front": "Edge cases to test before submitting a Java exam answer?", "back": "n = 0 / empty input, n = 1, all negative, all equal / duplicates, largest values (overflow), exact output format."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "d08",
+  "title": "Classic array problems I: first missing positive and Kadane",
+  "phase": "1B",
+  "hours": 3.5,
+  "needs": ["d05"],
+  "problems": [
+    {"id": "d08-p1", "name": "First missing positive (positives only)", "judge": "none", "url": "", "level": "core"},
+    {"id": "d08-p2", "name": "First Missing Positive", "judge": "LeetCode", "url": "https://leetcode.com/problems/first-missing-positive/", "level": "core"},
+    {"id": "d08-p3", "name": "Maximum Subarray", "judge": "LeetCode", "url": "https://leetcode.com/problems/maximum-subarray/", "level": "core"},
+    {"id": "d08-p4", "name": "Maximum Subarray Sum", "judge": "CSES", "url": "https://cses.fi/problemset/task/1643", "level": "core"},
+    {"id": "d08-p5", "name": "Maximum subarray with indices", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "d08-p6", "name": "Maximum Sum Circular Subarray", "judge": "LeetCode", "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "lesson": "j04",
+  "cards": [
+    {"id": "j04-01", "type": "output", "front": "```java\nint k = 100;\ndo {\n    System.out.println(k);\n} while (k < 3);\n```", "back": "`100`\n\nA `do-while` body runs at least once; the condition is checked after."},
+    {"id": "j04-02", "type": "output", "front": "```java\nfor (int i = 1; i <= 10; i++) {\n    if (i % 3 == 0) continue;\n    if (i > 7) break;\n    System.out.print(i + \" \");\n}\n```", "back": "`1 2 4 5 7`\n\n3 and 6 are skipped by `continue`; 8 hits `break`."},
+    {"id": "j04-03", "type": "concept", "front": "`break` inside the inner loop of two nested loops: what does it leave?", "back": "Only the **innermost** loop. The outer loop continues with its next pass."},
+    {"id": "j04-04", "type": "cloze", "front": "Reverse the digits of n:\n```java\nint t = n, rev = 0;\nwhile (t > 0) {\n    int d = t % 10;\n    ____\n    t /= 10;\n}\n```", "back": "`rev = rev * 10 + d;`\n\nAppend the last digit to the reversed number. Work on a copy `t` so `n` survives for a palindrome check."},
+    {"id": "j04-05", "type": "cloze", "front": "Prime check:\n```java\nboolean prime = true;\nfor (int i = 2; ____; i++)\n    if (n % i == 0) { prime = false; break; }\n```", "back": "`i * i <= n`\n\nIf n = a × b, one factor is ≤ √n. Use `(long) i * i <= n` near `Integer.MAX_VALUE`."},
+    {"id": "j04-06", "type": "cloze", "front": "GCD by Euclid:\n```java\nwhile (b != 0) {\n    ____\n}\n// answer in a\n```", "back": "`int r = a % b; a = b; b = r;`\n\ngcd(a, b) = gcd(b, a % b). LCM = `a / gcd * b`."},
+    {"id": "j04-07", "type": "concept", "front": "Count the divisors of m in O(√m).", "back": "Loop `i` while `i * i <= m`; if `m % i == 0`, add 2 (pair i, m/i), or 1 if `i == m / i`. 36 → 9."},
+    {"id": "j04-08", "type": "concept", "front": "Centred pyramid of n rows: in row i (1-based), how many spaces and stars?", "back": "`n - i` spaces, then `2*i - 1` stars, then `println()`."},
+    {"id": "j04-09", "type": "output", "front": "```java\nint n = 3;\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= i; j++)\n        System.out.print(n - j + 1);\n    System.out.println();\n}\n```", "back": "```\n3\n32\n321\n```"},
+    {"id": "j04-10", "type": "trap", "front": "```java\nfor (int i = 0; i < 5; i++);\n{\n    System.out.println(\"hi\");\n}\n```", "back": "Prints `hi` once: the `;` makes an empty loop body, and the block runs after the loop.\n\nFix: remove the `;`."},
+    {"id": "j04-11", "type": "trap", "front": "Floyd's triangle: `int num = 1;` declared inside the outer `for`.", "back": "The counter restarts at 1 every row.\n\nFix: declare `num` outside both loops."},
+    {"id": "j04-12", "type": "trap", "front": "Factorial of 15 in an `int` loop: `int fact = 1; for (...) fact *= i;`", "back": "`int` overflows from 13!. Use `long` (good up to 20!)."}
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "lesson": "p14",
+  "cards": [
+    {
+      "id": "p14-01",
+      "type": "trigger",
+      "front": "Integer points; \"walking A → B, is C on the left or right?\"",
+      "back": "Orientation: `cross(B − A, C − A)` in `long long`.\n>0 left (CCW), <0 right (CW), 0 collinear. No floats needed."
+    },
+    {
+      "id": "p14-02",
+      "type": "trigger",
+      "front": "Count lattice points strictly inside a polygon with integer vertices.",
+      "back": "**Pick's theorem:** A = I + B/2 − 1.\nB = Σ gcd(|dx|, |dy|) over edges, 2A from shoelace,\nso I = (2A − B + 2) / 2."
+    },
+    {
+      "id": "p14-03",
+      "type": "trigger",
+      "front": "Smallest convex polygon enclosing a set of points (\"rubber band around nails\").",
+      "back": "**Convex hull, monotone chain:** sort by (x, y), build lower hull left→right and upper hull right→left with a stack, popping non-left turns."
+    },
+    {
+      "id": "p14-04",
+      "type": "concept",
+      "front": "What does |cross(B − A, C − A)| measure geometrically?",
+      "back": "Twice the area of triangle ABC. Keeping the factor 2 keeps areas integer."
+    },
+    {
+      "id": "p14-05",
+      "type": "cloze",
+      "front": "Shoelace (twice the signed area):\n```cpp\nll s = 0;\nfor (size_t i = 0; i < poly.size(); i++)\n    s += ____;\n```",
+      "back": "`cross(poly[i], poly[(i + 1) % poly.size()])`\nSum of cross products of consecutive vertices, with wrap-around. >0 means CCW."
+    },
+    {
+      "id": "p14-06",
+      "type": "cloze",
+      "front": "Monotone chain, strict hull (no collinear points):\n```cpp\nwhile (h.size() >= start + 2 &&\n       cross(h[h.size()-2], h.back(), p) ____)\n    h.pop_back();\nh.push_back(p);\n```",
+      "back": "`<= 0`\nPop unless it's a strict left turn. Using `< 0` keeps collinear boundary points."
+    },
+    {
+      "id": "p14-07",
+      "type": "cloze",
+      "front": "Is p on the closed segment ab?\n```cpp\nbool onSegment(P a, P b, P p) {\n    return cross(a - p, b - p) == 0 && ____;\n}\n```",
+      "back": "`dot(a - p, b - p) <= 0`\nCollinear, and a, b lie on opposite sides of p (or one equals p)."
+    },
+    {
+      "id": "p14-08",
+      "type": "cloze",
+      "front": "Ray casting, upward edge a→b:\n```cpp\nif (____ && cross(a, b, p) > 0) cnt++;\n```",
+      "back": "`a.y <= p.y && p.y < b.y`\nHalf-open rule: a vertex on the ray is counted once, horizontal edges never."
+    },
+    {
+      "id": "p14-09",
+      "type": "complexity",
+      "front": "Convex hull by monotone chain on n points.",
+      "back": "O(n log n): the sort dominates; each point is pushed and popped at most once per chain (O(n))."
+    },
+    {
+      "id": "p14-10",
+      "type": "trap",
+      "front": "```cpp\nint x1, y1, x2, y2; // coords up to 1e9\nlong long c = (x1 - x0) * (y2 - y0) - ...;\n```",
+      "back": "The products are computed in `int` and overflow before the assignment.\nRead every coordinate as `long long` (cross ≤ 8·10^18 fits; bigger needs `__int128`)."
+    },
+    {
+      "id": "p14-11",
+      "type": "trap",
+      "front": "Segment intersection tested only as\n`o1*o2 < 0 && o3*o4 < 0`.",
+      "back": "Misses touching: T-junctions, shared endpoints, overlapping collinear segments.\nAlso return true if any endpoint is `onSegment` of the other segment (4 checks)."
+    },
+    {
+      "id": "p14-12",
+      "type": "trap",
+      "front": "Shoelace sum comes out negative.",
+      "back": "The vertices are in clockwise order. Take the absolute value unless you need the direction."
+    },
+    {
+      "id": "p14-13",
+      "type": "output",
+      "front": "```cpp\nlong long ax=0, ay=0, bx=2, by=2;\nlong long cx=3, cy=1;\nlong long c = (bx-ax)*(cy-ay)\n            - (by-ay)*(cx-ax);\ncout << c << (c > 0 ? \" L\" : \" R\");\n```",
+      "back": "```\n-4 R\n```\n2·1 − 2·3 = −4: C is right of A → B."
+    }
+  ]
+}

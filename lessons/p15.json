@@ -1,0 +1,15 @@
+{
+  "id": "p15",
+  "title": "Game theory",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["x11", "x12"],
+  "problems": [
+    {"id": "p15-p1", "name": "Stick Game", "judge": "CSES", "url": "https://cses.fi/problemset/task/1729", "level": "core"},
+    {"id": "p15-p2", "name": "Nim Game I", "judge": "CSES", "url": "https://cses.fi/problemset/task/1730", "level": "core"},
+    {"id": "p15-p3", "name": "Nim Game II", "judge": "CSES", "url": "https://cses.fi/problemset/task/1098", "level": "core"},
+    {"id": "p15-p4", "name": "Stair Game", "judge": "CSES", "url": "https://cses.fi/problemset/task/1099", "level": "core"},
+    {"id": "p15-p5", "name": "Grundy's Game", "judge": "CSES", "url": "https://cses.fi/problemset/task/2207", "level": "stretch"},
+    {"id": "p15-p6", "name": "Tokens on a DAG", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

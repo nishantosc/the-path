@@ -1,0 +1,83 @@
+{
+  "lesson": "p04",
+  "cards": [
+    {
+      "id": "p04-01",
+      "type": "trigger",
+      "front": "2·10⁵ mixed operations: \"set a[k] = u\" and \"sum of a[l..r]\".",
+      "back": "**Fenwick tree**, point add + prefix sums: O(log n) each. To set, add u − a[k] and update your copy of a."
+    },
+    {
+      "id": "p04-02",
+      "type": "trigger",
+      "front": "Many \"add v to a[l..r]\" updates mixed with \"what is a[k] now?\" queries.",
+      "back": "BIT over the **difference array**: `add(l, v); add(r + 1, -v)`; the value at k is `sum(k)`. Size n + 1."
+    },
+    {
+      "id": "p04-03",
+      "type": "trigger",
+      "front": "Count pairs i < j with a[i] > a[j], n = 2·10⁵, |a[i]| ≤ 10⁹.",
+      "back": "Compress values to ranks, scan left to right with a BIT of counts: `inv += j - sum(r); add(r, 1);`. O(n log n), answer in `long long`."
+    },
+    {
+      "id": "p04-04",
+      "type": "trigger",
+      "front": "Repeatedly remove the p-th remaining element of a list (n = 2·10⁵).",
+      "back": "BIT of 0/1 \"still present\" flags. The p-th present index is `kth(p)` (O(log n) walk); then `add(idx, -1)`."
+    },
+    {
+      "id": "p04-05",
+      "type": "trigger",
+      "front": "Count triples i < j < k with a[i] > a[j] > a[k].",
+      "back": "For each middle j: (earlier elements bigger than a[j]) × (later elements smaller than a[j]). Two BIT passes, one from each side."
+    },
+    {
+      "id": "p04-06",
+      "type": "concept",
+      "front": "In a 1-indexed BIT, what range does `t[i]` store?",
+      "back": "The sum of the block that ends at i with length lowbit(i) = `i & -i`: a(i − lowbit(i), i]. E.g. t[12] = a₉ + … + a₁₂."
+    },
+    {
+      "id": "p04-07",
+      "type": "cloze",
+      "front": "Fill the blank:\n```cpp\nvoid add(int i, long long v) {\n    for (; i <= n; ____) t[i] += v;\n}\nlong long sum(int i) {\n    long long s = 0;\n    for (; i > 0; i -= i & -i) s += t[i];\n    return s;\n}\n```",
+      "back": "`i += i & -i`\nUpdate climbs by adding the lowest bit (3 → 4 → 8); query strips it."
+    },
+    {
+      "id": "p04-08",
+      "type": "cloze",
+      "front": "Fill the blank (k-th, counts ≥ 0):\n```cpp\nint pos = 0, pw = 1;\nwhile (pw * 2 <= n) pw *= 2;\nfor (; pw > 0; pw /= 2)\n    if (____) {\n        pos += pw;\n        k -= t[pos];\n    }\nreturn pos + 1;\n```",
+      "back": "`pos + pw <= n && t[pos + pw] < k`\nSkip a whole block only if its total is still less than k."
+    },
+    {
+      "id": "p04-09",
+      "type": "output",
+      "front": "Output?\n```cpp\nint x = 12;\ncout << (x & -x) << ' ';\nfor (int i = 13; i > 0; i -= i & -i)\n    cout << i << ' ';\n```",
+      "back": "`4 13 12 8 `\nlowbit(12) = 4. sum(13) reads t[13], t[12], t[8]."
+    },
+    {
+      "id": "p04-10",
+      "type": "complexity",
+      "front": "Fenwick `add`, `sum`, and `kth` (walk down powers of two).",
+      "back": "O(log n) each: every step removes or adds one bit. Binary searching with `sum` inside instead of the walk would cost O(log² n)."
+    },
+    {
+      "id": "p04-11",
+      "type": "trap",
+      "front": "0-indexed ranks passed straight into `add(r, 1)`, some r = 0.",
+      "back": "Infinite loop: `0 & -0 = 0`, so i never moves. The BIT is 1-indexed: shift by +1."
+    },
+    {
+      "id": "p04-12",
+      "type": "trap",
+      "front": "BIT indexed directly by salaries up to 10⁹; updates bring new salaries.",
+      "back": "Needs ~8 GB. Read all queries first (offline), compress initial and new values together, index the BIT by rank."
+    },
+    {
+      "id": "p04-13",
+      "type": "trap",
+      "front": "Using `kth` on a BIT that holds arbitrary (possibly negative) values.",
+      "back": "The walk assumes prefix sums only grow. It's only valid when every a[i] ≥ 0 (counts)."
+    }
+  ]
+}

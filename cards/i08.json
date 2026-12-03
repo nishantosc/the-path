@@ -1,0 +1,83 @@
+{
+  "lesson": "i08",
+  "cards": [
+    {
+      "id": "i08-01",
+      "type": "trigger",
+      "front": "\"Return **all** possible subsets / orderings / combinations / valid strings\", with small n (≤ 10 or 20).",
+      "back": "**Backtracking**: depth-first walk of the decision tree with choose → explore → unchoose."
+    },
+    {
+      "id": "i08-02",
+      "type": "concept",
+      "front": "What does the constraint `n <= 10` usually tell you?",
+      "back": "An exponential search like 2ⁿ or n! is expected and fast enough, so backtracking is probably intended."
+    },
+    {
+      "id": "i08-03",
+      "type": "cloze",
+      "front": "Subsets (take or skip `nums[i]`; `n = nums.size()`):\n```cpp\nvoid go(int i) {\n    if (i == n) { res.push_back(cur); return; }\n    cur.push_back(nums[i]);\n    go(i + 1);\n    ____\n    go(i + 1);\n}\n```",
+      "back": "`cur.pop_back();`\nUnchoose: restore `cur` so the \"skip\" branch starts from the right state."
+    },
+    {
+      "id": "i08-04",
+      "type": "output",
+      "front": "With `nums = {1, 2, 3}`, what are the first three lines printed by `go(0)`?\n```cpp\nvoid go(int i) {\n    if (i == 3) { print(cur); return; }\n    cur.push_back(nums[i]); go(i + 1);\n    cur.pop_back();         go(i + 1);\n}\n```",
+      "back": "```\n[1,2,3]\n[1,2]\n[1,3]\n```\n\"Take\" is tried before \"skip\" at every level."
+    },
+    {
+      "id": "i08-05",
+      "type": "cloze",
+      "front": "Permutations (which number fills the next slot? `n = nums.size()`):\n```cpp\nif ((int)cur.size() == n) { res.push_back(cur); return; }\nfor (int i = 0; i < (int)nums.size(); i++) {\n    if (used[i]) continue;\n    used[i] = true;  cur.push_back(nums[i]);\n    go(nums);\n    ____\n}\n```",
+      "back": "`cur.pop_back(); used[i] = false;`\n`used` is state too: every mark needs its unmark."
+    },
+    {
+      "id": "i08-06",
+      "type": "cloze",
+      "front": "Combination Sum (reuse allowed, sorted candidates):\n```cpp\nif (remain == 0) { res.push_back(cur); return; }\nfor (int i = start; i < (int)c.size(); i++) {\n    if (c[i] > remain) break;\n    cur.push_back(c[i]);\n    go(c, ____, remain - c[i]);\n    cur.pop_back();\n}\n```",
+      "back": "`i`\nSame index allows reuse; never going back to earlier indices prevents `[2,3,2]`-style duplicates."
+    },
+    {
+      "id": "i08-07",
+      "type": "trap",
+      "front": "Combination Sum recursing with `i + 1` instead of `i`; or with `0`.",
+      "back": "`i + 1`: a number can't be reused, so `[2,2,3]` is missed.\n`0`: the same combination appears in several orders (duplicates)."
+    },
+    {
+      "id": "i08-08",
+      "type": "trap",
+      "front": "Subsets code with `push_back` but no matching `pop_back`.",
+      "back": "`cur` keeps growing: \"skip\" branches still contain skipped elements, so the output is wrong. Every choose line needs its unchoose line."
+    },
+    {
+      "id": "i08-09",
+      "type": "trap",
+      "front": "```cpp\nvoid go(int i, vector<int> cur)\n```",
+      "back": "`cur` is copied on every call: slow. Use a global/member, or pass `vector<int>& cur`."
+    },
+    {
+      "id": "i08-10",
+      "type": "complexity",
+      "front": "Subsets and permutations of n elements by backtracking.",
+      "back": "Subsets: 2ⁿ leaves, each copied in O(n) → O(n · 2ⁿ).\nPermutations: n! results → O(n · n!)."
+    },
+    {
+      "id": "i08-11",
+      "type": "trigger",
+      "front": "\"Generate all valid strings of n pairs of parentheses.\"",
+      "back": "Backtracking with **pruning**: add `(` if `open < n`, add `)` if `close < open`. Every string reaching length 2n is valid, so nothing is checked at the end."
+    },
+    {
+      "id": "i08-12",
+      "type": "trigger",
+      "front": "\"Does the word exist in the grid?\" (adjacent cells, no cell reused).",
+      "back": "Backtracking DFS from every cell: mark the cell `'#'` (choose), try 4 neighbours for the next letter, restore the letter (unchoose)."
+    },
+    {
+      "id": "i08-13",
+      "type": "concept",
+      "front": "N-Queens: how do you check both diagonals of cell (r, c) in O(1)?",
+      "back": "Cells on one `\\` diagonal share `r - c` (index `r - c + n - 1`); on one `/` diagonal they share `r + c`. Keep `used` arrays for columns and both diagonal kinds."
+    }
+  ]
+}

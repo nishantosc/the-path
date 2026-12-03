@@ -1,0 +1,14 @@
+{
+  "id": "L07",
+  "title": "STL internals",
+  "phase": "L",
+  "hours": 3,
+  "needs": ["L06"],
+  "problems": [
+    {"id": "L07-p1", "name": "Predict the output: capacity", "judge": "none", "url": "", "level": "core"},
+    {"id": "L07-p2", "name": "Safe or undefined?", "judge": "none", "url": "", "level": "core"},
+    {"id": "L07-p3", "name": "Clean up while iterating", "judge": "none", "url": "", "level": "core"},
+    {"id": "L07-p4", "name": "Build your own heap", "judge": "none", "url": "", "level": "core"},
+    {"id": "L07-p5", "name": "LRU Cache", "judge": "LeetCode", "url": "https://leetcode.com/problems/lru-cache/", "level": "stretch"}
+  ]
+}

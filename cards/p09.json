@@ -1,0 +1,89 @@
+{
+  "lesson": "p09",
+  "cards": [
+    {
+      "id": "p09-01",
+      "type": "trigger",
+      "front": "Count x in [A, B], B ≤ 10¹⁸, whose digits satisfy some property (digit sum, adjacent digits, …).",
+      "back": "**Digit DP**: count(B) − count(A − 1); build x left to right with state (pos, tight, small summary of digits so far)."
+    },
+    {
+      "id": "p09-02",
+      "type": "trigger",
+      "front": "Merge adjacent piles, each merge costs the merged sum; minimise total. n ≤ 500.",
+      "back": "**Interval DP**: the last merge splits [l..r] into [l..k] + [k+1..r]:\n`dp[l][r] = min_k(dp[l][k] + dp[k+1][r]) + sum(l..r)`. O(n³)."
+    },
+    {
+      "id": "p09-03",
+      "type": "trigger",
+      "front": "Two players take from either end of an array, both optimal. n ≤ 5000.",
+      "back": "Interval DP on score difference: `d[l][r] = max(x[l] − d[l+1][r], x[r] − d[l][r−1])`. First player gets (total + d[0][n−1]) / 2."
+    },
+    {
+      "id": "p09-04",
+      "type": "concept",
+      "front": "Digit DP: what does `tight` mean, and when does it stay true?",
+      "back": "Every digit so far equals N's digit, so the next digit is at most D[pos]. It stays true only if tight **and** you place d = D[pos]."
+    },
+    {
+      "id": "p09-05",
+      "type": "concept",
+      "front": "The three questions for any interval DP?",
+      "back": "What does dp[l][r] mean? What is the last (or first) action? Does it leave only smaller intervals?"
+    },
+    {
+      "id": "p09-06",
+      "type": "cloze",
+      "front": "Fill the blank (digit DP transition):\n```cpp\nint lim = tight ? D[pos] - '0' : 9;\nfor (int d = 0; d <= lim; d++)\n    r += go(pos + 1, sum + d, ____);\n```",
+      "back": "`tight && d == lim`\nYou stay tight only by placing the maximum allowed digit while already tight."
+    },
+    {
+      "id": "p09-07",
+      "type": "cloze",
+      "front": "Fill the blank (interval DP order):\n```cpp\nfor (int len = 2; len <= n; len++)\n    for (int l = 0; l + len <= n; l++) {\n        ____\n        for (int k = l; k < r; k++)\n            dp[l][r] = min(dp[l][r],\n                dp[l][k] + dp[k+1][r] + sum(l, r));\n    }\n```",
+      "back": "`int r = l + len - 1;`\nFilling by length guarantees every shorter interval is ready."
+    },
+    {
+      "id": "p09-08",
+      "type": "output",
+      "front": "`countUpTo(N)` counts x in [0, N] with digit sum S. Output?\n```cpp\nS = 2;\ncout << countUpTo(30) - countUpTo(9);\n```",
+      "back": "`2`\nIn [10, 30] the numbers with digit sum 2 are 11 and 20."
+    },
+    {
+      "id": "p09-09",
+      "type": "complexity",
+      "front": "Digit DP for digit sum S ≤ 162, N ≤ 10¹⁸ (memo on pos, sum, tight).",
+      "back": "≈ 19 · 163 · 2 states × 10 digits ≈ 6·10⁴ per bound. The speed-up is the reuse of free (non-tight) states."
+    },
+    {
+      "id": "p09-10",
+      "type": "complexity",
+      "front": "Interval DP with a split point k: when does it fit?",
+      "back": "O(n³) with the k loop: n ≤ ~500. With O(1) transitions (e.g. take from an end) it's O(n²): n ≤ ~5000."
+    },
+    {
+      "id": "p09-11",
+      "type": "trap",
+      "front": "Digit DP for \"no two adjacent digits equal\" with numbers padded by leading zeros.",
+      "back": "\"007\" has a fake 0-0 pair and gets rejected. Add a `started` flag; before it, a 0 is padding with no previous digit."
+    },
+    {
+      "id": "p09-12",
+      "type": "trap",
+      "front": "`countUpTo(A - 1)` with A = 0.",
+      "back": "`to_string(-1)` gives \"-1\" and garbage digits. Return 0 for N < 0."
+    },
+    {
+      "id": "p09-13",
+      "type": "trap",
+      "front": "Interval DP looping `l` from 0 up, then `r` from l up.",
+      "back": "dp[l][r] reads dp[l+1][r] before it's computed. Loop by length, or `l` from n−1 down to 0."
+    },
+    {
+      "id": "p09-14",
+      "type": "trap",
+      "front": "`long long dp[5000][5000];` for an O(n²) interval DP.",
+      "back": "200 MB. When dp[len] needs only dp[len − 1], keep one row per length."
+    }
+  ]
+}

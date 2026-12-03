@@ -1,0 +1,14 @@
+{
+  "id": "c02",
+  "title": "Numbers that don't lie",
+  "phase": "1A",
+  "hours": 2.5,
+  "needs": ["c01"],
+  "problems": [
+    {"id": "c02-p1", "name": "Missing Number", "judge": "CSES", "url": "https://cses.fi/problemset/task/1083", "level": "core"},
+    {"id": "c02-p2", "name": "Calculating Function", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/486/A", "level": "core"},
+    {"id": "c02-p3", "name": "Even Odds", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/318/A", "level": "core"},
+    {"id": "c02-p4", "name": "Increasing Array", "judge": "CSES", "url": "https://cses.fi/problemset/task/1094", "level": "core"},
+    {"id": "c02-p5", "name": "True remainder", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

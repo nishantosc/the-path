@@ -1,0 +1,20 @@
+{
+  "lesson": "d09",
+  "cards": [
+    {"id": "d09-01", "type": "trigger", "front": "Stock prices by day; buy once, sell once later. Maximize profit.", "back": "Carry `minSoFar` (cheapest day before). At each day try `p - minSoFar`, keep the max starting at 0. O(n)."},
+    {"id": "d09-02", "type": "trigger", "front": "Stock prices by day; trade as many times as you like (hold ≤ 1 share). Maximize profit.", "back": "Add every positive daily step `prices[i] - prices[i-1]`. Any climb is a sum of daily rises. O(n)."},
+    {"id": "d09-03", "type": "trap", "front": "Stock I: profit = max price after it minus the **global** minimum of the array.", "back": "The buy day must come before the sell day; the global min may be later.\n\nFix: carry the minimum *so far*."},
+    {"id": "d09-04", "type": "output", "front": "```cpp\nvector<int> p = {3, 8, 2, 5};\nint mn = INT_MAX, one = 0, many = 0;\nfor (int i = 0; i < 4; i++) {\n    mn = min(mn, p[i]);\n    one = max(one, p[i] - mn);\n    if (i && p[i] > p[i-1]) many += p[i] - p[i-1];\n}\ncout << one << ' ' << many << '\\n';\n```", "back": "`5 8`\n\nOne trade: buy 3, sell 8. Unlimited: +5 and +3."},
+    {"id": "d09-05", "type": "concept", "front": "How many submatrices of an n × m matrix contain cell (i, j)? (0-indexed)", "back": "(i+1)(n−i) · (j+1)(m−j)\n\nRow range and column range are chosen independently."},
+    {"id": "d09-06", "type": "cloze", "front": "Sum of all submatrix sums (contribution):\n```cpp\nfor (int i = 0; i < n; i++)\n  for (int j = 0; j < m; j++)\n    total += a[i][j] * (____);\n```", "back": "`1LL * (i + 1) * (j + 1) * (n - i) * (m - j)`\n\nCell value × number of submatrices containing it, in `long long`. `[[1,2],[3,4]]` → 40."},
+    {"id": "d09-07", "type": "trigger", "front": "Find a target in a matrix whose rows and columns are both sorted increasingly.", "back": "**Staircase search** from the top-right: bigger than target → go left, smaller → go down. O(n + m)."},
+    {"id": "d09-08", "type": "trap", "front": "Staircase search started from the top-left corner.", "back": "Both moves (right, down) increase the value, so you can't decide where to go.\n\nStart top-right (or bottom-left)."},
+    {"id": "d09-09", "type": "trigger", "front": "Given a list of intervals, combine all overlapping ones.", "back": "**Sort by start**, then walk: if next start ≤ last merged end, extend that end with `max`; else start a new interval. O(n log n)."},
+    {"id": "d09-10", "type": "trap", "front": "Merge intervals: on overlap you do `res.back()[1] = cur[1];`. Input `[1,10]`, `[2,3]`.", "back": "You shrink it to `[1,3]`.\n\nFix: `res.back()[1] = max(res.back()[1], cur[1]);`"},
+    {"id": "d09-11", "type": "output", "front": "```cpp\nvector<vector<int>> iv = {{1,4},{0,2},{5,6}};\nsort(iv.begin(), iv.end());\nvector<vector<int>> res;\nfor (auto& c : iv)\n  if (!res.empty() && c[0] <= res.back()[1])\n    res.back()[1] = max(res.back()[1], c[1]);\n  else res.push_back(c);\nfor (auto& r : res) cout << r[0] << '-' << r[1] << ' ';\n```", "back": "`0-4 5-6`"},
+    {"id": "d09-12", "type": "cloze", "front": "Trapping rain water with prefix max `L` and suffix max `R` (both include h[i]):\n```cpp\nfor (int i = 0; i < n; i++)\n    water += ____;\n```", "back": "`min(L[i], R[i]) - h[i]`\n\nWater rises to the lower of the two tallest walls."},
+    {"id": "d09-13", "type": "trap", "front": "Rain water: `leftMax[i]` is the max of h[0..i−1] (excludes bar i).", "back": "`min - h[i]` can go negative on tall bars.\n\nFix: include h[i] in both maxima (or clamp at 0)."},
+    {"id": "d09-14", "type": "concept", "front": "Two-pointer rain water: if `h[l] < h[r]`, why can you settle position l?", "back": "There's a wall on the right at least h[r] > h[l], so the left side is the bottleneck: water at l = `lmax - h[l]`. Then `l++`."},
+    {"id": "d09-15", "type": "complexity", "front": "Trapping rain water: prefix/suffix max vs two pointers.", "back": "Both O(n) time. Prefix/suffix uses O(n) memory; two pointers uses O(1)."}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "lesson": "j03",
+  "cards": [
+    {"id": "j03-01", "type": "output", "front": "```java\nint x = 2;\nswitch (x) {\n    case 1: System.out.println(\"one\");\n    case 2: System.out.println(\"two\");\n    case 3: System.out.println(\"three\");\n            break;\n    case 4: System.out.println(\"four\");\n}\n```", "back": "```\ntwo\nthree\n```\nJump to the matching case, then fall through until `break`."},
+    {"id": "j03-02", "type": "output", "front": "```java\nint x = 3;\nswitch (x) {\n    case 1: System.out.print(\"A\");\n    case 3: System.out.print(\"B\");\n    case 4: System.out.print(\"C\");\n    default: System.out.print(\"D\");\n    case 5: System.out.print(\"E\"); break;\n}\n```", "back": "`BCDE`\n\nFall-through runs everything below `case 3`, including `default`, until the `break`."},
+    {"id": "j03-03", "type": "cloze", "front": "Leap year rule in one line:\n```java\nboolean leap = ____;\n```", "back": "`(y % 4 == 0 && y % 100 != 0) || y % 400 == 0`\n\n2024 leap, 1900 not, 2000 leap."},
+    {"id": "j03-04", "type": "trap", "front": "```java\nif (m >= 50) grade = \"Pass\";\nelse if (m >= 90) grade = \"A\";\n```", "back": "The 90 branch is unreachable: the first true condition wins.\n\nFix: order the ladder from the highest threshold down."},
+    {"id": "j03-05", "type": "trap", "front": "```java\nif (x > 5); {\n    System.out.println(\"big\");\n}\n```", "back": "Always prints: the `;` is an empty if-body and the block runs unconditionally.\n\nFix: remove the `;`."},
+    {"id": "j03-06", "type": "trap", "front": "Max of three: `if (a > b && a > c) max = a; else if (b > a && b > c) max = b; else max = c;` Input `5 5 3`?", "back": "Prints 3: neither strict test is true on a tie.\n\nFix: use `>=` (`a >= b && a >= c`, then `b >= c`)."},
+    {"id": "j03-07", "type": "concept", "front": "Strings in Java: what does `==` compare vs `.equals()`?", "back": "`==`: same **object** (reference).\n`.equals()`: same **text**. A Scanner-read `\"yes\"` `== \"yes\"` can be false; always use `.equals()`."},
+    {"id": "j03-08", "type": "output", "front": "```java\ndouble x = 0.1 + 0.2;\nSystem.out.println(x);\nSystem.out.println(x == 0.3);\n```", "back": "```\n0.30000000000000004\nfalse\n```\nCompare doubles with a tolerance: `Math.abs(a - b) < 1e-9`."},
+    {"id": "j03-09", "type": "concept", "front": "Which types can a Java `switch` use?", "back": "`int` (and smaller), `char`, `String`, enums.\n**Not** `long`, `double`, `float` or `boolean`."},
+    {"id": "j03-10", "type": "output", "front": "```java\nint day = 6;\nString type = switch (day) {\n    case 1, 2, 3, 4, 5 -> \"Weekday\";\n    case 6, 7 -> \"Weekend\";\n    default -> \"Invalid\";\n};\nSystem.out.println(type);\n```", "back": "`Weekend`\n\nArrow switch (Java 14+): no fall-through, no `break`, can produce a value (needs `default`)."},
+    {"id": "j03-11", "type": "concept", "front": "`if (n)` and `if (x = 5)` with `int` variables: Java vs C++?", "back": "Java: compile errors, the condition must be `boolean`.\nC++: both compile (`if (x = 5)` assigns: a classic bug)."},
+    {"id": "j03-12", "type": "trap", "front": "```java\nif (a > b)\n    max = a;\n    System.out.println(max);\n```", "back": "Without braces only the next statement belongs to the `if`; the print runs regardless of the indentation.\n\nFix: always use `{ }`."}
+  ]
+}

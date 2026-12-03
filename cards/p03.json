@@ -1,0 +1,83 @@
+{
+  "lesson": "p03",
+  "cards": [
+    {
+      "id": "p03-01",
+      "type": "trigger",
+      "front": "1000×1000 grid, 2·10⁵ queries \"sum of this sub-rectangle\".",
+      "back": "**2D prefix sums**: build P in O(nm), each query is the four-term formula in O(1)."
+    },
+    {
+      "id": "p03-02",
+      "type": "trigger",
+      "front": "10⁵ updates \"add v to every cell of a rectangle\", then read the whole grid once.",
+      "back": "**2D difference array**: four corner updates per rectangle (O(1)), then one 2D prefix pass, O(nm)."
+    },
+    {
+      "id": "p03-03",
+      "type": "trigger",
+      "front": "n ≤ 2·10⁵ intervals with endpoints up to 10⁹ or 10¹⁸: max overlap, union length.",
+      "back": "**Sweep line**: turn each interval into start/end events, sort, walk once keeping `active`. O(n log n). No array over coordinates needed."
+    },
+    {
+      "id": "p03-04",
+      "type": "trigger",
+      "front": "You want a difference array, but coordinates go up to 10¹⁸.",
+      "back": "Sort the events and sweep instead: the sorted event list *is* the compressed coordinate list; you only visit the 2n event positions."
+    },
+    {
+      "id": "p03-05",
+      "type": "cloze",
+      "front": "Fill the blank (2D prefix build, 1-indexed):\n```cpp\nfor (int i = 1; i <= n; i++)\n    for (int j = 1; j <= m; j++)\n        P[i][j] = ____;\n```",
+      "back": "`a[i][j] + P[i-1][j] + P[i][j-1] - P[i-1][j-1]`\nAbove + left counts the top-left block twice, so subtract it once."
+    },
+    {
+      "id": "p03-06",
+      "type": "cloze",
+      "front": "Fill the blank (rectangle query, inclusive):\n```cpp\nlong long sum(int r1, int c1, int r2, int c2) {\n    return ____;\n}\n```",
+      "back": "`P[r2][c2] - P[r1-1][c2] - P[r2][c1-1] + P[r1-1][c1-1]`\nThe top-left block A is subtracted twice, so add it back."
+    },
+    {
+      "id": "p03-07",
+      "type": "cloze",
+      "front": "Fill the blank (add v to rectangle in D):\n```cpp\nD[r1][c1]     += v;\nD[r1][c2 + 1] -= v;\nD[r2 + 1][c1] -= v;\n____\n```",
+      "back": "`D[r2 + 1][c2 + 1] += v;`\nThe two −v's both cancel the bottom-right corner region, so add it back once."
+    },
+    {
+      "id": "p03-08",
+      "type": "output",
+      "front": "Output?\n```cpp\nvector<pair<int,int>> ev =\n    {{1,0},{4,1},{3,0},{6,1},{6,0},{7,1}};\nsort(ev.begin(), ev.end());  // 0 = start\nlong long len = 0, prev = 0; int act = 0;\nfor (auto [x, t] : ev) {\n    if (act > 0) len += x - prev;\n    prev = x; act += t == 0 ? 1 : -1; }\ncout << len;\n```",
+      "back": "`6`\nSegments [1,4], [3,6], [6,7] merge into [1,7]."
+    },
+    {
+      "id": "p03-09",
+      "type": "trap",
+      "front": "Closed intervals [1, 3] and [3, 5]. Your sweep processes (3, end) before (3, start). Max overlap printed?",
+      "back": "1, but the answer is 2 (point 3 is in both). For closed intervals, starts go first: encode start as `(x, 0)`, end as `(x, 1)` and `sort` does it."
+    },
+    {
+      "id": "p03-10",
+      "type": "concept",
+      "front": "How do you count **integer points** covered by exactly k segments [l, r], so tie order stops mattering?",
+      "back": "Make each segment half-open [l, r + 1): events (l, +1), (r + 1, −1). After event i add xᵢ₊₁ − xᵢ to cnt[active]; equal x's give a zero gap."
+    },
+    {
+      "id": "p03-11",
+      "type": "trap",
+      "front": "Difference array `vector<int> d(n)` for positions 0..n−1, update `d[r + 1] -= v`.",
+      "back": "Out of bounds when r = n − 1. The r + 1 (and c2 + 1, r2 + 1) index needs one spare slot: size n + 1 (2D: (n+2)×(m+2) if 1-indexed)."
+    },
+    {
+      "id": "p03-12",
+      "type": "trap",
+      "front": "1000×1000 grid of values up to 10⁹, prefix array declared `int P[1001][1001]`.",
+      "back": "Sums reach 10¹⁵: overflow. Use `long long` unless values are 0/1."
+    },
+    {
+      "id": "p03-13",
+      "type": "complexity",
+      "front": "Sweep over n intervals.",
+      "back": "O(n log n) for sorting the 2n events, O(n) for the walk."
+    }
+  ]
+}

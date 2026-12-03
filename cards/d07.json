@@ -1,0 +1,89 @@
+{
+  "lesson": "d07",
+  "cards": [
+    {
+      "id": "d07-01",
+      "type": "trigger",
+      "front": "\"Print the answer modulo 10⁹ + 7.\"",
+      "back": "Reduce with `% MOD` after **every** +, −, ×. Values stay below MOD, so a product stays below ≈ 10¹⁸ and fits in `long long`."
+    },
+    {
+      "id": "d07-02",
+      "type": "trap",
+      "front": "```cpp\nlong long r = a * b * c % MOD;\n```\na, b, c already reduced below 10⁹ + 7.",
+      "back": "`a * b * c` can reach 10²⁷: overflows before the `%`.\nFix: `a * b % MOD * c % MOD`."
+    },
+    {
+      "id": "d07-03",
+      "type": "trap",
+      "front": "```cpp\nlong long d = (a - b) % MOD;\n```\na and b are already in 0..MOD−1.",
+      "back": "If a < b the result is negative.\nFix: `((a - b) % MOD + MOD) % MOD`."
+    },
+    {
+      "id": "d07-04",
+      "type": "trap",
+      "front": "To get (x / y) % m you compute `(x % m) / (y % m)`.",
+      "back": "Wrong: division doesn't survive `%` (12/4 mod 8 is 3, but 4/4 = 1).\nNever divide after taking `%` (that needs a modular inverse)."
+    },
+    {
+      "id": "d07-05",
+      "type": "output",
+      "front": "What does this print?\n```cpp\ncout << 1e9 + 7;\n```",
+      "back": "```\n1e+09\n```\n`1e9 + 7` is a `double` (6 significant digits by default). Use `const long long MOD = 1e9 + 7;` or `1000000007`."
+    },
+    {
+      "id": "d07-06",
+      "type": "trigger",
+      "front": "Count pairs i < j with `(a[i] + a[j]) % M == 0`, n ≤ 10⁵, M ≤ 10⁵.",
+      "back": "Only remainders matter. Keep `cnt[r]` of earlier remainders; for each x add `cnt[(M - r) % M]`, then `cnt[r]++`. O(n + M)."
+    },
+    {
+      "id": "d07-07",
+      "type": "cloze",
+      "front": "Pair sums divisible by M:\n```cpp\nfor (long long x : a) {\n    int r = ((x % M) + M) % M;\n    ans += cnt[____];\n    cnt[r]++;\n}\n```",
+      "back": "`(M - r) % M`\nThe partner's remainder; the outer `% M` sends r = 0 to 0 instead of the out-of-range M."
+    },
+    {
+      "id": "d07-08",
+      "type": "trap",
+      "front": "Pair sums divisible by M:\n```cpp\nans += cnt[M - r];\n```",
+      "back": "When r = 0, `M - 0 = M` is out of range for `cnt` (size M).\nFix: `cnt[(M - r) % M]`."
+    },
+    {
+      "id": "d07-09",
+      "type": "trigger",
+      "front": "Given A ≠ B, find the largest M with `A % M == B % M`.",
+      "back": "Same remainder ⇔ M divides A − B. The largest divisor of a number is itself: M = |A − B|."
+    },
+    {
+      "id": "d07-10",
+      "type": "trigger",
+      "front": "Compute aⁿ % m with n up to 10¹⁸.",
+      "back": "Fast power (repeated squaring): multiply in a, a², a⁴, ... where n has a 1 bit. O(log n) multiplications."
+    },
+    {
+      "id": "d07-11",
+      "type": "cloze",
+      "front": "Fast power, aⁿ % m:\n```cpp\nwhile (n > 0) {\n    if (n & 1) res = ____;\n    a = a * a % m;\n    n >>= 1;\n}\n```",
+      "back": "`res * a % m`\nWhen this bit of n is 1, multiply in the current square a^(2^k)."
+    },
+    {
+      "id": "d07-12",
+      "type": "concept",
+      "front": "7²²² % 10, by hand?",
+      "back": "Powers of 7 mod 10 cycle 7, 9, 3, 1 (length 4). 222 = 4·55 + 2, so the answer is 7² % 10 = **9**."
+    },
+    {
+      "id": "d07-13",
+      "type": "concept",
+      "front": "99¹⁰⁰⁰ % 100, by hand?",
+      "back": "99 ≡ −1 (mod 100), and 1000 is even, so (−1)¹⁰⁰⁰ = **1**.\n(A base just below m acts like −1.)"
+    },
+    {
+      "id": "d07-14",
+      "type": "trigger",
+      "front": "Count subarrays whose sum is divisible by k.",
+      "back": "Subarray sum = P[r+1] − P[l], divisible by k iff both prefix sums have the same remainder. Count equal-remainder pairs of prefix sums, including P[0] = 0; normalize negatives."
+    }
+  ]
+}

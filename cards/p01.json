@@ -1,0 +1,95 @@
+{
+  "lesson": "p01",
+  "cards": [
+    {
+      "id": "p01-01",
+      "type": "trigger",
+      "front": "q = 2·10⁵ queries, each asks something about the prime factors of x ≤ 10⁶ (or 10⁷).",
+      "back": "**SPF sieve** once up to max x, then factor each x by dividing by `spf[x]` repeatedly: O(log x) per query."
+    },
+    {
+      "id": "p01-02",
+      "type": "trigger",
+      "front": "Factor a single number x up to 10¹².",
+      "back": "**Trial division**: try p = 2, 3, … while p·p ≤ x; whatever is left above 1 is one prime. O(√x) ≈ 10⁶ steps. A sieve to 10¹² is impossible."
+    },
+    {
+      "id": "p01-03",
+      "type": "trigger",
+      "front": "n = 2·10⁵ numbers, values ≤ 10⁶. Find the largest gcd of any pair.",
+      "back": "Count `cnt[v]`, then for d from 10⁶ down, sum `cnt` over multiples of d (**harmonic loop**). First d with ≥ 2 multiples is the answer. O(V log V)."
+    },
+    {
+      "id": "p01-04",
+      "type": "trigger",
+      "front": "You need x / a modulo the prime 10⁹+7.",
+      "back": "Multiply by the **Fermat inverse**: x · a^(p−2) mod p, via fast power in O(log p). Valid only when p ∤ a."
+    },
+    {
+      "id": "p01-05",
+      "type": "trigger",
+      "front": "Compute a^(b^c) mod p (p prime), with b, c up to 10⁹.",
+      "back": "Fermat: exponents repeat with period p − 1. Compute E = b^c mod (p − 1), then a^E mod p. Special-case a ≡ 0 (mod p)."
+    },
+    {
+      "id": "p01-06",
+      "type": "trigger",
+      "front": "For each of m values bⱼ, print gcd(a₁+bⱼ, …, aₙ+bⱼ). n, m ≤ 2·10⁵.",
+      "back": "gcd(x, y) = gcd(x, y − x): precompute G = gcd of |aᵢ − a₁| once. Each answer is gcd(a₁ + bⱼ, G). O((n + m) log V)."
+    },
+    {
+      "id": "p01-07",
+      "type": "cloze",
+      "front": "Fill the blank (SPF sieve):\n```cpp\nfor (int i = 2; i <= MAXV; i++)\n    if (spf[i] == 0) {\n        primes.push_back(i);\n        for (int j = i; j <= MAXV; j += i)\n            ____\n    }\n```",
+      "back": "`if (spf[j] == 0) spf[j] = i;`\nOnly the first (smallest) prime to reach j writes, so spf[j] is the smallest prime factor."
+    },
+    {
+      "id": "p01-08",
+      "type": "cloze",
+      "front": "Fill the blank (trial division):\n```cpp\nfor (long long p = 2; p * p <= x; p++)\n    if (x % p == 0) {\n        int e = 0;\n        while (x % p == 0) { x /= p; e++; }\n        f.push_back({p, e});\n    }\n____\n```",
+      "back": "`if (x > 1) f.push_back({x, 1});`\nWhat survives past √x is a single prime factor; forgetting it loses e.g. the 7 in 14."
+    },
+    {
+      "id": "p01-09",
+      "type": "cloze",
+      "front": "Fill the blank (fast power):\n```cpp\nlong long r = 1 % m;\na %= m;\nwhile (e > 0) {\n    ____\n    a = a * a % m;\n    e >>= 1;\n}\n```",
+      "back": "`if (e & 1) r = r * a % m;`\nMultiply in the current square only when that bit of e is set."
+    },
+    {
+      "id": "p01-10",
+      "type": "complexity",
+      "front": "Sieve of Eratosthenes (or SPF sieve) up to N.",
+      "back": "O(N log log N), practically linear: N = 10⁷ runs well under a second. `int spf[10⁷+1]` is 40 MB (declare it global)."
+    },
+    {
+      "id": "p01-11",
+      "type": "complexity",
+      "front": "\"For every d from 1 to N, visit all multiples of d.\"",
+      "back": "N/1 + N/2 + … + N/N ≈ **N ln N**. For N = 10⁶ about 1.4·10⁷ steps."
+    },
+    {
+      "id": "p01-12",
+      "type": "concept",
+      "front": "x = p₁^e₁ · p₂^e₂ ⋯. Formulas for d(x) (number of divisors) and σ(x) (sum)?",
+      "back": "d(x) = (e₁+1)(e₂+1)⋯\nσ(x) = (1+p₁+…+p₁^e₁)(1+p₂+…+p₂^e₂)⋯\nE.g. 12 = 2²·3: d = 6, σ = 28."
+    },
+    {
+      "id": "p01-13",
+      "type": "concept",
+      "front": "Max number of divisors of a number ≤ 10⁶? ≤ 10⁹?",
+      "back": "240 for ≤ 10⁶, 1344 for ≤ 10⁹. So \"try every divisor\" is usually cheap."
+    },
+    {
+      "id": "p01-14",
+      "type": "trap",
+      "front": "```cpp\nlong long l = a * b / gcd(a, b);\n```\nwith a, b around 10¹⁰.",
+      "back": "a · b overflows even when the lcm fits. Divide first:\n`a / gcd(a, b) * b`."
+    },
+    {
+      "id": "p01-15",
+      "type": "trap",
+      "front": "Computing a^E mod p as a^(E mod (p−1)) mod p when a = 0 and E mod (p−1) = 0, E > 0.",
+      "back": "Prints 1, but 0^E = 0. Fermat needs p ∤ a: special-case a % p == 0 (inverse of 0 doesn't exist either)."
+    }
+  ]
+}

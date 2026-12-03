@@ -1,0 +1,83 @@
+{
+ "lesson": "x02",
+ "cards": [
+  {
+   "id": "x02-01",
+   "type": "trigger",
+   "front": "**Count** subarrays with sum ≤ S (all numbers ≥ 0).",
+   "back": "Sliding window; after shrinking, add `r − l + 1` for each r: every valid left end l..r for that right end."
+  },
+  {
+   "id": "x02-02",
+   "type": "trigger",
+   "front": "Count subarrays with **exactly** sum S (or exactly K distinct).",
+   "back": "\"Exactly\" isn't monotone. Answer = atMost(S) − atMost(S − 1)."
+  },
+  {
+   "id": "x02-03",
+   "type": "trigger",
+   "front": "Two sorted arrays: count pairs with `A[i] + B[j] ≤ S`.",
+   "back": "i moves up A, j moves down B (the largest usable j only shrinks). O(n + m) after sorting."
+  },
+  {
+   "id": "x02-04",
+   "type": "trigger",
+   "front": "Sliding window whose condition uses the window's max, min or median.",
+   "back": "Keep the window in a `multiset`: insert/erase O(log n), min = `*begin()`, max = `*rbegin()`. O(n log n) total."
+  },
+  {
+   "id": "x02-05",
+   "type": "cloze",
+   "front": "Count subarrays with sum ≤ S (a[i] ≥ 0).\n```cpp\nlong long sum = 0, cnt = 0; int l = 0;\nfor (int r = 0; r < n; r++) {\n  sum += a[r];\n  while (l <= r && sum > S) sum -= a[l++];\n  cnt += ____;\n}\n```",
+   "back": "`r - l + 1`\n\nAll valid subarrays ending at r: left ends l..r."
+  },
+  {
+   "id": "x02-06",
+   "type": "concept",
+   "front": "Why does the counting window need `while (l <= r && sum > S)`?",
+   "back": "atMost(S − 1) with S = 0 asks for sum ≤ −1: even the empty window fails, so l would run past r. The guard leaves an empty window and adds 0."
+  },
+  {
+   "id": "x02-07",
+   "type": "trap",
+   "front": "`ms.erase(x)` to remove one occurrence from a multiset.",
+   "back": "It removes **all** copies of x. Use `ms.erase(ms.find(x))`."
+  },
+  {
+   "id": "x02-08",
+   "type": "output",
+   "front": "Output?\n```cpp\nmultiset<int> ms = {5, 5, 7};\nms.erase(ms.find(5));\ncout << ms.size() << ' ';\nms.erase(7);\nms.insert(5);\nms.erase(5);\ncout << ms.size();\n```",
+   "back": "```\n2 0\n```"
+  },
+  {
+   "id": "x02-09",
+   "type": "trap",
+   "front": "atMost(S) − atMost(S − 1) on an array with negative numbers.",
+   "back": "Wrong: the window count relies on monotonicity, which negatives break. Use prefix sums + a hash map."
+  },
+  {
+   "id": "x02-10",
+   "type": "cloze",
+   "front": "Count pairs with `A[i] + B[j] ≤ S` (both sorted).\n```cpp\nint j = m - 1; long long pairs = 0;\nfor (int i = 0; i < n; i++) {\n  while (j >= 0 && A[i] + B[j] > S) j--;\n  pairs += ____;\n}\n```",
+   "back": "`j + 1`\n\nB[0..j] all work with A[i]."
+  },
+  {
+   "id": "x02-11",
+   "type": "concept",
+   "front": "Why does adding `r − l + 1` count every valid subarray exactly once?",
+   "back": "Each subarray is counted at its right end r, and for that r the valid left ends are exactly l..r."
+  },
+  {
+   "id": "x02-12",
+   "type": "trap",
+   "front": "Running the two-array pointer walk on unsorted input.",
+   "back": "The \"j only moves left\" argument needs both arrays sorted. Sort first."
+  },
+  {
+   "id": "x02-13",
+   "type": "concept",
+   "front": "Non-negative numbers: for each l, the first r with sum(l..r) ≥ S. Faster than n binary searches?",
+   "back": "That r never moves left as l grows: one moving pointer plus prefix sums, O(n) total."
+  }
+ ]
+}

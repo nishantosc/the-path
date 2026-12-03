@@ -1,0 +1,95 @@
+{
+  "lesson": "L09",
+  "cards": [
+    {
+      "id": "L09-01",
+      "type": "concept",
+      "front": "lvalue vs rvalue, in plain terms?",
+      "back": "lvalue: has a name and lasting address (`a`, `v[3]`, `*p`), may be used again. rvalue: a temporary about to vanish (`T(\"t\")`, `a + b`, a returned value), so its insides may be **stolen**."
+    },
+    {
+      "id": "L09-02",
+      "type": "concept",
+      "front": "What does `std::move(x)` actually do?",
+      "back": "Nothing at run time: it's a cast to an rvalue reference. Overload resolution then picks the move constructor/assignment, which does the stealing (or a copy if there's no move)."
+    },
+    {
+      "id": "L09-03",
+      "type": "output",
+      "front": "`Tracer` prints `ctor`/`copy`/`move`/`dtor`; a copy appends `'`; a moved-from one prints `dtor (empty)`.\n```cpp\nTracer a(\"a\");\nTracer b = a;\nTracer c = move(a);\ncout << \"[\" << a.name << \"]\\n\";\n```",
+      "back": "```\nctor a\ncopy a'\nmove a\n[]\ndtor a\ndtor a'\ndtor (empty)\n```\n`a` is a moved-from shell (here empty); it's still destroyed, last."
+    },
+    {
+      "id": "L09-04",
+      "type": "output",
+      "front": "`Tracer` prints `ctor`/`copy`/`move`/`dtor`; a copy appends `'`; a moved-from one prints `dtor (empty)`.\n```cpp\nvector<Tracer> v;\nv.reserve(2);\nv.push_back(Tracer(\"t\"));\nv.emplace_back(\"e\");\ncout << \"end\\n\";\n```",
+      "back": "```\nctor t\nmove t\ndtor (empty)\nctor e\nend\ndtor t\ndtor e\n```\n`push_back(T(...))` builds a temporary and moves it; `emplace_back` builds **in place** from the arguments."
+    },
+    {
+      "id": "L09-05",
+      "type": "output",
+      "front": "`Tracer` prints `ctor`/`copy`/`move`/`dtor`; a copy appends `'`; a moved-from one prints `dtor (empty)`.\n```cpp\nTracer pass(Tracer t) { return t; }\n// main:\nTracer x(\"x\");\nTracer y = pass(x);\ncout << \"B\\n\";\n```",
+      "back": "```\nctor x\ncopy x'\nmove x'\ndtor (empty)\nB\ndtor x'\ndtor x\n```\nPass-by-value copies; `return t` on a **parameter** can't be elided but moves automatically."
+    },
+    {
+      "id": "L09-06",
+      "type": "trap",
+      "front": "```cpp\nTracer make() {\n    Tracer t(\"r\");\n    return move(t);\n}\n```",
+      "back": "`move` disables copy elision (NRVO): you get ctor + move + dtor instead of one ctor; `-Wall` warns \"prevents copy elision\".\nFix: `return t;`"
+    },
+    {
+      "id": "L09-07",
+      "type": "concept",
+      "front": "Why should a hand-written move constructor be `noexcept`?",
+      "back": "On reallocation `vector` only **moves** elements if the move can't throw (else a half-moved block couldn't be recovered). Without `noexcept` it **copies** every element."
+    },
+    {
+      "id": "L09-08",
+      "type": "cloze",
+      "front": "Move constructor for a class owning `int* data`:\n```cpp\nBuffer(Buffer&& o) noexcept\n    : n(o.n), data(o.data) {\n    ____\n}\n```",
+      "back": "`o.n = 0; o.data = nullptr;`\nLeave the source empty but destructible; otherwise both destructors `delete[]` the array (double free)."
+    },
+    {
+      "id": "L09-09",
+      "type": "trap",
+      "front": "```cpp\nvector<int> v2 = move(v);\ncout << v.size();\n```",
+      "back": "Reading a moved-from object: its state is \"valid but unspecified\". After a move, only assign to it or let it die."
+    },
+    {
+      "id": "L09-10",
+      "type": "trap",
+      "front": "```cpp\nconst vector<int> a(1000000);\nauto b = move(a);\n```",
+      "back": "Silently **copies**: you can't steal from a `const` object, so the copy constructor is chosen. Drop the `const` if you mean to move."
+    },
+    {
+      "id": "L09-11",
+      "type": "output",
+      "front": "```cpp\nvector<string> w = {\"a\", \"b\"};\nfor (auto s : w) s += \"!\";\nfor (auto& s : w) s += \"?\";\nfor (const auto& s : w) cout << s << ' ';\n```",
+      "back": "`a? b?`\n`auto` loops over copies; only the `auto&` loop changes the vector."
+    },
+    {
+      "id": "L09-12",
+      "type": "output",
+      "front": "```cpp\nmap<int, int> m = {{1, 10}, {2, 20}};\nfor (auto [k, val] : m) val++;\nfor (auto& [k, val] : m) val *= 2;\ncout << m[1] << ' ' << m[2];\n```",
+      "back": "`20 40`\n`auto [k, val]` copies each pair; `auto& [k, val]` binds into the map."
+    },
+    {
+      "id": "L09-13",
+      "type": "output",
+      "front": "```cpp\noptional<int> firstNeg(const vector<int>& v) {\n    for (int i = 0; i < (int)v.size(); i++)\n        if (v[i] < 0) return i;\n    return nullopt;\n}\nauto r1 = firstNeg({4, -2, 7}), r2 = firstNeg({1, 2});\ncout << *r1 << ' ' << r2.value_or(-1) << ' ' << bool(r2);\n```",
+      "back": "`1 -1 0`\n`optional<T>` = a T or nothing (`nullopt`). Read with `*r`, test with `if (r)`, fall back with `value_or`."
+    },
+    {
+      "id": "L09-14",
+      "type": "output",
+      "front": "```cpp\ntuple<int, string, double> t = {3, \"x\", 2.5};\nauto [i, s, d] = t;\nint p = 2, q = 7;\ncout << i << s << d << ' ' << get<1>(t) << ' '\n     << (tie(p, q) < tie(p, i));\n```",
+      "back": "`3x2.5 x 0`\nStructured bindings unpack the tuple; `tie` compares lexicographically: (2,7) < (2,3) is false."
+    },
+    {
+      "id": "L09-15",
+      "type": "output",
+      "front": "C++20, `-std=c++20`:\n```cpp\nauto r = views::iota(1, 11)\n       | views::filter([](int x) { return x % 2 == 0; })\n       | views::transform([](int x) { return x * x; });\nfor (int x : r) cout << x << ' ';\n```",
+      "back": "`4 16 36 64 100`\nLazy views chained with `|`: 1..10, keep evens, square them."
+    }
+  ]
+}

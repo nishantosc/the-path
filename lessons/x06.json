@@ -1,0 +1,16 @@
+{
+  "id": "x06",
+  "title": "Trees, contest depth",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i09", "i10"],
+  "problems": [
+    {"id": "x06-p1", "name": "Subordinates", "judge": "CSES", "url": "https://cses.fi/problemset/task/1674", "level": "core"},
+    {"id": "x06-p2", "name": "Company Queries I", "judge": "CSES", "url": "https://cses.fi/problemset/task/1687", "level": "core"},
+    {"id": "x06-p3", "name": "Company Queries II", "judge": "CSES", "url": "https://cses.fi/problemset/task/1688", "level": "core"},
+    {"id": "x06-p4", "name": "Distance Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1135", "level": "core"},
+    {"id": "x06-p5", "name": "Military Problem", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1006/E", "level": "stretch"},
+    {"id": "x06-p6", "name": "Linova and Kingdom", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1336/A", "level": "stretch"},
+    {"id": "x06-p7", "name": "Tree Queries", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1328/E", "level": "stretch"}
+  ]
+}

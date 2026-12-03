@@ -1,0 +1,83 @@
+{
+  "lesson": "p25",
+  "cards": [
+    {
+      "id": "p25-01",
+      "type": "trigger",
+      "front": "Tree with point updates and \"max (or sum, assign) on the path a–b\" queries.",
+      "back": "**Heavy-light decomposition + segment tree** indexed by `pos`: a path splits into O(log n) chain ranges. O(log² n) per query."
+    },
+    {
+      "id": "p25-02",
+      "type": "trigger",
+      "front": "\"Count / optimise over **all** paths of a tree\" (e.g. paths with exactly k edges).",
+      "back": "**Centroid decomposition:** handle paths through the centroid, remove it, recurse into pieces. O(n log n) if each level is linear."
+    },
+    {
+      "id": "p25-03",
+      "type": "trigger",
+      "front": "Only subtree queries, or root-to-vertex sums with updates.",
+      "back": "Neither HLD nor centroid: an Euler tour range is enough (subtree = `[pos[v], pos[v] + sz[v] − 1]`, range add + point query)."
+    },
+    {
+      "id": "p25-04",
+      "type": "concept",
+      "front": "Why does a root-to-vertex path cross at most log₂ n light edges?",
+      "back": "A light child isn't the biggest, so its subtree is at most half its parent's. Sizes start at n and can halve only log₂ n times."
+    },
+    {
+      "id": "p25-05",
+      "type": "concept",
+      "front": "Why must the HLD numbering DFS visit the heavy child first?",
+      "back": "So every heavy chain gets consecutive positions; a chain piece of a path is then one contiguous range. Subtrees stay contiguous too."
+    },
+    {
+      "id": "p25-06",
+      "type": "cloze",
+      "front": "HLD path decomposition:\n```cpp\nwhile (head[u] != head[v]) {\n    if (____) swap(u, v);\n    f(pos[head[u]], pos[u]);\n    u = par[head[u]];\n}\nif (dep[u] > dep[v]) swap(u, v);\nf(pos[u], pos[v]);\n```",
+      "back": "`dep[head[u]] < dep[head[v]]`\nClimb from the vertex whose chain **head** is deeper."
+    },
+    {
+      "id": "p25-07",
+      "type": "cloze",
+      "front": "Finding the centroid of a component of size `total`:\n```cpp\nfor (int u : order_) {\n    int biggest = ____;\n    for (int v : adj[u])\n        if (!removed[v] && v != par[u])\n            biggest = max(biggest, sz[v]);\n    if (2 * biggest <= total) return u;\n}\n```",
+      "back": "`total - sz[u]`\nThe part \"above\" u is also a piece after removing u."
+    },
+    {
+      "id": "p25-08",
+      "type": "cloze",
+      "front": "Centroid counting of paths with exactly k edges, one child piece `q`:\n```cpp\nfor (int u : q)\n    if (k - dist[u] <= maxDepth)\n        ans += cnt[k - dist[u]];\nfor (int u : q) { ____;\n    maxDepth = max(maxDepth, dist[u]); }\n```",
+      "back": "`cnt[dist[u]]++`\nAdd the piece only **after** querying it, so two vertices of the same piece never pair."
+    },
+    {
+      "id": "p25-09",
+      "type": "complexity",
+      "front": "HLD: build, point update, path query. Centroid decomposition total.",
+      "back": "HLD: O(n) build, O(log n) update, O(log² n) path query (log n ranges × segment tree).\nCentroid: O(n log n) (each vertex in O(log n) levels)."
+    },
+    {
+      "id": "p25-10",
+      "type": "concept",
+      "front": "At which centroid is a given path counted?",
+      "back": "The first removed centroid lying on it: before, the path is inside one piece; after, it's broken."
+    },
+    {
+      "id": "p25-11",
+      "type": "trap",
+      "front": "HLD `path` jumps based on `dep[u] < dep[v]`.",
+      "back": "Comparing vertex depths can jump past the meeting point. Compare the depths of the chain heads: `dep[head[u]]` vs `dep[head[v]]`."
+    },
+    {
+      "id": "p25-12",
+      "type": "trap",
+      "front": "Centroid: `fill(cnt.begin(), cnt.end(), 0)` after every centroid.",
+      "back": "O(n) per centroid → O(n²). Clear only `cnt[0..maxDepth]`."
+    },
+    {
+      "id": "p25-13",
+      "type": "trap",
+      "front": "HLD with values on **edges**, querying `f(pos[u], pos[v])` on the last chain.",
+      "back": "Store each edge at its lower endpoint and skip the top vertex: `f(pos[u] + 1, pos[v])`."
+    }
+  ]
+}

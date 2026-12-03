@@ -1,0 +1,54 @@
+{
+  "id": "i15",
+  "title": "Dynamic programming I",
+  "phase": "2",
+  "hours": 4,
+  "needs": [
+    "d12",
+    "i08"
+  ],
+  "problems": [
+    {
+      "id": "i15-p1",
+      "name": "Min Cost Climbing Stairs",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+      "level": "core"
+    },
+    {
+      "id": "i15-p2",
+      "name": "House Robber",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/house-robber/",
+      "level": "core"
+    },
+    {
+      "id": "i15-p3",
+      "name": "Coin Change",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/coin-change/",
+      "level": "core"
+    },
+    {
+      "id": "i15-p4",
+      "name": "Longest Increasing Subsequence",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "level": "core"
+    },
+    {
+      "id": "i15-p5",
+      "name": "Dice Combinations",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1633",
+      "level": "stretch"
+    },
+    {
+      "id": "i15-p6",
+      "name": "Coin Combinations I",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1635",
+      "level": "stretch"
+    }
+  ]
+}

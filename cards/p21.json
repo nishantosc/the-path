@@ -1,0 +1,89 @@
+{
+  "lesson": "p21",
+  "cards": [
+    {
+      "id": "p21-01",
+      "type": "trigger",
+      "front": "\"Each planet has one teleporter; where are you after k = 10^9 steps?\"",
+      "back": "**Functional graph + binary lifting:** `up[j][v]` = 2^j steps; jump once per set bit of k. O(n log K) build, O(log K) per query."
+    },
+    {
+      "id": "p21-02",
+      "type": "trigger",
+      "front": "\"Use every road exactly once\" (possibly returning to the start).",
+      "back": "**Euler path/circuit:** check degree conditions, run Hierholzer, then check the walk has m + 1 vertices (connectivity)."
+    },
+    {
+      "id": "p21-03",
+      "type": "trigger",
+      "front": "Every item is one of two options; each constraint involves two items (\"satisfy at least one of each person's two wishes\").",
+      "back": "**2-SAT:** literal vertices, implication edges, SCCs. x and ¬x in one SCC → impossible."
+    },
+    {
+      "id": "p21-04",
+      "type": "concept",
+      "front": "Shape of a walk in a functional graph, and steps from v until the first repeat?",
+      "back": "A tail then a cycle forever (ρ shape). First repeat after depth[v] + (length of v's cycle) steps."
+    },
+    {
+      "id": "p21-05",
+      "type": "concept",
+      "front": "Degree conditions for an Euler path/circuit (undirected and directed)?",
+      "back": "Undirected: circuit ⇔ all degrees even; path ⇔ 0 or 2 odd vertices (start at one).\nDirected: circuit ⇔ in = out everywhere; path s→t ⇔ out(s) = in(s)+1, in(t) = out(t)+1, rest balanced."
+    },
+    {
+      "id": "p21-06",
+      "type": "cloze",
+      "front": "2-SAT clause \"a OR b\" (literals; `^ 1` negates):\n```cpp\nvoid addOr(int a, int b) {\n    implies(a ^ 1, b);\n    ____;\n}\n```",
+      "back": "`implies(b ^ 1, a)`\na ∨ b means ¬a → b and ¬b → a."
+    },
+    {
+      "id": "p21-07",
+      "type": "cloze",
+      "front": "2-SAT assignment after Kosaraju (comp ids in topological order):\n```cpp\nfor (int x = 0; x < n; x++) {\n    if (comp[2*x] == comp[2*x+1]) return false;\n    val[x] = ____;\n}\n```",
+      "back": "`comp[2 * x] > comp[2 * x + 1]`\nPick the literal that comes later in topological order. (Tarjan numbers in reverse: the comparison flips.)"
+    },
+    {
+      "id": "p21-08",
+      "type": "cloze",
+      "front": "Binary lifting table on a functional graph:\n```cpp\nup.assign(LOG, nxt);\nfor (int j = 1; j < LOG; j++)\n    for (int v = 0; v < n; v++)\n        up[j][v] = ____;\n```",
+      "back": "`up[j - 1][up[j - 1][v]]`\n2^j steps = two jumps of 2^(j−1)."
+    },
+    {
+      "id": "p21-09",
+      "type": "cloze",
+      "front": "Iterative Hierholzer, inner step:\n```cpp\nint v = st.back();\nwhile (it[v] < (int)adj[v].size()\n       && used[adj[v][it[v]].second]) it[v]++;\nif (it[v] == (int)adj[v].size())\n    { ____; st.pop_back(); }\nelse { auto [u, id] = adj[v][it[v]];\n       used[id] = true; st.push_back(u); }\n```",
+      "back": "`walk.push_back(v)`\nA stuck vertex is final: append it. Reverse `walk` at the end."
+    },
+    {
+      "id": "p21-10",
+      "type": "output",
+      "front": "Hierholzer from 1, undirected edges added in order 1-2, 2-3, 3-1, 2-4, 4-5, 5-2. Printed walk?",
+      "back": "```\n1 2 4 5 2 3 1\n```\nThe walk 1-2-3-1 gets stuck; the detour 2-4-5-2 is spliced in where it passed 2."
+    },
+    {
+      "id": "p21-11",
+      "type": "trap",
+      "front": "Undirected Euler: each direction of an edge gets its own id in `adj`.",
+      "back": "The walk can use the same road twice. Both copies must share **one** edge id so `used[id]` blocks the other end."
+    },
+    {
+      "id": "p21-12",
+      "type": "trap",
+      "front": "All degrees even, so an Euler circuit is printed without further checks.",
+      "back": "Some edges may be in another component. Check the walk has m + 1 vertices (isolated vertices are fine)."
+    },
+    {
+      "id": "p21-13",
+      "type": "concept",
+      "front": "Turn \"x and y must not both be true\" into implication edges.",
+      "back": "Clause (¬x ∨ ¬y) → edges x → ¬y and y → ¬x."
+    },
+    {
+      "id": "p21-14",
+      "type": "trap",
+      "front": "Binary lifting for k ≤ 10^9 built with 20 levels and `int k`.",
+      "back": "Too few levels: you need 30 (2^30 > 10^9). Compute LOG from the largest k, keep k `long long`."
+    }
+  ]
+}

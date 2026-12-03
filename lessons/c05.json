@@ -1,0 +1,14 @@
+{
+  "id": "c05",
+  "title": "map, set and unordered_map",
+  "phase": "1A",
+  "hours": 3,
+  "needs": ["c03", "c04"],
+  "problems": [
+    {"id": "c05-p1", "name": "Is your horseshoe on the other hoof?", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/228/A", "level": "core"},
+    {"id": "c05-p2", "name": "I Wanna Be the Guy", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/469/A", "level": "core"},
+    {"id": "c05-p3", "name": "Football", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/43/A", "level": "core"},
+    {"id": "c05-p4", "name": "Registration system", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/4/C", "level": "core"},
+    {"id": "c05-p5", "name": "Sum of Two Values", "judge": "CSES", "url": "https://cses.fi/problemset/task/1640", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "t01",
+  "title": "How to solve in an interview",
+  "phase": "T",
+  "hours": 3,
+  "needs": [
+    "i01",
+    "i02",
+    "i03"
+  ],
+  "problems": [
+    {
+      "id": "t01-p1",
+      "name": "Two Sum, out loud",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/two-sum/",
+      "level": "core"
+    },
+    {
+      "id": "t01-p2",
+      "name": "Valid Palindrome, edge cases first",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/valid-palindrome/",
+      "level": "core"
+    },
+    {
+      "id": "t01-p3",
+      "name": "Merge Intervals, with a written plan",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/merge-intervals/",
+      "level": "core"
+    },
+    {
+      "id": "t01-p4",
+      "name": "Product of Array Except Self, practise getting unstuck",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/product-of-array-except-self/",
+      "level": "core"
+    },
+    {
+      "id": "t01-p5",
+      "name": "A full mock with a friend",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

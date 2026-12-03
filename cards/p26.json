@@ -1,0 +1,89 @@
+{
+  "lesson": "p26",
+  "cards": [
+    {
+      "id": "p26-01",
+      "type": "trigger",
+      "front": "\"For every s, how many pairs (a, b) have a + b = s?\" with values up to 10^5.",
+      "back": "**Convolution by FFT:** square the count array cnt; sq[s] = ordered pairs. Remove i = j (sq[2a_i]−−) and halve."
+    },
+    {
+      "id": "p26-02",
+      "type": "trigger",
+      "front": "\"For every shift k, how many positions match\": Σ a[i]·b[i + k].",
+      "back": "A **correlation**: reverse one array, then FFT-multiply. The shift-k answer sits at a fixed offset (e.g. index |b| − 1 − k)."
+    },
+    {
+      "id": "p26-03",
+      "type": "trigger",
+      "front": "Polynomial product wanted modulo 998244353 (or results > 10^14).",
+      "back": "**NTT** mod 998244353 = 119·2²³ + 1, primitive root 3. Exact, no rounding; sizes up to 2²³."
+    },
+    {
+      "id": "p26-04",
+      "type": "concept",
+      "front": "The FFT plan in one line?",
+      "back": "Coefficients → values at the n-th roots of unity (FFT) → multiply pointwise → values → coefficients (inverse FFT). Evaluate/interpolate cost O(n log n)."
+    },
+    {
+      "id": "p26-05",
+      "type": "concept",
+      "front": "Why do the evaluation points come in ± pairs, and why roots of unity?",
+      "back": "A(±w) = E(w²) ± w·O(w²): one half-size evaluation gives two values. Roots of unity square into ± pairs again at every level (reals can't), so it recurses: O(n log n)."
+    },
+    {
+      "id": "p26-06",
+      "type": "concept",
+      "front": "What does the inverse FFT do differently?",
+      "back": "Uses the conjugate roots (angle −2πk/n) and divides every result by n."
+    },
+    {
+      "id": "p26-07",
+      "type": "cloze",
+      "front": "FFT butterfly (block of size len):\n```cpp\ncd u = a[i + j];\ncd v = a[i + j + len / 2] * rt[j * step];\na[i + j] = u + v;\na[i + j + len / 2] = ____;\n```",
+      "back": "`u - v`\nValue at w is E + wO, value at −w is E − wO."
+    },
+    {
+      "id": "p26-08",
+      "type": "cloze",
+      "front": "NTT: root for a block of size len:\n```cpp\nfor (int len = 2; len <= n; len <<= 1) {\n    long long w = ____;\n    if (invert) w = power(w, MOD - 2);\n    ...\n}\n```",
+      "back": "`power(3, (MOD - 1) / len)`\nA primitive len-th root of unity mod 998244353 (3 is a primitive root)."
+    },
+    {
+      "id": "p26-09",
+      "type": "cloze",
+      "front": "Reading the FFT result back:\n```cpp\nfor (int i = 0; i < need; i++)\n    res[i] = ____;\n```",
+      "back": "`llround(fa[i].real())`\nThe value is 6.9999999, not 7; a plain cast truncates."
+    },
+    {
+      "id": "p26-10",
+      "type": "output",
+      "front": "```cpp\nauto c = multiply({1, 2}, {3, 1, 4});\nfor (auto x : c) cout << x << ' ';\n```",
+      "back": "```\n3 7 6 8\n```\n(1 + 2x)(3 + x + 4x²) = 3 + 7x + 6x² + 8x³."
+    },
+    {
+      "id": "p26-11",
+      "type": "complexity",
+      "front": "Polynomial multiplication: naive vs FFT/NTT, lengths n and m.",
+      "back": "Naive O(n·m). FFT/NTT O((n + m) log(n + m)): size = next power of two ≥ n + m − 1."
+    },
+    {
+      "id": "p26-12",
+      "type": "trap",
+      "front": "Complex FFT on length-10^5 arrays with values up to 10^6, exact answer needed.",
+      "back": "Coefficients reach 10^17; doubles are only safe below ~10^14 and round wrongly silently. Use NTT (+CRT) or split values into 15-bit halves."
+    },
+    {
+      "id": "p26-13",
+      "type": "trap",
+      "front": "FFT size chosen as the next power of two ≥ max(n, m).",
+      "back": "The product has n + m − 1 coefficients; too small a size wraps high coefficients onto low ones. Size ≥ n + m − 1."
+    },
+    {
+      "id": "p26-14",
+      "type": "trap",
+      "front": "NTT used with MOD = 10^9 + 7.",
+      "back": "Needs p = c·2^k + 1 with 2^k ≥ size. 10^9 + 7 isn't; 998244353 is."
+    }
+  ]
+}

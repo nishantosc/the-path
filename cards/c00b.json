@@ -1,0 +1,95 @@
+{
+  "lesson": "c00b",
+  "cards": [
+    {
+      "id": "c00b-01",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nvoid f(int a, int &b) { a++; b++; }\n// in main:\nint x = 1, y = 1;\nf(x, y);\ncout << x << \" \" << y;\n```",
+      "back": "```\n1 2\n```\n`a` is a copy of `x`; `b` is another name for `y`."
+    },
+    {
+      "id": "c00b-02",
+      "type": "trigger",
+      "front": "A function must change the caller's variable (swap, counter).",
+      "back": "Pass by reference: `void swapR(int &a, int &b)`.\nWithout `&` the function only changes its own copies."
+    },
+    {
+      "id": "c00b-03",
+      "type": "trigger",
+      "front": "Array size comes from input, and you'll pass the array to functions.",
+      "back": "Use `vector<int> v(n);`: any size, knows its own `size()`.\nPass `vector<int> &v` to change it or avoid a copy."
+    },
+    {
+      "id": "c00b-04",
+      "type": "output",
+      "front": "What does `p(3)` print?\n```cpp\nvoid p(int n) {\n    if (n == 0) return;\n    cout << n;\n    p(n - 1);\n    cout << n;\n}\n```",
+      "back": "```\n321123\n```\nPrints on the way down (3, 2, 1), then again as each call returns (1, 2, 3)."
+    },
+    {
+      "id": "c00b-05",
+      "type": "trap",
+      "front": "```cpp\nint f(int n) {\n    if (n == 0) return 0;\n    return n + f(n - 2);\n}\n```\n`f(4)` is fine. What happens with `f(5)`?",
+      "back": "5, 3, 1, -1, ... never hits 0: infinite recursion, stack overflow, crash.\nFix the base case: `if (n <= 0) return 0;`"
+    },
+    {
+      "id": "c00b-06",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nstring s = \"programming\";\ncout << s.substr(3, 4) << \" \"\n     << s.find('g') << \" \" << s.size();\n```",
+      "back": "```\ngram 3 11\n```\n`substr(start, length)`: the second number is a **length**, not an end index."
+    },
+    {
+      "id": "c00b-07",
+      "type": "trap",
+      "front": "```cpp\nif (s.find(t)) cout << \"found\";\n```\nWhat's wrong?",
+      "back": "`find` returns an index or `string::npos`. This is false when `t` is at index 0 and true when `t` is missing.\nFix: `if (s.find(t) != string::npos)`."
+    },
+    {
+      "id": "c00b-08",
+      "type": "output",
+      "front": "What does this print?\n```cpp\ncout << 'a' + 1 << \" \" << char('a' + 1)\n     << \" \" << ('z' - 'a');\n```",
+      "back": "```\n98 b 25\n```\nchar + int is an `int`; wrap in `char(...)` to get a letter."
+    },
+    {
+      "id": "c00b-09",
+      "type": "trap",
+      "front": "Sum the digits in `\"a1b22c\"` (expect 5):\n```cpp\nfor (char c : s)\n    if (c >= '0' && c <= '9') sum += c;\n```",
+      "back": "`sum += c` adds character codes (49 + 50 + 50 = 149).\nFix: `sum += c - '0';`"
+    },
+    {
+      "id": "c00b-10",
+      "type": "trap",
+      "front": "```cpp\nint countOf(int arr[]) {\n    return sizeof(arr) / sizeof(arr[0]);\n}\n```\nWhy does it return 2 for `int a[10]`?",
+      "back": "Inside a function, an array parameter is just an address (8 bytes): 8 / 4 = 2.\nPass the size separately, or use a `vector`."
+    },
+    {
+      "id": "c00b-11",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nint a[5] = {1, 2};\nfor (int i = 0; i < 5; i++)\n    cout << a[i] << \" \";\n```",
+      "back": "```\n1 2 0 0 0\n```\nWith an initializer list, unlisted elements become 0. (`int a[5];` alone holds garbage.)"
+    },
+    {
+      "id": "c00b-12",
+      "type": "cloze",
+      "front": "n rows × m columns, all zeros, sizes from input:\n```cpp\nvector<vector<int>> grid(____);\n```",
+      "back": "`n, vector<int>(m, 0)`\nn rows, each one a vector of m zeros."
+    },
+    {
+      "id": "c00b-13",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nvector<int> v(5);\nv.push_back(1);\ncout << v.size() << \":\";\nfor (int x : v) cout << \" \" << x;\n```",
+      "back": "```\n6: 0 0 0 0 0 1\n```\n`v(5)` already holds five zeros; `push_back` adds a 6th."
+    },
+    {
+      "id": "c00b-14",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nvector<int> v = {1, 2, 3};\nfor (int x : v) x *= 10;\nfor (int x : v) cout << x << \" \";\n```",
+      "back": "```\n1 2 3\n```\n`int x` is a copy of each element. Use `for (int &x : v)` to change them."
+    },
+    {
+      "id": "c00b-15",
+      "type": "trap",
+      "front": "`v` is empty:\n```cpp\nfor (int i = 0; i < v.size() - 1; i++)\n    cout << v[i];\n```",
+      "back": "`size()` is unsigned: 0 - 1 wraps to a huge number, so the loop reads out of bounds.\nFix: `i < (int)v.size() - 1`."
+    }
+  ]
+}

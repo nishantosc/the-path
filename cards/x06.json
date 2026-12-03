@@ -1,0 +1,95 @@
+{
+ "lesson": "x06",
+ "cards": [
+  {
+   "id": "x06-01",
+   "type": "trigger",
+   "front": "Tree given as n − 1 edges, n = 2·10⁵, possibly a long path.",
+   "back": "Root it with an explicit stack (no recursion: stack overflow risk), recording `par`, `dep` and the visiting `order`."
+  },
+  {
+   "id": "x06-02",
+   "type": "trigger",
+   "front": "Many queries about sums over the subtree of v.",
+   "back": "DFS order: subtree of v = `order[tin[v] .. tin[v] + sz[v] − 1]`, a contiguous range → prefix sums."
+  },
+  {
+   "id": "x06-03",
+   "type": "trigger",
+   "front": "Many k-th ancestor, LCA or distance queries on a static tree.",
+   "back": "Binary lifting: `up[j][v]` = 2ʲ-th ancestor. O(n log n) build, O(log n) per query."
+  },
+  {
+   "id": "x06-04",
+   "type": "concept",
+   "front": "Iterative tree walk: why skip `u == par[v]` instead of keeping `visited`?",
+   "back": "A tree has no cycles, so the only already-visited neighbour of v is its parent."
+  },
+  {
+   "id": "x06-05",
+   "type": "cloze",
+   "front": "Subtree sizes from the visiting `order` (parents before children).\n```cpp\nvector<int> sz(n + 1, 1);\nfor (int i = n - 1; i > 0; i--)\n  ____;   // order[0] = root\n```",
+   "back": "`sz[par[order[i]]] += sz[order[i]]`\n\nBackwards over `order`, every child is finished before its parent adds it."
+  },
+  {
+   "id": "x06-06",
+   "type": "cloze",
+   "front": "O(1) ancestor test with `tin` (position in `order`) and `sz`.\n```cpp\nauto isAnc = [&](int u, int v) {   // u ancestor of v?\n  return tin[u] <= tin[v] && ____;\n};\n```",
+   "back": "`tin[v] < tin[u] + sz[u]`\n\nv's position must lie inside u's block of the DFS order."
+  },
+  {
+   "id": "x06-07",
+   "type": "cloze",
+   "front": "Build the binary lifting table (`up[0][v] = par[v]`, 0 above the root).\n```cpp\nfor (int j = 1; j < LOG; j++)\n  for (int v = 0; v <= n; v++)\n    up[j][v] = ____;\n```",
+   "back": "`up[j - 1][up[j - 1][v]]`\n\n2ʲ up = 2ʲ⁻¹ up, twice. j is the outer loop so layer j − 1 is complete."
+  },
+  {
+   "id": "x06-08",
+   "type": "cloze",
+   "front": "LCA by binary lifting, after lifting a and b to the same depth.\n```cpp\nif (a == b) return a;\nfor (int j = LOG - 1; j >= 0; j--)\n  if (____) { a = up[j][a]; b = up[j][b]; }\nreturn up[0][a];\n```",
+   "back": "`up[j][a] != up[j][b]`\n\nEqual means a common ancestor, maybe above the LCA. Jumping only when different keeps both just below it."
+  },
+  {
+   "id": "x06-09",
+   "type": "concept",
+   "front": "Distance between a and b in a tree, given depths and LCA?",
+   "back": "`dep[a] + dep[b] − 2·dep[lca(a, b)]`: up from a to the LCA, then down to b."
+  },
+  {
+   "id": "x06-10",
+   "type": "trap",
+   "front": "Building `up` with v as the outer loop and j inside.",
+   "back": "`up[j][v]` reads `up[j−1]` of *other* nodes, which may not be computed yet. Loop j outside, v inside."
+  },
+  {
+   "id": "x06-11",
+   "type": "trap",
+   "front": "Binary lifting without a sentinel above the root.",
+   "back": "Jumping past the root reads garbage. Set `par[root] = 0` and `up[j][0] = 0`; \"no such ancestor\" is then just 0."
+  },
+  {
+   "id": "x06-12",
+   "type": "trap",
+   "front": "`LOG = 17` for n = 2·10⁵.",
+   "back": "Depth can be n − 1, so you need 2^LOG > n: 18 for 2·10⁵, 20 for 10⁶."
+  },
+  {
+   "id": "x06-13",
+   "type": "trap",
+   "front": "Reading tree edges into `adj[u]` only.",
+   "back": "Half the tree becomes unreachable from the root. Edges go both ways: `adj[u].push_back(v); adj[v].push_back(u);`."
+  },
+  {
+   "id": "x06-14",
+   "type": "concept",
+   "front": "k-th ancestor with binary lifting?",
+   "back": "For each set bit j of k, `v = up[j][v]` (k = 5: jump 4, then 1). A result of 0 means there's no such ancestor."
+  },
+  {
+   "id": "x06-15",
+   "type": "complexity",
+   "front": "Binary lifting LCA for n = 2·10⁵, LOG = 18.",
+   "back": "O(n log n) build, O(log n) per query; memory 18 × 2·10⁵ ints ≈ 14 MB."
+  }
+ ]
+}

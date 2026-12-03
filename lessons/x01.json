@@ -1,0 +1,15 @@
+{
+  "id": "x01",
+  "title": "Hashing and sorting, contest depth",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": ["i01"],
+  "problems": [
+    {"id": "x01-p1", "name": "Compress and rank", "judge": "none", "url": "", "level": "core"},
+    {"id": "x01-p2", "name": "Equalize the Array", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1490/F", "level": "core"},
+    {"id": "x01-p3", "name": "Same Differences", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1520/D", "level": "core"},
+    {"id": "x01-p4", "name": "Pair of Topics", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1324/D", "level": "core"},
+    {"id": "x01-p5", "name": "Subarray Sums II", "judge": "CSES", "url": "https://cses.fi/problemset/task/1661", "level": "stretch"},
+    {"id": "x01-p6", "name": "Subarray Divisibility", "judge": "CSES", "url": "https://cses.fi/problemset/task/1662", "level": "stretch"}
+  ]
+}

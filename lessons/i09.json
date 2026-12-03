@@ -1,0 +1,54 @@
+{
+  "id": "i09",
+  "title": "Trees I: DFS thinking",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": [
+    "d12",
+    "i07"
+  ],
+  "problems": [
+    {
+      "id": "i09-p1",
+      "name": "Maximum Depth of Binary Tree",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+      "level": "core"
+    },
+    {
+      "id": "i09-p2",
+      "name": "Same Tree",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/same-tree/",
+      "level": "core"
+    },
+    {
+      "id": "i09-p3",
+      "name": "Invert Binary Tree",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/invert-binary-tree/",
+      "level": "core"
+    },
+    {
+      "id": "i09-p4",
+      "name": "Path Sum",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/path-sum/",
+      "level": "core"
+    },
+    {
+      "id": "i09-p5",
+      "name": "Diameter of Binary Tree",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+      "level": "stretch"
+    },
+    {
+      "id": "i09-p6",
+      "name": "Balanced Binary Tree",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/balanced-binary-tree/",
+      "level": "stretch"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "lesson": "L02",
+  "cards": [
+    {
+      "id": "L02-01",
+      "type": "concept",
+      "front": "`error: passing 'const Point' as 'this' argument discards qualifiers` means what, and the usual fix?",
+      "back": "You called a non-const member function on a const object (or through `const &`). Add `const` after the parameter list of the function if it only reads."
+    },
+    {
+      "id": "L02-02",
+      "type": "trap",
+      "front": "```cpp\nstruct Acc {\n    long long bal;\n    long long get() { return bal; }\n};\nlong long f(const Acc &a) { return a.get(); }\n```",
+      "back": "Doesn't compile: `a` is const, `get()` isn't.\nFix: `long long get() const { return bal; }`. Every reading member should be `const`."
+    },
+    {
+      "id": "L02-03",
+      "type": "concept",
+      "front": "`const int *p` vs `int *const q`: what can each do?",
+      "back": "Read right to left. `p`: pointer to const int, can move, can't write `*p`. `q`: const pointer, can write `*q`, can't move. `const` left of `*` locks the value, right of `*` locks the pointer."
+    },
+    {
+      "id": "L02-04",
+      "type": "output",
+      "front": "Global `int x = 5;` above `main`:\n```cpp\nint x = 1;\n{\n    int x = 2;\n    x++;\n}\nx += ::x;\ncout << x;\n```",
+      "back": "`6`\nThe inner `x` shadows main's and dies at `}`. `::x` is the global 5, so 1 + 5."
+    },
+    {
+      "id": "L02-05",
+      "type": "output",
+      "front": "```cpp\nint f() {\n    static int calls = 0;\n    int local = 0;\n    calls++; local++;\n    return calls * 10 + local;\n}\ncout << f() << ' ' << f() << ' ' << f();\n```",
+      "back": "`11 21 31`\n`calls` is static (initialized once, shared by all calls); `local` restarts at 0 each call. C++17 evaluates the `<<` chain left to right."
+    },
+    {
+      "id": "L02-06",
+      "type": "concept",
+      "front": "Scope vs lifetime?",
+      "back": "Scope: where in the code a **name** can be used. Lifetime: when the **object** exists. A static local has one function's scope but lives for the whole program."
+    },
+    {
+      "id": "L02-07",
+      "type": "concept",
+      "front": "When is a static local born, and when does it die?",
+      "back": "Born the **first** time execution reaches it; dies after `main` ends, in reverse order of birth with globals."
+    },
+    {
+      "id": "L02-08",
+      "type": "output",
+      "front": "```cpp\nint a[5] = {7};\nstatic double d;\nvector<string> s(2);\ncout << a[0] << a[4] << ' ' << d << \" [\"\n     << s[1] << \"] \" << s.size();\n```",
+      "back": "`70 0 [] 2`\nA partial `{...}` list zero-fills the rest; statics start at zero; `vector<string>(2)` holds two empty strings."
+    },
+    {
+      "id": "L02-09",
+      "type": "trap",
+      "front": "```cpp\nint sum;\nfor (int x : v) sum += x;\n```",
+      "back": "A local `int` starts as **garbage**; reading it is UB. Globals/statics are zero, locals aren't.\nFix: `int sum = 0;` (or `long long`)."
+    },
+    {
+      "id": "L02-10",
+      "type": "output",
+      "front": "```cpp\nint a[3];\nmemset(a, 1, sizeof a);\nint b[3];\nmemset(b, -1, sizeof b);\ncout << a[0] << ' ' << b[0];\n```",
+      "back": "`16843009 -1`\n`memset` sets **bytes**: 01 01 01 01 = 16843009; all 0xFF = −1. For other values use `fill`."
+    },
+    {
+      "id": "L02-11",
+      "type": "trap",
+      "front": "Multi-test problem with a global `bool seen[1000001];` that is never cleared between tests.",
+      "back": "Globals are zeroed **once**, at program start; test 2 sees test 1's marks. Undo exactly the entries you set (O(n)), not the whole array (TLE)."
+    },
+    {
+      "id": "L02-12",
+      "type": "output",
+      "front": "`Tracer` prints `born X` / `dies X`; global `Tracer g(\"g\");`\n```cpp\n// in main:\nTracer a(\"a\");\n{ Tracer b(\"b\"); }\nstatic Tracer s(\"s\");\ncout << \"end\\n\";\n```",
+      "back": "```\nborn g\nborn a\nborn b\ndies b\nborn s\nend\ndies a\ndies s\ndies g\n```\nLast born, first to die."
+    },
+    {
+      "id": "L02-13",
+      "type": "output",
+      "front": "`Tracer` prints `born X` / `dies X`.\n```cpp\nfor (int i = 0; i < 2; i++) {\n    Tracer t(\"t\" + to_string(i));\n}\ncout << \"x\\n\";\n```",
+      "back": "```\nborn t0\ndies t0\nborn t1\ndies t1\nx\n```\nA loop-body variable is born and dies once per iteration."
+    },
+    {
+      "id": "L02-14",
+      "type": "trap",
+      "front": "```cpp\nint ans = 0;\nif (ok) { int ans = 5; }\ncout << ans;\n```",
+      "back": "Prints 0: the inner `int ans` shadows the outer one and dies at `}`. Drop the `int`; compile with `-Wshadow` to catch these."
+    }
+  ]
+}

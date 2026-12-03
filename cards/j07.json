@@ -1,0 +1,17 @@
+{
+  "lesson": "j07",
+  "cards": [
+    {"id": "j07-01", "type": "output", "front": "```java\nint[] a = new int[5];\ndouble[] d = new double[3];\nboolean[] f = new boolean[2];\nString[] s = new String[2];\nSystem.out.println(a[0] + \" \" + d[0] + \" \" + f[0]\n                   + \" \" + s[0]);\n```", "back": "`0 0.0 false null`\n\nNew arrays are filled with defaults (objects get `null`)."},
+    {"id": "j07-02", "type": "trap", "front": "```java\nint[] a = {1, 2, 3};\nfor (int i = 0; i <= a.length; i++)\n    System.out.println(a[i]);\n```", "back": "Prints 1 2 3, then crashes with `ArrayIndexOutOfBoundsException` (index 3). Use `i < a.length`. (C++: silent undefined behaviour.)"},
+    {"id": "j07-03", "type": "concept", "front": "Length of an array vs a String in Java?", "back": "Array: `a.length` (a field, no parentheses).\nString: `s.length()` (a method)."},
+    {"id": "j07-04", "type": "output", "front": "```java\nint[] a = {1, 2, 3};\nfor (int x : a) x = x * 10;\nSystem.out.println(a[0]);\n```", "back": "`1`\n\nfor-each gives a copy `x`; assigning it doesn't change the array. Use an index loop to modify."},
+    {"id": "j07-05", "type": "output", "front": "```java\nint[] a = {1, 2, 3};\nint[] b = a;\nb[0] = 99;\nSystem.out.println(a[0]);\n```", "back": "`99`\n\n`b = a` copies the reference: both point to the same array. Copy with `a.clone()` or `Arrays.copyOf(a, a.length)`."},
+    {"id": "j07-06", "type": "output", "front": "```java\nint[] a = {1, 2, 3};\nint[] d = Arrays.copyOf(a, 5);\nSystem.out.println(Arrays.toString(d));\n```", "back": "`[1, 2, 3, 0, 0]`\n\n`copyOf` makes a new array, padded with 0s to the new length."},
+    {"id": "j07-07", "type": "output", "front": "```java\nint[] a = {5, 2, 9, 1, 7};\nArrays.sort(a);\nint[] mid = Arrays.copyOfRange(a, 1, 4);\nSystem.out.println(Arrays.toString(mid));\n```", "back": "`[2, 5, 7]`\n\nSorted: [1, 2, 5, 7, 9]; range end is exclusive (indices 1..3)."},
+    {"id": "j07-08", "type": "trap", "front": "```java\nint[] a = {5, 2, 9};\nSystem.out.println(a);\n```", "back": "Prints something like `[I@1b6d3586` (type@hash).\n\nFix: `System.out.println(Arrays.toString(a));`"},
+    {"id": "j07-09", "type": "trap", "front": "Two arrays with the same contents: `a == b` and `a.equals(b)`?", "back": "Both `false`: both compare references.\n\nFix: `Arrays.equals(a, b)`."},
+    {"id": "j07-10", "type": "concept", "front": "Rotate an array right by k in O(n) time and O(1) extra space.", "back": "`k %= n`; reverse all, then reverse the first k, then reverse the rest. `{1..7}`, k = 3 → `{5,6,7,1,2,3,4}`."},
+    {"id": "j07-11", "type": "cloze", "front": "Remove duplicates from a sorted array in place:\n```java\nint w = 1;\nfor (int r = 1; r < a.length; r++)\n    ____;\nreturn w;  // new length\n```", "back": "`if (a[r] != a[w - 1]) a[w++] = a[r]`\n\nWrite a value only when it differs from the last kept one."},
+    {"id": "j07-12", "type": "concept", "front": "`b = a` for Java `int[]` vs C++ `vector<int>`?", "back": "Java: alias, both names refer to one array.\nC++: `vector` assignment **copies** all elements."}
+  ]
+}

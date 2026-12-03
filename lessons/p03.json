@@ -1,0 +1,15 @@
+{
+  "id": "p03",
+  "title": "2D prefix sums and the sweep line",
+  "phase": "3",
+  "hours": 3,
+  "needs": ["d04", "x01"],
+  "problems": [
+    {"id": "p03-p1", "name": "Forest Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1652", "level": "core"},
+    {"id": "p03-p2", "name": "Restaurant Customers", "judge": "CSES", "url": "https://cses.fi/problemset/task/1619", "level": "core"},
+    {"id": "p03-p3", "name": "Rectangle stamps", "judge": "none", "url": "", "level": "core"},
+    {"id": "p03-p4", "name": "Karen and Coffee", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/816/B", "level": "core"},
+    {"id": "p03-p5", "name": "Greg and Array", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/295/A", "level": "stretch"},
+    {"id": "p03-p6", "name": "Covered Points Count", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1000/C", "level": "stretch"}
+  ]
+}

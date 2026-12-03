@@ -1,0 +1,95 @@
+{
+ "lesson": "i17",
+ "cards": [
+  {
+   "id": "i17-01",
+   "type": "trigger",
+   "front": "Every element appears twice except one; O(1) extra space.",
+   "back": "XOR everything: `a ^ a = 0` and `a ^ 0 = a`, so pairs cancel and the single one survives."
+  },
+  {
+   "id": "i17-02",
+   "type": "trigger",
+   "front": "n ≤ about 20 and you must try every subset.",
+   "back": "Bitmask loop: `mask` from 0 to 2ⁿ − 1, bit i on = item i taken. 2²⁰ ≈ 10⁶ subsets."
+  },
+  {
+   "id": "i17-03",
+   "type": "trigger",
+   "front": "Is x a power of two?",
+   "back": "`x > 0 && (x & (x - 1)) == 0`: a power of two has exactly one 1 bit."
+  },
+  {
+   "id": "i17-04",
+   "type": "output",
+   "front": "Output?\n```cpp\ncout << (13 & 6) << ' ' << (13 | 6) << ' ' << (13 ^ 6);\n```",
+   "back": "```\n4 15 11\n```\n13 = 1101, 6 = 0110."
+  },
+  {
+   "id": "i17-05",
+   "type": "output",
+   "front": "Output?\n```cpp\nint a = 12;\ncout << (a << 1) << ' ' << (a >> 2) << ' ' << ~a;\n```",
+   "back": "```\n24 3 -13\n```"
+  },
+  {
+   "id": "i17-06",
+   "type": "cloze",
+   "front": "Single-bit operations on bit i.\n```cpp\nbool on = (x >> i) & 1;   // check bit i\nx = x | (1 << i);         // set bit i\nx = x & ____;        // clear bit i\nx = x ^ (1 << i);         // toggle bit i\n```",
+   "back": "`~(1 << i)`\n\n`~` makes \"all ones except bit i\"; the AND keeps every other bit."
+  },
+  {
+   "id": "i17-07",
+   "type": "cloze",
+   "front": "Counting Bits: number of 1s in every i from 0 to n.\n```cpp\nvector<int> ans(n + 1, 0);\nfor (int i = 1; i <= n; i++)\n  ans[i] = ____;\n```",
+   "back": "`ans[i >> 1] + (i & 1)`\n\ni has the bits of i/2 plus its last bit, and i/2 is already done."
+  },
+  {
+   "id": "i17-08",
+   "type": "cloze",
+   "front": "Loop over every subset of n items.\n```cpp\nfor (int mask = 0; ____; mask++)\n  for (int i = 0; i < n; i++)\n    if ((mask >> i) & 1) {\n      sum[mask] += a[i];   // item i is in this subset\n    }\n```",
+   "back": "`mask < (1 << n)`\n\n`1 << n` = 2ⁿ masks, one per subset."
+  },
+  {
+   "id": "i17-09",
+   "type": "concept",
+   "front": "What does `x & (x - 1)` do?",
+   "back": "Clears the lowest 1 bit (x − 1 flips it and the zeros below it). Repeat until 0 to count the 1 bits."
+  },
+  {
+   "id": "i17-10",
+   "type": "trap",
+   "front": "```cpp\nif (x & 1 == 0)   // is x even?\n```",
+   "back": "`==` binds tighter, so it's `x & (1 == 0)` = 0: always false. Write `(x & 1) == 0`."
+  },
+  {
+   "id": "i17-11",
+   "type": "trap",
+   "front": "`1 << 40`",
+   "back": "`1` is an `int`, so the shift overflows. Use `1LL << 40`."
+  },
+  {
+   "id": "i17-12",
+   "type": "trap",
+   "front": "`__builtin_popcount(x)` with `long long x`.",
+   "back": "It only sees 32 bits. Use `__builtin_popcountll`."
+  },
+  {
+   "id": "i17-13",
+   "type": "trap",
+   "front": "`while (x) { ...; x >>= 1; }` with a negative `int` x.",
+   "back": "Right shift keeps the sign bit, so x never reaches 0. Copy it into `unsigned` first."
+  },
+  {
+   "id": "i17-14",
+   "type": "concept",
+   "front": "Missing Number (0..n, one missing) with XOR?",
+   "back": "XOR all indices 0..n−1, the value n, and all elements. Present numbers cancel in pairs; the missing one remains."
+  },
+  {
+   "id": "i17-15",
+   "type": "concept",
+   "front": "n = 4 items, mask = 10. Which items are chosen?",
+   "back": "10 = 1010: bits 1 and 3, so items 1 and 3 (0-indexed)."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "d05",
+  "title": "Subarrays and carry forward",
+  "phase": "1B",
+  "hours": 2.5,
+  "needs": ["d04"],
+  "problems": [
+    {"id": "d05-p1", "name": "Count AG pairs", "judge": "none", "url": "", "level": "core"},
+    {"id": "d05-p2", "name": "Print all subarrays", "judge": "none", "url": "", "level": "core"},
+    {"id": "d05-p3", "name": "Count subarrays with sum K", "judge": "none", "url": "", "level": "core"},
+    {"id": "d05-p4", "name": "Leaders in an array", "judge": "none", "url": "", "level": "core"},
+    {"id": "d05-p5", "name": "Smallest subarray containing min and max", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "c00b",
+  "title": "C++ basics recap, part 2",
+  "phase": "1A",
+  "hours": 1,
+  "needs": ["c00a"],
+  "problems": [
+    {"id": "c00b-p1", "name": "Value and reference", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00b-p2", "name": "Before and after the call", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00b-p3", "name": "String surgery", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00b-p4", "name": "Digit sum", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00b-p5", "name": "Size five plus one", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00b-p6", "name": "The copy that changed nothing", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "c00b-p7", "name": "Missing the base case", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "lesson": "p02",
+  "cards": [
+    {
+      "id": "p02-01",
+      "type": "trigger",
+      "front": "10⁵ queries \"C(a, b) mod 10⁹+7\", a ≤ 10⁶.",
+      "back": "Precompute `fact` and `invFact` up to 10⁶ once; each query is `fact[a]·invFact[b]·invFact[a−b]`, O(1)."
+    },
+    {
+      "id": "p02-02",
+      "type": "trigger",
+      "front": "Count solutions of x₁ + … + xₖ = m with every xᵢ ≥ 0 (identical items into k boxes).",
+      "back": "**Stars and bars**: m stars, k − 1 bars → C(m + k − 1, k − 1)."
+    },
+    {
+      "id": "p02-03",
+      "type": "trigger",
+      "front": "Share m identical candies among n kids, each gets **at most c**.",
+      "back": "Inclusion-exclusion over j kids forced to get ≥ c+1:\nΣ (−1)^j · C(n, j) · C(m − j(c+1) + n − 1, n − 1), while j(c+1) ≤ m."
+    },
+    {
+      "id": "p02-04",
+      "type": "trigger",
+      "front": "Count strings of length n over 26 letters with **at least one** 'a'.",
+      "back": "Complement: everything minus the bad ones, 26ⁿ − 25ⁿ."
+    },
+    {
+      "id": "p02-05",
+      "type": "trigger",
+      "front": "Your brute force on small n prints 1, 1, 2, 5, 14, 42, …",
+      "back": "**Catalan numbers**: C(2n, n) / (n + 1). They count balanced bracket sequences and binary tree shapes."
+    },
+    {
+      "id": "p02-06",
+      "type": "trigger",
+      "front": "Count distinct strings formed by rearranging the letters of a given word.",
+      "back": "Multiset permutations: n! / (c₁! · c₂! ⋯), cᵢ = count of letter i (divide via modular inverses). \"aab\" → 3!/2! = 3."
+    },
+    {
+      "id": "p02-07",
+      "type": "cloze",
+      "front": "Fill the blank (build inverse factorials):\n```cpp\nfact[0] = 1;\nfor (int i = 1; i <= MAXN; i++)\n    fact[i] = fact[i - 1] * i % MOD;\ninvFact[MAXN] = power(fact[MAXN], MOD - 2);\nfor (int i = MAXN; i >= 1; i--)\n    ____\n```",
+      "back": "`invFact[i - 1] = invFact[i] * i % MOD;`\nBecause 1/(i−1)! = i · 1/i!. One Fermat call, then O(N)."
+    },
+    {
+      "id": "p02-08",
+      "type": "cloze",
+      "front": "Fill the blank:\n```cpp\nlong long C(long long n, long long k) {\n    ____\n    return fact[n] * invFact[k] % MOD\n                   * invFact[n - k] % MOD;\n}\n```",
+      "back": "`if (k < 0 || k > n || n < 0) return 0;`\nReturning 0 for impossible k lets inclusion-exclusion sums run with no special cases."
+    },
+    {
+      "id": "p02-09",
+      "type": "output",
+      "front": "C is the template's nCr. Output?\n```cpp\nlong long n = 3, m = 5, c = 2, ans = 0;\nfor (long long j = 0; j * (c + 1) <= m; j++) {\n    long long w = C(n, j)\n        * C(m - j * (c + 1) + n - 1, n - 1) % MOD;\n    ans = (j % 2 ? ans - w + MOD : ans + w) % MOD;\n}\ncout << ans;\n```",
+      "back": "`3`\nj = 0: +C(7,2) = 21; j = 1: −3·C(4,2) = −18. The shares are the 3 orders of (2, 2, 1)."
+    },
+    {
+      "id": "p02-10",
+      "type": "concept",
+      "front": "Stars and bars when every xᵢ ≥ 1 (x₁ + … + xₖ = m)?",
+      "back": "Hand one to everyone first: C(m − 1, k − 1). E.g. x₁+…+x₄ = 6, xᵢ ≥ 1 → C(5, 3) = 10."
+    },
+    {
+      "id": "p02-11",
+      "type": "concept",
+      "front": "Recurrence for derangements D(n) (permutations with no fixed point)?",
+      "back": "D(n) = (n − 1)(D(n−1) + D(n−2)), D(1) = 0, D(2) = 1. Person 1 gives to k; either k gives back (D(n−2)) or not (D(n−1))."
+    },
+    {
+      "id": "p02-12",
+      "type": "complexity",
+      "front": "Building `fact` and `invFact` up to N.",
+      "back": "O(N + log p): one Fermat inverse of fact[N], then walk down. (A Fermat call per entry would be O(N log p).)"
+    },
+    {
+      "id": "p02-13",
+      "type": "trap",
+      "front": "```cpp\nreturn fact[n] * invFact[k] * invFact[n-k] % MOD;\n```",
+      "back": "The first product is already ~10¹⁸, the second overflows. Reduce after every multiplication:\n`fact[n] * invFact[k] % MOD * invFact[n-k] % MOD`."
+    },
+    {
+      "id": "p02-14",
+      "type": "trap",
+      "front": "Inputs n, m ≤ 10⁶, answer C(n + m − 1, n − 1), table built with MAXN = 10⁶.",
+      "back": "Out of range: the top argument reaches 2·10⁶. Size MAXN for the biggest **argument** to C, not the biggest input."
+    },
+    {
+      "id": "p02-15",
+      "type": "trap",
+      "front": "In inclusion-exclusion you write `ans = (ans - ways) % MOD;`",
+      "back": "In C++ `%` of a negative is negative. Write `(ans - ways + MOD) % MOD`."
+    }
+  ]
+}

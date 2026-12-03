@@ -1,0 +1,89 @@
+{
+  "lesson": "L04",
+  "cards": [
+    {
+      "id": "L04-01",
+      "type": "output",
+      "front": "```cpp\nstruct A { A() {cout<<\"A+ \";} ~A() {cout<<\"A- \";} };\nstruct D : A {\n    D() { cout << \"D+ \"; } ~D() { cout << \"D- \"; }\n};\n// main:\n{ D d; }\n```",
+      "back": "`A+ D+ D- A-`\nThe base part is built **first** and destroyed **last** (mirror rule)."
+    },
+    {
+      "id": "L04-02",
+      "type": "output",
+      "front": "```cpp\nstruct S { void p() const { cout << \"S::p \"; }\n  virtual void v() const { cout << \"S::v \"; } };\nstruct C : S { void p() const { cout << \"C::p \"; }\n  void v() const override { cout << \"C::v \"; } };\n// main:\nC c; S &s = c;\ns.p(); s.v(); c.p();\n```",
+      "back": "`S::p C::v C::p`\nNon-virtual: chosen by the **declared** type (S&). Virtual: chosen by the **real object** (C)."
+    },
+    {
+      "id": "L04-03",
+      "type": "output",
+      "front": "A: `f()` plain, `g()` virtual. B overrides both; C : B overrides only `g`.\n```cpp\nC c; B b;\nB *pb = &c; A *pa = &b;\npb->f(); pb->g(); pa->f(); pa->g(); c.f();\n```",
+      "back": "`B::f C::g A::f B::g B::f`\n`f` follows the pointer type; `g` the object. `c.f()` finds the nearest `f` up the chain (B's)."
+    },
+    {
+      "id": "L04-04",
+      "type": "concept",
+      "front": "How does dynamic dispatch work (vtable / vptr)?",
+      "back": "Each class with virtual functions has one table of function addresses (vtable); each object carries a hidden pointer to it (vptr). A virtual call follows the vptr and calls the slot. Cost: one extra lookup, usually no inlining."
+    },
+    {
+      "id": "L04-05",
+      "type": "concept",
+      "front": "What is a pure virtual function, and an abstract class?",
+      "back": "`virtual double area() const = 0;` has no base version. A class with one is **abstract**: you can't create it, only use `Base &` / `Base *` to concrete derived objects (an interface)."
+    },
+    {
+      "id": "L04-06",
+      "type": "trap",
+      "front": "```cpp\nstruct Circle : Shape {\n    // Shape has: virtual void name() const;\n    void name() { cout << \"circle\"; }\n};\n```",
+      "back": "Missing `const` → a **new** function that hides instead of overriding; calls through `Shape&` still run `Shape::name`.\nFix: always write `override`, which turns this into a compile error."
+    },
+    {
+      "id": "L04-07",
+      "type": "output",
+      "front": "```cpp\nstruct Pet { virtual string s() const\n  { return \"...\"; } };\nstruct Cat : Pet { string s() const override\n  { return \"meow\"; } };\nvoid a(Pet p)        { cout << p.s() << ' '; }\nvoid b(const Pet &p) { cout << p.s() << ' '; }\nCat c; a(c); b(c);\nvector<Pet> v{c}; cout << v[0].s();\n```",
+      "back": "`... meow ...`\nCopying into a `Pet` **value** (parameter or `vector<Pet>`) slices off the Cat part. The reference keeps the real Cat."
+    },
+    {
+      "id": "L04-08",
+      "type": "concept",
+      "front": "What is object slicing, and how do you avoid it?",
+      "back": "Copying a derived object into a base **object** keeps only the base part. Pass `const Base &`, store `unique_ptr<Base>` (or pointers) instead of `Base` values."
+    },
+    {
+      "id": "L04-09",
+      "type": "trap",
+      "front": "```cpp\nstruct Sensor {\n    virtual int read() const = 0;\n    ~Sensor() {}\n};\nSensor *s = new Thermo(); delete s;\n```",
+      "back": "`~Sensor` isn't virtual: `delete` through a base pointer is **UB**; in practice `~Thermo` is skipped and its members leak.\nFix: `virtual ~Sensor()`. Any class with a virtual function gets one."
+    },
+    {
+      "id": "L04-10",
+      "type": "output",
+      "front": "```cpp\nstruct B { B() { hi(); } ~B() { hi(); }\n  virtual void hi() const { cout << \"B \"; } };\nstruct D : B { D() { hi(); } ~D() { hi(); }\n  void hi() const override { cout << \"D \"; } };\n// main:\n{ D d; }\n```",
+      "back": "`B D D B`\nInside the base constructor/destructor the derived part doesn't exist (yet / any more), so the **base** version runs."
+    },
+    {
+      "id": "L04-11",
+      "type": "concept",
+      "front": "`override` vs `final`?",
+      "back": "`override`: \"this must replace a base virtual\", else compile error. `final` on a class: no one may inherit from it; on a function: no further overriding."
+    },
+    {
+      "id": "L04-12",
+      "type": "concept",
+      "front": "Composition vs inheritance: how to choose?",
+      "back": "Inheritance = \"is a\"; composition (a member) = \"has a\". Prefer composition; inherit only when derived objects must be used through a base pointer/reference. (A Stack *has* a vector.)"
+    },
+    {
+      "id": "L04-13",
+      "type": "trap",
+      "front": "`class Dog : Animal { ... };` then `Animal &a = dog;` in outside code.",
+      "back": "With `class`, inheritance is **private** by default, so outside code can't treat a Dog as an Animal. Write `class Dog : public Animal`."
+    },
+    {
+      "id": "L04-14",
+      "type": "concept",
+      "front": "Polymorphism only happens through what?",
+      "back": "A **pointer or reference** to the base. Calling on an object directly (`c.f()`) always uses that object's own type."
+    }
+  ]
+}

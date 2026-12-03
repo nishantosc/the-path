@@ -1,0 +1,55 @@
+{
+  "id": "i12",
+  "title": "Graphs I: BFS and DFS",
+  "phase": "2",
+  "hours": 4,
+  "needs": [
+    "d12",
+    "i09",
+    "i10"
+  ],
+  "problems": [
+    {
+      "id": "i12-p1",
+      "name": "Flood Fill",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/flood-fill/",
+      "level": "core"
+    },
+    {
+      "id": "i12-p2",
+      "name": "Counting Rooms",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1192",
+      "level": "core"
+    },
+    {
+      "id": "i12-p3",
+      "name": "Rotting Oranges",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/rotting-oranges/",
+      "level": "core"
+    },
+    {
+      "id": "i12-p4",
+      "name": "Shortest Path in Binary Matrix",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+      "level": "core"
+    },
+    {
+      "id": "i12-p5",
+      "name": "Labyrinth",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1193",
+      "level": "stretch"
+    },
+    {
+      "id": "i12-p6",
+      "name": "Clone Graph",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/clone-graph/",
+      "level": "stretch"
+    }
+  ]
+}

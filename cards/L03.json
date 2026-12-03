@@ -1,0 +1,89 @@
+{
+  "lesson": "L03",
+  "cards": [
+    {
+      "id": "L03-01",
+      "type": "concept",
+      "front": "`struct` vs `class`: the only difference?",
+      "back": "Default access: `struct` members are public by default, `class` members private. Otherwise identical."
+    },
+    {
+      "id": "L03-02",
+      "type": "concept",
+      "front": "Why make a class's data `private`?",
+      "back": "So the class can keep an **invariant** (e.g. \"value never goes down\"); if anyone can write the data directly, the promise means nothing."
+    },
+    {
+      "id": "L03-03",
+      "type": "output",
+      "front": "`T` prints `+name ` when built, `-name ` when destroyed.\n```cpp\nstruct Box {\n    T x, y;\n    Box() : y(\"y\"), x(\"x\") { cout << \"+Box \"; }\n    ~Box() { cout << \"-Box \"; }\n};\n// main:\n{ Box b; }\n```",
+      "back": "`+x +y +Box -Box -y -x`\nMembers are built in **declaration** order (not initializer order), before the body; destruction mirrors it. g++ warns `-Wreorder`."
+    },
+    {
+      "id": "L03-04",
+      "type": "output",
+      "front": "`T` prints `+name ` / `-name `.\n```cpp\nT a(\"a\");\n{ T b(\"b\"); }\nT c(\"c\");\ncout << \"| \";\n```",
+      "back": "`+a +b -b +c | -c -a`\n`b` dies at its block's `}`; the rest die at the end of `main`, last born first."
+    },
+    {
+      "id": "L03-05",
+      "type": "concept",
+      "front": "Why use the member initializer list instead of assigning members in the constructor body?",
+      "back": "Members are already built before the body runs, so body assignment is build-then-overwrite. References, `const` members and members with no default constructor **can't** be assigned there at all."
+    },
+    {
+      "id": "L03-06",
+      "type": "output",
+      "front": "Noisy prints `ctor`/`copy`/`dtor`; a copy appends `'`.\n```cpp\nvoid byValue(Noisy n) { cout << \"in \" << n.name << '\\n'; }\nvoid byRef(const Noisy &n) {\n    cout << \"ref \" << n.name << '\\n'; }\n// main:\nNoisy a(\"a\"); byValue(a); byRef(a);\n```",
+      "back": "```\nctor a\ncopy a'\nin a'\ndtor a'\nref a\ndtor a\n```\nBy value builds and destroys a copy; `const &` makes nothing."
+    },
+    {
+      "id": "L03-07",
+      "type": "output",
+      "front": "Noisy prints `ctor`/`copy`/`dtor`; a copy appends `'`. C++17:\n```cpp\nNoisy make(string s) { return Noisy(s); }\n// main:\nNoisy a(\"a\");\nNoisy b = a;\nNoisy c = make(\"c\");\n```",
+      "back": "```\nctor a\ncopy a'\nctor c\ndtor c\ndtor a'\ndtor a\n```\n`Noisy b = a` is a copy construction. Returning a temporary is guaranteed elided in C++17: no copy."
+    },
+    {
+      "id": "L03-08",
+      "type": "concept",
+      "front": "What is RAII, in one sentence?",
+      "back": "Acquire a resource in a constructor and release it in the destructor, so it's freed automatically on **every** path out of the scope (end, early `return`, exception)."
+    },
+    {
+      "id": "L03-09",
+      "type": "output",
+      "front": "```cpp\nint find8(const vector<int> &v) {\n    Guard g(\"lock\");  // prints acquire / release\n    for (int i = 0; i < (int)v.size(); i++)\n        if (v[i] == 8) return i;\n    return -1;\n}\n// main: cout << find8({4, 8, 15}) << '\\n';\n```",
+      "back": "```\nacquire\nrelease\n1\n```\nThe early return still runs `~Guard`, and the function fully returns before `cout` prints."
+    },
+    {
+      "id": "L03-10",
+      "type": "trap",
+      "front": "```cpp\nclass IntBuf {\n    int *data;\npublic:\n    IntBuf(int n) : data(new int[n]()) {}\n    ~IntBuf() { delete[] data; }\n};\nIntBuf a(3); IntBuf b = a;\n```",
+      "back": "The default copy copies the **pointer**: both free one block → double free (UB); writes via `b` change `a`.\nFix: rule of 3 (deep copy ctor + `operator=`), or better, `vector<int>` (rule of 0)."
+    },
+    {
+      "id": "L03-11",
+      "type": "concept",
+      "front": "Rule of 0, rule of 3, rule of 5?",
+      "back": "0: own resources only via self-managing members (`vector`, `string`, `unique_ptr`), write none. 3: write destructor, copy ctor, copy assignment together. 5: those plus move ctor and move assignment."
+    },
+    {
+      "id": "L03-12",
+      "type": "trap",
+      "front": "Hand-written copy assignment:\n```cpp\nIntBuf &operator=(const IntBuf &o) {\n    delete[] data;\n    data = new int[o.n];\n    copy(o.data, o.data + o.n, data);\n    n = o.n; return *this;\n}\n```",
+      "back": "`a = a` frees the data it's about to copy from.\nFix: check `if (this != &o)`, or build the new block before freeing the old one."
+    },
+    {
+      "id": "L03-13",
+      "type": "concept",
+      "front": "Why can't a `unique_ptr` be copied?",
+      "back": "It's the **sole owner** of its heap object and deletes it on death; two copies would delete twice. Hand ownership over with `std::move`."
+    },
+    {
+      "id": "L03-14",
+      "type": "output",
+      "front": "`Node` has `unique_ptr<Node> next;` and `~Node()` prints `free <val>`.\n```cpp\nunique_ptr<Node> head;\nfor (int i = 1; i <= 3; i++)\n    head = make_unique<Node>(i, move(head));\ncout << \"end\\n\";\n```",
+      "back": "```\nend\nfree 3\nfree 2\nfree 1\n```\n`head` deletes node 3; its body prints, then its `next` member dies and deletes node 2, …"
+    }
+  ]
+}

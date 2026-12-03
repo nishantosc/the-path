@@ -1,0 +1,15 @@
+{
+  "id": "i02",
+  "title": "Two pointers",
+  "phase": "2",
+  "hours": 3,
+  "needs": ["c04", "d11", "i01"],
+  "problems": [
+    {"id": "i02-p1", "name": "Two Sum II - Input Array Is Sorted", "judge": "LeetCode", "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/", "level": "core"},
+    {"id": "i02-p2", "name": "Reverse String", "judge": "LeetCode", "url": "https://leetcode.com/problems/reverse-string/", "level": "core"},
+    {"id": "i02-p3", "name": "Remove Duplicates from Sorted Array", "judge": "LeetCode", "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/", "level": "core"},
+    {"id": "i02-p4", "name": "3Sum", "judge": "LeetCode", "url": "https://leetcode.com/problems/3sum/", "level": "core"},
+    {"id": "i02-p5", "name": "Container With Most Water", "judge": "LeetCode", "url": "https://leetcode.com/problems/container-with-most-water/", "level": "stretch"},
+    {"id": "i02-p6", "name": "Squares of a Sorted Array", "judge": "LeetCode", "url": "https://leetcode.com/problems/squares-of-a-sorted-array/", "level": "stretch"}
+  ]
+}

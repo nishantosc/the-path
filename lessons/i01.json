@@ -1,0 +1,15 @@
+{
+  "id": "i01",
+  "title": "Hashing patterns",
+  "phase": "2",
+  "hours": 3,
+  "needs": ["c05", "d02"],
+  "problems": [
+    {"id": "i01-p1", "name": "Contains Duplicate", "judge": "LeetCode", "url": "https://leetcode.com/problems/contains-duplicate/", "level": "core"},
+    {"id": "i01-p2", "name": "Valid Anagram", "judge": "LeetCode", "url": "https://leetcode.com/problems/valid-anagram/", "level": "core"},
+    {"id": "i01-p3", "name": "Two Sum", "judge": "LeetCode", "url": "https://leetcode.com/problems/two-sum/", "level": "core"},
+    {"id": "i01-p4", "name": "Group Anagrams", "judge": "LeetCode", "url": "https://leetcode.com/problems/group-anagrams/", "level": "core"},
+    {"id": "i01-p5", "name": "Top K Frequent Elements", "judge": "LeetCode", "url": "https://leetcode.com/problems/top-k-frequent-elements/", "level": "stretch"},
+    {"id": "i01-p6", "name": "Longest Consecutive Sequence", "judge": "LeetCode", "url": "https://leetcode.com/problems/longest-consecutive-sequence/", "level": "stretch"}
+  ]
+}

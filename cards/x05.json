@@ -1,0 +1,89 @@
+{
+ "lesson": "x05",
+ "cards": [
+  {
+   "id": "x05-01",
+   "type": "trigger",
+   "front": "n ≤ 10 and the order of the items matters.",
+   "back": "Try all permutations: 10! ≈ 3.6·10⁶. Sort, then loop with `next_permutation`."
+  },
+  {
+   "id": "x05-02",
+   "type": "trigger",
+   "front": "n ≤ 40, a subset-sum question, weights up to 10⁹ (no DP over weights).",
+   "back": "Meet in the middle: subset sums of each half (2²⁰ each), sort one list, combine with binary search or two pointers."
+  },
+  {
+   "id": "x05-03",
+   "type": "trigger",
+   "front": "n ≤ 20 items, each with a two-way choice that isn't take/skip (rotate clockwise or counter-clockwise).",
+   "back": "Still a bitmask: bit i = 1 means one option, 0 the other. Loop over all 2ⁿ masks."
+  },
+  {
+   "id": "x05-04",
+   "type": "output",
+   "front": "Output?\n```cpp\nstring s = \"aab\";\nsort(s.begin(), s.end());\ndo {\n  cout << s << ' ';\n} while (next_permutation(s.begin(), s.end()));\n```",
+   "back": "```\naab aba baa\n```\nDuplicates are skipped automatically."
+  },
+  {
+   "id": "x05-05",
+   "type": "trap",
+   "front": "```cpp\nwhile (next_permutation(v.begin(), v.end()))\n  use(v);\n```",
+   "back": "Skips the starting permutation (and without sorting first, all the earlier ones). Sort, then `do { use(v); } while (next_permutation(...));`."
+  },
+  {
+   "id": "x05-06",
+   "type": "cloze",
+   "front": "All subset sums of a half, built by doubling.\n```cpp\nvector<long long> subsetSums(const vector<long long>& v) {\n  vector<long long> s = {0};\n  for (long long x : v) {\n    int sz = s.size();\n    for (int i = 0; i < sz; i++) ____;\n  }\n  return s;\n}\n```",
+   "back": "`s.push_back(s[i] + x)`\n\nEvery old sum gets a copy plus x. `sz` is fixed first so new sums aren't reused. O(2ʰ)."
+  },
+  {
+   "id": "x05-07",
+   "type": "cloze",
+   "front": "Meet in the middle: largest subset sum ≤ T.\n```cpp\nsort(SB.begin(), SB.end());\nlong long best = 0;\nfor (long long a : SA) {\n  if (a > T) continue;\n  auto it = upper_bound(SB.begin(), SB.end(), ____);\n  best = max(best, a + *prev(it));\n}\n```",
+   "back": "`T - a`\n\nFirst b > T − a; the one before it is the largest b ≤ T − a (0 is always in SB)."
+  },
+  {
+   "id": "x05-08",
+   "type": "complexity",
+   "front": "Meet in the middle for n = 40.",
+   "back": "2²⁰ ≈ 10⁶ sums per half; sorting plus binary searches ≈ 2²⁰·20 ≈ 2·10⁷ operations (instead of 2⁴⁰ ≈ 10¹²)."
+  },
+  {
+   "id": "x05-09",
+   "type": "concept",
+   "front": "Three kinds of pruning in a recursive search?",
+   "back": "Feasibility (already invalid → return), bound (can't beat the best → return), order (most constrained choice first)."
+  },
+  {
+   "id": "x05-10",
+   "type": "trap",
+   "front": "A pruning bound you only *think* is safe.",
+   "back": "If it can cut a valid answer, results are wrong. Cut only when certain, and compare with the unpruned brute force on small inputs."
+  },
+  {
+   "id": "x05-11",
+   "type": "trap",
+   "front": "Counting matches in meet in the middle with a `map` of 10⁶ sums.",
+   "back": "Slow and memory-heavy. Sort the vectors and use `equal_range` or two pointers."
+  },
+  {
+   "id": "x05-12",
+   "type": "trap",
+   "front": "Building a half's subset sums by looping over the bits of every mask.",
+   "back": "O(2ʰ·h) instead of O(2ʰ). Use the doubling build."
+  },
+  {
+   "id": "x05-13",
+   "type": "concept",
+   "front": "Count pairs a + b = x from two sorted lists of sums.",
+   "back": "i up the first list, j down the second. On a match, count the run of equal values on each side and multiply."
+  },
+  {
+   "id": "x05-14",
+   "type": "output",
+   "front": "Output?\n```cpp\ncout << (-720 % 360) << ' ' << (-30 % 360)\n     << ' ' << (390 % 360);\n```",
+   "back": "```\n0 -30 30\n```\nC++ `%` keeps the sign of the left operand; a remainder of 0 has no sign problem."
+  }
+ ]
+}

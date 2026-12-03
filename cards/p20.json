@@ -1,0 +1,83 @@
+{
+  "lesson": "p20",
+  "cards": [
+    {
+      "id": "p20-01",
+      "type": "trigger",
+      "front": "\"Assign as many workers to jobs as possible; each worker can do some jobs, one each.\"",
+      "back": "**Maximum bipartite matching:** Kuhn (O(V·E), a few thousand vertices) or Dinic with s→left, left→right, right→t, all cap 1."
+    },
+    {
+      "id": "p20-02",
+      "type": "trigger",
+      "front": "\"Remove the fewest edges so A can no longer reach B.\"",
+      "back": "**Min cut = max flow.** Run Dinic; the cut edges go from the residual-reachable set of s to the rest."
+    },
+    {
+      "id": "p20-03",
+      "type": "trigger",
+      "front": "Paths may share edges' capacity but \"each intermediate city used at most once\" (or at most k times).",
+      "back": "**Node splitting:** v → v_in → v_out with capacity 1 (or k). Edges into v go to v_in, edges out leave v_out."
+    },
+    {
+      "id": "p20-04",
+      "type": "concept",
+      "front": "Why does max flow need reverse (residual) edges?",
+      "back": "Greedy augmenting can block itself. Pushing f on u→v adds f room to v→u, so a later path can **cancel** earlier flow. Flow is max ⇔ no augmenting path in the residual graph."
+    },
+    {
+      "id": "p20-05",
+      "type": "cloze",
+      "front": "Dinic: after pushing `got` along edge `id`:\n```cpp\nif (got > 0) {\n    e[id].cap -= got;\n    ____;\n    return got;\n}\n```",
+      "back": "`e[id ^ 1].cap += got`\nEdge i and its reverse i ^ 1 are stored side by side."
+    },
+    {
+      "id": "p20-06",
+      "type": "cloze",
+      "front": "Dinic DFS loop header (current arc):\n```cpp\nfor (____; i < (int)g[v].size(); i++) {\n    int id = g[v][i], u = e[id].to;\n    if (e[id].cap > 0 &&\n        level[u] == level[v] + 1) { ... }\n}\n```",
+      "back": "`int& i = it[v]`\nA reference, so an edge that failed in this phase is never retried."
+    },
+    {
+      "id": "p20-07",
+      "type": "cloze",
+      "front": "Kuhn: find an augmenting path from left v.\n```cpp\nfor (int r : adj[v])\n    if (matchR[r] == -1 || ____) {\n        matchR[r] = v; matchL[v] = r;\n        return true;\n    }\nreturn false;\n```",
+      "back": "`tryKuhn(matchR[r])`\n\"r is taken: can her partner move to someone else?\""
+    },
+    {
+      "id": "p20-08",
+      "type": "concept",
+      "front": "How do you get the min cut after `maxflow` finishes?",
+      "back": "BFS from s using only edges with `cap > 0` (residual). Reached set = S. Original edges from S to outside are saturated and form a min cut."
+    },
+    {
+      "id": "p20-09",
+      "type": "complexity",
+      "front": "Dinic max flow: general bound, and on unit-capacity bipartite graphs.",
+      "back": "O(V²·E) in general (≤ V phases); O(E·√V) on unit-capacity bipartite graphs. Kuhn: O(V·E)."
+    },
+    {
+      "id": "p20-10",
+      "type": "trap",
+      "front": "```cpp\naddEdge(a, b, c); // directed edge\n// reverse edge added with capacity c too\n```",
+      "back": "A directed edge's reverse starts at **0**. Only an undirected edge gets capacity both ways (two directed edges of cap c)."
+    },
+    {
+      "id": "p20-11",
+      "type": "trap",
+      "front": "Kuhn: `vis` marks are not reset between left vertices.",
+      "back": "Later vertices fail to find augmenting paths that exist. Clear per left vertex (the template bumps a timestamp, O(1))."
+    },
+    {
+      "id": "p20-12",
+      "type": "trap",
+      "front": "Flow with `int` capacities and `INT_MAX` as infinity.",
+      "back": "Sums overflow. Use `long long` for caps and flow, and `1e18` for infinite edges."
+    },
+    {
+      "id": "p20-13",
+      "type": "concept",
+      "front": "Several sources/sinks, or an undirected edge of capacity c: how to model?",
+      "back": "Super source s → every source (cap = supply), every sink → super sink t. Undirected: edges a→b and b→a, each cap c."
+    }
+  ]
+}

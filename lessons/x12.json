@@ -1,0 +1,15 @@
+{
+  "id": "x12",
+  "title": "Bits, contest depth",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i17"],
+  "problems": [
+    {"id": "x12-p1", "name": "Rock and Lever", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1420/B", "level": "core"},
+    {"id": "x12-p2", "name": "And It's Non-Zero", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1615/B", "level": "core"},
+    {"id": "x12-p3", "name": "Range Xor Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1650", "level": "core"},
+    {"id": "x12-p4", "name": "AGAGA XOOORRR", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1516/B", "level": "core"},
+    {"id": "x12-p5", "name": "Hamiltonian Flights", "judge": "CSES", "url": "https://cses.fi/problemset/task/1690", "level": "stretch"},
+    {"id": "x12-p6", "name": "Little Girl and Maximum XOR", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/276/D", "level": "stretch"}
+  ]
+}

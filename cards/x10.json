@@ -1,0 +1,95 @@
+{
+  "lesson": "x10",
+  "cards": [
+    {
+      "id": "x10-01",
+      "type": "trigger",
+      "front": "Edges are **removed** one by one (all removals known); report components after each removal.",
+      "back": "Reverse time: start from the never-removed edges, add removed edges back in reverse order with a DSU, record answers, print in forward order."
+    },
+    {
+      "id": "x10-02",
+      "type": "trigger",
+      "front": "Many queries: \"how many pairs are connected using only edges of weight ≤ q?\" ",
+      "back": "Offline: sort queries by limit and edges by weight; add edges as the limit grows. Each union adds `sz[a] · sz[b]` pairs."
+    },
+    {
+      "id": "x10-03",
+      "type": "trigger",
+      "front": "Claims \"a and b are on the same / different team\"; find the first contradiction.",
+      "back": "Parity DSU: `rel[x]` = 0/1 relative to parent; parity to the leader is the XOR along the path."
+    },
+    {
+      "id": "x10-04",
+      "type": "trigger",
+      "front": "Claims \"value(b) − value(a) = w\", queries for value(b) − value(a).",
+      "back": "Weighted DSU: `diff[x]` = value(x) − value(parent); `find` sums along the path. Answer known once both share a leader."
+    },
+    {
+      "id": "x10-05",
+      "type": "concept",
+      "front": "What do union by size and path compression each guarantee?",
+      "back": "By size: a node gets deeper only when its tree doubles, so depth ≤ log₂ n. Compression: after `find`, the path points at the leader. Together: almost O(1) per op."
+    },
+    {
+      "id": "x10-06",
+      "type": "cloze",
+      "front": "Network breakdown, walking removals backwards:\n```cpp\nfor (int j = k - 1; j >= 0; j--) {\n    ____\n    dsu.unite(e[rem[j]].first,\n              e[rem[j]].second);\n}\n```",
+      "back": "`ans[j] = dsu.comps;`\nRecord the state *before* adding back the edge removed at step j."
+    },
+    {
+      "id": "x10-07",
+      "type": "cloze",
+      "front": "Counting connected pairs on a union:\n```cpp\na = find(a); b = find(b);\nif (a != b) {\n    ____;\n    parent[b] = a; sz[a] += sz[b];\n}\n```",
+      "back": "`pairs += 1LL * sz[a] * sz[b]`\nEvery node of one piece pairs with every node of the other; `1LL` avoids int overflow."
+    },
+    {
+      "id": "x10-08",
+      "type": "cloze",
+      "front": "Parity DSU `find` (returns {leader, parity}):\n```cpp\nif (parent[x] == x) return {x, 0};\nauto [r, p] = find(parent[x]);\n____\nparent[x] = r;\nreturn {r, rel[x]};\n```",
+      "back": "`rel[x] ^= p;`\nAfter compression `rel[x]` must be the XOR of the whole old path to the leader."
+    },
+    {
+      "id": "x10-09",
+      "type": "cloze",
+      "front": "Parity DSU, claim parity(a) ^ parity(b) == d, leaders `ra != rb`:\n```cpp\nparent[rb] = ra;\nrel[rb] = ____;\n```",
+      "back": "`pa ^ pb ^ d`\n(`pa`, `pb` = parities of a, b to their leaders.) This makes the claim true."
+    },
+    {
+      "id": "x10-10",
+      "type": "concept",
+      "front": "Parity DSU: `find(a)` = `{r, 1}`, `find(b)` = `{r, 1}`. Claim: a and b on **different** teams. Contradiction?",
+      "back": "Yes. Both are opposite to `r`, so they're on the same team (`1 ^ 1 = 0`), but the claim says 1."
+    },
+    {
+      "id": "x10-11",
+      "type": "trap",
+      "front": "```cpp\nif (parent[a] == parent[b]) // same group?\n```",
+      "back": "Parents aren't leaders, so this misses nodes deeper in the tree.\nFix: `find(a) == find(b)`."
+    },
+    {
+      "id": "x10-12",
+      "type": "trap",
+      "front": "Printing a component's size with `sz[x]`.",
+      "back": "Only the leader's entry is current; others are stale. Use `sz[find(x)]`."
+    },
+    {
+      "id": "x10-13",
+      "type": "trap",
+      "front": "`long long pairs; pairs += sz[a] * sz[b];` with `vector<int> sz`.",
+      "back": "The product is computed in `int` first: 10^5 · 10^5 overflows. Write `1LL * sz[a] * sz[b]`."
+    },
+    {
+      "id": "x10-14",
+      "type": "trap",
+      "front": "Offline queries sorted by limit, answers printed in that sorted order.",
+      "back": "Wrong order. Store each query's original index and fill `ans[idx]`, then print in input order."
+    },
+    {
+      "id": "x10-15",
+      "type": "concept",
+      "front": "Cow and Snacks: flavours = nodes, guests = edges. How many guests end up sad?",
+      "back": "Exactly the guests whose `unite` **fails** (both flavours already connected). A component of `s` flavours feeds at most `s − 1` guests."
+    }
+  ]
+}

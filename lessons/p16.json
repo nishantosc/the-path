@@ -1,0 +1,15 @@
+{
+  "id": "p16",
+  "title": "Probability and expected value",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p02", "x11"],
+  "problems": [
+    {"id": "p16-p1", "name": "Dice Probability", "judge": "CSES", "url": "https://cses.fi/problemset/task/1725", "level": "core"},
+    {"id": "p16-p2", "name": "Candy Lottery", "judge": "CSES", "url": "https://cses.fi/problemset/task/1727", "level": "core"},
+    {"id": "p16-p3", "name": "Inversion Probability", "judge": "CSES", "url": "https://cses.fi/problemset/task/1728", "level": "core"},
+    {"id": "p16-p4", "name": "Collect every face", "judge": "none", "url": "", "level": "core"},
+    {"id": "p16-p5", "name": "Moving Robots", "judge": "CSES", "url": "https://cses.fi/problemset/task/1726", "level": "stretch"},
+    {"id": "p16-p6", "name": "Restarting chain", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

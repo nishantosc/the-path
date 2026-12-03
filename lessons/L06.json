@@ -1,0 +1,14 @@
+{
+  "id": "L06",
+  "title": "Templates",
+  "phase": "L",
+  "hours": 3,
+  "needs": ["L05"],
+  "problems": [
+    {"id": "L06-p1", "name": "Predict the output: deduction", "judge": "none", "url": "", "level": "core"},
+    {"id": "L06-p2", "name": "A generic printer", "judge": "none", "url": "", "level": "core"},
+    {"id": "L06-p3", "name": "Min Cost Climbing Stairs", "judge": "LeetCode", "url": "https://leetcode.com/problems/min-cost-climbing-stairs/", "level": "core"},
+    {"id": "L06-p4", "name": "Static Range Minimum Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1647", "level": "core"},
+    {"id": "L06-p5", "name": "A matrix template for Fibonacci", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

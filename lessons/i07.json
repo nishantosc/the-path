@@ -1,0 +1,46 @@
+{
+  "id": "i07",
+  "title": "Linked lists",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": [
+    "d12"
+  ],
+  "problems": [
+    {
+      "id": "i07-p1",
+      "name": "Reverse Linked List",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/reverse-linked-list/",
+      "level": "core"
+    },
+    {
+      "id": "i07-p2",
+      "name": "Middle of the Linked List",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+      "level": "core"
+    },
+    {
+      "id": "i07-p3",
+      "name": "Merge Two Sorted Lists",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+      "level": "core"
+    },
+    {
+      "id": "i07-p4",
+      "name": "Linked List Cycle",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/linked-list-cycle/",
+      "level": "core"
+    },
+    {
+      "id": "i07-p5",
+      "name": "Remove Nth Node From End of List",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+      "level": "stretch"
+    }
+  ]
+}

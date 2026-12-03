@@ -1,0 +1,15 @@
+{
+  "id": "p20",
+  "title": "Max flow and bipartite matching",
+  "phase": "3",
+  "hours": 4.5,
+  "needs": ["x08", "x09"],
+  "problems": [
+    {"id": "p20-p1", "name": "Download Speed", "judge": "CSES", "url": "https://cses.fi/problemset/task/1694", "level": "core"},
+    {"id": "p20-p2", "name": "School Dance", "judge": "CSES", "url": "https://cses.fi/problemset/task/1696", "level": "core"},
+    {"id": "p20-p3", "name": "Police Chase", "judge": "CSES", "url": "https://cses.fi/problemset/task/1695", "level": "core"},
+    {"id": "p20-p4", "name": "Disjoint relay routes", "judge": "none", "url": "", "level": "core"},
+    {"id": "p20-p5", "name": "Distinct Routes", "judge": "CSES", "url": "https://cses.fi/problemset/task/1711", "level": "stretch"},
+    {"id": "p20-p6", "name": "Array and Operations", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/498/C", "level": "stretch"}
+  ]
+}

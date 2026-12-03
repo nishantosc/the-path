@@ -1,0 +1,77 @@
+{
+  "lesson": "p08",
+  "cards": [
+    {
+      "id": "p08-01",
+      "type": "trigger",
+      "front": "Tree, n = 2·10⁵: \"for every vertex, compute X as if it were the root\".",
+      "back": "**Rerooting**: pass 1 bottom-up computes subtree values for root 1; pass 2 top-down shifts the root across each edge in O(1). O(n) instead of O(n²)."
+    },
+    {
+      "id": "p08-02",
+      "type": "trigger",
+      "front": "Sum of dist(u, v) over all pairs of a tree, n = 2·10⁵.",
+      "back": "Count per edge: edge (p, v) is on sz[v]·(n − sz[v]) paths. Total = Σ over edges of that, O(n)."
+    },
+    {
+      "id": "p08-03",
+      "type": "trigger",
+      "front": "Maximum matching in a tree.",
+      "back": "Two-value tree DP: `f0[v]` (v free) and `f1[v]` (v matched to one child u, which then contributes `f0[u] + 1`)."
+    },
+    {
+      "id": "p08-04",
+      "type": "concept",
+      "front": "Why does walking the BFS order backwards process children before parents?",
+      "back": "BFS appends a vertex only after its parent, so every parent appears earlier. Reversed, every child comes first: a bottom-up pass without recursion."
+    },
+    {
+      "id": "p08-05",
+      "type": "concept",
+      "front": "When does a tree DP need more than one value per vertex?",
+      "back": "When the parent's decision depends on something about v (matched or free, coloured or not): put that in the state, e.g. `f0[v]`/`f1[v]`."
+    },
+    {
+      "id": "p08-06",
+      "type": "cloze",
+      "front": "Fill the blank (sum of distances into subtree):\n```cpp\nfor (int i = n - 1; i > 0; i--) {\n    int v = order[i], p = par[v];\n    sz[p] += sz[v];\n    ____\n}\n```",
+      "back": "`down[p] += down[v] + sz[v];`\nSeen from p, every vertex in subtree(v) is one step farther."
+    },
+    {
+      "id": "p08-07",
+      "type": "cloze",
+      "front": "Fill the blank (reroot sum of distances):\n```cpp\nans[1] = down[1];\nfor (int i = 1; i < n; i++) {\n    int v = order[i], p = par[v];\n    ans[v] = ____;\n}\n```",
+      "back": "`ans[p] - sz[v] + (n - sz[v])`\nsz[v] vertices get 1 closer, the other n − sz[v] get 1 farther."
+    },
+    {
+      "id": "p08-08",
+      "type": "cloze",
+      "front": "Fill the blank (BFS order, no recursion):\n```cpp\nvector<int> order = {1}, par(n + 1, 0);\nfor (int i = 0; i < (int)order.size(); i++)\n    for (int u : adj[order[i]])\n        if (____) {\n            par[u] = order[i];\n            order.push_back(u);\n        }\n```",
+      "back": "`u != par[order[i]]`\nSkip the edge back to the parent; every other neighbour is a child. (Root's par is 0, which isn't a vertex.)"
+    },
+    {
+      "id": "p08-09",
+      "type": "complexity",
+      "front": "\"Answer for every root\" by rerooting vs. naive.",
+      "back": "Rerooting: two passes, O(n). Naive: one DFS/BFS per root, O(n²) = 4·10¹⁰ at n = 2·10⁵."
+    },
+    {
+      "id": "p08-10",
+      "type": "trap",
+      "front": "Rerooting \"max distance\": you compute p's best excluding child v as best[p] minus v's part.",
+      "back": "Max isn't invertible. Keep the **top two** values at each vertex and which child gave the top one."
+    },
+    {
+      "id": "p08-11",
+      "type": "trap",
+      "front": "Recursive DFS tree DP passes samples, Runtime Error on test 20 (n = 2·10⁵).",
+      "back": "Stack overflow on a path-shaped tree. Use the BFS-order passes (or an explicit stack)."
+    },
+    {
+      "id": "p08-12",
+      "type": "trap",
+      "front": "Distance-sum tree DP with `vector<int> sz, down`.",
+      "back": "Sums reach n²/2 ≈ 2·10¹⁰ (weighted: 8·10¹⁵). Use `long long` for the sz-based sums too, not just the answer."
+    }
+  ]
+}

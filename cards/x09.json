@@ -1,0 +1,95 @@
+{
+  "lesson": "x09",
+  "cards": [
+    {
+      "id": "x09-01",
+      "type": "trigger",
+      "front": "Shortest path, but you may halve **one** flight (or use one coupon).",
+      "back": "State Dijkstra on `(city, used?)`: 2n nodes. From `(u,0)` go to `(v,0)` for `c` or `(v,1)` for `c/2`; from `(u,1)` only full price."
+    },
+    {
+      "id": "x09-02",
+      "type": "trigger",
+      "front": "Edge weights can be **negative**, or you must detect a negative cycle.",
+      "back": "Bellman-Ford: `n − 1` rounds relaxing every edge, O(n·m). If round `n` still improves something → negative cycle."
+    },
+    {
+      "id": "x09-03",
+      "type": "trigger",
+      "front": "`n ≤ 500`, many queries asking the distance between **arbitrary pairs**.",
+      "back": "Floyd-Warshall once, O(n³), then answer each query by matrix lookup."
+    },
+    {
+      "id": "x09-04",
+      "type": "trigger",
+      "front": "\"Repair the cheapest set of roads so every city is connected.\"",
+      "back": "Minimum spanning tree: Kruskal (sort edges + DSU) or Prim (heap, adjacency list). Fewer than `n − 1` edges taken → not connected."
+    },
+    {
+      "id": "x09-05",
+      "type": "cloze",
+      "front": "Dijkstra loop, lazy deletion:\n```cpp\nauto [d, u] = pq.top(); pq.pop();\n____\nfor (auto [v, w] : adj[u])\n    if (d + w < dist[v]) {\n        dist[v] = d + w; par[v] = u;\n        pq.push({dist[v], v});\n    }\n```",
+      "back": "`if (d > dist[u]) continue;`\nSkips stale copies; without it a node is processed many times and can TLE."
+    },
+    {
+      "id": "x09-06",
+      "type": "concept",
+      "front": "How do you print the Dijkstra route, not just its length?",
+      "back": "Set `par[v] = u` whenever `dist[v]` improves through `u`. Walk `par[]` back from the target, then reverse."
+    },
+    {
+      "id": "x09-07",
+      "type": "concept",
+      "front": "Why are `n − 1` Bellman-Ford rounds enough without a negative cycle?",
+      "back": "Some shortest path repeats no node, so it has ≤ `n − 1` edges; after round `k`, every path of ≤ `k` edges is fully relaxed."
+    },
+    {
+      "id": "x09-08",
+      "type": "cloze",
+      "front": "Floyd-Warshall:\n```cpp\nfor (int k = 1; k <= n; k++)\n  for (int i = 1; i <= n; i++)\n    for (int j = 1; j <= n; j++)\n      ____;\n```",
+      "back": "`d[i][j] = min(d[i][j], d[i][k] + d[k][j])`\nAfter round `k`, all middle stops are among `1..k`. (Guard against INF + INF.)"
+    },
+    {
+      "id": "x09-09",
+      "type": "trap",
+      "front": "Floyd-Warshall written with loops in the order `i, j, k`.",
+      "back": "`d[i][j]` gets finalised from values not yet improved, so some shortest paths are missed. `k` (the middle stop) must be the **outer** loop."
+    },
+    {
+      "id": "x09-10",
+      "type": "cloze",
+      "front": "Kruskal:\n```cpp\nsort(e.begin(), e.end());   // {cost, a, b}\nfor (auto [c, a, b] : e)\n    if (____) { total += c; used++; }\n// used < n - 1 -> IMPOSSIBLE\n```",
+      "back": "`dsu.unite(a, b)`\nTake an edge only if it joins two different pieces (otherwise it closes a cycle)."
+    },
+    {
+      "id": "x09-11",
+      "type": "concept",
+      "front": "Why is it safe for Kruskal to take the cheapest edge `e` joining two pieces?",
+      "back": "Exchange: if a best tree skips `e`, adding `e` makes a cycle that must leave `e`'s piece via some edge `f` Kruskal hasn't seen yet, so cost(`f`) ≥ cost(`e`). Swap `f` for `e`: still a tree, no more expensive."
+    },
+    {
+      "id": "x09-12",
+      "type": "cloze",
+      "front": "Prim's main loop:\n```cpp\nauto [c, u] = pq.top(); pq.pop();\n____\ninTree[u] = true; total += c; taken++;\nfor (auto [v, w] : adj[u])\n    if (!inTree[v]) pq.push({w, v});\n```",
+      "back": "`if (inTree[u]) continue;`\nLike Dijkstra's shape, but the key is the edge cost, not the distance."
+    },
+    {
+      "id": "x09-13",
+      "type": "trap",
+      "front": "Bellman-Ford / Floyd: `dist[a] + c` with `dist[a] = LLONG_MAX` for unreachable nodes.",
+      "back": "Overflow wraps to a negative number and \"improves\" everything. Skip `dist[a] == INF`, or use `INF = 1e18` and check before adding."
+    },
+    {
+      "id": "x09-14",
+      "type": "trap",
+      "front": "Reading roads into a Floyd matrix with `d[a][b] = c;`",
+      "back": "A repeated road overwrites a cheaper one read earlier. Use `d[a][b] = min(d[a][b], c);`"
+    },
+    {
+      "id": "x09-15",
+      "type": "complexity",
+      "front": "Bellman-Ford vs Floyd-Warshall vs Dijkstra.",
+      "back": "Bellman-Ford O(n·m); Floyd O(n³) (n ≤ ~500); Dijkstra O(m log n), weights ≥ 0 only."
+    }
+  ]
+}

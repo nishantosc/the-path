@@ -1,0 +1,71 @@
+{
+  "lesson": "p19",
+  "cards": [
+    {
+      "id": "p19-01",
+      "type": "concept",
+      "front": "The three rating-growth habits, in order of importance?",
+      "back": "1. Upsolve everything you were close to, within 2 days.\n2. Practise at R + 100 to R + 300.\n3. Virtual contests when there's no live round."
+    },
+    {
+      "id": "p19-02",
+      "type": "concept",
+      "front": "Practice mix by difficulty (R = your rating)?",
+      "back": "~70% at R + 100..300, ~20% at R − 100..R (timed speed), ~10% topic drills for gaps."
+    },
+    {
+      "id": "p19-03",
+      "type": "concept",
+      "front": "The time box for a practice problem at R + 200?",
+      "back": "45–60 min on paper → one hint, 20 more min → read the solution, close it, **code it yourself** → re-solve from scratch a week later."
+    },
+    {
+      "id": "p19-04",
+      "type": "trigger",
+      "front": "Wrong Answer, samples pass, and 10 minutes of reading the code found nothing.",
+      "back": "Stop staring and **stress-test**: brute force + random generator (5 min to write). Shrink the generator until the failing test is tiny."
+    },
+    {
+      "id": "p19-05",
+      "type": "trigger",
+      "front": "Need to stress-test a problem with many valid outputs (\"print any pair\").",
+      "back": "Outputs can't be compared, so write a **checker**: reads input + your output, validates it (brute force inside if needed), exits 0 if valid."
+    },
+    {
+      "id": "p19-06",
+      "type": "cloze",
+      "front": "Checker for \"print any i < j with a_i + a_j = target, or −1\":\n```cpp\nlong long i, j;\nif (!(out >> i)) return 1;\nif (i == -1) return ____;\nif (!(out >> j)) return 1;\n```",
+      "back": "`exists ? 1 : 0`\n−1 is valid only when the brute force found no pair (exit 0 = valid)."
+    },
+    {
+      "id": "p19-07",
+      "type": "concept",
+      "front": "ICPC penalty: D accepted at 30 with no WA, B at 50 after two WAs. Total?",
+      "back": "30 + (50 + 2·20) = **120** minutes. Each earlier wrong submission on a solved problem costs 20; unsolved problems cost nothing."
+    },
+    {
+      "id": "p19-08",
+      "type": "concept",
+      "front": "What is the team problem board, and its statuses?",
+      "back": "A paper line per problem: status, owner, one-line note. Statuses: unread, read, idea, coding, AC, stuck. It answers who codes next and what the others think about."
+    },
+    {
+      "id": "p19-09",
+      "type": "trap",
+      "front": "The team leaves several problems unread until the last hour.",
+      "back": "Hard rule: split the set three ways and read everything in the first 20 minutes, one-line summary per problem on the board."
+    },
+    {
+      "id": "p19-10",
+      "type": "trap",
+      "front": "Adding a template to the notebook that was copied but never accepted.",
+      "back": "It will fail when you need it. Rule: every entry has a `// tested: <problem>` header naming an accepted problem; no AC, no entry."
+    },
+    {
+      "id": "p19-11",
+      "type": "trap",
+      "front": "Eight hours a day of comfortable problems, rating doesn't move.",
+      "back": "Counting hours, not edge problems. Most of your last 30 solved should be rated R + 100 or higher."
+    }
+  ]
+}

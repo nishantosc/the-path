@@ -1,0 +1,14 @@
+{
+  "id": "L08",
+  "title": "Iterators, algorithms and lambdas",
+  "phase": "L",
+  "hours": 3,
+  "needs": ["L07"],
+  "problems": [
+    {"id": "L08-p1", "name": "Predict the output: captures", "judge": "none", "url": "", "level": "core"},
+    {"id": "L08-p2", "name": "Predict the output: algorithm gotchas", "judge": "none", "url": "", "level": "core"},
+    {"id": "L08-p3", "name": "Sort by length, then alphabetically", "judge": "none", "url": "", "level": "core"},
+    {"id": "L08-p4", "name": "Creating Strings", "judge": "CSES", "url": "https://cses.fi/problemset/task/1622", "level": "core"},
+    {"id": "L08-p5", "name": "K Closest Points to Origin", "judge": "LeetCode", "url": "https://leetcode.com/problems/k-closest-points-to-origin/", "level": "stretch"}
+  ]
+}

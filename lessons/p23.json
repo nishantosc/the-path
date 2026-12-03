@@ -1,0 +1,15 @@
+{
+  "id": "p23",
+  "title": "DP optimizations: convex hull trick and divide and conquer",
+  "phase": "3",
+  "hours": 4.5,
+  "needs": ["x11", "x04", "p05"],
+  "problems": [
+    {"id": "p23-p1", "name": "Monster Game I", "judge": "CSES", "url": "https://cses.fi/problemset/task/2084", "level": "core"},
+    {"id": "p23-p2", "name": "Monster Game II", "judge": "CSES", "url": "https://cses.fi/problemset/task/2085", "level": "core"},
+    {"id": "p23-p3", "name": "Split into k groups", "judge": "none", "url": "", "level": "core"},
+    {"id": "p23-p4", "name": "Kalila and Dimna in the Logging Industry", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/319/C", "level": "core"},
+    {"id": "p23-p5", "name": "The Fair Nut and Rectangles", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1083/E", "level": "stretch"},
+    {"id": "p23-p6", "name": "Yet Another Minimization Problem", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/868/F", "level": "stretch"}
+  ]
+}

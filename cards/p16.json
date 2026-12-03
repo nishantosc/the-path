@@ -1,0 +1,83 @@
+{
+  "lesson": "p16",
+  "cards": [
+    {
+      "id": "p16-01",
+      "type": "concept",
+      "front": "Linearity of expectation: what does it say, and when does it hold?",
+      "back": "E[X + Y] = E[X] + E[Y], **always**, even when X and Y are dependent."
+    },
+    {
+      "id": "p16-02",
+      "type": "trigger",
+      "front": "\"Expected number of X\" (fixed points, inversions, empty cells…).",
+      "back": "Write the count as a sum of **indicators**, one per possible X. E = Σ P(that X happens)."
+    },
+    {
+      "id": "p16-03",
+      "type": "trigger",
+      "front": "\"Expected time / cost until a random process ends\", moves only go forward.",
+      "back": "**Expected-value DP from the end:** E[end] = 0,\nE[s] = cost + Σ P(s→t)·E[t], filled backwards."
+    },
+    {
+      "id": "p16-04",
+      "type": "trigger",
+      "front": "\"Probability of ending in X / being at s after k steps\".",
+      "back": "**Probability DP forwards:** P[start] = 1, then push P[s]·P(s→t) into the next layer each step."
+    },
+    {
+      "id": "p16-05",
+      "type": "trigger",
+      "front": "Need E[max] (or P(max = x)) of several independent random values.",
+      "back": "Use P(max ≤ x) = Π P(value ≤ x).\nThen P(max = x) = P(max ≤ x) − P(max ≤ x − 1)."
+    },
+    {
+      "id": "p16-06",
+      "type": "trigger",
+      "front": "\"Print the probability as P·Q⁻¹ mod p\" (p prime).",
+      "back": "Do the whole computation mod p, replacing every division by q with multiplication by q⁻¹ = q^(p−2) (Fermat)."
+    },
+    {
+      "id": "p16-07",
+      "type": "cloze",
+      "front": "Roll an m-sided die until total ≥ n; E = expected rolls:\n```cpp\nfor (int s = n - 1; s >= 0; s--) {\n    double sum = 0;\n    for (int d = 1; d <= m; d++) sum += E[s + d];\n    E[s] = ____;\n}\n```",
+      "back": "`1 + sum / m`\nOne roll, plus the average expected future over the m landing states."
+    },
+    {
+      "id": "p16-08",
+      "type": "cloze",
+      "front": "```cpp\nlong long inv(long long a) {\n    return ____;\n}\n```",
+      "back": "`power(a, MOD - 2)`\nFermat's little theorem; valid only because MOD is prime."
+    },
+    {
+      "id": "p16-09",
+      "type": "concept",
+      "front": "A trial succeeds with probability q. Expected tries until the first success?",
+      "back": "1/q. From E = 1 + (1 − q)·E."
+    },
+    {
+      "id": "p16-10",
+      "type": "output",
+      "front": "```cpp\nconst long long M = 1e9 + 7;\nlong long inv4 = 250000002;\ncout << 4 * inv4 % M << ' '\n     << 9 * inv4 % M;\n```",
+      "back": "```\n1 250000004\n```\n250000002 is 4⁻¹, so the second number is 9/4 mod 10^9+7."
+    },
+    {
+      "id": "p16-11",
+      "type": "trap",
+      "front": "`E[X·Y] = E[X]·E[Y]` used for any X, Y.",
+      "back": "Only true for **independent** X and Y. Linearity is about sums only."
+    },
+    {
+      "id": "p16-12",
+      "type": "trap",
+      "front": "Taking `max` of two probabilities computed mod p.",
+      "back": "Residues have no order (1/2 = 500000004 > 3). If you need min/max of probabilities, compute in doubles."
+    },
+    {
+      "id": "p16-13",
+      "type": "trap",
+      "front": "```cpp\nint x = 3, k = 6;\ndouble p = x / k;\n```",
+      "back": "Integer division: p = 0. Write `(double)x / k`."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "lesson": "L06",
+  "cards": [
+    {
+      "id": "L06-01",
+      "type": "concept",
+      "front": "What is template **instantiation**?",
+      "back": "A template is a recipe. On a call like `mx(3, 5)` the compiler deduces `T = int` and generates a real function for that type. Each distinct `T` gets its own copy; zero run-time cost."
+    },
+    {
+      "id": "L06-02",
+      "type": "output",
+      "front": "```cpp\ntemplate <class T>\nvoid hit(T x) {\n    static int calls = 0;\n    cout << ++calls << ' ';\n}\n// main:\nhit(1); hit(2); hit(1.5); hit('c'); hit(3);\n```",
+      "back": "`1 2 1 1 3`\nEach instantiation (int, double, char) is a separate function with its **own** static counter."
+    },
+    {
+      "id": "L06-03",
+      "type": "trap",
+      "front": "```cpp\ntemplate <class T>\nbool chmin(T &a, const T &b);\nlong long best = 100;\nchmin(best, 7);\n```",
+      "back": "Compile error: T deduced as `long long` from `best` and `int` from `7` (\"no matching function\").\nFix: `chmin(best, 7LL)` or `chmin<long long>(best, 7)`."
+    },
+    {
+      "id": "L06-04",
+      "type": "cloze",
+      "front": "```cpp\ntemplate <class T>\nbool chmin(T &a, const T &b) {\n    ____\n    return false;\n}\n```",
+      "back": "`if (b < a) { a = b; return true; }`\nReturns whether it improved: handy for Dijkstra and for counting updates."
+    },
+    {
+      "id": "L06-05",
+      "type": "trap",
+      "front": "`max(v.size(), 1)`",
+      "back": "Doesn't compile: `size_t` vs `int`, so `std::max` can't deduce one `T`. Write `max((int)v.size(), 1)` or `max(v.size(), (size_t)1)`."
+    },
+    {
+      "id": "L06-06",
+      "type": "output",
+      "front": "```cpp\ntemplate <class T> T twice(T x) { return x + x; }\ncout << twice(5) << ' ' << twice(2.5) << ' '\n     << twice(string(\"ab\")) << ' '\n     << twice<int>(3.7);\n```",
+      "back": "`10 5 abab 6`\n`string`'s `+` concatenates. `twice<int>` forces T = int, so 3.7 becomes 3 before the body runs."
+    },
+    {
+      "id": "L06-07",
+      "type": "output",
+      "front": "```cpp\nvector<int> v = {1, 2, 3};\nauto a = v[0];\nauto& b = v[1];\na = 100; b = 200;\ncout << a << ' ' << v[0] << ' ' << v[1];\n```",
+      "back": "`100 1 200`\nPlain `auto` deduces a **copy** (drops `&` and `const`); `auto&` is a reference into `v`."
+    },
+    {
+      "id": "L06-08",
+      "type": "concept",
+      "front": "`const int c = 5; auto d = c; decltype(c) e = 7;` What are the types of `d` and `e`?",
+      "back": "`d` is plain `int` (auto drops `const`, so `d++` is fine). `e` is `const int` (decltype keeps the exact declared type)."
+    },
+    {
+      "id": "L06-09",
+      "type": "output",
+      "front": "C++17:\n```cpp\npair p(3, 2.5);\nvector w{7, 8, 9};\ncout << p.first + p.second << ' ' << w.size();\n```",
+      "back": "`5.5 3`\nCTAD deduces the class's `<...>` from constructor args: `pair<int,double>`, `vector<int>`."
+    },
+    {
+      "id": "L06-10",
+      "type": "concept",
+      "front": "`FixedStack<string, 3>` vs `FixedStack<string, 4>`: same type?",
+      "back": "No. A non-type template parameter (a compile-time number) is part of the type, so they're two **different** types."
+    },
+    {
+      "id": "L06-11",
+      "type": "concept",
+      "front": "Generic segment tree: why is the combine operation a template parameter `F`?",
+      "back": "Every lambda has its own unique unnamed type, so no fixed type could hold them all. A template parameter uses the exact type and lets the call inline."
+    },
+    {
+      "id": "L06-12",
+      "type": "trap",
+      "front": "Generic min segment tree built with identity `0` on positive data.",
+      "back": "Every query returns 0. The identity must satisfy `f(id, x) == x`: use `INT_MAX` for min, 0 for sum."
+    },
+    {
+      "id": "L06-13",
+      "type": "trap",
+      "front": "`SegTree sum(a, 0, plus<long long>());` with `vector<long long> a`.",
+      "back": "CTAD deduces T = `long long` from the vector but `int` from `0`: deduction fails. Pass `0LL`."
+    },
+    {
+      "id": "L06-14",
+      "type": "cloze",
+      "front": "Iterative segment tree query of `[l, r)`:\n```cpp\nfor (l += n, r += n; l < r; l /= 2, r /= 2) {\n    if (l & 1) resl = f(resl, t[l++]);\n    ____\n}\nreturn f(resl, resr);\n```",
+      "back": "`if (r & 1) resr = f(t[--r], resr);`\nMirror of the left side; keep the order for non-commutative ops."
+    },
+    {
+      "id": "L06-15",
+      "type": "output",
+      "front": "C++20, `-std=c++20`:\n```cpp\ntemplate <integral T>\nT g(T a, T b) { return b == 0 ? a : g(b, a % b); }\n// main:\ncout << g(12, 18) << ' ' << g(10LL, 4LL);\n// g(1.5, 2.5) -> \"constraints not satisfied\"\n```",
+      "back": "`6 2`\nA **concept** (`integral`) states the requirement up front, giving a short error for `double`."
+    }
+  ]
+}

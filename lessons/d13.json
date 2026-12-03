@@ -1,0 +1,15 @@
+{
+  "id": "d13",
+  "title": "Recursion II: power and patterns",
+  "phase": "1B",
+  "hours": 3.5,
+  "needs": ["d07", "d12"],
+  "problems": [
+    {"id": "d13-p1", "name": "Count and indices of K", "judge": "none", "url": "", "level": "core"},
+    {"id": "d13-p2", "name": "Palindrome using recursion", "judge": "none", "url": "", "level": "core"},
+    {"id": "d13-p3", "name": "Pow(x, n)", "judge": "LeetCode", "url": "https://leetcode.com/problems/powx-n/", "level": "core"},
+    {"id": "d13-p4", "name": "Tower of Hanoi", "judge": "none", "url": "", "level": "core"},
+    {"id": "d13-p5", "name": "Exponentiation", "judge": "CSES", "url": "https://cses.fi/problemset/task/1095", "level": "stretch"},
+    {"id": "d13-p6", "name": "Trace the nested call", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

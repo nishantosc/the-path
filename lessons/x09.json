@@ -1,0 +1,15 @@
+{
+  "id": "x09",
+  "title": "Shortest paths and MST",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i13"],
+  "problems": [
+    {"id": "x09-p1", "name": "Shortest Routes II", "judge": "CSES", "url": "https://cses.fi/problemset/task/1672", "level": "core"},
+    {"id": "x09-p2", "name": "Road Reparation", "judge": "CSES", "url": "https://cses.fi/problemset/task/1675", "level": "core"},
+    {"id": "x09-p3", "name": "Flight Discount", "judge": "CSES", "url": "https://cses.fi/problemset/task/1195", "level": "core"},
+    {"id": "x09-p4", "name": "Make It Connected", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1095/F", "level": "core"},
+    {"id": "x09-p5", "name": "Cycle Finding", "judge": "CSES", "url": "https://cses.fi/problemset/task/1197", "level": "stretch"},
+    {"id": "x09-p6", "name": "High Score", "judge": "CSES", "url": "https://cses.fi/problemset/task/1673", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "lesson": "p11",
+  "cards": [
+    {
+      "id": "p11-01",
+      "type": "trigger",
+      "front": "Find all borders / periods of a string, or exact matches, |s| ≤ 10⁶, no probability allowed.",
+      "back": "**Prefix function** or **Z-function**: O(n), exact (unlike hashing)."
+    },
+    {
+      "id": "p11-02",
+      "type": "trigger",
+      "front": "Large dictionary; for each position of s, find every dictionary word that starts there.",
+      "back": "**Trie** of the dictionary; walk s[i], s[i+1], … down it. Each \"word ends here\" node is a hit; stop when you fall off."
+    },
+    {
+      "id": "p11-03",
+      "type": "trigger",
+      "front": "Maximise a XOR b over pairs, or the max XOR of a subarray (n = 2·10⁵).",
+      "back": "**Binary trie**, highest bit first; greedily take the opposite bit. For subarrays, query/insert prefix XORs (insert 0 first)."
+    },
+    {
+      "id": "p11-04",
+      "type": "concept",
+      "front": "How do you find all occurrences of p in t with the prefix function?",
+      "back": "Compute pi of `p + '#' + t` ('#' in neither string). Every position with pi = |p| ends an occurrence."
+    },
+    {
+      "id": "p11-05",
+      "type": "concept",
+      "front": "Borders vs periods: how are they linked? (n = |s|)",
+      "back": "For every border of length b, n − b is a period. With Z: p is a period exactly when p + z[p] ≥ n. E.g. n = 12, longest border 8 → period 4."
+    },
+    {
+      "id": "p11-06",
+      "type": "cloze",
+      "front": "Fill the blank (prefix function):\n```cpp\nfor (int i = 1; i < n; i++) {\n    int k = pi[i - 1];\n    while (k > 0 && s[i] != s[k]) ____;\n    if (s[i] == s[k]) k++;\n    pi[i] = k;\n}\n```",
+      "back": "`k = pi[k - 1]`\nFall back to the next shorter border: a border of a border is a border."
+    },
+    {
+      "id": "p11-07",
+      "type": "cloze",
+      "front": "Fill the blank (Z-function):\n```cpp\nfor (int i = 1, l = 0, r = 0; i < n; i++) {\n    if (i < r) ____;\n    while (i + z[i] < n && s[z[i]] == s[i + z[i]])\n        z[i]++;\n    if (i + z[i] > r) { l = i; r = i + z[i]; }\n}\n```",
+      "back": "`z[i] = min(r - i, z[i - l])`\nInside the window [l, r), reuse the value at the mirrored position, capped by the window end."
+    },
+    {
+      "id": "p11-08",
+      "type": "cloze",
+      "front": "Fill the blank (max XOR query):\n```cpp\nint v = 0, res = 0;\nfor (int b = BITS - 1; b >= 0; b--) {\n    int want = ____;\n    if (nxt[v][want]) { res |= 1 << b; v = nxt[v][want]; }\n    else v = nxt[v][want ^ 1];\n}\n```",
+      "back": "`(x >> b & 1) ^ 1`\nThe opposite bit makes this bit of x ^ y equal 1; 2ᵇ beats all lower bits together."
+    },
+    {
+      "id": "p11-09",
+      "type": "output",
+      "front": "`prefix_function` as in the lesson. Output?\n```cpp\nfor (int x : prefix_function(\"abab\"))\n    cout << x << ' ';\n```",
+      "back": "`0 0 1 2 `\npi[3] = 2: \"ab\" is both prefix and suffix of \"abab\"."
+    },
+    {
+      "id": "p11-10",
+      "type": "complexity",
+      "front": "Prefix function: why O(n) despite a `while` inside a `for`?",
+      "back": "k rises by at most 1 per character and every fallback lowers it, so total fallbacks ≤ n."
+    },
+    {
+      "id": "p11-11",
+      "type": "trap",
+      "front": "Matching by computing pi of `p + t` (no separator).",
+      "back": "pi can exceed |p| and you miss or invent matches. Use `p + '#' + t` with '#' in neither string."
+    },
+    {
+      "id": "p11-12",
+      "type": "trap",
+      "front": "```cpp\nauto& node = nxt[v];\nnode[c] = newNode();  // push_back inside\n```",
+      "back": "`push_back` can reallocate `nxt`, leaving `node` dangling. Store the new index in a variable first, then write `nxt[v][c]`."
+    },
+    {
+      "id": "p11-13",
+      "type": "trap",
+      "front": "Binary trie that inserts numbers starting from bit 0.",
+      "back": "Breaks the greedy: the high bits must be decided first. Insert from bit BITS − 1 down to 0."
+    }
+  ]
+}

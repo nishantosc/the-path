@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c16">
+<title>The Path</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: training-log app. Lesson rail on the left (a slide-out drawer on phones), one working column.
+   Verdict colours (solved / with hints / read solution) borrow from online-judge vernacular. */
+:root {
+  --bg: #f4f5f7; --panel: #ffffff; --ink: #161a22; --muted: #5b6372; --line: #dfe2e8;
+  --accent: #3b46c4; --accent-soft: #e6e8fb; --on-accent: #ffffff;
+  --ac: #1d8a4e; --ac-soft: #dcf2e5; --hint: #b26b00; --hint-soft: #fbecd4; --sol: #b4343f; --sol-soft: #f8dfe1;
+  --code-bg: #f0f1f5; --shade: rgba(16, 18, 30, 0.45);
+  --heat-0: #e7e9ee; --heat-1: #c9cdf3; --heat-2: #9aa1ea; --heat-3: #6a73dc; --heat-4: #3b46c4;
+  --hl-kw: #8a3fb3; --hl-str: #1d7a4e; --hl-num: #b25b00; --hl-com: #7b8394; --hl-fn: #2a5bc4; --hl-type: #a3334a;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --rail: 300px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12141a; --panel: #1a1d25; --ink: #e6e8ee; --muted: #9aa2b1; --line: #2c303b;
+  --accent: #8f97ff; --accent-soft: #252a4d; --on-accent: #10132a;
+  --ac: #4cc883; --ac-soft: #173526; --hint: #f0a83a; --hint-soft: #3a2b12; --sol: #f07a83; --sol-soft: #3d1c20;
+  --code-bg: #20232c; --shade: rgba(0, 0, 0, 0.6);
+  --heat-0: #232631; --heat-1: #2e3466; --heat-2: #434c9a; --heat-3: #6670d4; --heat-4: #9aa1ff;
+  --hl-kw: #d39af0; --hl-str: #7fd6a2; --hl-num: #f3b067; --hl-com: #7c8496; --hl-fn: #8fb3ff; --hl-type: #f08aa0;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12141a; --panel: #1a1d25; --ink: #e6e8ee; --muted: #9aa2b1; --line: #2c303b;
+  --accent: #8f97ff; --accent-soft: #252a4d; --on-accent: #10132a;
+  --ac: #4cc883; --ac-soft: #173526; --hint: #f0a83a; --hint-soft: #3a2b12; --sol: #f07a83; --sol-soft: #3d1c20;
+  --code-bg: #20232c; --shade: rgba(0, 0, 0, 0.6);
+  --heat-0: #232631; --heat-1: #2e3466; --heat-2: #434c9a; --heat-3: #6670d4; --heat-4: #9aa1ff;
+  --hl-kw: #d39af0; --hl-str: #7fd6a2; --hl-num: #f3b067; --hl-com: #7c8496; --hl-fn: #8fb3ff; --hl-type: #f08aa0;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); min-height: 100vh; }
+.topbar { display: none; }
+.rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line); background: var(--panel);
+  padding-block: 20px 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.brand a { font-family: var(--f-display); font-weight: 700; font-size: 22px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.sync { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; text-align: right; }
+.quicknav { display: grid; gap: 4px; margin-bottom: 8px; }
+.quicknav button { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); background: var(--bg);
+  border-radius: 8px; padding: 8px 10px; font-weight: 600; font-size: 14px; text-align: left; }
+.quicknav button[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
+.badge { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 0 8px; min-width: 22px; text-align: center; }
+.badge.zero { background: var(--heat-0); color: var(--muted); }
+.phase { margin-top: 18px; }
+.phase-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.phase-head h2 { font-family: var(--f-display); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0; color: var(--muted); }
+.phase-head span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.phase-when { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+.lesson-link { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; text-align: left;
+  border: 0; background: transparent; padding: 6px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; line-height: 1.35; }
+.lesson-link:hover { background: var(--bg); }
+.lesson-link[aria-current="page"] { background: var(--accent-soft); }
+.lesson-link .mark { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line); }
+.lesson-link.done .mark { background: var(--ac); border-color: var(--ac); }
+.lesson-link.next .mark { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.lesson-link .cnt { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lesson-link .t { overflow-wrap: anywhere; }
+.shade { display: none; }
+
+.main { min-width: 0; padding-block: 28px 64px; padding-left: max(16px, 4vw); padding-right: max(16px, env(safe-area-inset-right, 0px), 4vw); }
+.wrap { max-width: 860px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; line-height: 1.25; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 4px; }
+
+/* Home */
+.hello h1 { font-size: 34px; margin: 0 0 4px; letter-spacing: -0.02em; }
+.hello p { color: var(--muted); margin: 0; max-width: 62ch; }
+.next-card { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 20px 22px;
+  display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.next-card h2 { margin: 0; font-size: 22px; }
+.next-card .meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; min-height: 40px; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.small { padding: 5px 10px; min-height: 34px; font-size: 13px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; margin-top: 20px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; min-width: 0; }
+.panel h3 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.panel h3 small { font-family: var(--f-body); font-weight: 400; font-size: 13px; color: var(--muted); }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; margin-bottom: 12px; font-size: 14px; }
+.bar-row .lbl { overflow-wrap: anywhere; }
+.bar-row .num { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+.bar { grid-column: 1 / -1; height: 6px; background: var(--heat-0); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.stats { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 14px; }
+.stat b { display: block; font-family: var(--f-display); font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat span { font-size: 12px; color: var(--muted); }
+.verdicts { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chip.ac { background: var(--ac-soft); color: var(--ac); }
+.chip.hint { background: var(--hint-soft); color: var(--hint); }
+.chip.sol { background: var(--sol-soft); color: var(--sol); }
+.heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-auto-columns: minmax(0, 1fr); gap: 3px; width: 100%; max-width: 560px; }
+.heat i { aspect-ratio: 1; border-radius: 2px; background: var(--heat-0); max-width: 100%; }
+.heat i[data-l="1"] { background: var(--heat-1); } .heat i[data-l="2"] { background: var(--heat-2); }
+.heat i[data-l="3"] { background: var(--heat-3); } .heat i[data-l="4"] { background: var(--heat-4); }
+.heat i.today { outline: 1.5px solid var(--ink); outline-offset: -1px; }
+.legend { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+form.log { display: grid; grid-template-columns: auto 90px minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 14px; }
+form.log label { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; min-width: 0; width: 100%; min-height: 40px; }
+.list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; font-size: 14px; }
+.loglist li { display: grid; grid-template-columns: 92px 52px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
+.loglist .d { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+.loglist .h { font-variant-numeric: tabular-nums; font-weight: 600; }
+.loglist .n { overflow-wrap: anywhere; }
+.x { border: 0; background: transparent; color: var(--muted); font-size: 13px; padding: 4px 6px; min-height: 34px; }
+.x:hover { color: var(--sol); }
+.note { font-size: 13px; color: var(--muted); }
+.resolve li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.resolve li:first-child { border-top: 0; }
+.resolve .what { overflow-wrap: anywhere; }
+.resolve .what small { display: block; color: var(--muted); font-size: 12px; }
+.resolve .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Review */
+.review-wrap { max-width: 680px; margin: 0 auto; }
+.review-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.review-top h1 { margin: 0; font-size: 26px; }
+.counts { display: flex; gap: 8px; flex-wrap: wrap; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-height: 220px; display: grid; align-content: start; gap: 12px; }
+.card .tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.card .face { font-size: 17px; line-height: 1.5; min-width: 0; }
+.card .face p { margin: 0 0 8px; }
+.card .answer { border-top: 1px dashed var(--line); padding-top: 12px; }
+.grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.grades button { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 10px 4px; min-height: 56px; font-weight: 600; display: grid; gap: 2px; }
+.grades button small { font-weight: 400; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.grades .again { color: var(--sol); } .grades .hard { color: var(--hint); } .grades .good { color: var(--ac); } .grades .easy { color: var(--accent); }
+.show-btn { width: 100%; margin-top: 14px; min-height: 52px; font-size: 16px; }
+.empty { text-align: center; padding: 40px 16px; color: var(--muted); }
+.empty h2 { color: var(--ink); margin: 0 0 6px; }
+
+/* Lesson */
+.lesson-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.lesson-top .meta { font-size: 13px; color: var(--muted); }
+.done-btn[aria-pressed="true"] { background: var(--ac); border-color: var(--ac); color: #fff; }
+.md { margin-top: 8px; min-width: 0; }
+.md h1 { font-size: 32px; margin: 18px 0 8px; letter-spacing: -0.02em; }
+.md h2 { font-size: 22px; margin: 34px 0 10px; padding-top: 6px; }
+.md h3 { font-size: 17px; margin: 26px 0 8px; }
+.md p, .md li { max-width: 72ch; }
+.md blockquote { margin: 12px 0; padding: 10px 14px; background: var(--accent-soft); border-radius: 8px; color: var(--ink); }
+.md blockquote p { margin: 0; }
+.md code, .face code { font-family: var(--f-mono); font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.md pre, .face pre { background: var(--code-bg); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; max-width: 100%; }
+.md pre code, .face pre code { background: transparent; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.md table { border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; max-width: 100%; }
+.md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.md th { background: var(--code-bg); }
+.md details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; background: var(--panel); }
+.md details[open] { padding-bottom: 12px; }
+.md summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
+.md img { max-width: 100%; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.verdict { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 2px 0 6px; flex-wrap: wrap; max-width: 100%; }
+.verdict button { border: 0; background: var(--panel); padding: 5px 11px; font-size: 13px; color: var(--muted); border-right: 1px solid var(--line); min-height: 36px; }
+.verdict button:last-child { border-right: 0; }
+.verdict button[aria-pressed="true"][data-v=""] { background: var(--code-bg); color: var(--ink); }
+.verdict button[aria-pressed="true"][data-v="ac"] { background: var(--ac-soft); color: var(--ac); font-weight: 600; }
+.verdict button[aria-pressed="true"][data-v="hint"] { background: var(--hint-soft); color: var(--hint); font-weight: 600; }
+.verdict button[aria-pressed="true"][data-v="sol"] { background: var(--sol-soft); color: var(--sol); font-weight: 600; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.pager button { max-width: 48%; overflow-wrap: anywhere; }
+.loading { color: var(--muted); padding: 40px 0; }
+
+/* Read-along audio */
+.listen-btn { display: inline-flex; align-items: center; gap: 6px; }
+.md.listening [data-ri] { cursor: pointer; border-radius: 6px; }
+.md.listening [data-ri]:hover { background: var(--code-bg); }
+.md .reading { background: var(--accent-soft) !important; box-shadow: -4px 0 0 var(--accent); border-radius: 6px; }
+.player { position: fixed; z-index: 25; left: var(--rail); right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,.08);
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.player button, .player select { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; min-height: 40px; padding: 0 12px; font: inherit; font-size: 14px; }
+.player[hidden], #readbar[hidden] { display: none !important; }
+.player .play { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; min-width: 84px; }
+.player label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.player label input { width: auto; min-height: 0; }
+.player .msg { font-size: 13px; color: var(--muted); flex: 1 1 160px; min-width: 0; }
+.player .msg:empty { display: none; }
+.player .grow { flex: 1 1 auto; }
+.has-player .main { padding-bottom: 120px; }
+.speak-btn { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; min-height: 34px; padding: 0 10px; font-size: 13px; color: var(--ink); }
+.sound-slot { display: inline-block; width: 40px; height: 40px; flex: none; }
+.sound-slot[hidden] { display: none !important; }
+@media (max-width: 860px) { .player { left: 0; } .player .msg { flex-basis: 100%; order: 9; } }
+
+.hljs-keyword, .hljs-meta .hljs-keyword, .hljs-built_in { color: var(--hl-kw); }
+.hljs-string, .hljs-meta .hljs-string { color: var(--hl-str); }
+.hljs-number, .hljs-literal { color: var(--hl-num); }
+.hljs-comment { color: var(--hl-com); font-style: italic; }
+.hljs-title, .hljs-title.function_ { color: var(--hl-fn); }
+.hljs-type, .hljs-class .hljs-title, .hljs-meta { color: var(--hl-type); }
+
+/* Phones and narrow windows: drawer + sticky top bar */
+@media (max-width: 860px) {
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--panel); }
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; }
+  .topbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; gap: 8px;
+    background: var(--panel); border-bottom: 1px solid var(--line); padding-block: 8px;
+    padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .topbar .title { font-family: var(--f-display); font-weight: 700; font-size: 18px; margin-right: auto; color: var(--ink); text-decoration: none; }
+  .topbar button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; min-height: 40px; min-width: 40px; padding: 0 10px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+  .rail { position: fixed; z-index: 40; top: 0; left: 0; height: 100%; width: min(86vw, 340px); transform: translateX(-105%); transition: transform .2s ease;
+    padding-top: calc(16px + env(safe-area-inset-top, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.25); }
+  .rail.open { transform: none; }
+  .shade { display: block; position: fixed; inset: 0; z-index: 35; background: var(--shade); }
+  .shade[hidden] { display: none !important; }
+  .lesson-link { padding: 10px 8px; font-size: 15px; }
+  .main { padding-block: 18px 56px; }
+  .hello h1 { font-size: 28px; }
+  .md h1 { font-size: 26px; }
+  form.log { grid-template-columns: 1fr 1fr; }
+  form.log .note-field, form.log .btn { grid-column: 1 / -1; }
+  .loglist li { grid-template-columns: 80px 44px minmax(0, 1fr) auto; }
+  .verdict { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .verdict button { min-height: 44px; border-bottom: 1px solid var(--line); }
+  .verdict button:nth-child(2n) { border-right: 0; }
+  .pager button { max-width: 100%; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
+@media (prefers-reduced-motion: no-preference) { .bar i { transition: width .4s ease; } }
+
+/* ================= Game layer: atmosphere, XP, quests, juice ================= */
+:root { --glow: rgba(59, 70, 196, .28); --glass: rgba(255,255,255,.72); --blob1: #b9c0ff; --blob2: #ffd6a8; --blob3: #a8f0cc; --gridc: rgba(30,40,90,.06); --gold: #d9a400; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0a0c16; --panel: #141828; --line: #262b40; --code-bg: #1b2034;
+  --glow: rgba(143, 151, 255, .35); --glass: rgba(20,24,40,.66); --blob1: #3a2f9e; --blob2: #0f5c6e; --blob3: #6b1f6e; --gridc: rgba(160,170,255,.05); --gold: #ffd25a; } }
+:root[data-theme="dark"] { --bg: #0a0c16; --panel: #141828; --line: #262b40; --code-bg: #1b2034;
+  --glow: rgba(143, 151, 255, .35); --glass: rgba(20,24,40,.66); --blob1: #3a2f9e; --blob2: #0f5c6e; --blob3: #6b1f6e; --gridc: rgba(160,170,255,.05); --gold: #ffd25a; }
+html { background: var(--bg); }
+body { background: transparent; margin: 0; }
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg .blob { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); opacity: .45; }
+.bg .b1 { background: var(--blob1); top: -20vmax; left: -10vmax; }
+.bg .b2 { background: var(--blob2); bottom: -25vmax; right: -15vmax; }
+.bg .b3 { background: var(--blob3); top: 30%; left: 40%; width: 40vmax; height: 40vmax; opacity: .25; }
+.bg .gridl { position: absolute; inset: -50%; background-image: linear-gradient(var(--gridc) 1px, transparent 1px), linear-gradient(90deg, var(--gridc) 1px, transparent 1px);
+  background-size: 48px 48px; transform: perspective(600px) rotateX(55deg) translateY(10%); transform-origin: center 70%; mask-image: linear-gradient(to top, #000 10%, transparent 60%); }
+#stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity .6s ease; }
+#fx { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+body.reading .bg, body.reading #stars { opacity: .35; }
+.app { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .bg .b1 { animation: drift1 26s ease-in-out infinite alternate; }
+  .bg .b2 { animation: drift2 32s ease-in-out infinite alternate; }
+  .bg .b3 { animation: drift3 22s ease-in-out infinite alternate; }
+  .bg .gridl { animation: gridmove 6s linear infinite; }
+}
+@keyframes drift1 { to { transform: translate(18vw, 12vh) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-16vw, -10vh) scale(1.1); } }
+@keyframes drift3 { to { transform: translate(-20vw, 14vh) scale(.85); } }
+@keyframes gridmove { to { background-position: 0 48px, 0 0; } }
+
+/* glass surfaces */
+.rail { background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }
+.panel, .card, .next-card, .md details, .topbar, .player { background: var(--glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+.panel, .card { border-radius: 16px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.panel:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 40px -12px var(--glow); }
+.btn { border-radius: 10px; position: relative; overflow: hidden; transition: transform .12s ease, box-shadow .2s ease, filter .2s; }
+.btn:not(.ghost) { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #c04dff)); border-color: transparent; box-shadow: 0 6px 20px -6px var(--glow); }
+.btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+.btn:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+.done-btn[aria-pressed="true"] { background: linear-gradient(135deg, var(--ac), #2bc4a0); border-color: transparent; }
+
+/* XP box in the rail */
+.xpbox { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent); }
+.xpbox .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.xpbox .lv { font-family: var(--f-display); font-weight: 700; font-size: 15px; }
+.xpbox .lv b { color: var(--accent); }
+.xpbox .fl { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.xpbar { height: 8px; border-radius: 99px; background: var(--heat-0); overflow: hidden; margin: 8px 0 4px; position: relative; }
+.xpbar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #c04dff, var(--accent)); background-size: 200% 100%; transition: width .8s cubic-bezier(.2,.9,.3,1.2); }
+.xpbox small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tools { display: flex; gap: 6px; margin-bottom: 8px; }
+.tools button { flex: 1; border: 1px solid var(--line); background: transparent; border-radius: 8px; font-size: 12px; padding: 5px 6px; color: var(--muted); }
+.tools button:hover { color: var(--ink); border-color: var(--accent); }
+.lvl-chip { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .xpbar i { animation: shimmer 3s linear infinite; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Hero */
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.hero h1 { font-size: 40px; margin: 0 0 4px; letter-spacing: -0.03em; background: linear-gradient(120deg, var(--ink) 30%, var(--accent) 70%, #c04dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: var(--muted); margin: 0; max-width: 56ch; }
+.ring { position: relative; width: 120px; height: 120px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 9; }
+.ring .track { stroke: var(--heat-0); }
+.ring .val { stroke: url(#ringg); stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.2,.9,.3,1); filter: drop-shadow(0 0 6px var(--glow)); }
+.ring .in { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.1; }
+.ring .in b { font-family: var(--f-display); font-size: 32px; }
+.ring .in span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.ring .in em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); }
+
+/* Quest card */
+.next-card { position: relative; border: 1px solid transparent; border-left-width: 1px; border-radius: 18px; padding: 22px 24px; isolation: isolate;
+  background: linear-gradient(var(--glass), var(--glass)) padding-box, linear-gradient(120deg, var(--accent), #c04dff, #2bc4a0, var(--accent)) border-box; background-size: 100% 100%, 300% 300%; box-shadow: 0 16px 50px -20px var(--glow); }
+.next-card h2 { font-size: 24px; }
+.next-card .btn { font-size: 16px; padding: 12px 22px; min-height: 48px; }
+.next-card .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-120%); }
+.reward { display: inline-flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.reward span { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .next-card { animation: bordermove 8s linear infinite; }
+  .next-card .btn::after { animation: shine 3.2s ease-in-out infinite; }
+}
+@keyframes bordermove { to { background-position: 0 0, 300% 0; } }
+@keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* Daily quests */
+.quests { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.quests li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }
+.quests .qi { width: 30px; height: 30px; border-radius: 9px; display: grid; place-content: center; background: var(--heat-0); font-size: 15px; grid-row: span 2; }
+.quests .done .qi { background: var(--ac-soft); }
+.quests .qt { font-size: 14px; font-weight: 600; }
+.quests .done .qt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ac); }
+.quests .qx { font-size: 12px; font-weight: 700; color: var(--gold); }
+.quests .done .qx { color: var(--ac); }
+.quests .qb { grid-column: 2 / -1; height: 5px; border-radius: 99px; background: var(--heat-0); overflow: hidden; }
+.quests .qb i { display: block; height: 100%; background: var(--ac); border-radius: 99px; transition: width .6s ease; }
+.clear-banner { margin-top: 12px; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; text-align: center;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--ac) 20%, transparent)); }
+
+/* World map */
+.world { margin-bottom: 16px; }
+.world:last-child { margin-bottom: 0; }
+.world-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 13px; margin-bottom: 8px; }
+.world-head b { font-family: var(--f-display); font-size: 14px; }
+.world-head span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+.world.cleared .world-head b::after { content: " ★"; color: var(--gold); }
+.trail { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.node { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--panel); padding: 0; font-size: 11px; font-weight: 700; color: var(--muted);
+  display: grid; place-content: center; transition: transform .15s ease, box-shadow .2s; }
+.node:not(:first-child)::before { content: ""; position: absolute; right: calc(100% + 2px); top: 50%; width: 8px; height: 2px; background: var(--line); }
+.node:hover { transform: scale(1.18); z-index: 2; border-color: var(--accent); }
+.node.done { background: var(--ac); border-color: var(--ac); color: #fff; box-shadow: 0 0 12px -2px var(--ac); }
+.node.done::before { background: var(--ac); }
+.node.next { border-color: var(--accent); background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px var(--accent-soft), 0 0 22px var(--glow); }
+.node[data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis;
+  background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 500; padding: 4px 9px; border-radius: 6px; pointer-events: none; z-index: 5; }
+@media (prefers-reduced-motion: no-preference) { .node.next { animation: pulse 1.8s ease-in-out infinite; } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px transparent, 0 0 30px var(--glow); } }
+
+/* Achievements */
+.achs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.ach { border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; font-size: 12px; line-height: 1.3; }
+.ach .ic { font-size: 26px; display: block; margin-bottom: 4px; }
+.ach b { display: block; font-size: 12.5px; }
+.ach small { color: var(--muted); font-size: 11px; }
+.ach.locked { opacity: .45; }
+.ach.locked .ic { filter: grayscale(1); }
+.ach:not(.locked) { background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 14%, transparent), transparent); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+
+/* Toasts, floating XP, level-up */
+#toasts { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 8px; justify-items: end; pointer-events: none; }
+.has-player #toasts { bottom: 90px; }
+.toast { pointer-events: auto; display: flex; gap: 10px; align-items: center; max-width: min(360px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--panel); box-shadow: 0 12px 40px -10px rgba(0,0,0,.45); font-size: 14px; animation: toastin .35s cubic-bezier(.2,.9,.3,1.3); }
+.toast .ic { font-size: 24px; }
+.toast b { display: block; font-family: var(--f-display); }
+.toast small { color: var(--muted); }
+.toast.gold { border-color: var(--gold); }
+.toast.out { animation: toastout .3s ease forwards; }
+@keyframes toastin { from { transform: translateY(16px) scale(.9); opacity: 0; } }
+@keyframes toastout { to { transform: translateX(30px); opacity: 0; } }
+.float-xp { position: fixed; z-index: 75; pointer-events: none; font-family: var(--f-display); font-weight: 700; font-size: 18px; color: var(--gold); text-shadow: 0 2px 10px rgba(0,0,0,.35);
+  transform: translate(-50%, -50%); animation: floatup 1.1s ease-out forwards; }
+@keyframes floatup { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); } 20% { opacity: 1; transform: translate(-50%, -80%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -260%) scale(1); } }
+.levelup { position: fixed; inset: 0; z-index: 85; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.levelup div { padding: 28px 44px; border-radius: 24px; background: var(--panel); border: 2px solid var(--gold); box-shadow: 0 0 80px -10px var(--gold); animation: lvlpop 2.4s cubic-bezier(.2,.9,.3,1.3) forwards; }
+.levelup p { margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.levelup b { display: block; font-family: var(--f-display); font-size: 56px; line-height: 1.1; }
+.levelup span { color: var(--muted); }
+@keyframes lvlpop { 0% { transform: scale(.4); opacity: 0; } 15% { transform: scale(1.08); opacity: 1; } 25% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(.95) translateY(-20px); } }
+
+/* View transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .enter > * { animation: rise .45s cubic-bezier(.2,.8,.3,1) both; }
+  .enter > *:nth-child(2) { animation-delay: .05s; } .enter > *:nth-child(3) { animation-delay: .1s; } .enter > *:nth-child(4) { animation-delay: .15s; }
+  .enter > *:nth-child(5) { animation-delay: .2s; } .enter > *:nth-child(n+6) { animation-delay: .25s; }
+  .answer:not([hidden]) { animation: flipin .35s ease both; }
+  .verdict button[aria-pressed="true"]:not([data-v=""]) { animation: pop .3s ease; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes flipin { from { opacity: 0; transform: rotateX(-25deg) translateY(-6px); } }
+@keyframes pop { 50% { transform: scale(1.12); } }
+
+/* Review session juice */
+.sess { height: 6px; border-radius: 99px; background: var(--heat-0); overflow: hidden; margin-bottom: 14px; }
+.sess i { display: block; height: 100%; background: linear-gradient(90deg, var(--ac), #2bc4a0); transition: width .4s ease; }
+.combo { font-family: var(--f-display); font-weight: 700; color: var(--hint); font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) { .combo.bump { animation: pop .35s ease; } }
+.card { box-shadow: 0 18px 50px -24px var(--glow); }
+.kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; color: var(--muted); }
+
+/* Reading progress */
+#readbar { position: fixed; top: 0; left: var(--rail); right: 0; height: 3px; z-index: 30; pointer-events: none; }
+#readbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #c04dff); box-shadow: 0 0 10px var(--glow); }
+@media (max-width: 860px) { #readbar { left: 0; } .hero h1 { font-size: 30px; } .ring { width: 96px; height: 96px; } .ring .in b { font-size: 26px; } }
+</style>
+
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="gridl"></div></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="readbar" aria-hidden="true" hidden><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f97ff"/><stop offset=".6" stop-color="#c04dff"/><stop offset="1" stop-color="#2bc4a0"/></linearGradient></defs></svg>
+<div class="app">
+  <header class="topbar">
+    <button type="button" id="menu-btn" aria-label="Open lessons" aria-expanded="false">☰ Lessons</button>
+    <a class="title" href="#home">The Path</a>
+    <span class="lvl-chip" id="top-lvl"></span>
+    <span class="sound-slot" id="sound-slot-top" hidden></span>
+    <button type="button" data-route="review" aria-label="Review cards">Review <span class="badge zero" id="top-due">0</span></button>
+  </header>
+  <nav class="rail" id="rail-nav" aria-label="Lessons">
+    <div class="brand"><a href="#home">The Path</a><span class="sound-slot" id="sound-slot-rail" hidden></span><span class="sync" id="sync">Saved in this browser</span></div>
+    <div class="xpbox" id="xpbox"></div>
+    <div class="tools"><button type="button" id="sfx-btn" aria-pressed="true">🔔 Sounds on</button><button type="button" id="fx-btn" aria-pressed="true">✨ Effects on</button></div>
+    <div class="quicknav">
+      <button type="button" data-route="home" id="qn-home">Home</button>
+      <button type="button" data-route="review" id="qn-review">Review cards <span class="badge zero" id="rail-due">0</span></button>
+    </div>
+    <div id="rail"></div>
+  </nav>
+  <div class="shade" id="shade" hidden></div>
+  <main class="main"><div class="wrap" id="view"><p class="loading">Loading your path…</p></div></main>
+</div>
+<div class="player" id="player" role="region" aria-label="Read aloud" hidden>
+  <button type="button" id="pl-prev" aria-label="Previous paragraph">◀ Prev</button>
+  <button type="button" id="pl-play" class="play">Pause</button>
+  <button type="button" id="pl-next" aria-label="Next paragraph">Next ▶</button>
+  <button type="button" id="pl-stop">Stop</button>
+  <select id="pl-rate" aria-label="Reading speed">
+    <option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1">1×</option>
+    <option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option>
+  </select>
+  <select id="pl-voice" aria-label="Voice">
+    <option value="buttery">Buttery</option><option value="airy">Airy</option><option value="glassy">Glassy</option><option value="rounded">Rounded</option>
+  </select>
+  <label><input type="checkbox" id="pl-follow" checked> Follow along</label>
+  <span class="msg" id="pl-msg" aria-live="polite"></span>
+  <button type="button" id="pl-close" aria-label="Close player">✕</button>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+(() => {
+  const VERDICTS = [
+    { v: "", label: "Not yet" }, { v: "ac", label: "Solved" },
+    { v: "hint", label: "Solved with hints" }, { v: "sol", label: "Read solution" },
+  ];
+  const LS_KEY = "the-path-v1";
+  const NEW_PER_DAY = 20;
+  const RESOLVE_GAPS = [3, 7, 21];
+  const S = { m: null, progress: { lessons: {}, problems: {}, resolve: {} }, logs: {}, cards: { meta: {}, s: {} }, remote: null, order: [], allOrder: [] };
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const dayNum = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
+  const dayStr = (n) => { const d = new Date(n * 864e5); return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); };
+  const today = () => dayNum();
+  const todayStr = () => dayStr(today());
+  // <details> blocks whose content sits on the summary line (or without a blank line) would render raw:
+  // put blank lines around their content, outside fenced code, so Markdown inside hints and answers works.
+  function fixDetails(t) {
+    return String(t || "").split(/(^```[\s\S]*?^```[^\n]*$)/m).map((part, i) => (i % 2 ? part : part
+      .replace(/(<summary>[\s\S]*?<\/summary>)[ \t]*\n?/g, "$1\n\n")
+      .replace(/\n?[ \t]*<\/details>/g, "\n\n</details>"))).join("");
+  }
+  const md = (t) => (window.marked ? window.marked.parse(fixDetails(t)) : `<pre>${esc(t)}</pre>`);
+  const highlight = (el) => { if (window.hljs) el.querySelectorAll("pre code").forEach((c) => { try { window.hljs.highlightElement(c); } catch (e) {} }); };
+
+  // ---------- storage ----------
+  function normalize() {
+    const p = S.progress;
+    p.lessons = p.lessons || {}; p.problems = p.problems || {}; p.resolve = p.resolve || {}; p.redone = p.redone || 0; p.clears = p.clears || 0;
+    S.cards = S.cards || {}; S.cards.meta = S.cards.meta || {}; S.cards.s = S.cards.s || {}; S.cards.tot = S.cards.tot || 0;
+  }
+  function loadLocal() {
+    try { const raw = localStorage.getItem(LS_KEY); if (raw) { const o = JSON.parse(raw); S.progress = o.progress || S.progress; S.logs = o.logs || {}; S.cards = o.cards || S.cards; } } catch (e) {}
+    normalize();
+  }
+  function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify({ progress: S.progress, logs: S.logs, cards: S.cards })); } catch (e) {} }
+  function setSync(t) { const el = $("#sync"); if (el) el.textContent = t; }
+  function makeWriter(ref) {
+    let pending = null, busy = false, timer = null;
+    async function flush() {
+      if (busy || !pending) return;
+      busy = true; const body = pending; pending = null;
+      try { await ref.set(body); setSync("Saved to your account"); }
+      catch (e) { setSync(e && e.code === "quota_exceeded" ? "Account storage is full" : "Couldn't save to your account; kept in this browser"); }
+      busy = false; if (pending) flush();
+    }
+    return (body) => { pending = JSON.parse(JSON.stringify(body)); clearTimeout(timer); timer = setTimeout(flush, 700); };
+  }
+  function persist(which) {
+    saveLocal();
+    if (!S.remote) return;
+    if (which === "progress" || which === "all") S.remote.progress(S.progress);
+    if (which === "logs" || which === "all") S.remote.logs({ days: S.logs });
+    if (which === "cards" || which === "all") S.remote.cards(S.cards);
+  }
+  async function connectRemote() {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+      if (!db || !user) return;
+      const uid = await user.id();
+      if (!uid) return;
+      const refs = { progress: db.doc("data/users/" + uid + "/progress"), logs: db.doc("data/users/" + uid + "/log"), cards: db.doc("data/users/" + uid + "/cards") };
+      S.remote = { progress: makeWriter(refs.progress), logs: makeWriter(refs.logs), cards: makeWriter(refs.cards) };
+      setSync("Connecting to your account…");
+      const timeout = setTimeout(() => setSync("Account not reachable yet; saving in this browser"), 10000);
+      const hasLocal = { progress: () => Object.keys(S.progress.lessons).length || Object.keys(S.progress.problems).length, logs: () => Object.keys(S.logs).length, cards: () => Object.keys(S.cards.s).length };
+      const apply = {
+        progress: (d) => { S.progress = { lessons: { ...(d.lessons || {}) }, problems: { ...(d.problems || {}) }, resolve: { ...(d.resolve || {}) }, redone: d.redone || 0, clears: d.clears || 0 }; },
+        logs: (d) => { S.logs = { ...(d.days || {}) }; },
+        cards: (d) => { S.cards = { meta: { ...(d.meta || {}) }, s: { ...(d.s || {}) }, tot: d.tot || 0 }; },
+      };
+      const body = { progress: () => S.progress, logs: () => ({ days: S.logs }), cards: () => S.cards };
+      Object.keys(refs).forEach((k) => {
+        let first = true;
+        refs[k].onSnapshot((snap) => {
+          if (snap.metadata.hasPendingWrites) return;
+          if (!snap.metadata.fromCache) { clearTimeout(timeout); setSync("Saved to your account"); }
+          if (snap.exists) { apply[k](snap.data() || {}); normalize(); saveLocal(); softRender(); }
+          else if (first && !snap.metadata.fromCache && hasLocal[k]()) S.remote[k](body[k]());
+          if (!snap.metadata.fromCache) first = false;
+        }, () => setSync("Account sync stopped; saving in this browser"));
+      });
+    } catch (e) { /* stay on browser storage */ }
+  }
+
+  // ---------- derived ----------
+  const lessonOf = (id) => S.m.lessons[id];
+  const isDone = (id) => S.progress.lessons[id] === "done";
+  const problemIndex = {};
+  function phaseStats(ph) {
+    let done = 0, core = 0, coreSolved = 0;
+    ph.lessons.forEach((id) => {
+      if (isDone(id)) done++;
+      (lessonOf(id).problems || []).forEach((p) => { if (p.level === "core") { core++; const v = S.progress.problems[p.id]; if (v === "ac" || v === "hint") coreSolved++; } });
+    });
+    return { done, total: ph.lessons.length, core, coreSolved };
+  }
+  const nextUp = () => S.order.find((id) => !isDone(id)) || null;
+  function verdictCounts() { const c = { ac: 0, hint: 0, sol: 0 }; Object.values(S.progress.problems).forEach((v) => { if (c[v] !== undefined) c[v]++; }); return c; }
+  function streak() {
+    let n = 0, d = today();
+    const has = (k) => S.logs[dayStr(k)] && S.logs[dayStr(k)].h > 0;
+    if (!has(d)) d--;
+    while (has(d)) { n++; d--; }
+    return n;
+  }
+  function resolveDue() {
+    const t = today();
+    return Object.entries(S.progress.resolve).filter(([pid, r]) => problemIndex[pid] && r.next <= t).sort((a, b) => a[1].next - b[1].next);
+  }
+
+  // ---------- flashcards ----------
+  const cardFiles = {};
+  async function loadCardFile(lid) {
+    if (cardFiles[lid] !== undefined) return cardFiles[lid];
+    try { const r = await fetch("cards/" + lid + ".json"); if (!r.ok) throw 0; cardFiles[lid] = (await r.json()).cards || []; }
+    catch (e) { cardFiles[lid] = []; }
+    return cardFiles[lid];
+  }
+  async function allActiveCards() {
+    const lids = S.allOrder.filter((id) => isDone(id) && lessonOf(id).cards);
+    const files = await Promise.all(lids.map((id) => loadCardFile(id).then((cs) => cs.map((c) => ({ ...c, lesson: id })))));
+    const out = files.flat();
+    // approach cards: one per problem you've marked
+    Object.keys(S.progress.problems).forEach((pid) => {
+      const info = problemIndex[pid]; if (!info) return;
+      out.push({ id: "ap:" + pid, type: "approach", lesson: info.lesson, pid });
+    });
+    return out;
+  }
+  function newToday() { const m = S.cards.meta; return m.d === today() ? m.n || 0 : 0; }
+  function countDue() {
+    // quick count for badges: due reviews from saved state + new cards available today (estimated from done lessons)
+    const t = today();
+    let due = 0;
+    Object.values(S.cards.s).forEach((st) => { if (st[0] <= t) due++; });
+    return due;
+  }
+  function schedule(st, grade) {
+    // st = [due, ivl, ef*100, reps]; grade 0 again, 1 hard, 2 good, 3 easy
+    let [, ivl, ef, reps] = st || [0, 0, 250, 0];
+    ef = ef / 100;
+    if (grade === 0) { reps = 0; ivl = 0; ef = Math.max(1.3, ef - 0.2); }
+    else {
+      let base;
+      if (reps === 0) base = 1; else if (reps === 1) base = 3; else base = Math.round(ivl * ef);
+      if (grade === 1) { ivl = Math.max(1, Math.round((reps < 2 ? base : ivl * 1.2))); ef = Math.max(1.3, ef - 0.15); }
+      else if (grade === 2) { ivl = Math.max(1, base); }
+      else { ivl = Math.max(2, Math.round(base * 1.3)); ef = ef + 0.15; }
+      reps++;
+    }
+    return [today() + ivl, ivl, Math.round(ef * 100), reps];
+  }
+  const fmtIvl = (d) => (d <= 0 ? "now" : d === 1 ? "1 day" : d < 30 ? d + " days" : Math.round(d / 30) + " mo");
+  const approachCache = {};
+  async function approachBack(card) {
+    if (approachCache[card.pid]) return approachCache[card.pid];
+    // Java re-solve problems (j13-<original id>) borrow the original lesson's solution
+    const srcPid = card.pid.startsWith("j13-") && problemIndex[card.pid.slice(4)] ? card.pid.slice(4) : card.pid;
+    const info = problemIndex[srcPid]; const l = lessonOf(info.lesson);
+    let text = "";
+    try {
+      const raw = await fetchLesson(l.file);
+      const head = new RegExp("^###\\s*P" + (info.index + 1) + "\\s*[·.:-].*$", "m").exec(raw);
+      if (head) {
+        let section = raw.slice(head.index + head[0].length);
+        const nextHead = section.search(/^#{2,3}\s/m);
+        if (nextHead >= 0) section = section.slice(0, nextHead);
+        const sm = /<summary>\s*(?:Solution|Answer)[^<]*<\/summary>/i.exec(section);
+        if (sm) {
+          let body = section.slice(sm.index + sm[0].length);
+          const end = body.indexOf("</details>"); if (end >= 0) body = body.slice(0, end);
+          const fence = body.search(/^\s*```/m); if (fence > 0) body = body.slice(0, fence);
+          text = body.trim();
+        }
+      }
+    } catch (e) {}
+    approachCache[card.pid] = text || "Open the lesson's solution for this problem and restate its key idea in one sentence.";
+    return approachCache[card.pid];
+  }
+
+  let session = null;
+  async function startSession() {
+    const cards = await allActiveCards();
+    const t = today();
+    const due = [], fresh = [];
+    const orderPos = (id) => { const i = S.allOrder.indexOf(id); return i < 0 ? 9999 : i; };
+    cards.forEach((c) => { const st = S.cards.s[c.id]; if (st) { if (st[0] <= t) due.push(c); } else fresh.push(c); });
+    due.sort((a, b) => S.cards.s[a.id][0] - S.cards.s[b.id][0]);
+    fresh.sort((a, b) => orderPos(a.lesson) - orderPos(b.lesson));
+    const room = Math.max(0, NEW_PER_DAY - newToday());
+    session = { queue: due.concat(fresh.slice(0, room)), shown: false, done: 0, newLeft: Math.min(room, fresh.length), totalNew: fresh.length };
+  }
+  async function renderReview() {
+    if (!session) await startSession();
+    if (location.hash !== "#review") return;
+    const v = $("#view");
+    const card = session.queue[0];
+    const reviewsDue = session.queue.filter((c) => S.cards.s[c.id]).length;
+    const newIn = session.queue.length - reviewsDue;
+    const total = session.done + session.queue.length;
+    const top = `<div class="review-top"><h1>Review</h1><div class="counts">${G.combo >= 2 ? `<span class="combo bump">🔥 ×${G.combo}</span>` : ""}<span class="chip ac">${reviewsDue} due</span><span class="chip hint">${newIn} new</span><span class="chip sol">${session.done} done</span></div></div>
+      <div class="sess" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${session.done}"><i style="width:${total ? (session.done / total) * 100 : 100}%"></i></div>`;
+    if (!card) {
+      const anyDone = S.allOrder.some((id) => isDone(id));
+      v.innerHTML = `<div class="review-wrap">${top}<div class="card empty"><div style="font-size:48px">${session.done ? "🏆" : "🌙"}</div><h2>${session.done ? "All caught up." : "Nothing to review yet."}</h2><p>${anyDone ? (session.totalNew > session.newLeft ? "You've reached today's 20 new cards. More unlock tomorrow." : "Come back tomorrow for the next reviews.") : "Mark a lesson done and its cards appear here. Every problem you mark solved adds a key-idea card too."}</p><button class="btn ghost" data-route="home">Back to home</button></div></div>`;
+      G.combo = 0; updateBadges(); return;
+    }
+    const l = lessonOf(card.lesson);
+    let front, back;
+    if (card.type === "approach") {
+      const info = problemIndex[card.pid];
+      front = `<p><b>What's the key idea?</b></p><p>${esc(info.name)}</p>`;
+      const ab = await approachBack(card);
+      back = md(ab);
+      session.speakFront = "What's the key idea? " + info.name; session.speakBack = ab;
+    } else { front = md(card.front); back = md(card.back); session.speakFront = card.front; session.speakBack = card.back; }
+    const st = S.cards.s[card.id];
+    const preview = [0, 1, 2, 3].map((g) => fmtIvl(schedule(st, g)[1]));
+    v.innerHTML = `<div class="review-wrap">${top}
+      <article class="card" aria-live="polite">
+        <div class="tag"><span>${esc(card.type === "approach" ? "key idea" : card.type)}</span><span>${audioOn() ? `<button type="button" class="speak-btn" id="speak-card" aria-label="Read this side aloud">🔊 Read</button> ` : ""}<button class="x" data-go="${esc(card.lesson)}">${esc(l.title)}</button></span></div>
+        <div class="face">${front}</div>
+        <div class="face answer" id="answer" ${session.shown ? "" : "hidden"}>${back}</div>
+      </article>
+      ${session.shown
+        ? `<div class="grades" role="group" aria-label="How well did you remember?">
+            <button class="again" data-grade="0">Again<small>${preview[0]}</small></button>
+            <button class="hard" data-grade="1">Hard<small>${preview[1]}</small></button>
+            <button class="good" data-grade="2">Good<small>${preview[2]}</small></button>
+            <button class="easy" data-grade="3">Easy<small>${preview[3]}</small></button></div>`
+        : `<button class="btn show-btn" id="show">Show answer</button>`}
+      <p class="note" style="margin-top:14px">Answer in your head first, then reveal (<span class="kbd">Space</span>), grade with <span class="kbd">1</span>–<span class="kbd">4</span>. Each review earns ${XP.card} XP; keep a streak of good answers going for a combo.</p>
+      ${audioOn() ? `<label class="note" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="auto-read" style="width:auto;min-height:0"> Read cards aloud (questions, then answers when you reveal them)</label>` : ""}</div>`;
+    highlight(v);
+    const sb = $("#show"); if (sb) sb.addEventListener("click", () => { session.shown = true; sfx("flip"); if (A.prefs.autoCards) speakCard(session.speakBack); renderReview(); });
+    const spk = $("#speak-card"); if (spk) spk.addEventListener("click", () => speakCard(session.shown ? session.speakBack : session.speakFront));
+    const ar = $("#auto-read"); if (ar) { ar.checked = !!A.prefs.autoCards; ar.addEventListener("change", () => { A.prefs.autoCards = ar.checked; savePrefs(); if (ar.checked) speakCard(session.shown ? session.speakBack : session.speakFront); }); }
+    v.querySelectorAll("[data-grade]").forEach((b) => b.addEventListener("click", () => grade(parseInt(b.dataset.grade, 10))));
+    updateBadges();
+  }
+  function grade(g) {
+    const card = session.queue.shift();
+    const wasNew = !S.cards.s[card.id];
+    S.cards.s[card.id] = schedule(S.cards.s[card.id], g);
+    if (wasNew) { const t = today(); if (S.cards.meta.d !== t) S.cards.meta = { d: t, n: 0 }; S.cards.meta.n++; }
+    const xp0 = xpTotal();
+    S.cards.tot = (S.cards.tot || 0) + 1; bumpDay("reviews");
+    if (g === 0) { session.queue.push(card); G.combo = 0; sfx("again"); } else { session.done++; G.combo++; sfx("good"); }
+    if (G.combo && G.combo % 10 === 0) { toast("🔥", G.combo + " in a row!", "Your memory is on fire.", "gold"); burst(innerWidth / 2, innerHeight / 2, 60); }
+    if (!session.queue.length) setTimeout(() => { burst(innerWidth / 2, innerHeight / 3, 100, 1.2); sfx("done"); }, 150);
+    session.shown = false;
+    // Auto-read: speak the next question now, while we're still inside the viewer's click or key press.
+    const nx = session.queue[0];
+    if (A.prefs.autoCards && nx) speakCard(nx.type === "approach" ? "What's the key idea? " + (problemIndex[nx.pid] || {}).name : nx.front);
+    persist("cards");
+    renderReview();
+    reward(xp0, { pt: { x: innerWidth / 2, y: innerHeight * 0.55 } });
+  }
+
+  // ---------- rail / drawer ----------
+  function renderRail(currentId) {
+    const nx = nextUp();
+    $("#rail").innerHTML = S.m.phases.map((ph) => {
+      const st = phaseStats(ph);
+      const items = ph.lessons.map((id) => {
+        const l = lessonOf(id); const probs = (l.problems || []).length;
+        const solved = (l.problems || []).filter((p) => ["ac", "hint"].includes(S.progress.problems[p.id])).length;
+        const cls = ["lesson-link", isDone(id) ? "done" : "", id === nx ? "next" : ""].join(" ");
+        return `<button class="${cls}" data-go="${esc(id)}" ${id === currentId ? 'aria-current="page"' : ""}><span class="mark" aria-hidden="true"></span><span class="t">${esc(l.title)}</span><span class="cnt">${probs ? solved + "/" + probs : ""}</span></button>`;
+      }).join("");
+      return `<section class="phase"><div class="phase-head"><h2>${esc(ph.title)}</h2><span>${st.done}/${st.total}</span></div><p class="phase-when">${esc(ph.when)}</p>${items}</section>`;
+    }).join("");
+    const route = routeOf();
+    $("#qn-home").setAttribute("aria-current", route.view === "home" ? "page" : "false");
+    $("#qn-review").setAttribute("aria-current", route.view === "review" ? "page" : "false");
+    renderXP();
+    updateBadges();
+  }
+  function updateBadges() {
+    const n = countDue();
+    ["#top-due", "#rail-due"].forEach((s) => { const el = $(s); if (el) { el.textContent = n; el.classList.toggle("zero", n === 0); } });
+  }
+  function openDrawer(open) {
+    const rail = $("#rail-nav"), shade = $("#shade"), btn = $("#menu-btn");
+    rail.classList.toggle("open", open); shade.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+    if (open) { const cur = rail.querySelector('[aria-current="page"].lesson-link') || rail.querySelector(".lesson-link.next"); if (cur) cur.scrollIntoView({ block: "center" }); }
+  }
+
+  // ---------- home ----------
+  function renderHome() {
+    const nx = nextUp(); const vc = verdictCounts();
+    const totalHours = Object.values(S.logs).reduce((a, x) => a + (Number(x.h) || 0), 0);
+    const nl = nx ? lessonOf(nx) : null;
+    const phaseOfNext = nl ? S.m.phases.find((p) => p.lessons.includes(nx)) : null;
+    const bars = S.m.phases.filter((p) => p.track !== false).map((ph) => {
+      const st = phaseStats(ph); const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+      const sub = st.core ? ` · ${st.coreSolved}/${st.core} core` : "";
+      return `<div class="bar-row"><span class="lbl">${esc(ph.title)}</span><span class="num">${st.done}/${st.total}${sub}</span><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    }).join("");
+    const entries = Object.entries(S.logs).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 6);
+    const rdue = resolveDue();
+    const dueCards = countDue();
+    const resolveItems = rdue.slice(0, 8).map(([pid, r]) => {
+      const info = problemIndex[pid]; const l = lessonOf(info.lesson);
+      const link = info.url ? `<a href="${esc(info.url)}" target="_blank" rel="noopener">${esc(info.name)}</a>` : esc(info.name);
+      return `<li><div class="what">${link}<small>${esc(l.title)} · round ${r.st + 1} of 3</small></div><div class="acts"><button class="btn small" data-redo="${esc(pid)}">Redid it</button><button class="btn small ghost" data-stuck="${esc(pid)}">Still stuck</button></div></li>`;
+    }).join("");
+    const upcoming = Object.values(S.progress.resolve).filter((r) => r.next > today()).length;
+
+    const li = lvlInfo(); const C = 2 * Math.PI * 52;
+    const hr = new Date().getHours();
+    const greet = hr < 5 ? "Night owl mode." : hr < 12 ? "Good morning." : hr < 17 ? "Good afternoon." : hr < 22 ? "Good evening." : "Late-night grind.";
+    const st = streak();
+    const qs = quests(); const qDone = qs.filter((q) => q.have >= q.need).length;
+    const coreN = nl ? (nl.problems || []).filter((p) => p.level === "core").length : 0;
+    const nlXp = nl ? XP.lesson + coreN * XP.ac : 0;
+    const totalLessons = Object.keys(S.m.lessons).length, doneLessons = Object.keys(S.progress.lessons).filter(isDone).length;
+    const worlds = S.m.phases.map((ph, pi) => {
+      const sts = phaseStats(ph);
+      const nodes = ph.lessons.map((id, i) => {
+        const cls = isDone(id) ? "done" : id === nx ? "next" : "";
+        return `<button type="button" class="node ${cls}" data-go="${esc(id)}" data-tip="${esc(lessonOf(id).title)}" aria-label="${esc(lessonOf(id).title)}${isDone(id) ? " (done)" : id === nx ? " (next up)" : ""}">${isDone(id) ? "✓" : id === nx ? "▶" : i + 1}</button>`;
+      }).join("");
+      return `<div class="world ${sts.total && sts.done === sts.total ? "cleared" : ""}"><div class="world-head"><b>${pi + 1}. ${esc(ph.title)}</b><span>${sts.done}/${sts.total}</span></div><div class="trail">${nodes}</div></div>`;
+    }).join("");
+    const ac = achCtx(); const achHtml = ACH.map(([id, ic, name, desc, test]) => { const ok = test(ac); return `<div class="ach ${ok ? "" : "locked"}" title="${esc(desc)}"><span class="ic">${ok ? ic : "🔒"}</span><b>${esc(name)}</b><small>${esc(desc)}</small></div>`; }).join("");
+    const achN = ACH.filter((a) => a[4](ac)).length;
+
+    $("#view").innerHTML = `
+      <section class="hero"><div><p class="eyebrow">C++ · DSA · Interviews · ICPC</p><h1>The Path</h1>
+        <p>${greet} ${st ? `You're on a <b>${st}-day streak</b> 🔥. Keep it alive today.` : "Start a streak today: one lesson, a few problems, a quick review."} ${doneLessons}/${totalLessons} lessons cleared.</p></div>
+        <div class="ring" title="${li.into} / ${li.need} XP to level ${li.L + 1}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - li.pct / 100)}"/></svg>
+          <div class="in"><span>Level</span><b>${li.L}</b><em>${esc(li.title)}</em></div></div></section>
+      ${nl ? `<section class="next-card"><div><p class="eyebrow">Current quest · ${esc(phaseOfNext.title)}</p><h2>${esc(nl.title)}</h2><p class="meta">About ${esc(nl.hours)} h · ${coreN ? coreN + " core problems" : "reading"}</p>
+          <div class="reward"><span>🏅 up to +${nlXp} XP</span>${nl.cards ? "<span>🃏 unlocks flashcards</span>" : ""}</div></div><button class="btn" data-go="${esc(nx)}">▶ Start quest</button></section>`
+        : `<section class="next-card"><div><h2>🏆 You've finished every lesson.</h2><p class="meta">Keep the training system going: contests, upsolving, team practice.</p></div></section>`}
+      <div class="grid2">
+        <section class="panel"><h3>Daily quests <small>${qDone}/${qs.length} · resets at midnight</small></h3>
+          <ul class="quests">${qs.map((q) => { const ok = q.have >= q.need; return `<li class="${ok ? "done" : ""}"><span class="qi">${ok ? "✅" : q.ic}</span><span class="qt">${esc(q.t)}</span><span class="qx">${ok ? "Done" : Math.min(q.have, q.need) + "/" + q.need}</span><span class="qb"><i style="width:${Math.min(100, (q.have / q.need) * 100)}%"></i></span></li>`; }).join("")}</ul>
+          <div class="clear-banner">${day().cleared ? "🌟 Daily clear earned. Come back tomorrow!" : `Clear all four for a +${XP.clear} XP bonus`}</div></section>
+        <section class="panel"><h3>XP guide <small>how you level up</small></h3>
+          <ul class="quests">
+            <li><span class="qi">📘</span><span class="qt">Finish a lesson</span><span class="qx">+${XP.lesson}</span></li>
+            <li><span class="qi">🧩</span><span class="qt">Solve a problem (with hints / read solution)</span><span class="qx">+${XP.ac} / ${XP.hint} / ${XP.sol}</span></li>
+            <li><span class="qi">🔁</span><span class="qt">Redo from the re-solve queue</span><span class="qx">+${XP.redo}</span></li>
+            <li><span class="qi">🃏</span><span class="qt">Review a flashcard</span><span class="qx">+${XP.card}</span></li>
+            <li><span class="qi">⏱️</span><span class="qt">Each hour logged</span><span class="qx">+${XP.hour}</span></li>
+          </ul></section>
+      </div>
+      <div class="grid2">
+        <section class="panel"><h3>Flashcards <small>${dueCards} due</small></h3>
+          <p class="note" style="margin:0 0 12px">${dueCards ? "Reviews are waiting. 10–15 minutes, ideal for the commute." : "New cards unlock as you finish lessons (up to 20 new a day)."}</p>
+          <button class="btn" data-route="review">Start review</button></section>
+        <section class="panel"><h3>Re-solve queue <small>${rdue.length} due · ${upcoming} later</small></h3>
+          ${rdue.length ? `<ul class="list resolve" id="resolve">${resolveItems}</ul>${rdue.length > 8 ? `<p class="note">+${rdue.length - 8} more</p>` : ""}`
+            : `<p class="note" style="margin:0">Nothing due. Problems you mark "with hints" or "read solution" come back here after 3, 7 and 21 days. Redo them from scratch.</p>`}</section>
+      </div>
+      <div class="grid2">
+        <section class="panel"><h3>Progress</h3>
+          <div class="stats"><div class="stat"><b>${vc.ac + vc.hint}</b><span>problems solved</span></div><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${Math.round(totalHours * 10) / 10}</b><span>hours logged</span></div></div>
+          <div class="verdicts" style="margin-bottom:16px"><span class="chip ac">${vc.ac} solved</span><span class="chip hint">${vc.hint} with hints</span><span class="chip sol">${vc.sol} read solution</span></div>
+          ${bars}</section>
+        <section class="panel"><h3>Daily log</h3>
+          <div class="heat" id="heat" aria-label="Hours per day, last 16 weeks"></div>
+          <div class="legend">Less <i style="background:var(--heat-0)"></i><i style="background:var(--heat-1)"></i><i style="background:var(--heat-2)"></i><i style="background:var(--heat-3)"></i><i style="background:var(--heat-4)"></i> More (8 h+)</div>
+          <form class="log" id="logform">
+            <label>Date<input type="date" id="log-date" value="${todayStr()}" required></label>
+            <label>Hours<input type="number" id="log-hours" min="0" max="24" step="0.5" placeholder="6" required inputmode="decimal"></label>
+            <label class="note-field">What you did<input type="text" id="log-note" maxlength="200" placeholder="d04 prefix sums, 4 problems"></label>
+            <button class="btn" type="submit">Save day</button>
+          </form>
+          <ul class="list loglist" id="loglist">${entries.length ? entries.map(([d, x]) => `<li><span class="d">${esc(d)}</span><span class="h">${esc(x.h)} h</span><span class="n"></span><button class="x" data-del="${esc(d)}" aria-label="Delete ${esc(d)}">Delete</button></li>`).join("")
+            : `<li class="note" style="display:block">No days logged yet. Add today's hours and what you worked on.</li>`}</ul></section>
+      </div>
+      <section class="panel" style="margin-top:20px"><h3>World map <small>click any node to jump in</small></h3>${worlds}</section>
+      <section class="panel" style="margin-top:20px"><h3>Achievements <small>${achN}/${ACH.length} unlocked</small></h3><div class="achs">${achHtml}</div></section>
+      <section class="panel" style="margin-top:20px"><h3>How to use this</h3>
+        <p class="note" style="margin:0 0 8px">Start with "How to use the Path" (first in the list). Read each lesson, do its core problems, mark each problem honestly, then mark the lesson done. That adds its flashcards to Review.</p>
+        <p class="note" style="margin:0">Your old C++ and DSA courses are the <b>Reference</b>: look things up there when a lesson's "Go deeper" points you to them.</p></section>`;
+    const lis = $("#loglist").querySelectorAll("li");
+    entries.forEach(([, x], i) => { const n = lis[i] && lis[i].querySelector(".n"); if (n) n.textContent = x.note || ""; });
+    renderHeat();
+    $("#logform").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = $("#log-date").value, h = parseFloat($("#log-hours").value);
+      if (!d || isNaN(h) || h < 0) return;
+      const xp0 = xpTotal();
+      S.logs[d] = { h: Math.round(h * 2) / 2, note: $("#log-note").value.trim().slice(0, 200) };
+      persist("logs"); sfx("solve"); renderHome(); reward(xp0, { burst: 30 });
+    });
+    $("#loglist").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (!b) return; delete S.logs[b.dataset.del]; persist("logs"); renderHome(); });
+    const rl = $("#resolve");
+    if (rl) rl.addEventListener("click", (e) => {
+      const r = e.target.closest("[data-redo],[data-stuck]"); if (!r) return;
+      const pid = r.dataset.redo || r.dataset.stuck; const item = S.progress.resolve[pid]; if (!item) return;
+      const xp0 = xpTotal();
+      if (r.dataset.redo) { S.progress.redone = (S.progress.redone || 0) + 1; sfx("solve"); item.st++; if (item.st >= RESOLVE_GAPS.length) delete S.progress.resolve[pid]; else item.next = today() + RESOLVE_GAPS[item.st]; }
+      else { item.next = today() + RESOLVE_GAPS[0]; }
+      persist("progress"); renderHome(); renderRail(null);
+      if (r.dataset.redo) reward(xp0, { burst: 30 }); else sfx("tick");
+    });
+  }
+  function renderHeat() {
+    const el = $("#heat"); if (!el) return;
+    const end = today(); let start = end - 16 * 7 + 1;
+    const dow = new Date(start * 864e5).getUTCDay(); start -= dow;
+    const cells = [];
+    for (let d = start; d <= end; d++) {
+      const k = dayStr(d); const h = S.logs[k] ? Number(S.logs[k].h) || 0 : 0;
+      const l = h <= 0 ? 0 : h < 2 ? 1 : h < 4 ? 2 : h < 8 ? 3 : 4;
+      cells.push(`<i data-l="${l}" class="${d === end ? "today" : ""}" title="${k}: ${h} h"></i>`);
+    }
+    el.innerHTML = cells.join("");
+  }
+
+  // ---------- lesson ----------
+  const mdCache = {};
+  async function fetchLesson(file) {
+    if (mdCache[file] !== undefined) return mdCache[file];
+    const r = await fetch(file); if (!r.ok) throw new Error(r.status);
+    mdCache[file] = await r.text(); return mdCache[file];
+  }
+  async function renderLesson(id) {
+    const l = lessonOf(id);
+    const idx = S.allOrder.indexOf(id);
+    const prev = idx > 0 ? S.allOrder[idx - 1] : null, next = idx < S.allOrder.length - 1 ? S.allOrder[idx + 1] : null;
+    const ph = S.m.phases.find((p) => p.lessons.includes(id));
+    $("#view").innerHTML = `
+      <div class="lesson-top"><div><p class="eyebrow">${esc(ph.title)}</p><span class="meta">About ${esc(l.hours)} h${(l.problems || []).length ? " · " + l.problems.length + " problems" : ""}${l.cards ? " · has flashcards" : ""}</span></div>
+        <button class="btn ghost done-btn" id="done-top" aria-pressed="${isDone(id)}">${isDone(id) ? "Lesson done ✓" : "Mark lesson done"}</button></div>
+      <article class="md" id="md"><p class="loading">Loading lesson…</p></article>
+      <div class="pager">${prev ? `<button class="btn ghost" data-go="${esc(prev)}">← ${esc(lessonOf(prev).title)}</button>` : "<span></span>"}${next ? `<button class="btn ghost" data-go="${esc(next)}">${esc(lessonOf(next).title)} →</button>` : "<span></span>"}</div>`;
+    $("#done-top").addEventListener("click", () => toggleDone(id));
+    let text;
+    try { text = await fetchLesson(l.file); }
+    catch (e) { $("#md").innerHTML = `<p class="loading">This lesson's file couldn't be loaded (${esc(l.file)}). Reload the page to try again.</p>`; return; }
+    if (location.hash !== "#l-" + id) return;
+    const art = $("#md");
+    art.innerHTML = md(text);
+    highlight(art);
+    art.querySelectorAll("a[href]").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (/^https?:/i.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
+      const base = href.split("#")[0].split("/").pop();
+      const target = Object.keys(S.m.lessons).find((k) => S.m.lessons[k].file.split("/").pop() === base);
+      if (target) a.addEventListener("click", (e) => { e.preventDefault(); go(target); });
+    });
+    const probs = l.problems || [];
+    art.querySelectorAll("h3").forEach((h) => {
+      const mt = h.textContent.match(/^\s*P(\d+)\s*[·.:-]/); if (!mt) return;
+      const p = probs[parseInt(mt[1], 10) - 1]; if (!p) return;
+      const box = document.createElement("div");
+      box.className = "verdict"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Status for " + p.name);
+      VERDICTS.forEach((vd) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.v = vd.v; b.dataset.pid = p.id; b.textContent = vd.label;
+        b.setAttribute("aria-pressed", String((S.progress.problems[p.id] || "") === vd.v));
+        box.appendChild(b);
+      });
+      h.insertAdjacentElement("afterend", box);
+    });
+    prepareLesson(art, id);
+    art.addEventListener("click", (e) => {
+      const b = e.target.closest(".verdict button"); if (!b) return;
+      setVerdict(b.dataset.pid, b.dataset.v);
+      b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderRail(id);
+    });
+    window.scrollTo(0, 0);
+  }
+  function setVerdict(pid, v) {
+    const before = S.progress.problems[pid];
+    const xp0 = xpTotal();
+    const wasSolved = before === "ac" || before === "hint", nowSolved = v === "ac" || v === "hint";
+    if (wasSolved !== nowSolved) bumpDay("solved", nowSolved ? 1 : -1);
+    if (v) S.progress.problems[pid] = v; else delete S.progress.problems[pid];
+    const r = S.progress.resolve[pid];
+    if (v === "hint" || v === "sol") { if (!r || before === "ac" || !before) S.progress.resolve[pid] = { st: 0, next: today() + RESOLVE_GAPS[0] }; }
+    else if (r && r.st === 0) delete S.progress.resolve[pid];
+    if (!v) delete S.cards.s["ap:" + pid];
+    session = null;
+    persist("all");
+    if (v && v !== before) { sfx(v === "ac" ? "solve" : v); reward(xp0, { burst: v === "ac" ? 36 : v === "hint" ? 16 : 0 }); } else renderXP();
+  }
+  function toggleDone(id) {
+    const xp0 = xpTotal(); const was = isDone(id);
+    if (was) delete S.progress.lessons[id]; else S.progress.lessons[id] = "done";
+    bumpDay("lessons", was ? -1 : 1);
+    session = null;
+    persist("progress");
+    if (!was) {
+      sfx("done"); reward(xp0, { burst: 90 });
+      const ph = S.m.phases.find((p) => p.lessons.includes(id));
+      if (ph && ph.lessons.every(isDone)) setTimeout(() => { toast("🏰", "World cleared: " + ph.title, "Every lesson in this phase is done.", "gold"); burst(innerWidth / 2, innerHeight / 3, 120, 1.3); sfx("ach"); }, 900);
+      else { const l = lessonOf(id); if (l.cards) toast("🃏", "Flashcards unlocked", "This lesson's cards are now in Review."); }
+    } else renderXP();
+    const b = $("#done-top"); if (b) { b.setAttribute("aria-pressed", String(isDone(id))); b.textContent = isDone(id) ? "Lesson done ✓" : "Mark lesson done"; }
+    renderRail(id);
+  }
+
+  // ---------- read-along audio ----------
+  const A = { t: null, platformButton: false, soundOn: true, blocks: [], cur: -1, next: 0, state: "idle", lessonId: null,
+    prefs: { rate: 1, voice: "buttery", follow: true, autoCards: false } };
+  const AUDIO_KEY = "the-path-audio";
+  try { Object.assign(A.prefs, JSON.parse(localStorage.getItem(AUDIO_KEY) || "{}")); } catch (e) {}
+  const savePrefs = () => { try { localStorage.setItem(AUDIO_KEY, JSON.stringify(A.prefs)); } catch (e) {} };
+  const audioOn = () => !!A.t;
+  function speakable(s) {
+    return String(s || "").replace(/\s+/g, " ")
+      .replace(/·/g, ",").replace(/→/g, " to ").replace(/←/g, " back to ").replace(/≤/g, " at most ").replace(/≥/g, " at least ")
+      .replace(/≠/g, " not equal to ").replace(/−/g, " minus ").replace(/×/g, " times ").replace(/✓/g, "").replace(/[★☆]/g, "")
+      .replace(/\s+/g, " ").trim();
+  }
+  function splitLong(text) {
+    if (text.length <= 1800) return [text];
+    const out = []; let buf = "";
+    text.split(/(?<=[.!?])\s+/).forEach((s) => { if ((buf + " " + s).length > 1800) { if (buf) out.push(buf); buf = s.slice(0, 1800); } else buf = buf ? buf + " " + s : s; });
+    if (buf) out.push(buf);
+    return out;
+  }
+  // Turn the rendered lesson into readable blocks; hints and solutions are read only if opened.
+  function collectBlocks(art) {
+    const blocks = [];
+    const push = (el, text) => { const t = speakable(text); if (!t) return; splitLong(t).forEach((x) => blocks.push({ el, text: x })); el.dataset.ri = el.dataset.ri || String(blocks.length - 1); };
+    const walk = (root) => {
+      for (const el of root.children) {
+        const tag = el.tagName;
+        if (el.classList.contains("verdict")) continue;
+        if (/^H[1-4]$/.test(tag)) {
+          const m = el.textContent.match(/^\s*P(\d+)\s*·\s*(.+?)\s*·\s*(core|stretch)\s*$/);
+          push(el, m ? `Problem ${m[1]}: ${m[2]}. ${m[3]}.` : el.textContent);
+        } else if (tag === "P") push(el, el.textContent);
+        else if (tag === "UL" || tag === "OL") for (const li of el.children) push(li, li.textContent);
+        else if (tag === "BLOCKQUOTE") walk(el);
+        else if (tag === "PRE") push(el, "There's a code example here. Read it on screen.");
+        else if (tag === "TABLE") push(el, "There's a table here. Read it on screen.");
+        else if (tag === "DETAILS") { if (el.open) { const s = el.querySelector("summary"); if (s) push(s, s.textContent + "."); walk(el); } }
+        else if (tag === "DIV" || tag === "SECTION") walk(el);
+      }
+    };
+    walk(art);
+    return blocks;
+  }
+  function setMsg(t) { const m = $("#pl-msg"); if (m) m.textContent = t || ""; }
+  function markReading(i) {
+    document.querySelectorAll(".md .reading").forEach((x) => x.classList.remove("reading"));
+    const b = A.blocks[i]; if (!b) return;
+    b.el.classList.add("reading");
+    if (A.prefs.follow) b.el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  const lineOf = (i) => ({ id: "b" + i, text: A.blocks[i].text });
+  function handleSpeakError(e) {
+    if (!e || !e.code) return;
+    if (e.code === "stopped") { if (A.platformButton && !A.soundOn) setMsg("Turn on sound with the speaker button at the top, then press Play."); return; }
+    if (e.code === "not_granted" || e.code === "unavailable") { setMsg("Reading aloud is turned off for this page. You can turn it back on in the page's Permissions menu."); return; }
+    if (e.code === "rate_limited") { setMsg("Reading-aloud limit reached for now. Try again a bit later."); return; }
+    if (e.code === "no_gesture") { setMsg("Press Play to start reading."); return; }
+    if (e.code === "busy") { setMsg("The microphone or another prompt is in use. Try again in a moment."); return; }
+    setMsg("Reading stopped because the speech service had a problem. Press Play to try again.");
+  }
+  // Must be called straight from a click or key press.
+  function readFrom(i) {
+    if (!A.t || !A.blocks.length) return;
+    i = Math.max(0, Math.min(i, A.blocks.length - 1));
+    A.cur = i; A.next = Math.min(A.blocks.length, i + 60);
+    const lines = []; for (let k = i; k < A.next; k++) lines.push(lineOf(k));
+    showPlayer(true); setMsg(""); markReading(i);
+    A.t.speak(lines, { voice: A.prefs.voice, rate: A.prefs.rate, language: "en" }).catch(handleSpeakError);
+  }
+  function topUp(idx) {
+    if (!A.t || A.next >= A.blocks.length || idx < A.next - 15) return;
+    const from = A.next; A.next = Math.min(A.blocks.length, from + 40);
+    const lines = []; for (let k = from; k < A.next; k++) lines.push(lineOf(k));
+    A.t.add(lines, { voice: A.prefs.voice, rate: A.prefs.rate, language: "en" }).catch(() => {});
+  }
+  function firstVisibleBlock() {
+    const i = A.blocks.findIndex((b) => b.el.getBoundingClientRect().bottom > 70);
+    return i < 0 ? 0 : i;
+  }
+  function showPlayer(on) {
+    $("#player").hidden = !on; document.body.classList.toggle("has-player", on);
+    const art = $("#md"); if (art) art.classList.toggle("listening", on);
+    updatePlayer();
+  }
+  function updatePlayer() {
+    const p = $("#pl-play"); if (!p) return;
+    p.textContent = A.state === "paused" ? "Resume" : A.state === "idle" ? "Play" : "Pause";
+    $("#pl-rate").value = String(A.prefs.rate); $("#pl-voice").value = A.prefs.voice; $("#pl-follow").checked = !!A.prefs.follow;
+    const lb = $("#listen-btn"); if (lb) lb.textContent = A.state === "idle" ? "🔊 Listen" : "🔊 Listening…";
+  }
+  function stopReading(hide) {
+    if (A.t && A.state !== "idle") A.t.stop().catch(() => {});
+    document.querySelectorAll(".md .reading").forEach((x) => x.classList.remove("reading"));
+    if (hide) showPlayer(false);
+  }
+  // After a lesson renders: tag its blocks and add the Listen button.
+  function prepareLesson(art, id) {
+    A.lessonId = id; A.blocks = collectBlocks(art); A.cur = -1;
+    if (!audioOn()) return;
+    const top = $(".lesson-top");
+    if (top && !$("#listen-btn")) {
+      const b = document.createElement("button"); b.type = "button"; b.id = "listen-btn"; b.className = "btn ghost listen-btn"; b.textContent = "🔊 Listen";
+      b.setAttribute("aria-label", "Read this lesson aloud");
+      b.addEventListener("click", () => { A.blocks = collectBlocks(art); readFrom(firstVisibleBlock()); });
+      top.insertBefore(b, top.lastElementChild);
+    }
+    // Opening or closing a hint changes what gets read; rebuild on toggle.
+    art.addEventListener("toggle", () => { A.blocks = collectBlocks(art); }, true);
+    art.addEventListener("click", (e) => {
+      if ($("#player").hidden) return;
+      if (e.target.closest("a,button,summary,input,select,.verdict")) return;
+      const el = e.target.closest("[data-ri]"); if (!el) return;
+      A.blocks = collectBlocks(art);
+      const i = A.blocks.findIndex((b) => b.el === el); if (i >= 0) readFrom(i);
+    });
+  }
+  // Flashcards: read the visible side; must come from a click or key press.
+  function speakCard(markdownText) {
+    if (!A.t) return;
+    // Keep line breaks so the speech service recognizes fenced code and replaces it with a short phrase.
+    const text = String(markdownText || "").split("\n").map((ln) => (/^\s*```/.test(ln) ? ln : speakable(ln))).join("\n").trim().slice(0, 1900);
+    A.t.speak(text || "No text.", { voice: A.prefs.voice, rate: A.prefs.rate, language: "en" }).catch(() => {});
+  }
+  async function initAudio() {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      const t = await window.claude.use("tts");
+      if (!t) return;
+      A.t = t;
+      t.onState((e) => {
+        A.state = e.state;
+        if (e.state === "idle") {
+          document.querySelectorAll(".md .reading").forEach((x) => x.classList.remove("reading"));
+          if (e.reason === "completed" && A.cur >= A.blocks.length - 1) setMsg("Finished reading this lesson.");
+          else if (e.reason === "not_granted" || e.reason === "unavailable") handleSpeakError({ code: e.reason });
+          else if (e.reason === "rate_limited" || e.reason === "upstream_error") handleSpeakError({ code: e.reason });
+        }
+        updatePlayer();
+      });
+      t.onLine((e) => {
+        const m = /^b(\d+)$/.exec(e.id || ""); if (!m) return;
+        const i = parseInt(m[1], 10); A.cur = i; markReading(i); topUp(i);
+      });
+      if (t.setRate) t.setRate(A.prefs.rate).catch(() => {});
+      if (t.soundButton) {
+        const narrow = matchMedia("(max-width: 860px)").matches;
+        const slot = narrow ? $("#sound-slot-top") : $("#sound-slot-rail");
+        slot.hidden = false;
+        A.platformButton = await t.soundButton(slot).catch(() => false);
+        if (!A.platformButton) { slot.hidden = true; t.soundButton(null).catch(() => {}); }
+        else if (t.onSound) t.onSound((e) => { A.soundOn = !!e.on; });
+      }
+      // Re-render the current view so the Listen and Read buttons appear.
+      const r = routeOf();
+      if (r.view === "lesson" && $("#md") && !$("#md .loading")) prepareLesson($("#md"), r.id);
+      else if (r.view === "review") renderReview();
+    } catch (e) { A.t = null; }
+  }
+  $("#pl-play").addEventListener("click", () => {
+    if (!A.t) return;
+    if (A.state === "paused") A.t.resume().catch(handleSpeakError);
+    else if (A.state === "idle") readFrom(A.cur >= 0 ? A.cur : firstVisibleBlock());
+    else A.t.pause().catch(() => {});
+  });
+  $("#pl-prev").addEventListener("click", () => readFrom((A.cur >= 0 ? A.cur : 0) - 1));
+  $("#pl-next").addEventListener("click", () => readFrom((A.cur >= 0 ? A.cur : -1) + 1));
+  $("#pl-stop").addEventListener("click", () => { stopReading(false); setMsg(""); });
+  $("#pl-close").addEventListener("click", () => { stopReading(true); setMsg(""); });
+  $("#pl-rate").addEventListener("change", (e) => { A.prefs.rate = parseFloat(e.target.value) || 1; savePrefs(); if (A.t && A.t.setRate) A.t.setRate(A.prefs.rate).catch(() => {}); });
+  $("#pl-voice").addEventListener("change", (e) => { A.prefs.voice = e.target.value; savePrefs(); if (A.state !== "idle" && A.cur >= 0) readFrom(A.cur); });
+  $("#pl-follow").addEventListener("change", (e) => { A.prefs.follow = e.target.checked; savePrefs(); });
+
+  // ---------- game layer: XP, levels, quests, achievements, juice ----------
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const G = { prefs: { sfx: true, fx: true }, pt: null, combo: 0 };
+  const GAME_KEY = "the-path-game";
+  try { Object.assign(G.prefs, JSON.parse(localStorage.getItem(GAME_KEY) || "{}")); } catch (e) {}
+  const saveGame = () => { try { localStorage.setItem(GAME_KEY, JSON.stringify(G.prefs)); } catch (e) {} };
+  document.addEventListener("pointerdown", (e) => { G.pt = { x: e.clientX, y: e.clientY }; }, true);
+  const XP = { lesson: 100, ac: 60, hint: 35, sol: 15, card: 8, hour: 15, redo: 40, clear: 100 };
+  function hoursTotal() { return Object.values(S.logs).reduce((a, x) => a + (Number(x.h) || 0), 0); }
+  function xpTotal() {
+    let x = Object.keys(S.progress.lessons).filter(isDone).length * XP.lesson;
+    Object.values(S.progress.problems).forEach((v) => { x += XP[v] || 0; });
+    x += (S.cards.tot || 0) * XP.card + Math.round(hoursTotal() * XP.hour) + (S.progress.redone || 0) * XP.redo + (S.progress.clears || 0) * XP.clear;
+    return x;
+  }
+  const lvlFloor = (L) => 60 * (L - 1) * L;
+  const lvlAt = (xp) => { let L = 1; while (xp >= lvlFloor(L + 1)) L++; return L; };
+  const TITLES = [[1, "Novice"], [3, "Apprentice"], [5, "Coder"], [8, "Problem Solver"], [11, "Algorithmist"], [14, "Specialist"], [17, "Expert"], [20, "Candidate Master"], [24, "Master"], [28, "Grandmaster"], [33, "Legend"]];
+  const titleOf = (L) => TITLES.filter((t) => L >= t[0]).pop()[1];
+  function lvlInfo(xp = xpTotal()) {
+    const L = lvlAt(xp), lo = lvlFloor(L), hi = lvlFloor(L + 1);
+    return { xp, L, title: titleOf(L), into: xp - lo, need: hi - lo, pct: Math.min(100, ((xp - lo) / (hi - lo)) * 100) };
+  }
+
+  // daily counters (this browser)
+  const DAY_KEY = "the-path-day";
+  function day() {
+    let d = null; try { d = JSON.parse(localStorage.getItem(DAY_KEY) || "null"); } catch (e) {}
+    if (!d || d.d !== today()) d = { d: today(), solved: 0, reviews: 0, lessons: 0, cleared: false };
+    return d;
+  }
+  function bumpDay(k, n = 1) { const d = day(); d[k] = Math.max(0, (d[k] || 0) + n); try { localStorage.setItem(DAY_KEY, JSON.stringify(d)); } catch (e) {} return d; }
+  function quests() {
+    const d = day();
+    return [
+      { ic: "🃏", t: "Review 10 flashcards", have: d.reviews, need: 10 },
+      { ic: "🧩", t: "Solve 2 problems", have: d.solved, need: 2 },
+      { ic: "📘", t: "Finish a lesson", have: d.lessons, need: 1 },
+      { ic: "⏱️", t: "Log today's hours", have: S.logs[todayStr()] ? 1 : 0, need: 1 },
+    ];
+  }
+  function checkClear() {
+    const d = day();
+    if (d.cleared || !quests().every((q) => q.have >= q.need)) return false;
+    d.cleared = true; try { localStorage.setItem(DAY_KEY, JSON.stringify(d)); } catch (e) {}
+    S.progress.clears = (S.progress.clears || 0) + 1; persist("progress");
+    return true;
+  }
+
+  // achievements
+  const ACH = [
+    ["first-step", "👣", "First step", "Finish your first lesson", (c) => c.lessons >= 1],
+    ["on-a-roll", "🎯", "On a roll", "Finish 5 lessons", (c) => c.lessons >= 5],
+    ["tenacious", "🧗", "Tenacious", "Finish 25 lessons", (c) => c.lessons >= 25],
+    ["halfway", "🗺️", "Halfway there", "Finish half the Path", (c) => c.lessons >= c.allLessons / 2],
+    ["phase-clear", "🏰", "World cleared", "Finish every lesson in a phase", (c) => c.phases >= 1],
+    ["first-ac", "✅", "Accepted", "Solve your first problem", (c) => c.solved >= 1],
+    ["ac10", "⚡", "Warmed up", "Solve 10 problems", (c) => c.solved >= 10],
+    ["ac50", "🔥", "Problem crusher", "Solve 50 problems", (c) => c.solved >= 50],
+    ["ac150", "💎", "Diamond hands", "Solve 150 problems", (c) => c.solved >= 150],
+    ["honest", "📖", "Honest learner", "Read a solution and own it", (c) => c.sol >= 1],
+    ["comeback", "🔁", "Comeback", "Redo a problem from the re-solve queue", (c) => c.redone >= 1],
+    ["streak3", "🌱", "Habit forming", "3-day streak", (c) => c.streak >= 3],
+    ["streak7", "🌳", "Week warrior", "7-day streak", (c) => c.streak >= 7],
+    ["streak30", "🏔️", "Unbreakable", "30-day streak", (c) => c.streak >= 30],
+    ["cards100", "🧠", "Memory palace", "Review 100 flashcards", (c) => c.cards >= 100],
+    ["cards1000", "🦉", "Total recall", "Review 1000 flashcards", (c) => c.cards >= 1000],
+    ["hours25", "⏳", "Deep work", "Log 25 hours", (c) => c.hours >= 25],
+    ["hours200", "🚀", "Liftoff", "Log 200 hours", (c) => c.hours >= 200],
+    ["clear1", "🌟", "Daily clear", "Finish all daily quests in one day", (c) => c.clears >= 1],
+    ["lv10", "👑", "Double digits", "Reach level 10", (c) => c.level >= 10],
+  ];
+  function achCtx() {
+    const vc = verdictCounts();
+    return { lessons: Object.keys(S.progress.lessons).filter(isDone).length, allLessons: Object.keys(S.m.lessons).length,
+      phases: S.m.phases.filter((p) => p.lessons.length && p.lessons.every(isDone)).length,
+      solved: vc.ac + vc.hint, sol: vc.sol, redone: S.progress.redone || 0, streak: streak(), cards: S.cards.tot || 0,
+      hours: hoursTotal(), clears: S.progress.clears || 0, level: lvlAt(xpTotal()) };
+  }
+  const ACH_KEY = "the-path-ach-seen";
+  function checkAch(silent) {
+    let seen = null; try { seen = JSON.parse(localStorage.getItem(ACH_KEY) || "null"); } catch (e) {}
+    const first = !seen; seen = seen || {};
+    const c = achCtx(); const fresh = [];
+    ACH.forEach(([id, ic, name, desc, test]) => { if (test(c) && !seen[id]) { seen[id] = 1; fresh.push([ic, name, desc]); } });
+    try { localStorage.setItem(ACH_KEY, JSON.stringify(seen)); } catch (e) {}
+    if (!silent && !first) fresh.forEach(([ic, name, desc], i) => setTimeout(() => { toast(ic, "Achievement unlocked: " + name, desc, "gold"); sfx("ach"); }, 500 + i * 700));
+  }
+
+  // sound (synthesised, no files)
+  let actx = null;
+  function sfx(kind) {
+    if (!G.prefs.sfx) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const t0 = actx.currentTime;
+      const tone = (f, at, dur, type = "triangle", vol = 0.07) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t0 + at);
+        g.gain.setValueAtTime(0.0001, t0 + at); g.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+        o.connect(g).connect(actx.destination); o.start(t0 + at); o.stop(t0 + at + dur + 0.05);
+      };
+      const seq = (fs, step, dur, type, vol) => fs.forEach((f, i) => tone(f, i * step, dur, type, vol));
+      ({
+        tick: () => tone(880, 0, 0.08, "sine", 0.05),
+        solve: () => seq([523, 659, 784], 0.07, 0.18),
+        hint: () => seq([440, 554], 0.08, 0.16),
+        sol: () => tone(392, 0, 0.2, "sine", 0.05),
+        done: () => seq([523, 659, 784, 1047], 0.08, 0.3, "triangle", 0.08),
+        flip: () => tone(520, 0, 0.07, "sine", 0.04),
+        good: () => tone(660 + Math.min(G.combo, 12) * 40, 0, 0.12, "sine", 0.05),
+        again: () => tone(196, 0, 0.18, "sine", 0.05),
+        ach: () => seq([784, 988, 1175, 1568], 0.09, 0.35, "sine", 0.06),
+        level: () => { seq([523, 659, 784, 1047, 1319], 0.09, 0.5, "triangle", 0.07); seq([262, 330, 392], 0, 1.0, "sine", 0.03); },
+      }[kind] || (() => {}))();
+    } catch (e) {}
+  }
+
+  // confetti + floating text + toasts
+  const fxc = $("#fx"); const fxx = fxc.getContext("2d"); let parts = [], fxRaf = 0;
+  function sizeFx() { const r = devicePixelRatio || 1; fxc.width = innerWidth * r; fxc.height = innerHeight * r; fxx.setTransform(r, 0, 0, r, 0, 0); }
+  sizeFx(); addEventListener("resize", sizeFx);
+  function burst(x, y, n = 40, spread = 1) {
+    if (!G.prefs.fx || reduceMotion()) return;
+    const cs = getComputedStyle(document.documentElement);
+    const cols = ["--accent", "--ac", "--hint", "--sol", "--gold"].map((v) => cs.getPropertyValue(v).trim()).concat(["#c04dff", "#2bc4a0"]);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, sp = (2 + Math.random() * 6) * spread;
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3 * spread, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4,
+        w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, c: cols[i % cols.length], life: 60 + Math.random() * 50 });
+    }
+    if (!fxRaf) fxRaf = requestAnimationFrame(stepFx);
+  }
+  function stepFx() {
+    fxx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter((p) => p.life > 0);
+    parts.forEach((p) => {
+      p.vy += 0.18; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life--;
+      fxx.save(); fxx.globalAlpha = Math.min(1, p.life / 30); fxx.translate(p.x, p.y); fxx.rotate(p.r); fxx.fillStyle = p.c; fxx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); fxx.restore();
+    });
+    fxRaf = parts.length ? requestAnimationFrame(stepFx) : 0;
+  }
+  const here = () => G.pt || { x: innerWidth / 2, y: innerHeight / 2 };
+  function floatText(txt, pt = here()) {
+    if (!G.prefs.fx) return;
+    const el = document.createElement("div"); el.className = "float-xp"; el.textContent = txt;
+    el.style.left = pt.x + "px"; el.style.top = pt.y + "px"; document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+  function toast(ic, title, sub, kind = "") {
+    const box = $("#toasts"); const el = document.createElement("div");
+    el.className = "toast " + kind; el.innerHTML = `<span class="ic">${ic}</span><div><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+    box.appendChild(el);
+    setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 320); }, 3800);
+  }
+  function levelUp(info) {
+    sfx("level");
+    burst(innerWidth / 2, innerHeight / 2, 120, 1.4);
+    setTimeout(() => burst(innerWidth * 0.25, innerHeight * 0.6, 50), 250);
+    setTimeout(() => burst(innerWidth * 0.75, innerHeight * 0.6, 50), 450);
+    const el = document.createElement("div"); el.className = "levelup";
+    el.innerHTML = `<div><p>Level up</p><b>Lv ${info.L}</b><span>${esc(info.title)}</span></div>`;
+    document.body.appendChild(el); setTimeout(() => el.remove(), 2500);
+  }
+  // Call with the XP total from before an action: shows the gain, level-ups and new achievements.
+  function reward(before, opts = {}) {
+    const after = xpTotal(); const gain = after - before;
+    if (gain > 0) floatText("+" + gain + " XP", opts.pt);
+    if (opts.burst && gain > 0) { const p = opts.pt || here(); burst(p.x, p.y, opts.burst); }
+    if (checkClear()) setTimeout(() => { toast("🌟", "Daily quests cleared!", "+" + XP.clear + " XP bonus. See you tomorrow.", "gold"); sfx("ach"); burst(innerWidth / 2, innerHeight / 3, 80); renderXP(true); }, 700);
+    const a = lvlAt(before), b = lvlAt(xpTotal());
+    if (b > a) setTimeout(() => levelUp(lvlInfo()), 400);
+    renderXP(true);
+    checkAch(false);
+  }
+  function renderXP() {
+    const i = lvlInfo(); const st = streak();
+    const box = $("#xpbox");
+    if (box) box.innerHTML = `<div class="row"><span class="lv">Lv <b>${i.L}</b> · ${esc(i.title)}</span><span class="fl" title="Day streak">${st ? "🔥 " + st : "💤 0"}</span></div>
+      <div class="xpbar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="${i.need}" aria-valuenow="${i.into}"><i style="width:${i.pct}%"></i></div>
+      <small>${i.into} / ${i.need} XP to Lv ${i.L + 1} · ${i.xp} total</small>`;
+    const tl = $("#top-lvl"); if (tl) tl.textContent = "Lv " + i.L + (st ? " · 🔥" + st : "");
+  }
+  function syncToggles() {
+    const s = $("#sfx-btn"), f = $("#fx-btn");
+    s.textContent = G.prefs.sfx ? "🔔 Sounds on" : "🔕 Sounds off"; s.setAttribute("aria-pressed", String(G.prefs.sfx));
+    f.textContent = G.prefs.fx ? "✨ Effects on" : "▫️ Effects off"; f.setAttribute("aria-pressed", String(G.prefs.fx));
+    $("#stars").style.display = G.prefs.fx ? "" : "none";
+  }
+  $("#sfx-btn").addEventListener("click", () => { G.prefs.sfx = !G.prefs.sfx; saveGame(); syncToggles(); sfx("tick"); });
+  $("#fx-btn").addEventListener("click", () => { G.prefs.fx = !G.prefs.fx; saveGame(); syncToggles(); if (G.prefs.fx) { startStars(); burst(here().x, here().y, 30); } });
+
+  // starfield / constellation background
+  const sc = $("#stars"); const sx = sc.getContext("2d"); let stars = [], mouse = { x: -999, y: -999 }, starRaf = 0, starColor = "143,151,255";
+  function sizeStars() {
+    const r = devicePixelRatio || 1; sc.width = innerWidth * r; sc.height = innerHeight * r; sx.setTransform(r, 0, 0, r, 0, 0);
+    const n = Math.min(90, Math.round((innerWidth * innerHeight) / 16000));
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: 0.6 + Math.random() * 1.6, tw: Math.random() * 6.28 }));
+    const a = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    const m = /^#([0-9a-f]{6})$/i.exec(a); if (m) { const v = parseInt(m[1], 16); starColor = [(v >> 16) & 255, (v >> 8) & 255, v & 255].join(","); }
+    if (reduceMotion() || !starRaf) drawStars();
+  }
+  function drawStars() {
+    sx.clearRect(0, 0, innerWidth, innerHeight);
+    const move = !reduceMotion();
+    for (const s of stars) {
+      if (move) { s.x += s.vx; s.y += s.vy; s.tw += 0.03; if (s.x < -10) s.x = innerWidth + 10; if (s.x > innerWidth + 10) s.x = -10; if (s.y < -10) s.y = innerHeight + 10; if (s.y > innerHeight + 10) s.y = -10; }
+      sx.beginPath(); sx.fillStyle = `rgba(${starColor},${0.35 + 0.35 * Math.sin(s.tw)})`; sx.arc(s.x, s.y, s.r, 0, 6.28); sx.fill();
+    }
+    for (let i = 0; i < stars.length; i++) for (let j = i + 1; j < stars.length; j++) {
+      const a = stars[i], b = stars[j]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 120) { sx.strokeStyle = `rgba(${starColor},${(1 - d / 120) * 0.18})`; sx.lineWidth = 1; sx.beginPath(); sx.moveTo(a.x, a.y); sx.lineTo(b.x, b.y); sx.stroke(); }
+    }
+    for (const s of stars) {
+      const d = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+      if (d < 170) { sx.strokeStyle = `rgba(${starColor},${(1 - d / 170) * 0.5})`; sx.beginPath(); sx.moveTo(s.x, s.y); sx.lineTo(mouse.x, mouse.y); sx.stroke(); }
+    }
+  }
+  function loopStars() { if (document.hidden || !G.prefs.fx) { starRaf = 0; return; } drawStars(); starRaf = requestAnimationFrame(loopStars); }
+  function startStars() { if (!starRaf && !reduceMotion() && G.prefs.fx) starRaf = requestAnimationFrame(loopStars); }
+  addEventListener("resize", sizeStars);
+  addEventListener("pointermove", (e) => { mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  document.addEventListener("visibilitychange", startStars);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sizeStars);
+
+  // reading progress for lessons
+  addEventListener("scroll", () => {
+    const rb = $("#readbar"); if (rb.hidden) return;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    rb.firstElementChild.style.width = (h > 0 ? Math.min(100, (scrollY / h) * 100) : 0) + "%";
+  }, { passive: true });
+
+  // ---------- routing ----------
+  function routeOf() {
+    const h = location.hash.replace(/^#/, "");
+    if (h === "review") return { view: "review" };
+    if (h.startsWith("l-") && S.m && S.m.lessons[h.slice(2)]) return { view: "lesson", id: h.slice(2) };
+    return { view: "home" };
+  }
+  function go(id) { location.hash = "l-" + id; }
+  function render() {
+    if (!S.m) return;
+    const r = routeOf(); openDrawer(false);
+    if (r.view !== "lesson" || r.id !== A.lessonId) { stopReading(true); A.lessonId = null; }
+    renderRail(r.id || null);
+    document.body.classList.toggle("reading", r.view === "lesson");
+    $("#readbar").hidden = r.view !== "lesson";
+    if (r.view === "lesson") renderLesson(r.id);
+    else if (r.view === "review") renderReview();
+    else renderHome();
+    const v = $("#view"); v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
+  }
+  function softRender() {
+    // after a sync: refresh the rail and home; leave an open lesson or review card in place
+    if (!S.m) return;
+    const r = routeOf();
+    renderRail(r.id || null);
+    if (r.view === "home") renderHome();
+    checkAch(true);
+  }
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.dataset.go); return; }
+    const rt = e.target.closest("[data-route]"); if (rt) { e.preventDefault(); if (rt.dataset.route === "review") session = null; location.hash = rt.dataset.route; if (location.hash === "#" + rt.dataset.route) render(); }
+  });
+  $("#menu-btn").addEventListener("click", () => openDrawer(!$("#rail-nav").classList.contains("open")));
+  $("#shade").addEventListener("click", () => openDrawer(false));
+  document.addEventListener("keydown", (e) => {
+    // Escape closes the lesson menu if it's open (and only then claims the key); otherwise it's left
+    // alone, because the platform uses an unclaimed Escape to stop a reading.
+    if (e.key === "Escape" && $("#rail-nav").classList.contains("open")) { e.preventDefault(); openDrawer(false); return; }
+    if (routeOf().view === "review" && session && session.queue.length && !/input|textarea/i.test((e.target.tagName || ""))) {
+      if (!session.shown && (e.key === " " || e.key === "Enter")) { e.preventDefault(); session.shown = true; sfx("flip"); if (A.prefs.autoCards) speakCard(session.speakBack); renderReview(); }
+      else if (session.shown && ["1", "2", "3", "4"].includes(e.key)) grade(parseInt(e.key, 10) - 1);
+    }
+  });
+  window.addEventListener("hashchange", render);
+
+  async function boot() {
+    loadLocal();
+    try { const r = await fetch("manifest.json"); S.m = await r.json(); }
+    catch (e) { $("#view").innerHTML = `<p class="loading">The lesson list couldn't be loaded. Reload the page to try again.</p>`; return; }
+    S.order = Array.isArray(S.m.order) && S.m.order.length ? S.m.order.filter((id) => S.m.lessons[id]) : S.m.phases.flatMap((p) => p.lessons);
+    S.allOrder = S.order.concat(S.m.phases.flatMap((p) => p.lessons).filter((id) => !S.order.includes(id)));
+    Object.entries(S.m.lessons).forEach(([lid, l]) => (l.problems || []).forEach((p, index) => { problemIndex[p.id] = { ...p, lesson: lid, index }; }));
+    syncToggles(); sizeStars(); startStars();
+    render();
+    checkAch(true);
+    connectRemote();
+    initAudio();
+  }
+  boot();
+})();
+</script>

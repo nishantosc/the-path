@@ -1,0 +1,14 @@
+{
+  "id": "p14",
+  "title": "Geometry basics",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p01", "x01"],
+  "problems": [
+    {"id": "p14-p1", "name": "Polygon Area", "judge": "CSES", "url": "https://cses.fi/problemset/task/2191", "level": "core"},
+    {"id": "p14-p2", "name": "Line Segment Intersection", "judge": "CSES", "url": "https://cses.fi/problemset/task/2190", "level": "core"},
+    {"id": "p14-p3", "name": "Point in Polygon", "judge": "CSES", "url": "https://cses.fi/problemset/task/2192", "level": "core"},
+    {"id": "p14-p4", "name": "Polygon Lattice Points", "judge": "CSES", "url": "https://cses.fi/problemset/task/2193", "level": "stretch"},
+    {"id": "p14-p5", "name": "Convex Hull", "judge": "CSES", "url": "https://cses.fi/problemset/task/2195", "level": "stretch"}
+  ]
+}

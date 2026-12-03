@@ -1,0 +1,13 @@
+{
+  "id": "L10",
+  "title": "Undefined behavior, debugging and C++ interview questions",
+  "phase": "L",
+  "hours": 4,
+  "needs": ["L09"],
+  "problems": [
+    {"id": "L10-p1", "name": "Spot the UB", "judge": "none", "url": "", "level": "core"},
+    {"id": "L10-p2", "name": "Catch it with the tools", "judge": "none", "url": "", "level": "core"},
+    {"id": "L10-p3", "name": "Maximum Subarray Sum, stress-tested", "judge": "CSES", "url": "https://cses.fi/problemset/task/1643", "level": "core"},
+    {"id": "L10-p4", "name": "Read a backtrace", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "x03",
+  "title": "Binary search, contest depth",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": ["i04", "i05"],
+  "problems": [
+    {"id": "x03-p1", "name": "Factory Machines", "judge": "CSES", "url": "https://cses.fi/problemset/task/1620", "level": "core"},
+    {"id": "x03-p2", "name": "Maximum Median", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1201/C", "level": "core"},
+    {"id": "x03-p3", "name": "Multiplication Table", "judge": "CSES", "url": "https://cses.fi/problemset/task/2422", "level": "core"},
+    {"id": "x03-p4", "name": "Cutting ropes", "judge": "none", "url": "", "level": "core"},
+    {"id": "x03-p5", "name": "Devu and his Brother", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/439/D", "level": "stretch"},
+    {"id": "x03-p6", "name": "Fair split", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

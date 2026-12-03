@@ -1,0 +1,95 @@
+{
+ "lesson": "i16",
+ "cards": [
+  {
+   "id": "i16-01",
+   "type": "trigger",
+   "front": "Grid with moves only right/down: count paths or find the min path sum.",
+   "back": "Grid DP: `dp[i][j]` from above `dp[i-1][j]` and from the left `dp[i][j-1]`, filled row by row."
+  },
+  {
+   "id": "i16-02",
+   "type": "trigger",
+   "front": "The input is two strings (or two arrays).",
+   "back": "`dp[i][j]` = answer for the first i chars of a and the first j of b. Table (n+1)×(m+1); transition on `a[i-1]`, `b[j-1]`."
+  },
+  {
+   "id": "i16-03",
+   "type": "trigger",
+   "front": "Choose a subset, each item at most once, to hit an exact sum or capacity.",
+   "back": "0/1 knapsack: `dp[s]` = sum s reachable; for each item x, loop s **downward** from T to x."
+  },
+  {
+   "id": "i16-04",
+   "type": "cloze",
+   "front": "Longest Common Subsequence.\n```cpp\nfor (int i = 1; i <= n; i++)\n  for (int j = 1; j <= m; j++) {\n    if (a[i - 1] == b[j - 1])\n      dp[i][j] = ____;\n    else\n      dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);\n  }\n```",
+   "back": "`dp[i - 1][j - 1] + 1`\n\nThe last letters match: extend the LCS of both shorter prefixes."
+  },
+  {
+   "id": "i16-05",
+   "type": "concept",
+   "front": "LCS, last letters differ. Why `max(dp[i-1][j], dp[i][j-1])`?",
+   "back": "They can't both end the common subsequence, so at least one can be dropped. Try dropping each, keep the better."
+  },
+  {
+   "id": "i16-06",
+   "type": "cloze",
+   "front": "Subset sum: can some items add up to T?\n```cpp\nvector<bool> dp(T + 1, false);\ndp[0] = true;\nfor (int x : nums)\n  for (____)\n    if (dp[s - x]) dp[s] = true;\n```",
+   "back": "`int s = T; s >= x; s--`\n\nDownward, so `dp[s - x]` is still from before item x: each item is used at most once."
+  },
+  {
+   "id": "i16-07",
+   "type": "trap",
+   "front": "Subset-sum loop `for (s = x; s <= T; s++)`.",
+   "back": "Item x gets reused: `dp[5]` set by a 5 lets `dp[10]` use that same 5 again. Loop s down from T."
+  },
+  {
+   "id": "i16-08",
+   "type": "trap",
+   "front": "Prefix DP `dp[i][j]` comparing `a[i] == b[j]`.",
+   "back": "Off by one: the first i chars end at `a[i-1]`. Row and column 0 are the empty prefixes."
+  },
+  {
+   "id": "i16-09",
+   "type": "trap",
+   "front": "Min Path Sum with the top row left at 0.",
+   "back": "The top row is reached only from the left: `dp[0][j] = dp[0][j-1] + grid[0][j]`. Same for the left column."
+  },
+  {
+   "id": "i16-10",
+   "type": "trap",
+   "front": "Partition Equal Subset Sum when the total is odd.",
+   "back": "Impossible: return false before the DP. (`total / 2` would round down and give a wrong target.)"
+  },
+  {
+   "id": "i16-11",
+   "type": "concept",
+   "front": "Edit Distance: base cases?",
+   "back": "`dp[i][0] = i` (delete all i letters), `dp[0][j] = j` (insert all j letters)."
+  },
+  {
+   "id": "i16-12",
+   "type": "cloze",
+   "front": "Edit Distance transition.\n```cpp\nfor (int i = 1; i <= n; i++)\n  for (int j = 1; j <= m; j++) {\n    if (a[i - 1] == b[j - 1]) dp[i][j] = dp[i - 1][j - 1];\n    else dp[i][j] = 1 + ____;\n  }\n```",
+   "back": "`min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]})`\n\nDelete `a[i-1]`, insert `b[j-1]`, or replace: the cheapest of the three, plus 1."
+  },
+  {
+   "id": "i16-13",
+   "type": "concept",
+   "front": "Word Break: state and answer?",
+   "back": "`dp[i]` = the first i chars can be split into words: true if some `dp[j]` is true and `s[j..i-1]` is a word. Answer `dp[n]`."
+  },
+  {
+   "id": "i16-14",
+   "type": "output",
+   "front": "Unique Paths. Output?\n```cpp\nint m = 3, n = 4;\nvector<vector<int>> dp(m, vector<int>(n, 1));\nfor (int i = 1; i < m; i++)\n  for (int j = 1; j < n; j++)\n    dp[i][j] = dp[i - 1][j] + dp[i][j - 1];\ncout << dp[1][3] << ' ' << dp[m - 1][n - 1];\n```",
+   "back": "```\n4 10\n```"
+  },
+  {
+   "id": "i16-15",
+   "type": "complexity",
+   "front": "LCS or Edit Distance on lengths n and m.",
+   "back": "O(n·m) time and space. n = m = 10⁴ means 10⁸ cells: too much memory (each row only needs the previous one)."
+  }
+ ]
+}

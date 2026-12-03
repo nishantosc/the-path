@@ -1,0 +1,15 @@
+{
+  "id": "d07",
+  "title": "Modular arithmetic",
+  "phase": "1B",
+  "hours": 3,
+  "needs": ["d06"],
+  "problems": [
+    {"id": "d07-p1", "name": "Powers by hand", "judge": "none", "url": "", "level": "core"},
+    {"id": "d07-p2", "name": "A, B and modulo", "judge": "none", "url": "", "level": "core"},
+    {"id": "d07-p3", "name": "Pair sum divisible by M", "judge": "none", "url": "", "level": "core"},
+    {"id": "d07-p4", "name": "Pairs of Songs With Total Durations Divisible by 60", "judge": "LeetCode", "url": "https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60/", "level": "core"},
+    {"id": "d07-p5", "name": "Subarray Sums Divisible by K", "judge": "LeetCode", "url": "https://leetcode.com/problems/subarray-sums-divisible-by-k/", "level": "stretch"},
+    {"id": "d07-p6", "name": "Exponentiation", "judge": "CSES", "url": "https://cses.fi/problemset/task/1095", "level": "stretch"}
+  ]
+}

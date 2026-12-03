@@ -1,0 +1,14 @@
+{
+  "id": "L04",
+  "title": "OOP in C++",
+  "phase": "L",
+  "hours": 2.5,
+  "needs": ["L03"],
+  "problems": [
+    {"id": "L04-p1", "name": "Predict: which function runs?", "judge": "none", "url": "", "level": "core"},
+    {"id": "L04-p2", "name": "Payroll", "judge": "none", "url": "", "level": "core"},
+    {"id": "L04-p3", "name": "Predict: sliced or not?", "judge": "none", "url": "", "level": "core"},
+    {"id": "L04-p4", "name": "Predict: virtual calls in constructors", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "L04-p5", "name": "The missing destructor", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

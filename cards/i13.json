@@ -1,0 +1,89 @@
+{
+ "lesson": "i13",
+ "cards": [
+  {
+   "id": "i13-01",
+   "type": "trigger",
+   "front": "Tasks with prerequisites: find a valid order, or say none exists.",
+   "back": "Topological sort with Kahn's algorithm: in-degree counts + a queue of nodes with in-degree 0."
+  },
+  {
+   "id": "i13-02",
+   "type": "trigger",
+   "front": "Edges arrive one by one; ask \"same group?\" or \"does this edge close a cycle?\" (undirected).",
+   "back": "Union-find (DSU) with path compression: nearly O(1) per operation."
+  },
+  {
+   "id": "i13-03",
+   "type": "trigger",
+   "front": "Cheapest path when edges have different non-negative costs.",
+   "back": "Dijkstra: BFS with a min-heap keyed by distance so far. (All costs equal → plain BFS.)"
+  },
+  {
+   "id": "i13-04",
+   "type": "concept",
+   "front": "Kahn's algorithm ends with 5 of 7 nodes in the order. Meaning?",
+   "back": "There's a cycle: the leftover nodes wait on each other forever, so no valid order exists."
+  },
+  {
+   "id": "i13-05",
+   "type": "cloze",
+   "front": "Kahn's algorithm.\n```cpp\nfor (int i = 0; i < n; i++)\n  if (indeg[i] == 0) q.push(i);\nwhile (!q.empty()) {\n  int u = q.front(); q.pop();\n  order.push_back(u);\n  for (int v : adj[u])\n    if (____) q.push(v);\n}\n```",
+   "back": "`--indeg[v] == 0`\n\nDelete u's arrow into v; when v's last prerequisite is done, v is ready."
+  },
+  {
+   "id": "i13-06",
+   "type": "cloze",
+   "front": "Union-find `find`.\n```cpp\nint find(int x) {\n  if (parent[x] != x) ____;\n  return parent[x];\n}\n```",
+   "back": "`parent[x] = find(parent[x])`\n\nPath compression: on the way back, point x straight at the leader."
+  },
+  {
+   "id": "i13-07",
+   "type": "cloze",
+   "front": "Dijkstra main loop (`adj[u]` holds `{v, w}`).\n```cpp\nwhile (!pq.empty()) {\n  auto [d, u] = pq.top(); pq.pop();\n  if (____) continue;\n  for (auto [v, w] : adj[u]) if (d + w < dist[v]) {\n    dist[v] = d + w; pq.push({dist[v], v});\n  }\n}\n```",
+   "back": "`d > dist[u]`\n\nAn outdated entry pushed before `dist[u]` improved: skip it."
+  },
+  {
+   "id": "i13-08",
+   "type": "trap",
+   "front": "Course Schedule: `[a, b]` means take b before a. You code `adj[a].push_back(b)`.",
+   "back": "Arrows reversed → reversed order. The edge is b → a: `adj[p[1]].push_back(p[0]); indeg[p[0]]++;`"
+  },
+  {
+   "id": "i13-09",
+   "type": "trap",
+   "front": "Checking `parent[a] == parent[b]` for \"same group\".",
+   "back": "`parent` is just one step up, not necessarily the leader. Compare `find(a) == find(b)`."
+  },
+  {
+   "id": "i13-10",
+   "type": "trap",
+   "front": "Dijkstra on a graph with negative edge weights.",
+   "back": "Breaks: a popped distance is no longer guaranteed final. Dijkstra needs non-negative weights."
+  },
+  {
+   "id": "i13-11",
+   "type": "trap",
+   "front": "Dijkstra with weights up to 10⁹ on long paths, `int` distances.",
+   "back": "Path sums overflow. Use `long long` distances with `LLONG_MAX` as infinity."
+  },
+  {
+   "id": "i13-12",
+   "type": "concept",
+   "front": "`unite(3, 7)` returns false. What does that tell you?",
+   "back": "3 and 7 were already in one group, so this edge closes a cycle (Redundant Connection)."
+  },
+  {
+   "id": "i13-13",
+   "type": "concept",
+   "front": "Number of Provinces with DSU: how do you get the answer?",
+   "back": "n minus the number of successful unions: each one merges two groups into one."
+  },
+  {
+   "id": "i13-14",
+   "type": "complexity",
+   "front": "Dijkstra with a binary heap (n nodes, m edges).",
+   "back": "O((n + m) log m): each edge can push one heap entry; each pop/push is O(log m)."
+  }
+ ]
+}

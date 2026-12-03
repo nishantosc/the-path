@@ -1,0 +1,15 @@
+{
+  "id": "c00a",
+  "title": "C++ basics recap, part 1",
+  "phase": "1A",
+  "hours": 1,
+  "needs": [],
+  "problems": [
+    {"id": "c00a-p1", "name": "Division three ways", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00a-p2", "name": "Number staircase", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00a-p3", "name": "Grade switch", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00a-p4", "name": "Safe division", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00a-p5", "name": "Sum of squares", "judge": "none", "url": "", "level": "core"},
+    {"id": "c00a-p6", "name": "Factorial off by one", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

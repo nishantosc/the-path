@@ -1,0 +1,53 @@
+{
+  "lesson": "t01",
+  "cards": [
+    {
+      "id": "t01-01",
+      "type": "concept",
+      "front": "The six UMPIRE steps of a coding interview?",
+      "back": "**U**nderstand (restate, clarify) → **M**atch (pattern) → **P**lan (brute force, then better) → **I**mplement → **R**eview (trace + edge cases) → **E**valuate (time/space)."
+    },
+    {
+      "id": "t01-02",
+      "type": "concept",
+      "front": "What should you never do before the interviewer agrees with your plan?",
+      "back": "Start typing. Say the brute force and the better plan in 3–5 sentences, ask \"Does this sound good?\", then code."
+    },
+    {
+      "id": "t01-03",
+      "type": "concept",
+      "front": "Five clarifying questions to ask in the Understand step?",
+      "back": "How big is n? Negatives/zero/empty possible? Duplicates? Sorted? What to return if there's no answer? (Strings: which characters?) Then make your own small example."
+    },
+    {
+      "id": "t01-04",
+      "type": "concept",
+      "front": "Why say the brute force when you already know the better solution?",
+      "back": "It proves you can solve it, gives a fallback if the clever idea fails, and leads in naturally: \"the brute force repeats X, so…\"."
+    },
+    {
+      "id": "t01-05",
+      "type": "concept",
+      "front": "The single most useful question for finding an optimization?",
+      "back": "\"What work is the brute force repeating?\" Then ask whether a hash map, sorting, a prefix array or a window removes it."
+    },
+    {
+      "id": "t01-06",
+      "type": "concept",
+      "front": "How do you Review (test) your solution in an interview?",
+      "back": "Trace the actual **code** line by line on the example with real values, then edge cases: smallest input, all same/negative, answer at start/end, no valid answer."
+    },
+    {
+      "id": "t01-07",
+      "type": "concept",
+      "front": "You're stuck for two minutes. What do you do?",
+      "back": "Say what you're trying; solve a tiny example by hand; ask what would make it easy (sorted? known answer?); run through your pattern list. Accept hints and build on them."
+    },
+    {
+      "id": "t01-08",
+      "type": "trap",
+      "front": "Coding in silence, then saying \"I think it works.\"",
+      "back": "No credit for unheard thoughts, and bugs live in the code. Narrate in short phrases; prove it by tracing real values."
+    }
+  ]
+}

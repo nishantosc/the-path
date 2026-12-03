@@ -1,0 +1,89 @@
+{
+  "lesson": "d01",
+  "cards": [
+    {
+      "id": "d01-01",
+      "type": "trigger",
+      "front": "Count the factors of N, with N ≤ 10⁹.",
+      "back": "Loop i while `i * i <= N`; each divisor i gives two factors, i and N/i (one if i·i = N).\nO(√N): about 31623 steps instead of 10⁹."
+    },
+    {
+      "id": "d01-02",
+      "type": "trigger",
+      "front": "Is n prime? n up to 10⁹.",
+      "back": "Trial division up to √n: return false on any `n % i == 0` for i = 2.. while `i * i <= n`. Handle `n < 2` first.\nO(√n)."
+    },
+    {
+      "id": "d01-03",
+      "type": "concept",
+      "front": "Why is it enough to try divisors only up to √N?",
+      "back": "Factors pair up as (i, N/i). Both can't exceed √N, or their product would exceed N.\nSo the smaller one of every pair is ≤ √N."
+    },
+    {
+      "id": "d01-04",
+      "type": "cloze",
+      "front": "Count factors of n in O(√n):\n```cpp\nint cnt = 0;\nfor (long long i = 1; ____; i++)\n    if (n % i == 0)\n        cnt += (i * i == n) ? 1 : 2;\n```",
+      "back": "`i * i <= n`\nStops once i passes √n; every pair (i, n/i) has its smaller member ≤ √n."
+    },
+    {
+      "id": "d01-05",
+      "type": "trap",
+      "front": "```cpp\nif (n % i == 0) cnt += 2;\n```\ninside the `i * i <= n` loop. For n = 36 it returns 10.",
+      "back": "i = 6 is counted twice: 6 and 36/6 are the same factor.\nFix: add 1 when `i * i == n`, else 2."
+    },
+    {
+      "id": "d01-06",
+      "type": "trap",
+      "front": "```cpp\nfor (int i = 1; i * i <= n; i++)\n```\nn is a `long long` near 10¹².",
+      "back": "`i * i` overflows `int` (and i must reach 10⁶).\nFix: `long long i`, or write the test as `i <= n / i`."
+    },
+    {
+      "id": "d01-07",
+      "type": "trap",
+      "front": "```cpp\nbool isPrime(long long n) {\n  for (long long i = 2; i * i <= n; i++)\n    if (n % i == 0) return false;\n  return true;\n}\n```",
+      "back": "`isPrime(1)` (and 0) returns true: the loop never runs.\nFix: start with `if (n < 2) return false;`"
+    },
+    {
+      "id": "d01-08",
+      "type": "complexity",
+      "front": "```cpp\nfor (int i = N; i > 1; i /= 2) { ... }\n```",
+      "back": "O(log N): N, N/2, N/4, ... reaches 1 after about log₂ N halvings (≈ 30 for 10⁹)."
+    },
+    {
+      "id": "d01-09",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nint cnt = 0;\nfor (int i = 1; i < 1000000; i *= 2) cnt++;\ncout << cnt;\n```",
+      "back": "```\n20\n```\nDoubling from 1 passes 10⁶ after about log₂(10⁶) ≈ 20 steps."
+    },
+    {
+      "id": "d01-10",
+      "type": "complexity",
+      "front": "```cpp\nfor (int i = 0; i < N; i++)\n    for (int j = 0; j < i; j++) { ... }\n```",
+      "back": "O(N²): the body runs 0 + 1 + ... + (N−1) = N(N−1)/2 times. Half of N², still quadratic."
+    },
+    {
+      "id": "d01-11",
+      "type": "complexity",
+      "front": "```cpp\nfor (int i = 0; i < N; i++)\n    for (int j = 1; j < N; j *= 2) { ... }\n```",
+      "back": "O(N log N): N outer rounds, each with a log N doubling loop."
+    },
+    {
+      "id": "d01-12",
+      "type": "concept",
+      "front": "Two loops of N: one after another, vs one nested inside the other?",
+      "back": "One after another: **add**, N + N = O(N).\nNested: **multiply**, N · N = O(N²)."
+    },
+    {
+      "id": "d01-13",
+      "type": "concept",
+      "front": "Big O of `3N² + 100N log N + 5000`?",
+      "back": "O(N²). Keep the fastest-growing term, drop its constant: for large N the other terms are negligible."
+    },
+    {
+      "id": "d01-14",
+      "type": "concept",
+      "front": "Is an O(N) algorithm always faster than an O(N²) one?",
+      "back": "No. Big O hides constants: for small N (e.g. 10N vs N² below N = 10) the O(N²) one can win.\nIt only guarantees who wins for large N."
+    }
+  ]
+}

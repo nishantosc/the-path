@@ -1,0 +1,95 @@
+{
+  "lesson": "x12",
+  "cards": [
+    {
+      "id": "x12-01",
+      "type": "trigger",
+      "front": "Count subarrays whose XOR equals `k`.",
+      "back": "Prefix XOR + map: for each prefix `p`, add `seen[p ^ k]`, then `seen[p]++`. Start with `seen[0] = 1`."
+    },
+    {
+      "id": "x12-02",
+      "type": "trigger",
+      "front": "Delete the fewest numbers from a range so that the AND of the rest is **non-zero**.",
+      "back": "One bit at a time: AND ≠ 0 ⇔ some bit is in every kept number. Per-bit prefix counts; keep the most common bit's numbers."
+    },
+    {
+      "id": "x12-03",
+      "type": "trigger",
+      "front": "Count pairs with `a & b ≥ a ^ b`.",
+      "back": "True ⇔ `a` and `b` have the **same highest set bit**. Group by highest bit; a group of `c` gives `c·(c−1)/2` pairs."
+    },
+    {
+      "id": "x12-04",
+      "type": "trigger",
+      "front": "`n ≤ 20`: count or optimise over orders of visiting all cities.",
+      "back": "Bitmask DP `dp[mask][v]` = routes visiting exactly `mask`, ending at `v`. O(2ⁿ · n²) instead of n!."
+    },
+    {
+      "id": "x12-05",
+      "type": "concept",
+      "front": "XOR of `a[l..r]` from prefix XORs `p`?",
+      "back": "`p[r] ^ p[l-1]`. The shared prefix appears twice and cancels; XOR is its own \"subtraction\"."
+    },
+    {
+      "id": "x12-06",
+      "type": "cloze",
+      "front": "Subarrays with XOR k:\n```cpp\nmap<long long, long long> seen; seen[0] = 1;\nfor (long long a : arr) {\n    p ^= a;\n    ____;\n    seen[p]++;\n}\n```",
+      "back": "`count += seen[p ^ k]`\n`p ^ q == k` ⇔ `q == p ^ k`: count earlier prefixes equal to `p ^ k`."
+    },
+    {
+      "id": "x12-07",
+      "type": "cloze",
+      "front": "Visit every non-empty submask of `mask`:\n```cpp\nfor (int s = mask; s > 0; s = ____) {\n    // use s\n}\n```",
+      "back": "`(s - 1) & mask`\n`s − 1` clears the lowest 1 and sets the bits below; `& mask` keeps allowed bits. Total over all masks: O(3ⁿ)."
+    },
+    {
+      "id": "x12-08",
+      "type": "cloze",
+      "front": "Highest set bit of `long long x > 0`:\n```cpp\nint hb = ____;\n```",
+      "back": "`63 - __builtin_clzll(x)`\n(For `int`: `31 - __builtin_clz(x)`.) Undefined for `x = 0`."
+    },
+    {
+      "id": "x12-09",
+      "type": "trap",
+      "front": "```cpp\nlong long mask = 1 << 35;\n```",
+      "back": "`1` is an `int`; the shift overflows (UB) before the value is stored. Write `1LL << 35`. Same for `x & (1 << k)` with `k ≥ 31`."
+    },
+    {
+      "id": "x12-10",
+      "type": "trap",
+      "front": "`int hb = 31 - __builtin_clz(x);` where `x` may be 0.",
+      "back": "`__builtin_clz(0)` (and `ctz(0)`, `__lg(0)`) is undefined: it can return anything. Handle 0 separately."
+    },
+    {
+      "id": "x12-11",
+      "type": "output",
+      "front": "```cpp\nint a = 5, b = 3, k = 6;\ncout << (a ^ b == k) << ' '\n     << ((a ^ b) == k);\n```",
+      "back": "`5 1`\n`==` binds tighter than `^`: the first is `a ^ (b == k)` = `5 ^ 0`. Bracket it."
+    },
+    {
+      "id": "x12-12",
+      "type": "trap",
+      "front": "Submask loop written as `for (s = mask; s >= 0; s = (s - 1) & mask)`.",
+      "back": "`(0 − 1) & mask` is `mask` again: infinite loop. Stop at `s > 0` and handle the empty submask separately."
+    },
+    {
+      "id": "x12-13",
+      "type": "cloze",
+      "front": "Hamiltonian bitmask DP, pulling into `dp[mask][v]`:\n```cpp\nint prev = ____;\nfor (int u : in[v])\n    if (prev >> u & 1) ways += dp[prev][u];\n```",
+      "back": "`mask ^ (1 << v)`\nThe route before arriving at `v`: same set without `v`."
+    },
+    {
+      "id": "x12-14",
+      "type": "complexity",
+      "front": "Enumerating all submasks of **every** mask of `n` bits.",
+      "back": "O(3ⁿ): each bit is \"not in mask\", \"in mask not in s\", or \"in s\". OK for n = 15 (1.4·10^7), too slow for n = 20."
+    },
+    {
+      "id": "x12-15",
+      "type": "trap",
+      "front": "Bitmask DP table `long long dp[1 << 20][20];`",
+      "back": "2^20 · 20 · 8 bytes = 160 MB. Use `int` (store counts mod p) or check the memory limit."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+ "lesson": "t04",
+ "cards": [
+  {
+   "id": "t04-01",
+   "type": "concept",
+   "front": "Interview Q: What is encapsulation and why use it?",
+   "back": "Bundling data with the methods that use it and hiding the data behind `private`. It protects invariants (e.g. balance ≥ 0), since every change goes through checked methods."
+  },
+  {
+   "id": "t04-02",
+   "type": "concept",
+   "front": "Interview Q: What is runtime polymorphism in C++?",
+   "back": "Calling a `virtual` function through a base pointer/reference runs the derived override, chosen at run time by the actual object. (Overloading is the compile-time kind.)"
+  },
+  {
+   "id": "t04-03",
+   "type": "concept",
+   "front": "Interview Q: Abstract class vs normal base class? And why give a polymorphic base a virtual destructor?",
+   "back": "Abstract = has a pure virtual function (`= 0`), can't be instantiated, defines an interface. Without `virtual ~Base()`, deleting via a base pointer skips the derived destructor."
+  },
+  {
+   "id": "t04-04",
+   "type": "concept",
+   "front": "Interview Q: Process vs thread?",
+   "back": "A process has its own address space (heavier to create/switch). Threads live inside a process and share its memory: cheap communication, needs synchronisation, lighter; one crash can kill the process."
+  },
+  {
+   "id": "t04-05",
+   "type": "concept",
+   "front": "Interview Q: What is a deadlock, and its four conditions?",
+   "back": "Threads waiting on each other in a cycle. Needs all of: mutual exclusion, hold and wait, no preemption, circular wait. Break one, e.g. acquire locks in a fixed global order."
+  },
+  {
+   "id": "t04-06",
+   "type": "concept",
+   "front": "Interview Q: INNER JOIN vs LEFT JOIN (and primary vs foreign key)?",
+   "back": "INNER: only rows matching in both tables. LEFT: every left row, NULLs where no match (\"customers incl. those with no orders\"). A foreign key references another table's primary key."
+  },
+  {
+   "id": "t04-07",
+   "type": "concept",
+   "front": "Interview Q: TCP vs UDP?",
+   "back": "TCP: connection-based, reliable, in order, retransmits (web, files). UDP: independent packets, no guarantees, faster/lighter (video calls, games, DNS)."
+  },
+  {
+   "id": "t04-08",
+   "type": "concept",
+   "front": "Interview Q: What happens when you type a URL and press Enter?",
+   "back": "Parse URL → DNS (name → IP) → TCP handshake (SYN, SYN-ACK, ACK) to port 443 → TLS handshake (certificate) → HTTP GET → response (status, headers, HTML) → fetch CSS/JS, render."
+  },
+  {
+   "id": "t04-09",
+   "type": "concept",
+   "front": "Interview Q: The four pillars of OOP?",
+   "back": "**Encapsulation** (hide data behind methods), **abstraction** (show *what*, hide *how*), **inheritance** (is-a), **polymorphism** (behaviour chosen by the real type). Then give the `Shape::area()` example."
+  },
+  {
+   "id": "t04-10",
+   "type": "concept",
+   "front": "Interview Q: Mutex vs semaphore?",
+   "back": "**Mutex**: a lock with an owner; one thread inside, the same thread unlocks.\n**Semaphore**: a counter letting up to k threads in (e.g. 3 DB connections); any thread can signal it."
+  },
+  {
+   "id": "t04-11",
+   "type": "concept",
+   "front": "Interview Q: What is virtual memory?",
+   "back": "Each process gets a private address space split into **pages**, mapped to RAM frames by a page table; missing pages load from disk on a **page fault**. Gives isolation and lets programs exceed RAM."
+  },
+  {
+   "id": "t04-12",
+   "type": "concept",
+   "front": "Interview Q: The ACID properties?",
+   "back": "**Atomicity** (all or nothing), **Consistency** (valid state to valid state), **Isolation** (no half-done work seen), **Durability** (survives a crash once committed). Example: a bank transfer."
+  },
+  {
+   "id": "t04-13",
+   "type": "concept",
+   "front": "Interview Q: What is a database index, and its cost?",
+   "back": "A sorted structure (usually a B-tree) pointing to rows: lookups O(log n) instead of a full scan. Cost: extra storage and slower inserts and updates."
+  },
+  {
+   "id": "t04-14",
+   "type": "concept",
+   "front": "Interview Q: The four TCP/IP layers?",
+   "back": "**Application** (HTTP, DNS), **transport** (TCP/UDP, ports), **internet** (IP, routing), **link** (Ethernet, Wi-Fi). \"Layer 4\" and \"layer 7\" names come from the 7-layer OSI model."
+  }
+ ]
+}

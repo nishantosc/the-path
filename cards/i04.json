@@ -1,0 +1,89 @@
+{
+  "lesson": "i04",
+  "cards": [
+    {
+      "id": "i04-01",
+      "type": "trigger",
+      "front": "Search a sorted array, or any yes/no question whose answers go N…N Y…Y across the indices.",
+      "back": "**Binary search for the first Y**: O(log n), about 20 steps for a million elements."
+    },
+    {
+      "id": "i04-02",
+      "type": "cloze",
+      "front": "First index in [0, n) where `ok(i)` is true (n if none):\n```cpp\nint lo = 0, hi = n;\nwhile (lo < hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (ok(mid)) ____;\n    else lo = mid + 1;\n}\n```",
+      "back": "`hi = mid`\n`mid` itself may be the first Y, so keep it in the range."
+    },
+    {
+      "id": "i04-03",
+      "type": "concept",
+      "front": "Why `mid = lo + (hi - lo) / 2` instead of `(lo + hi) / 2`?",
+      "back": "`lo + hi` can overflow `int` when both are near 2·10⁹. The first form never does."
+    },
+    {
+      "id": "i04-04",
+      "type": "concept",
+      "front": "Why does the basic template start with `hi = n`, not `n - 1`?",
+      "back": "So \"no index says yes\" has its own answer, `n`. With `n - 1` you couldn't tell \"the last index is the answer\" from \"nothing is\"."
+    },
+    {
+      "id": "i04-05",
+      "type": "output",
+      "front": "```cpp\nvector<int> a = {1, 3, 3, 3, 9};\nauto lb = lower_bound(a.begin(), a.end(), 3);\nauto ub = upper_bound(a.begin(), a.end(), 3);\ncout << lb - a.begin() << ' '\n     << ub - a.begin() << ' ' << ub - lb;\n```",
+      "back": "```\n1 4 3\n```\nFirst `>= 3`, first `> 3`, and their difference is the count of 3s."
+    },
+    {
+      "id": "i04-06",
+      "type": "trigger",
+      "front": "\"First and last position of target in a sorted array\", O(log n).",
+      "back": "Two searches: first = first `a[i] >= target` (check `!= n` and equals target); last = (first `a[i] > target`) − 1. i.e. `lower_bound`, `upper_bound − 1`."
+    },
+    {
+      "id": "i04-07",
+      "type": "concept",
+      "front": "How do you find the **last** index where a condition is true with the first-Y template?",
+      "back": "Find the first index where it becomes **false**, then subtract 1."
+    },
+    {
+      "id": "i04-08",
+      "type": "trap",
+      "front": "`while (lo <= hi)` combined with `hi = mid`.",
+      "back": "When `lo == hi`, `hi = mid = lo` forever: infinite loop. With `hi = mid` use `while (lo < hi)`."
+    },
+    {
+      "id": "i04-09",
+      "type": "trap",
+      "front": "First-Y template written with `hi = mid - 1` on a Y.",
+      "back": "Skips the answer: `mid` itself might be the first Y. In this template it's always `hi = mid` and `lo = mid + 1`."
+    },
+    {
+      "id": "i04-10",
+      "type": "trap",
+      "front": "Binary search condition `a[mid] == target`.",
+      "back": "Not monotone (N N Y Y N). Use `a[mid] >= target`, then check equality afterwards (and that the result isn't `n`)."
+    },
+    {
+      "id": "i04-11",
+      "type": "trap",
+      "front": "With `hi = mid`, someone writes `mid = (lo + hi + 1) / 2`.",
+      "back": "When `hi = lo + 1`, mid = hi and `hi = mid` changes nothing: infinite loop. With `hi = mid`, mid must round down."
+    },
+    {
+      "id": "i04-12",
+      "type": "trigger",
+      "front": "Minimum of a rotated sorted array (distinct values), O(log n).",
+      "back": "Compare with the **last** element: `ok(i) = nums[i] <= nums.back()` is N…N Y…Y (high run, then low run). The first Y is the minimum."
+    },
+    {
+      "id": "i04-13",
+      "type": "trigger",
+      "front": "Find **any** peak in an unsorted array (neighbours differ, edges = −∞), O(log n).",
+      "back": "Binary search on the slope: if `nums[mid] > nums[mid+1]` (downhill) → `hi = mid`, else `lo = mid + 1`. A peak always stays inside `[lo, hi]`."
+    },
+    {
+      "id": "i04-14",
+      "type": "trigger",
+      "front": "Search for a target in a rotated sorted array.",
+      "back": "Find k = index of the minimum (rotated-min search), then `lower_bound` only in `[k, n)` if `target <= nums.back()`, else in `[0, k)`. O(log n)."
+    }
+  ]
+}

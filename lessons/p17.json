@@ -1,0 +1,14 @@
+{
+  "id": "p17",
+  "title": "Sqrt decomposition and offline tricks",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p04", "x06"],
+  "problems": [
+    {"id": "p17-p1", "name": "Block minimum", "judge": "none", "url": "", "level": "core"},
+    {"id": "p17-p2", "name": "Distinct Values Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1734", "level": "core"},
+    {"id": "p17-p3", "name": "Little Elephant and Array", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/220/B", "level": "core"},
+    {"id": "p17-p4", "name": "Distinct Colors", "judge": "CSES", "url": "https://cses.fi/problemset/task/1139", "level": "core"},
+    {"id": "p17-p5", "name": "Add and count", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

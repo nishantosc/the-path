@@ -1,0 +1,95 @@
+{
+ "lesson": "i15",
+ "cards": [
+  {
+   "id": "i15-01",
+   "type": "trigger",
+   "front": "\"Count the ways\", \"minimum cost to…\", \"longest…\", and the recursion revisits the same arguments.",
+   "back": "Dynamic programming: memoize the recursion, or fill a table from the smallest states up."
+  },
+  {
+   "id": "i15-02",
+   "type": "trigger",
+   "front": "A greedy breaks on a tiny example (coins {1, 3, 4}, amount 6).",
+   "back": "Switch to DP: try **every** possible last choice instead of only the best-looking one."
+  },
+  {
+   "id": "i15-03",
+   "type": "concept",
+   "front": "Memoization vs tabulation?",
+   "back": "Memoization keeps the recursion and caches results (top-down). Tabulation fills an array with a loop, smallest states first (bottom-up)."
+  },
+  {
+   "id": "i15-04",
+   "type": "concept",
+   "front": "The four questions to answer, in words, before coding a DP?",
+   "back": "1. State: what `dp[i]` means.\n2. Transition: from the last choice.\n3. Base cases.\n4. Which cell is the answer."
+  },
+  {
+   "id": "i15-05",
+   "type": "cloze",
+   "front": "Climbing Stairs (1 or 2 steps per move).\n```cpp\nint climb(int n) {\n  vector<int> dp(n + 1);\n  dp[0] = 1;\n  if (n >= 1) dp[1] = 1;\n  for (int i = 2; i <= n; i++) dp[i] = ____;\n  return dp[n];\n}\n```",
+   "back": "`dp[i - 1] + dp[i - 2]`\n\nThe last move was 1 step (from i − 1) or 2 steps (from i − 2)."
+  },
+  {
+   "id": "i15-06",
+   "type": "cloze",
+   "front": "Memoized Climbing Stairs.\n```cpp\nvector<int> memo;   // -1 = not computed yet\nint ways(int n) {\n  if (n <= 1) return 1;\n  if (memo[n] != -1) return memo[n];\n  return ____;\n}\n```",
+   "back": "`memo[n] = ways(n - 1) + ways(n - 2)`\n\nCompute once and save it; every repeat becomes an O(1) lookup."
+  },
+  {
+   "id": "i15-07",
+   "type": "cloze",
+   "front": "Coin Change (fewest coins).\n```cpp\nconst int INF = amount + 1;\nvector<int> dp(amount + 1, INF);\ndp[0] = 0;\nfor (int a = 1; a <= amount; a++)\n  for (int c : coins)\n    if (c <= a && dp[a - c] != INF)\n      dp[a] = min(dp[a], ____);\n// answer: dp[amount] == INF ? -1 : dp[amount]\n```",
+   "back": "`dp[a - c] + 1`\n\nc is the last coin: the best way to make a − c, plus this coin."
+  },
+  {
+   "id": "i15-08",
+   "type": "trap",
+   "front": "Using `INT_MAX` as \"impossible\", then computing `dp[a - c] + 1`.",
+   "back": "`INT_MAX + 1` overflows to a huge negative. Use a safe infinity like `amount + 1`."
+  },
+  {
+   "id": "i15-09",
+   "type": "trap",
+   "front": "Memo array filled with 0 for \"unknown\", but 0 can be a real answer.",
+   "back": "Those states get recomputed every time. Use -1 (or a separate `bool` array)."
+  },
+  {
+   "id": "i15-10",
+   "type": "trap",
+   "front": "The answer is `dp[n]`, but the table is `vector<int> dp(n)`.",
+   "back": "Out of bounds: index n needs size `n + 1`."
+  },
+  {
+   "id": "i15-11",
+   "type": "concept",
+   "front": "LIS with `dp[i]` = longest increasing subsequence ending at i. Why is the answer `max(dp[i])`?",
+   "back": "The longest one can end anywhere, not necessarily at the last element."
+  },
+  {
+   "id": "i15-12",
+   "type": "cloze",
+   "front": "LIS in O(n log n) with `tails`.\n```cpp\nvector<int> tails;\nfor (int x : nums) {\n  auto it = ____;\n  if (it == tails.end()) tails.push_back(x);\n  else *it = x;\n}\n// answer: tails.size()\n```",
+   "back": "`lower_bound(tails.begin(), tails.end(), x)`\n\nReplace the first tail ≥ x, keeping each length's smallest possible last element."
+  },
+  {
+   "id": "i15-13",
+   "type": "complexity",
+   "front": "Naive recursive Fibonacci vs the memoized version.",
+   "back": "Exponential (the recursion tree repeats subcalls) vs O(n): each `fib(k)` is computed once."
+  },
+  {
+   "id": "i15-14",
+   "type": "concept",
+   "front": "House Robber: the transition?",
+   "back": "`dp[i] = max(dp[i-1], dp[i-2] + nums[i])`: skip house i, or rob it plus the best up to i − 2."
+  },
+  {
+   "id": "i15-15",
+   "type": "trap",
+   "front": "Counting ways (Dice Combinations) in `int` with no modulo.",
+   "back": "Counts explode and overflow. Use `long long` and take `% MOD` after every addition."
+  }
+ ]
+}

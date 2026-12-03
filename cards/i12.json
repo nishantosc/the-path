@@ -1,0 +1,83 @@
+{
+ "lesson": "i12",
+ "cards": [
+  {
+   "id": "i12-01",
+   "type": "trigger",
+   "front": "Fewest moves from S to E, every move costs the same.",
+   "back": "BFS with a `dist` array (-1 = unseen). The first time a cell is reached, it's via a shortest path."
+  },
+  {
+   "id": "i12-02",
+   "type": "trigger",
+   "front": "Count the islands / rooms / connected pieces.",
+   "back": "Scan every cell; each unvisited one starts a new component: count++, then DFS/BFS to mark the whole piece."
+  },
+  {
+   "id": "i12-03",
+   "type": "trigger",
+   "front": "Many sources spread at the same time (rotten oranges infect neighbours each minute).",
+   "back": "Multi-source BFS: push **all** sources first with dist 0. One BFS level = one minute."
+  },
+  {
+   "id": "i12-04",
+   "type": "concept",
+   "front": "Why does a graph walk need `visited` when a tree walk didn't?",
+   "back": "Graphs have cycles (and undirected edges go both ways), so without it you'd loop 0 → 1 → 0 → … forever."
+  },
+  {
+   "id": "i12-05",
+   "type": "complexity",
+   "front": "BFS or DFS with an adjacency list (n nodes, m edges).",
+   "back": "O(n + m): each node entered once, each edge looked at a constant number of times. On an R×C grid: O(R·C)."
+  },
+  {
+   "id": "i12-06",
+   "type": "cloze",
+   "front": "BFS distances from `src`.\n```cpp\ndist[src] = 0; q.push(src);\nwhile (!q.empty()) {\n  int u = q.front(); q.pop();\n  for (int v : adj[u])\n    if (dist[v] == -1) { ____; q.push(v); }\n}\n```",
+   "back": "`dist[v] = dist[u] + 1`\n\nSet the distance when you **push**; that also marks v as visited."
+  },
+  {
+   "id": "i12-07",
+   "type": "cloze",
+   "front": "Visit the 4 grid neighbours of (r, c).\n```cpp\nint dr[] = {-1, 1, 0, 0};\nint dc[] = {0, 0, -1, 1};\nfor (int d = 0; d < 4; d++) {\n  int nr = r + dr[d], nc = c + dc[d];\n  if (____) continue;\n  cnt++;   // (nr, nc) is inside the grid\n}\n```",
+   "back": "`nr < 0 || nr >= R || nc < 0 || nc >= C`\n\nBounds check comes **before** reading `g[nr][nc]`."
+  },
+  {
+   "id": "i12-08",
+   "type": "trap",
+   "front": "BFS that marks a cell visited when it is **popped**.",
+   "back": "The cell can be pushed by several neighbours first: duplicates, slow BFS, wrong counts. Mark it when you push."
+  },
+  {
+   "id": "i12-09",
+   "type": "trap",
+   "front": "Recursive DFS on a 1000×1000 grid.",
+   "back": "Up to 10⁶ calls deep: stack overflow. Use BFS (its queue lives on the heap)."
+  },
+  {
+   "id": "i12-10",
+   "type": "trap",
+   "front": "Flood fill where the new colour equals the old colour.",
+   "back": "Recolouring is the 'visited' mark, so nothing changes and the DFS never stops. Return right away if `old == color`."
+  },
+  {
+   "id": "i12-11",
+   "type": "trap",
+   "front": "Undirected edge stored as only\n```cpp\nadj[u].push_back(v);\n```",
+   "back": "Missing the reverse edge: add `adj[v].push_back(u);` too, or v can't reach u."
+  },
+  {
+   "id": "i12-12",
+   "type": "concept",
+   "front": "Labyrinth: BFS reached B. How do you print the path itself?",
+   "back": "Store for each cell the move used to enter it. From B, undo moves back to A, then reverse the string."
+  },
+  {
+   "id": "i12-13",
+   "type": "concept",
+   "front": "Clone Graph: what stops the DFS from looping on cycles?",
+   "back": "A map original → copy, filled **before** recursing into neighbours. An already-cloned node returns its copy."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "x04",
+  "title": "Monotonic structures, contest depth",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": ["i06", "d06"],
+  "problems": [
+    {"id": "x04-p1", "name": "Sliding Window Maximum", "judge": "LeetCode", "url": "https://leetcode.com/problems/sliding-window-maximum/", "level": "core"},
+    {"id": "x04-p2", "name": "Nearest Smaller Values", "judge": "CSES", "url": "https://cses.fi/problemset/task/1645", "level": "core"},
+    {"id": "x04-p3", "name": "Sum of Subarray Minimums", "judge": "LeetCode", "url": "https://leetcode.com/problems/sum-of-subarray-minimums/", "level": "core"},
+    {"id": "x04-p4", "name": "Maximum Building I", "judge": "CSES", "url": "https://cses.fi/problemset/task/1147", "level": "core"},
+    {"id": "x04-p5", "name": "Mike and Feet", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/547/B", "level": "stretch"},
+    {"id": "x04-p6", "name": "Imbalanced Array", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/817/D", "level": "stretch"}
+  ]
+}

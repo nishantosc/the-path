@@ -1,0 +1,53 @@
+{
+  "id": "i08",
+  "title": "Backtracking",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": [
+    "d13"
+  ],
+  "problems": [
+    {
+      "id": "i08-p1",
+      "name": "Subsets",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/subsets/",
+      "level": "core"
+    },
+    {
+      "id": "i08-p2",
+      "name": "Permutations",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/permutations/",
+      "level": "core"
+    },
+    {
+      "id": "i08-p3",
+      "name": "Combination Sum",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/combination-sum/",
+      "level": "core"
+    },
+    {
+      "id": "i08-p4",
+      "name": "Generate Parentheses",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/generate-parentheses/",
+      "level": "core"
+    },
+    {
+      "id": "i08-p5",
+      "name": "Word Search",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/word-search/",
+      "level": "stretch"
+    },
+    {
+      "id": "i08-p6",
+      "name": "N-Queens",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/n-queens/",
+      "level": "stretch"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "lesson": "j02",
+  "cards": [
+    {"id": "j02-01", "type": "output", "front": "```java\nint big = Integer.MAX_VALUE;\nSystem.out.println(big + 1);\n```", "back": "`-2147483648`\n\n`int` silently wraps around past its max: no error, just a wrong answer. (In C++ signed overflow is undefined behaviour.)"},
+    {"id": "j02-02", "type": "trap", "front": "```java\nint a = 1_000_000_000, b = 1_000_000_000;\nlong r = a * b;\n```", "back": "Overflow: the multiply happens in `int`, then the wrong result is stored.\n\nFix: `long r = (long) a * b;`"},
+    {"id": "j02-03", "type": "output", "front": "```java\nlong r = 100000 * 100000;\nlong s = 100000L * 100000;\nSystem.out.println(r + \" \" + s);\n```", "back": "`1410065408 10000000000`\n\nThe `L` makes the multiply happen in `long`."},
+    {"id": "j02-04", "type": "output", "front": "```java\nint w = (int) 9.99;\nint n = (int) -9.99;\nlong r = Math.round(9.5);\nSystem.out.println(w + \" \" + n + \" \" + r);\n```", "back": "`9 -9 10`\n\nA cast truncates toward zero; `Math.round` rounds."},
+    {"id": "j02-05", "type": "output", "front": "```java\nchar c = 'C';\nint digit = '7' - '0';\nchar next = (char) (c + 1);\nSystem.out.println(digit + \" \" + next);\n```", "back": "`7 D`\n\n`'7' - '0'` turns a digit char into its value; `c + 1` is an int, so cast back to `char`."},
+    {"id": "j02-06", "type": "trap", "front": "```java\nint age = sc.nextInt();\nString name = sc.nextLine();\n```\nInput: `20` then `Ali Khan`. `name` is?", "back": "`\"\"`: `nextInt()` leaves the newline, and `nextLine()` reads that empty rest-of-line.\n\nFix: an extra `sc.nextLine();` after `nextInt()`."},
+    {"id": "j02-07", "type": "output", "front": "```java\nSystem.out.println(7 / 2);\nSystem.out.println(-7 / 2);\nSystem.out.println(7 / 2.0);\nSystem.out.println((double) (7 / 2));\n```", "back": "```\n3\n-3\n3.5\n3.0\n```\nint / int truncates toward zero; casting after the division is too late."},
+    {"id": "j02-08", "type": "output", "front": "```java\nint a = -7, m = 3;\nSystem.out.println(a % m);\nSystem.out.println(((a % m) + m) % m);\n```", "back": "```\n-1\n2\n```\nThe sign of `%` follows the left operand; `((a % m) + m) % m` is always in 0..m−1."},
+    {"id": "j02-09", "type": "trap", "front": "```java\nif (x % 2 == 1) System.out.println(\"odd\");\n```\nx = −3.", "back": "Prints nothing: `-3 % 2 == -1`.\n\nFix: `x % 2 != 0`."},
+    {"id": "j02-10", "type": "output", "front": "```java\nint x = 5;\nint y = x++ + ++x;\nSystem.out.println(y + \" \" + x);\n```", "back": "`12 7`\n\n`x++` uses 5 then x = 6; `++x` makes x = 7 and uses 7."},
+    {"id": "j02-11", "type": "concept", "front": "`int n = 10;` Which compiles: `n += 2.7;` or `n = n + 2.7;`?", "back": "`n += 2.7;` compiles: it means `n = (int)(n + 2.7)` → 12.\n`n = n + 2.7;` is a compile error (double into int)."},
+    {"id": "j02-12", "type": "output", "front": "```java\nSystem.out.println(Math.pow(2, 10));\nSystem.out.println(Math.sqrt(49));\n```", "back": "```\n1024.0\n7.0\n```\nBoth return `double`, so `int p = Math.pow(2, 10);` won't compile without a cast."}
+  ]
+}

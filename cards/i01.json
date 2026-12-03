@@ -1,0 +1,83 @@
+{
+  "lesson": "i01",
+  "cards": [
+    {
+      "id": "i01-01",
+      "type": "trigger",
+      "front": "A brute force has an inner loop whose only job is to ask \"does value `target - a[i]` exist?\"",
+      "back": "**Hash map / set lookup** replaces the inner loop.\nO(n²) → O(n) average time, at the cost of O(n) extra memory."
+    },
+    {
+      "id": "i01-02",
+      "type": "cloze",
+      "front": "Two Sum, one pass (value → index):\n```cpp\nunordered_map<int, int> seen;\nfor (int i = 0; i < (int)nums.size(); i++) {\n    auto it = ____;\n    if (it != seen.end()) return {it->second, i};\n    seen[nums[i]] = i;\n}\n```",
+      "back": "`seen.find(target - nums[i])`\nThe partner of `x` is fixed: `target - x`; look it up among earlier elements."
+    },
+    {
+      "id": "i01-03",
+      "type": "trap",
+      "front": "Two Sum: you do `seen[nums[i]] = i;` **before** looking up `target - nums[i]`.",
+      "back": "An element can pair with itself (e.g. a single 5 with target 10).\nFix: check for the partner first, then insert, so the map only holds earlier indices."
+    },
+    {
+      "id": "i01-04",
+      "type": "output",
+      "front": "```cpp\nunordered_map<int, int> cnt;\nif (cnt[7] == 0) cout << \"zero \";\ncout << cnt.size();\n```",
+      "back": "```\nzero 1\n```\n`operator[]` inserted `7 → 0`. Test existence with `count`/`find`."
+    },
+    {
+      "id": "i01-05",
+      "type": "output",
+      "front": "```cpp\nunordered_set<int> s;\ncout << s.insert(4).second;\ncout << s.insert(4).second;\n```",
+      "back": "```\n10\n```\n`insert` returns `{iterator, bool}`; the bool is false if the value was already there (Contains Duplicate in one line)."
+    },
+    {
+      "id": "i01-06",
+      "type": "trigger",
+      "front": "\"Group the words that are anagrams of each other.\"",
+      "back": "**Grouping by a key**: `unordered_map<string, vector<string>>` keyed by a signature shared by all anagrams, e.g. the word with its letters sorted (`\"eat\"` → `\"aet\"`)."
+    },
+    {
+      "id": "i01-07",
+      "type": "complexity",
+      "front": "Group Anagrams with sorted-letter keys: n words, each of length up to k.",
+      "back": "O(n · k log k) time: each key is a sort of k letters (plus O(k) to hash it).\nO(n · k) space. A 26-count key makes it O(n · k)."
+    },
+    {
+      "id": "i01-08",
+      "type": "trigger",
+      "front": "\"Return the k most frequent values\" and they want better than O(n log n).",
+      "back": "**Count, then bucket by frequency**: counts are 1..n, so `bucket[c]` = values seen c times. Walk c from n down until you have k values. O(n)."
+    },
+    {
+      "id": "i01-09",
+      "type": "trigger",
+      "front": "\"Longest run of consecutive integers\" in an unsorted array, in O(n).",
+      "back": "**Set membership**: put all values in an `unordered_set`. Start counting only at x where `x - 1` is **not** in the set, then extend x+1, x+2, …"
+    },
+    {
+      "id": "i01-10",
+      "type": "cloze",
+      "front": "Longest Consecutive Sequence:\n```cpp\nunordered_set<int> s(nums.begin(), nums.end());\nint best = 0;\nfor (int x : s) {\n    ____\n    int len = 1;\n    while (s.count(x + len)) len++;\n    best = max(best, len);\n}\n```",
+      "back": "`if (s.count(x - 1)) continue;`\nOnly start at the beginning of a run, so the inner while totals ≤ n steps: O(n) overall."
+    },
+    {
+      "id": "i01-11",
+      "type": "concept",
+      "front": "`map` vs `unordered_map` for a hashing pattern: which do you pick, and why?",
+      "back": "`unordered_map`: O(1) average per operation. `map` is O(log n); use it only when you need keys in sorted order."
+    },
+    {
+      "id": "i01-12",
+      "type": "trap",
+      "front": "Codeforces solution keyed by `unordered_map<int,int>` gets TLE on a hack test.",
+      "back": "Crafted inputs cause many hash collisions. In contests, prefer `map` or sorting; on LeetCode `unordered_map` is fine."
+    },
+    {
+      "id": "i01-13",
+      "type": "trigger",
+      "front": "\"Are these two lowercase strings anagrams?\"",
+      "back": "**Counting** with `int cnt[26]`: +1 for each letter of s, −1 for each letter of t; anagrams leave all zeros. O(n) time, O(1) space."
+    }
+  ]
+}

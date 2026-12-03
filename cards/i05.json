@@ -1,0 +1,77 @@
+{
+  "lesson": "i05",
+  "cards": [
+    {
+      "id": "i05-01",
+      "type": "trigger",
+      "front": "\"Find the **minimum** speed / capacity / largest-part such that it still works\", and checking one value is easy.",
+      "back": "**Binary search on the answer**: write `ok(x)`, confirm it's monotone (x works ⇒ x+1 works), find the first Y over `[lo, hi]`. O(n · log(range))."
+    },
+    {
+      "id": "i05-02",
+      "type": "trigger",
+      "front": "\"Place items so the **minimum** gap is as **large** as possible\" (e.g. cows in stalls).",
+      "back": "Binary search on the answer, mirrored: answers go Y…Y N…N, so find the first `d` that **fails** and return `d − 1`. Greedy check: place each item as far left as allowed."
+    },
+    {
+      "id": "i05-03",
+      "type": "concept",
+      "front": "The two conditions needed before binary searching on the answer.",
+      "back": "1. A single candidate can be checked quickly (usually a greedy O(n) loop).\n2. The check is monotone: once it says yes, every bigger value says yes (or the mirror image)."
+    },
+    {
+      "id": "i05-04",
+      "type": "cloze",
+      "front": "Koko: smallest speed finishing within `h` hours.\n```cpp\nlong long lo = 1, hi = *max_element(p.begin(), p.end());\nwhile (lo < hi) {\n    long long mid = lo + (hi - lo) / 2;\n    long long hours = 0;\n    for (int x : p) hours += ____;\n    if (hours <= h) hi = mid; else lo = mid + 1;\n}\n```",
+      "back": "`(x + mid - 1) / mid`\nHours per pile is ceil(x / mid), not floor."
+    },
+    {
+      "id": "i05-05",
+      "type": "cloze",
+      "front": "Ship packages: greedy check for capacity `mid`.\n```cpp\nint need = 1, load = 0;\nfor (int w : weights) {\n    if (____) { need++; load = 0; }\n    load += w;\n}\nreturn need <= days;\n```",
+      "back": "`load + w > mid`\nIf this package would overflow today's load, start a new day."
+    },
+    {
+      "id": "i05-06",
+      "type": "trap",
+      "front": "Ship packages searched over `[1, sum]` instead of `[max(weights), sum]`.",
+      "back": "Below the heaviest package the greedy check lies: it puts the oversized package on a day alone and says Y (`[1,10,1]`, 3 days, cap 5). Start at `lo = max(weights)`."
+    },
+    {
+      "id": "i05-07",
+      "type": "trap",
+      "front": "Your `hi` doesn't actually satisfy `ok`.",
+      "back": "The template still returns `hi`, silently wrong. Choose `hi` so it surely works (e.g. max pile for Koko, sum of all weights for shipping)."
+    },
+    {
+      "id": "i05-08",
+      "type": "trap",
+      "front": "Koko searched with `lo = 0`.",
+      "back": "`ok(0)` divides by zero. The slowest possible speed is 1: start at `lo = 1`."
+    },
+    {
+      "id": "i05-09",
+      "type": "trap",
+      "front": "Summing hours inside `ok` in `int` (10⁴ piles of up to 10⁹).",
+      "back": "Overflow. Totals can reach ~10¹³: use `long long` (same for `mid * mid` in sqrt)."
+    },
+    {
+      "id": "i05-10",
+      "type": "complexity",
+      "front": "Binary search on the answer over a range up to 10⁹ with an O(n) check.",
+      "back": "O(n · log(range)): about 30 calls to `ok`, so ~30·n operations."
+    },
+    {
+      "id": "i05-11",
+      "type": "cloze",
+      "front": "Sqrt(x): largest r with r·r ≤ x.\n```cpp\nlong long lo = 0, hi = (long long)x + 1;\nwhile (lo < hi) {\n    long long mid = lo + (hi - lo) / 2;\n    if (mid * mid > x) hi = mid;\n    else lo = mid + 1;\n}\nreturn ____;\n```",
+      "back": "`lo - 1`\n`lo` is the first r with r² > x; the answer is the one before it."
+    },
+    {
+      "id": "i05-12",
+      "type": "trigger",
+      "front": "\"Split the array into k contiguous parts minimizing the largest part sum.\"",
+      "back": "Same as ship packages: binary search the allowed max part sum `m` in `[max, sum]`; greedy cut, check `parts <= k` (fewer parts is fine: you can always split further)."
+    }
+  ]
+}

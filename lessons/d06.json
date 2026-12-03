@@ -1,0 +1,14 @@
+{
+  "id": "d06",
+  "title": "Contribution technique and sliding window",
+  "phase": "1B",
+  "hours": 3,
+  "needs": ["d05"],
+  "problems": [
+    {"id": "d06-p1", "name": "Count equal pairs", "judge": "none", "url": "", "level": "core"},
+    {"id": "d06-p2", "name": "Sum of all subarray sums", "judge": "none", "url": "", "level": "core"},
+    {"id": "d06-p3", "name": "Maximum Average Subarray I", "judge": "LeetCode", "url": "https://leetcode.com/problems/maximum-average-subarray-i/", "level": "core"},
+    {"id": "d06-p4", "name": "Windows with average at least T", "judge": "none", "url": "", "level": "core"},
+    {"id": "d06-p5", "name": "Sum of All Odd Length Subarrays", "judge": "LeetCode", "url": "https://leetcode.com/problems/sum-of-all-odd-length-subarrays/", "level": "stretch"}
+  ]
+}

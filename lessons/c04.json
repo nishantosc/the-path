@@ -1,0 +1,14 @@
+{
+  "id": "c04",
+  "title": "Sorting and the algorithm toolbox",
+  "phase": "1A",
+  "hours": 3,
+  "needs": ["c03"],
+  "problems": [
+    {"id": "c04-p1", "name": "Helpful Maths", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/339/A", "level": "core"},
+    {"id": "c04-p2", "name": "Twins", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/160/A", "level": "core"},
+    {"id": "c04-p3", "name": "Distinct Numbers", "judge": "CSES", "url": "https://cses.fi/problemset/task/1621", "level": "core"},
+    {"id": "c04-p4", "name": "Stick Lengths", "judge": "CSES", "url": "https://cses.fi/problemset/task/1074", "level": "core"},
+    {"id": "c04-p5", "name": "Worms", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/474/B", "level": "stretch"}
+  ]
+}

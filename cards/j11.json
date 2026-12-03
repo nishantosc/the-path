@@ -1,0 +1,17 @@
+{
+  "lesson": "j11",
+  "cards": [
+    {"id": "j11-01", "type": "trap", "front": "```java\nStudent(String name, int marks) {\n    name = name;\n    marks = marks;\n}\n```", "back": "Each parameter is assigned to itself; the fields stay `null` / 0.\n\nFix: `this.name = name; this.marks = marks;`"},
+    {"id": "j11-02", "type": "trap", "front": "Class `Student` has only `Student(String n) {...}`. Then `new Student()` is written.", "back": "Compile error: writing **any** constructor removes the free default (no-arg) constructor. Add `Student() {...}` yourself."},
+    {"id": "j11-03", "type": "output", "front": "```java\nStudent a = new Student(\"Ana\", 91);\nStudent b = a;\nb.marks = 50;\nStudent c = new Student(\"Ana\", 50);\nSystem.out.println(a.marks + \" \" + (a == b)\n                   + \" \" + (a == c));\n```", "back": "`50 true false`\n\n`b = a` copies the reference (one shared object). `==` means \"same object\", not equal fields."},
+    {"id": "j11-04", "type": "output", "front": "```java\nclass Student {\n    static int count = 0;\n    Student() { count++; }\n}\n// main:\nnew Student(); new Student(); new Student();\nSystem.out.println(Student.count);\n```", "back": "`3`\n\nA `static` field belongs to the class: one copy shared by all objects."},
+    {"id": "j11-05", "type": "concept", "front": "Static `main` calls an instance method `printInfo();` directly. Why does it fail?", "back": "A static method has no `this`, so there's no object to call it on. Create one: `obj.printInfo()`."},
+    {"id": "j11-06", "type": "trap", "front": "`System.out.println(s);` for a `Student s` prints `Student@1b6d3586`.", "back": "The class doesn't override `toString()`.\n\nFix: `@Override public String toString() { return ...; }`"},
+    {"id": "j11-07", "type": "output", "front": "```java\nclass Animal {\n  void speak() { System.out.println(\"sound\"); }\n}\nclass Dog extends Animal {\n  @Override void speak() { System.out.println(\"Woof\"); }\n}\nAnimal a = new Dog();   // in main\na.speak();\n```", "back": "`Woof`\n\nPolymorphism: the method chosen depends on the **actual object**, at runtime."},
+    {"id": "j11-08", "type": "trap", "front": "```java\nAnimal a = new Dog(\"Bo\");\na.fetch();   // fetch() exists only in Dog\n```", "back": "Compile error: only `Animal`'s methods are visible through an `Animal` variable."},
+    {"id": "j11-09", "type": "concept", "front": "Overriding vs overloading?", "back": "Overriding: same signature in a subclass, chosen at **runtime**.\nOverloading: same name, different parameters, chosen at **compile time**."},
+    {"id": "j11-10", "type": "concept", "front": "Abstract class vs interface in Java?", "back": "Abstract class: `extends` (only one), any fields, constructors, shared code.\nInterface: `implements` (many), only constants, no constructors; methods public."},
+    {"id": "j11-11", "type": "trap", "front": "```java\nDog(String name) {\n    System.out.println(\"new dog\");\n    super(name);\n}\n```", "back": "Compile error: `super(...)` must be the **first** statement of the constructor. (True up to Java 24, which is what exams assume; Java 25 allows statements before `super(...)` that don't use the object.)"},
+    {"id": "j11-12", "type": "concept", "front": "Runtime polymorphism: Java vs C++?", "back": "Java: methods are overridable by default; works through any reference.\nC++: base method must be `virtual`, and you need a pointer/reference (`Animal a = Dog();` slices)."}
+  ]
+}

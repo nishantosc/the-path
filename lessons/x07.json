@@ -1,0 +1,15 @@
+{
+  "id": "x07",
+  "title": "Greedy and heaps, contest depth",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i11", "i14"],
+  "problems": [
+    {"id": "x07-p1", "name": "Largest Number", "judge": "LeetCode", "url": "https://leetcode.com/problems/largest-number/", "level": "core"},
+    {"id": "x07-p2", "name": "Tasks and Deadlines", "judge": "CSES", "url": "https://cses.fi/problemset/task/1630", "level": "core"},
+    {"id": "x07-p3", "name": "Course Schedule III", "judge": "LeetCode", "url": "https://leetcode.com/problems/course-schedule-iii/", "level": "core"},
+    {"id": "x07-p4", "name": "Potions (Hard Version)", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1526/C2", "level": "core"},
+    {"id": "x07-p5", "name": "Movie Festival II", "judge": "CSES", "url": "https://cses.fi/problemset/task/1632", "level": "stretch"},
+    {"id": "x07-p6", "name": "Buy Low, Sell High", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

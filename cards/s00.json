@@ -1,0 +1,41 @@
+{
+ "lesson": "s00",
+ "cards": [
+  {
+   "id": "s00-01",
+   "type": "concept",
+   "front": "Stuck on a core problem: what's the time box?",
+   "back": "20 min alone → Hint 1 + 10–15 min → Hint 2 → read the solution at ~45 min total, then close it and code it yourself."
+  },
+  {
+   "id": "s00-02",
+   "type": "concept",
+   "front": "The step right after reading a lesson that most people skip?",
+   "back": "Rewrite the worked example **from memory** with the lesson closed."
+  },
+  {
+   "id": "s00-03",
+   "type": "concept",
+   "front": "After a contest, what do you do within 2 days?",
+   "back": "**Upsolve**: solve the first problem you couldn't, with the editorial if needed."
+  },
+  {
+   "id": "s00-04",
+   "type": "concept",
+   "front": "Which problems go into the re-solve queue, and when do they come back?",
+   "back": "Ones marked \"with hints\" or \"read solution\". They return after 3, then 7, then 21 days."
+  },
+  {
+   "id": "s00-05",
+   "type": "concept",
+   "front": "Daily mixed practice: which Codeforces ratings?",
+   "back": "Your rating **+100 to +300**."
+  },
+  {
+   "id": "s00-06",
+   "type": "concept",
+   "front": "When can you move to the next lesson?",
+   "back": "When the lesson's **core** problems are done. Stretch problems can wait."
+  }
+ ]
+}

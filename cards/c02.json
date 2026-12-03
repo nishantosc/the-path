@@ -1,0 +1,77 @@
+{
+  "lesson": "c02",
+  "cards": [
+    {
+      "id": "c02-01",
+      "type": "concept",
+      "front": "Rough ranges of `int` and `long long`?",
+      "back": "`int` (32 bits): about ±2.1·10⁹ (max 2147483647).\n`long long` (64 bits): about ±9.2·10¹⁸."
+    },
+    {
+      "id": "c02-02",
+      "type": "trigger",
+      "front": "n ≤ 2·10⁵ values, each ≤ 10⁹. You need their sum.",
+      "back": "`long long` accumulator: the sum can reach 2·10¹⁴, far past `int`.\nAsk: \"what's the biggest value this variable could ever hold?\""
+    },
+    {
+      "id": "c02-03",
+      "type": "trigger",
+      "front": "Count the pairs among n = 10⁵ items.",
+      "back": "n(n−1)/2 ≈ 5·10⁹: past `int`, so store the count in `long long`."
+    },
+    {
+      "id": "c02-04",
+      "type": "trigger",
+      "front": "How many boxes of size b are needed for a items (a, b > 0)?",
+      "back": "Ceil division in integers: `(a + b - 1) / b`.\nAdding b − 1 pushes any nonzero remainder over the next multiple; an exact multiple stays put."
+    },
+    {
+      "id": "c02-05",
+      "type": "trap",
+      "front": "```cpp\nlong long boxes = ceil(a / b);  // int a, b\n```\nFor a = 7, b = 3 this gives 2. Why?",
+      "back": "`a / b` is integer division, already rounded down to 2 before `ceil` sees it.\nFix: `(a + b - 1) / b`."
+    },
+    {
+      "id": "c02-06",
+      "type": "output",
+      "front": "What does this print?\n```cpp\ncout << -9 / 4 << \" \" << -9 % 4;\n```",
+      "back": "```\n-2 -1\n```\nDivision rounds toward zero, and `(-2)*4 + (-1) = -9`."
+    },
+    {
+      "id": "c02-07",
+      "type": "concept",
+      "front": "Which identity links C++ `/` and `%`?",
+      "back": "`a == (a / b) * b + a % b`, always.\nSince `/` rounds toward zero, `%` gets the sign of `a`."
+    },
+    {
+      "id": "c02-08",
+      "type": "cloze",
+      "front": "Remainder in [0, m), even when `a` is negative:\n```cpp\nlong long r = ____;\n```",
+      "back": "`((a % m) + m) % m`\n`a % m` can be negative; adding m lifts it, the final `% m` handles the positive case."
+    },
+    {
+      "id": "c02-09",
+      "type": "output",
+      "front": "What does this print?\n```cpp\ndouble x = 0.1 + 0.2;\ncout << (x == 0.3);\n```",
+      "back": "```\n0\n```\n0.1 isn't exact in binary: x is 0.30000000000000004."
+    },
+    {
+      "id": "c02-10",
+      "type": "concept",
+      "front": "When should you use `double` instead of integers?",
+      "back": "Only when the answer is a decimal with a tolerance (e.g. error 10⁻⁶).\nFor exact integer answers stay in integers: `ceil(a/(double)b)` or `(long long)sqrt(n)` can be off by one for big inputs."
+    },
+    {
+      "id": "c02-11",
+      "type": "trap",
+      "front": "```cpp\nint best = INT_MAX;\n// ... later\nif (best + w < cost) ...\n```",
+      "back": "`INT_MAX + w` overflows. Never add to a sentinel at the limit.\nFix: a sentinel with headroom, e.g. `long long INF = 1e18;`"
+    },
+    {
+      "id": "c02-12",
+      "type": "trap",
+      "front": "Theatre Square: n, m, a ≤ 10⁹, answer = ceil(n/a)·ceil(m/a). You read them as `int`.",
+      "back": "With a = 1 the answer is 10¹⁸: overflows `int`.\nUse `long long n, m, a;` (10¹⁸ fits under 9.2·10¹⁸)."
+    }
+  ]
+}

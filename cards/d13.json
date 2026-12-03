@@ -1,0 +1,19 @@
+{
+  "lesson": "d13",
+  "cards": [
+    {"id": "d13-01", "type": "trigger", "front": "Compute aⁿ mod 10⁹+7 with n up to 10¹⁸.", "back": "**Fast power (halving recursion):** aⁿ = (a^(n/2))², times a if n is odd. O(log n) calls (~60 for 10¹⁸)."},
+    {"id": "d13-02", "type": "cloze", "front": "```cpp\nlong long power(long long a, long long n, long long m) {\n    if (n == 0) return 1 % m;\n    long long half = power(a, n / 2, m);\n    long long res = ____;\n    if (n % 2 == 1) res = res * (a % m) % m;\n    return res;\n}\n```", "back": "`half * half % m`\n\nSquare the half result once and reduce right away."},
+    {"id": "d13-03", "type": "trap", "front": "```cpp\nreturn power(a, n/2, m) * power(a, n/2, m) % m;\n```", "back": "Two calls per level: the tree has ~n leaves, so O(n), not O(log n).\n\nFix: compute `half` once and square it."},
+    {"id": "d13-04", "type": "trap", "front": "Odd case of fast power written as `res = half * half * a % m;` with m = 10⁹+7.", "back": "Three numbers below 10⁹ multiply to ~10²⁷ before `%`: overflow.\n\nFix: reduce after each product."},
+    {"id": "d13-05", "type": "output", "front": "```cpp\nlong long a = -2, m = 5;\ncout << a % m << ' ' << (a % m + m) % m;\n```", "back": "`-2 3`\n\n`%` keeps the sign of the left operand in C++. Normalize a negative base with `(a % m + m) % m`."},
+    {"id": "d13-06", "type": "complexity", "front": "How many calls: `power(a, 16, m)` (halving) vs `slowPow(a, 16)` (n−1 each time)?", "back": "power: n = 16, 8, 4, 2, 1, 0 → 6 calls, O(log n).\nslowPow: 16 down to 0 → 17 calls, O(n)."},
+    {"id": "d13-07", "type": "concept", "front": "How does short-circuiting stop a recursion early, e.g. `a[i] == k || contains(a, i + 1, k)`?", "back": "`A || B` skips B when A is true (`&&` skips when A is false). If B is the recursive call, the rest of the recursion never runs."},
+    {"id": "d13-08", "type": "trap", "front": "```cpp\nreturn contains(a, i + 1, k) || a[i] == k;\n```", "back": "The recursive call is evaluated first, so it always recurses to the end.\n\nFix: cheap check first, recursive call second."},
+    {"id": "d13-09", "type": "cloze", "front": "Recursive palindrome check:\n```cpp\nbool isPal(const string& s, int l, int r) {\n    if (l >= r) return true;\n    return ____;\n}\n```", "back": "`s[l] == s[r] && isPal(s, l + 1, r - 1)`\n\nEnds match AND the inside is a palindrome; `&&` stops at the first mismatch."},
+    {"id": "d13-10", "type": "trap", "front": "```cpp\nint countK(vector<int> a, int i, int k)\n```\nrecursing with i + 1 over n elements.", "back": "Passing by value copies the vector every call → O(n²).\n\nFix: `const vector<int>& a`."},
+    {"id": "d13-11", "type": "trigger", "front": "Move n disks from peg 1 to peg 3; never put a larger disk on a smaller one.", "back": "**Tower of Hanoi:** move n−1 to the spare peg, move the biggest disk, move n−1 on top of it. 2ⁿ − 1 moves."},
+    {"id": "d13-12", "type": "output", "front": "```cpp\nvoid hanoi(int n, int from, int to, int via) {\n    if (n == 0) return;\n    hanoi(n - 1, from, via, to);\n    cout << from << ' ' << to << '\\n';\n    hanoi(n - 1, via, to, from);\n}\n// main: hanoi(2, 1, 3, 2);\n```", "back": "```\n1 2\n1 3\n2 3\n```"},
+    {"id": "d13-13", "type": "output", "front": "```cpp\nint f(int n) {\n    if (n > 100) return n - 10;\n    return f(f(n + 11));\n}\n// main: cout << f(95);\n```", "back": "`91`\n\nInner call first: f(95) = f(f(106)) = f(96) = … = f(101) = 91."},
+    {"id": "d13-14", "type": "trap", "front": "`myPow(double x, int n)`: for negative n you do `n = -n; x = 1 / x;`. Input n = −2³¹.", "back": "`-n` doesn't fit in `int`: overflow.\n\nFix: copy into `long long N = n;` before negating."}
+  ]
+}

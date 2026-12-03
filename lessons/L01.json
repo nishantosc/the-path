@@ -1,0 +1,15 @@
+{
+  "id": "L01",
+  "title": "Memory, pointers and references",
+  "phase": "L",
+  "hours": 2.5,
+  "needs": ["c03"],
+  "problems": [
+    {"id": "L01-p1", "name": "Predict: pointers and references", "judge": "none", "url": "", "level": "core"},
+    {"id": "L01-p2", "name": "Rotate three values", "judge": "none", "url": "", "level": "core"},
+    {"id": "L01-p3", "name": "Predict: pointer arithmetic", "judge": "none", "url": "", "level": "core"},
+    {"id": "L01-p4", "name": "Find with pointers", "judge": "none", "url": "", "level": "core"},
+    {"id": "L01-p5", "name": "Dangling hunt", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "L01-p6", "name": "A linked list by hand", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "x08",
+  "title": "Graph traversal, contest depth",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i12"],
+  "problems": [
+    {"id": "x08-p1", "name": "Building Roads", "judge": "CSES", "url": "https://cses.fi/problemset/task/1666", "level": "core"},
+    {"id": "x08-p2", "name": "Building Teams", "judge": "CSES", "url": "https://cses.fi/problemset/task/1668", "level": "core"},
+    {"id": "x08-p3", "name": "Two Buttons", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/520/B", "level": "core"},
+    {"id": "x08-p4", "name": "Round Trip II", "judge": "CSES", "url": "https://cses.fi/problemset/task/1678", "level": "core"},
+    {"id": "x08-p5", "name": "Labyrinth", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1063/B", "level": "stretch"}
+  ]
+}

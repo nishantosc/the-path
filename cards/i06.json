@@ -1,0 +1,83 @@
+{
+  "lesson": "i06",
+  "cards": [
+    {
+      "id": "i06-01",
+      "type": "trigger",
+      "front": "Each closing item must match the **most recent** unmatched opening one (brackets, tags).",
+      "back": "**Stack**: push openers; on a closer, the top must be its partner, pop it. At the end the stack must be empty."
+    },
+    {
+      "id": "i06-02",
+      "type": "trigger",
+      "front": "\"For each element, find the next greater (or smaller) element\" or \"how many days until warmer\".",
+      "back": "**Monotonic stack** of indices still waiting for their answer. O(n) instead of O(n²)."
+    },
+    {
+      "id": "i06-03",
+      "type": "cloze",
+      "front": "Next greater element to the right:\n```cpp\nvector<int> ans(n, -1);\nstack<int> st;\nfor (int i = 0; i < n; i++) {\n    while (____)\n        { ans[st.top()] = a[i]; st.pop(); }\n    st.push(i);\n}\n```",
+      "back": "`!st.empty() && a[st.top()] < a[i]`\n`a[i]` answers every smaller waiting element; the empty check comes first."
+    },
+    {
+      "id": "i06-04",
+      "type": "output",
+      "front": "```cpp\nstack<int> s;\ns.push(1); s.push(2); s.push(3);\ns.pop();\ncout << s.top() << s.size();\n```",
+      "back": "```\n22\n```\nLast in, first out: 3 was popped, top is 2, two elements left."
+    },
+    {
+      "id": "i06-05",
+      "type": "trap",
+      "front": "```cpp\nint x = st.pop();\n```",
+      "back": "Doesn't compile: `pop()` returns `void`. Read first: `int x = st.top(); st.pop();`"
+    },
+    {
+      "id": "i06-06",
+      "type": "trap",
+      "front": "```cpp\nwhile (a[st.top()] < a[i] && !st.empty())\n```",
+      "back": "`top()` on an empty stack is undefined behaviour (usually a crash). Put `!st.empty() &&` **first** so `&&` short-circuits."
+    },
+    {
+      "id": "i06-07",
+      "type": "trap",
+      "front": "Daily Temperatures: the stack stores temperatures (values).",
+      "back": "You need \"days until warmer\" = `i - j`, which needs the index. Store **indices**: from an index you get both value and distance."
+    },
+    {
+      "id": "i06-08",
+      "type": "concept",
+      "front": "Next-greater loop: are waiting elements increasing or decreasing from bottom to top?",
+      "back": "Decreasing (non-increasing with duplicates): a smaller element under a bigger one would already have been answered and popped."
+    },
+    {
+      "id": "i06-09",
+      "type": "complexity",
+      "front": "Monotonic stack: a `while` inside a `for` over n elements.",
+      "back": "O(n): each index is pushed once and popped at most once, so all `while` iterations total at most n."
+    },
+    {
+      "id": "i06-10",
+      "type": "concept",
+      "front": "One change to turn \"next greater\" into \"next smaller\"?",
+      "back": "Flip the comparison: pop while `a[st.top()] > a[i]`."
+    },
+    {
+      "id": "i06-11",
+      "type": "trap",
+      "front": "\"Next **strictly** greater\" popping while `a[st.top()] <= a[i]`.",
+      "back": "An equal element would count as \"greater\". Strictly greater pops on `<`. Test with duplicates like `[2, 2]`."
+    },
+    {
+      "id": "i06-12",
+      "type": "trigger",
+      "front": "Stack with `push`, `pop`, `top` and `getMin`, all O(1).",
+      "back": "**Min Stack**: push pairs `(val, min so far)` where min = `min(val, st.top().second)`. After a pop the new top already knows the remaining minimum."
+    },
+    {
+      "id": "i06-13",
+      "type": "trigger",
+      "front": "\"Largest rectangle in a histogram.\"",
+      "back": "For each bar as the shortest: stretch to the previous and next **smaller** bars. Monotonic stack of increasing heights; when bar i pops j, width = `i - newTop - 1`. Add a height-0 sentinel. O(n)."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "d11",
+  "title": "Palindromes and runs",
+  "phase": "1B",
+  "hours": 3,
+  "needs": ["d10"],
+  "problems": [
+    {"id": "d11-p1", "name": "Valid Palindrome", "judge": "LeetCode", "url": "https://leetcode.com/problems/valid-palindrome/", "level": "core"},
+    {"id": "d11-p2", "name": "Palindrome queries", "judge": "none", "url": "", "level": "core"},
+    {"id": "d11-p3", "name": "Longest Palindromic Substring", "judge": "LeetCode", "url": "https://leetcode.com/problems/longest-palindromic-substring/", "level": "core"},
+    {"id": "d11-p4", "name": "Longest consecutive ones with one flip", "judge": "none", "url": "", "level": "core"},
+    {"id": "d11-p5", "name": "Max Consecutive Ones III", "judge": "LeetCode", "url": "https://leetcode.com/problems/max-consecutive-ones-iii/", "level": "stretch"},
+    {"id": "d11-p6", "name": "Longest consecutive ones with one swap", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

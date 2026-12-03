@@ -1,0 +1,15 @@
+{
+  "id": "p10",
+  "title": "String hashing",
+  "phase": "3",
+  "hours": 3.5,
+  "needs": ["x01", "p01"],
+  "problems": [
+    {"id": "p10-p1", "name": "String Matching", "judge": "CSES", "url": "https://cses.fi/problemset/task/1753", "level": "core"},
+    {"id": "p10-p2", "name": "Finding Borders", "judge": "CSES", "url": "https://cses.fi/problemset/task/1732", "level": "core"},
+    {"id": "p10-p3", "name": "Distinct substrings", "judge": "none", "url": "", "level": "core"},
+    {"id": "p10-p4", "name": "Longest common substring", "judge": "none", "url": "", "level": "core"},
+    {"id": "p10-p5", "name": "Good Substrings", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/271/D", "level": "stretch"},
+    {"id": "p10-p6", "name": "Compress Words", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1200/E", "level": "stretch"}
+  ]
+}

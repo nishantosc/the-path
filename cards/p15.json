@@ -1,0 +1,89 @@
+{
+  "lesson": "p15",
+  "cards": [
+    {
+      "id": "p15-01",
+      "type": "concept",
+      "front": "How do you label a position W or L (normal play)?",
+      "back": "**W** if *some* move reaches an L position.\n**L** if *every* move reaches a W position (so no moves = L).\nFill small positions first: a DP over positions."
+    },
+    {
+      "id": "p15-02",
+      "type": "trigger",
+      "front": "Several piles; a move removes any positive number of stones from one pile. Who wins?",
+      "back": "**Nim:** XOR all pile sizes. XOR ≠ 0 → first player wins; XOR = 0 → player to move loses."
+    },
+    {
+      "id": "p15-03",
+      "type": "trigger",
+      "front": "Impartial game that splits into independent parts (piles, tokens, regions). Who wins?",
+      "back": "**Sprague-Grundy:** compute a Grundy value per part, XOR them. Non-zero → first player wins."
+    },
+    {
+      "id": "p15-04",
+      "type": "concept",
+      "front": "Define mex and the Grundy value of a position.",
+      "back": "mex(S) = smallest non-negative integer not in S.\ng(pos) = mex of g over positions reachable in one move. g = 0 ⇔ L."
+    },
+    {
+      "id": "p15-05",
+      "type": "concept",
+      "front": "From XOR = X ≠ 0 in Nim, how do you find the winning move?",
+      "back": "Take a pile h that has X's highest set bit. Shrink it to h ⊕ X (which is < h). New XOR = 0."
+    },
+    {
+      "id": "p15-06",
+      "type": "cloze",
+      "front": "One pile, allowed moves in `moves`:\n```cpp\nfor (int n = 1; n <= mx; n++) {\n    set<int> reach;\n    for (int m : moves)\n        if (m <= n) reach.insert(____);\n    int mex = 0;\n    while (reach.count(mex)) mex++;\n    g[n] = mex;\n}\n```",
+      "back": "`g[n - m]`\nGrundy values of the positions reachable in one move."
+    },
+    {
+      "id": "p15-07",
+      "type": "cloze",
+      "front": "Grundy on a DAG, reverse topological order:\n```cpp\nfor (int i = topo.size() - 1; i >= 0; i--) {\n    int v = topo[i];\n    vector<int> vals;\n    for (int u : adj[v]) vals.push_back(____);\n    g[v] = mex(vals);\n}\n```",
+      "back": "`g[u]`\ng(v) = mex over out-neighbours; they're done first because we go in reverse topological order."
+    },
+    {
+      "id": "p15-08",
+      "type": "output",
+      "front": "```cpp\nint piles[] = {3, 5, 6}, x = 0;\nfor (int p : piles) x ^= p;\ncout << x << ' '\n     << (x ? \"first\" : \"second\");\n```",
+      "back": "```\n0 second\n```\n3 ⊕ 5 = 6, 6 ⊕ 6 = 0: the player to move loses."
+    },
+    {
+      "id": "p15-09",
+      "type": "trigger",
+      "front": "One pile, a move takes 1, 2 or 3 stones; many piles. What's g(h)?",
+      "back": "g(h) = h mod 4 (L exactly at multiples of 4). XOR h % 4 over the piles."
+    },
+    {
+      "id": "p15-10",
+      "type": "trap",
+      "front": "\"Pile A is W and pile B is W, so A + B is W.\"",
+      "back": "Wrong: W/L labels don't combine (Nim piles 1 and 1 are each W, the sum is L). XOR **Grundy values**, not labels."
+    },
+    {
+      "id": "p15-11",
+      "type": "trap",
+      "front": "Seen-array for mex sized by a fixed small constant.",
+      "back": "The mex of d values can be as large as d. Size `seen` by the number of values (out-degree) + 1."
+    },
+    {
+      "id": "p15-12",
+      "type": "trap",
+      "front": "Game where the player making the last move **loses**, or players have different moves.",
+      "back": "Misère play changes the rules (Nim: XOR rule except when all piles ≤ 1). Partisan games: Sprague-Grundy doesn't apply, use plain W/L DP."
+    },
+    {
+      "id": "p15-13",
+      "type": "concept",
+      "front": "State space too big to compute exactly. What's the method?",
+      "back": "Brute-force W/L or Grundy for small positions, print them, look for a period. Check it over a few hundred values before trusting it."
+    },
+    {
+      "id": "p15-14",
+      "type": "complexity",
+      "front": "Grundy values of a game on a DAG with n vertices, m edges (memoized DFS).",
+      "back": "O(n + m): each vertex computed once, its mex in O(out-degree)."
+    }
+  ]
+}

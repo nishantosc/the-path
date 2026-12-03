@@ -1,0 +1,15 @@
+{
+  "id": "c03",
+  "title": "vector and string, properly",
+  "phase": "1A",
+  "hours": 3,
+  "needs": ["c01", "c02"],
+  "problems": [
+    {"id": "c03-p1", "name": "Repetitions", "judge": "CSES", "url": "https://cses.fi/problemset/task/1069", "level": "core"},
+    {"id": "c03-p2", "name": "Boy or Girl", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/236/A", "level": "core"},
+    {"id": "c03-p3", "name": "Petya and Strings", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/112/A", "level": "core"},
+    {"id": "c03-p4", "name": "Pangram", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/520/A", "level": "core"},
+    {"id": "c03-p5", "name": "String Task", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/118/A", "level": "stretch"},
+    {"id": "c03-p6", "name": "Beautiful Year", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/271/A", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "lesson": "r04",
+  "cards": [
+    {
+      "id": "r04-01",
+      "type": "concept",
+      "front": "First thing to check at the start of Phase 4, and why?",
+      "back": "The real contest dates, registration deadline (needs a coach) and eligibility, from official sources. Missing registration costs a year; an early contest means moving team practice earlier."
+    },
+    {
+      "id": "r04-02",
+      "type": "concept",
+      "front": "Team roles with one computer?",
+      "back": "**Coder** at the keyboard implements problems already solved on paper; **thinkers** work out the next problems on paper. Rotate by problem, not time: whoever solved it usually codes it."
+    },
+    {
+      "id": "r04-03",
+      "type": "concept",
+      "front": "Four team rules that save points?",
+      "back": "Never think at the keyboard (print, hand over, debug on paper); two-person check before a risky submit; watch the scoreboard; in the last hour, all push on the same 1–2 problems."
+    },
+    {
+      "id": "r04-04",
+      "type": "concept",
+      "front": "After-contest review: the four causes for an unsolved problem, and what each tells you to fix?",
+      "back": "Didn't read it → reading; wrong idea → topics; right idea, too slow to code → typing speed; bug → testing."
+    },
+    {
+      "id": "r04-05",
+      "type": "concept",
+      "front": "Team notebook: what goes in, what stays out, and when to start?",
+      "back": "In: tested, hard-to-remember templates (lazy segtree, Dinic, SCC, hashing, geometry, nCr, formulas, stress script). Out: what you type from memory in a minute, code nobody understands. Start month 8; add only after an AC."
+    },
+    {
+      "id": "r04-06",
+      "type": "concept",
+      "front": "The stress-tester setup in r04?",
+      "back": "`gen.cpp` (random small test from a seed), `sol.cpp`, `brute.cpp`, and a script running 1000 seeds comparing outputs. Keep n ≤ 8 so a mismatch can be checked by hand."
+    },
+    {
+      "id": "r04-07",
+      "type": "concept",
+      "front": "When choose hashing over KMP?",
+      "back": "To compare many arbitrary substrings (in a binary search, across strings). KMP is exact for one pattern in a text and periods; hashing is flexible but probabilistic, so use a random base."
+    },
+    {
+      "id": "r04-08",
+      "type": "concept",
+      "front": "Contest day routine?",
+      "back": "Day before: venue, reporting time, IDs, allowed materials, print notebook, normal sleep. Practice session: test machine, compiler, editor, submissions. First 20 min: split, read all, early AC. Don't invent new strategy."
+    }
+  ]
+}

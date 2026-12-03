@@ -1,0 +1,89 @@
+{
+  "lesson": "d04",
+  "cards": [
+    {
+      "id": "d04-01",
+      "type": "trigger",
+      "front": "Many range-sum queries (l, r) on an array that never changes.",
+      "back": "Prefix sums: build P once in O(n), answer each query in O(1)."
+    },
+    {
+      "id": "d04-02",
+      "type": "cloze",
+      "front": "Build the prefix array (P[k] = sum of first k):\n```cpp\nvector<long long> P(n + 1, 0);\nfor (int i = 0; i < n; i++)\n    P[i + 1] = ____;\n```",
+      "back": "`P[i] + a[i]`\nEach running total is the previous one plus the next element."
+    },
+    {
+      "id": "d04-03",
+      "type": "cloze",
+      "front": "Sum of `a[l..r]` (0-indexed, inclusive), P of size n + 1:\n```cpp\nlong long s = ____;\n```",
+      "back": "`P[r + 1] - P[l]`\n\"First r + 1 elements\" minus \"first l elements\"."
+    },
+    {
+      "id": "d04-04",
+      "type": "concept",
+      "front": "Same P (n + 1 entries, P[0] = 0), but the query positions are 1-indexed l..r.",
+      "back": "Sum = `P[r] - P[l - 1]`.\nPick one indexing style and convert once, right after reading."
+    },
+    {
+      "id": "d04-05",
+      "type": "concept",
+      "front": "Why does P have n + 1 entries, with P[0] = 0?",
+      "back": "P[0] is \"the sum of zero elements\". With it, ranges starting at index 0 use the same formula: no special case."
+    },
+    {
+      "id": "d04-06",
+      "type": "trap",
+      "front": "n ≤ 2·10⁵, values ≤ 10⁹, and you build `vector<int> P(n + 1);`",
+      "back": "Sums reach 2·10¹⁴, far past `int`: overflow.\nMake P `long long`, even when every value fits in `int`."
+    },
+    {
+      "id": "d04-07",
+      "type": "trap",
+      "front": "In-place prefix sums:\n```cpp\nfor (int i = 1; i < n; i++) a[i] += a[i - 1];\nlong long s = a[r] - a[l - 1];\n```",
+      "back": "For l = 0 this reads `a[-1]`: undefined behaviour.\nFix: `l > 0 ? a[l - 1] : 0`, or use the separate size n + 1 array."
+    },
+    {
+      "id": "d04-08",
+      "type": "trigger",
+      "front": "Many queries: \"how many even numbers are in a[l..r]?\"",
+      "back": "Prefix sums of an indicator: add 1 for each even element, 0 otherwise.\n`E[i + 1] = E[i] + (a[i] % 2 == 0 ? 1 : 0)`, answer `E[r + 1] - E[l]`."
+    },
+    {
+      "id": "d04-09",
+      "type": "trigger",
+      "front": "Many queries: sum of the elements at **even indices** within a[l..r].",
+      "back": "Two prefix arrays: PE adds `a[i]` only when i is even, PO only when i is odd. Apply the usual formula to PE."
+    },
+    {
+      "id": "d04-10",
+      "type": "trigger",
+      "front": "Find an index where the sum strictly left equals the sum strictly right (pivot index).",
+      "back": "Keep a running `left` sum while scanning; `right = total - left - nums[i]`. No P array needed. O(n)."
+    },
+    {
+      "id": "d04-11",
+      "type": "concept",
+      "front": "Special index: delete position i. What happens to the even-index sum?",
+      "back": "Left of i keeps its parity; everything right of i shifts left, so its parity flips.\nNew even sum = PE on the left + PO on the right."
+    },
+    {
+      "id": "d04-12",
+      "type": "trigger",
+      "front": "Many operations \"add x to every element of [i, j]\", then print the final array.",
+      "back": "Difference array: `d[i] += x; d[j + 1] -= x;` per operation, O(1).\nAt the end, the prefix sum of d is the final array."
+    },
+    {
+      "id": "d04-13",
+      "type": "complexity",
+      "front": "How many subarrays does an array of length n have? (n = 6?)",
+      "back": "n(n+1)/2: n choices of start, then fewer ends. n = 6 gives 21.\nn = 10⁵ gives ≈ 5·10⁹: too many to list."
+    },
+    {
+      "id": "d04-14",
+      "type": "complexity",
+      "front": "q range-sum queries on n numbers: brute force vs prefix sums.",
+      "back": "Brute force: O(n·q) (4·10¹⁰ for 2·10⁵ each).\nPrefix sums: O(n + q) time, O(n) extra memory."
+    }
+  ]
+}

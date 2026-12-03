@@ -1,0 +1,47 @@
+{
+  "id": "i11",
+  "title": "Heaps and top-K",
+  "phase": "2",
+  "hours": 3,
+  "needs": [
+    "i01",
+    "i07"
+  ],
+  "problems": [
+    {
+      "id": "i11-p1",
+      "name": "Last Stone Weight",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/last-stone-weight/",
+      "level": "core"
+    },
+    {
+      "id": "i11-p2",
+      "name": "Kth Largest Element in an Array",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "level": "core"
+    },
+    {
+      "id": "i11-p3",
+      "name": "Top K Frequent Elements",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "level": "core"
+    },
+    {
+      "id": "i11-p4",
+      "name": "Merge k Sorted Lists",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "level": "core"
+    },
+    {
+      "id": "i11-p5",
+      "name": "Find Median from Data Stream",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "level": "stretch"
+    }
+  ]
+}

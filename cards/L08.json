@@ -1,0 +1,95 @@
+{
+  "lesson": "L08",
+  "cards": [
+    {
+      "id": "L08-01",
+      "type": "concept",
+      "front": "The iterator categories, and which containers give each?",
+      "back": "Random access (`it + k`, O(1)): vector, deque, string, arrays. Bidirectional (`++`, `--`): list, set, map. Forward (`++` only): unordered containers. Input: read-once streams."
+    },
+    {
+      "id": "L08-02",
+      "type": "trap",
+      "front": "`sort(lst.begin(), lst.end());` on a `std::list<int>`.",
+      "back": "Won't compile: `std::sort` needs random-access iterators; list iterators are bidirectional. Use the member `lst.sort()`."
+    },
+    {
+      "id": "L08-03",
+      "type": "output",
+      "front": "```cpp\nset<int> s = {5, 1, 9, 3};\nauto p = s.find(5);\ncout << *prev(p) << ' ' << *next(p) << ' '\n     << distance(s.begin(), p);\n```",
+      "back": "`3 9 2`\nThe set holds 1 3 5 9. `prev`/`next`/`distance` work on any iterator, but cost O(k) when it can't jump."
+    },
+    {
+      "id": "L08-04",
+      "type": "output",
+      "front": "```cpp\nvector<int> v = {1, 2, 2, 5, 8, 9};\nauto lo = lower_bound(v.begin(), v.end(), 2);\nauto hi = upper_bound(v.begin(), v.end(), 2);\ncout << lo - v.begin() << ' ' << hi - v.begin()\n     << ' ' << hi - lo;\n```",
+      "back": "`1 3 2`\n`lower_bound`: first ≥ x; `upper_bound`: first > x. Their difference counts the 2s in O(log n)."
+    },
+    {
+      "id": "L08-05",
+      "type": "output",
+      "front": "```cpp\nvector<double> d = {0.5, 0.5, 0.5};\ncout << accumulate(d.begin(), d.end(), 0) << ' '\n     << accumulate(d.begin(), d.end(), 0.0);\n```",
+      "back": "`0 1.5`\nThe init value sets the accumulator's type: with `0` each partial sum is truncated to `int`. Use `0.0`, or `0LL` for big integer sums."
+    },
+    {
+      "id": "L08-06",
+      "type": "output",
+      "front": "```cpp\nvector<int> v = {1, 1, 2, 1, 1, 3};\nv.erase(unique(v.begin(), v.end()), v.end());\ncout << v.size();\n```",
+      "back": "`4`\n`unique` merges only **adjacent** duplicates (leaves 1 2 1 3). Sort first to dedupe fully."
+    },
+    {
+      "id": "L08-07",
+      "type": "cloze",
+      "front": "Coordinate compression:\n```cpp\nvector<int> vals = a;\nsort(vals.begin(), vals.end());\nvals.erase(unique(vals.begin(), vals.end()),\n           vals.end());\nfor (int& x : a) x = ____;\n```",
+      "back": "`lower_bound(vals.begin(), vals.end(), x) - vals.begin()`\nThe value's rank among the distinct sorted values."
+    },
+    {
+      "id": "L08-08",
+      "type": "output",
+      "front": "```cpp\nstring t = \"cba\";\nbool more = next_permutation(t.begin(), t.end());\ncout << more << ' ' << t;\n```",
+      "back": "`0 abc`\n\"cba\" is the largest arrangement: it wraps to the smallest and returns `false`. Hence sort first + `do … while`."
+    },
+    {
+      "id": "L08-09",
+      "type": "concept",
+      "front": "What does `nth_element(v.begin(), v.begin() + k, v.end())` guarantee?",
+      "back": "Index k holds what sorting would put there; everything before is ≤, everything after ≥, neither side sorted. O(n) average: the fast median / k-smallest."
+    },
+    {
+      "id": "L08-10",
+      "type": "output",
+      "front": "```cpp\nint k = 10;\nauto byVal = [k](int x) { return x + k; };\nauto byRef = [&k](int x) { return x + k; };\nk = 100;\ncout << byVal(1) << ' ' << byRef(1);\n```",
+      "back": "`11 101`\n`[k]` copies k when the lambda is **created**; `[&k]` sees later changes."
+    },
+    {
+      "id": "L08-11",
+      "type": "output",
+      "front": "```cpp\nint x = 5;\nauto h = [=]() mutable { x++; return x; };\ncout << h() << ' ' << h() << ' ' << x;\n```",
+      "back": "`6 7 5`\n`mutable` lets the lambda change **its own copy** (a member that persists between calls); the outer x stays 5."
+    },
+    {
+      "id": "L08-12",
+      "type": "trap",
+      "front": "```cpp\nfunction<int()> make() {\n    int n = 3;\n    return [&n]() { return n; };\n}\n```",
+      "back": "The returned lambda holds a reference to a dead local: calling it is UB.\nFix: capture by value, `[n]`."
+    },
+    {
+      "id": "L08-13",
+      "type": "cloze",
+      "front": "Recursive lambda without `std::function`:\n```cpp\nauto depth = [&](auto&& self, int u, int p) -> int {\n    int best = 0;\n    for (int v : adj[u]) if (v != p)\n        best = max(best, 1 + ____);\n    return best;\n};\n```",
+      "back": "`self(self, v, u)`\nPass the lambda to itself; called as `depth(depth, 0, -1)`. Usually faster than `std::function` (inlinable)."
+    },
+    {
+      "id": "L08-14",
+      "type": "concept",
+      "front": "When is `std::function` the right choice?",
+      "back": "When you must store callables of different types in one variable/container, or a lambda must call itself by name. Cost: an indirect, non-inlined call (like a virtual call)."
+    },
+    {
+      "id": "L08-15",
+      "type": "output",
+      "front": "```cpp\nauto mx = [](auto a, auto b) {\n    return a < b ? b : a;\n};\ncout << mx(3, 7) << ' '\n     << mx(string(\"pear\"), string(\"apple\"));\n```",
+      "back": "`7 pear`\n`auto` parameters make a generic lambda (a template); strings compare alphabetically."
+    }
+  ]
+}

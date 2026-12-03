@@ -1,0 +1,95 @@
+{
+  "lesson": "x07",
+  "cards": [
+    {
+      "id": "x07-01",
+      "type": "trigger",
+      "front": "Find the best **order** of items to minimize a total cost (e.g. weighted finish times).",
+      "back": "Neighbour-swap argument: write cost(a then b) − cost(b then a), cancel the shared terms.\nThe surviving inequality **is** the sort comparator."
+    },
+    {
+      "id": "x07-02",
+      "type": "trigger",
+      "front": "Take as many items as possible, but a **running total must stay within a limit** (health ≥ 0, time ≤ deadline).",
+      "back": "Regret greedy: take every item, keep taken items in a heap, and when the constraint breaks, pop and undo the worst one."
+    },
+    {
+      "id": "x07-03",
+      "type": "trigger",
+      "front": "Match each item to the best free slot, where best = **largest value ≤ x** (free person, ticket, room).",
+      "back": "`multiset` of slots: `upper_bound(x)`, step back once (if not `begin()`), erase **by iterator**. O(log n) per item."
+    },
+    {
+      "id": "x07-04",
+      "type": "concept",
+      "front": "Why does comparing only two **neighbours** `a, b` suffice to derive a greedy order?",
+      "back": "Swapping neighbours leaves everything before and after unchanged (the pair takes the same total time). Any unsorted order has an inverted neighbour pair; swapping it never hurts, so bubble-sorting an optimal order reaches the sorted order without getting worse."
+    },
+    {
+      "id": "x07-05",
+      "type": "cloze",
+      "front": "Minimize Σ w·C (weighted completion time). Fill in:\n```cpp\nsort(ord.begin(), ord.end(), [&](int a, int b) {\n    return ____;\n});\n```",
+      "back": "`t[a] * w[b] < t[b] * w[a]`\nSort by t/w ascending, cross-multiplied in `long long` to avoid doubles."
+    },
+    {
+      "id": "x07-06",
+      "type": "concept",
+      "front": "Weighted completion time: `(a then b) − (b then a)` simplifies to what?",
+      "back": "`w_b*t_a − w_a*t_b`. The `T` terms and `w_a*t_a`, `w_b*t_b` cancel. So `a` goes first iff `t_a*w_b < t_b*w_a`."
+    },
+    {
+      "id": "x07-07",
+      "type": "cloze",
+      "front": "Regret greedy (Potions): health must stay ≥ 0.\n```cpp\nhealth += a; drunk.push(a);  // min-heap\nif (health < 0) {\n    ____;\n    drunk.pop();\n}\n```",
+      "back": "`health -= drunk.top();`\nUndo the most negative potion drunk so far; each undo costs exactly one potion, so pick the one leaving the most health."
+    },
+    {
+      "id": "x07-08",
+      "type": "concept",
+      "front": "Regret greedy: why must every undo remove **exactly one** item?",
+      "back": "Then every undo costs the same (one item), so you're free to undo the one that leaves the best state for the future (most health / most free time)."
+    },
+    {
+      "id": "x07-09",
+      "type": "cloze",
+      "front": "Course Schedule III, courses sorted by last day:\n```cpp\ntime += c[0]; taken.push(c[0]);   // max-heap\nif (time > c[1]) {\n    ____\n}\n```",
+      "back": "`time -= taken.top(); taken.pop();`\nDrop the **longest** course taken so far: costs one course, frees the most time."
+    },
+    {
+      "id": "x07-10",
+      "type": "cloze",
+      "front": "Multiset: take the largest slot ≤ x.\n```cpp\nauto it = ms.upper_bound(x);\nif (it != ms.begin()) {\n    ____;\n    ms.erase(it);\n}\n```",
+      "back": "`--it`\n`upper_bound` gives the first slot > x; one step back is the largest ≤ x."
+    },
+    {
+      "id": "x07-11",
+      "type": "output",
+      "front": "```cpp\nmultiset<int> a = {2, 5, 5, 9}, b = a;\na.erase(5);\nb.erase(b.find(5));\ncout << a.size() << ' ' << b.size();\n```",
+      "back": "`2 3`\n`erase(value)` removes **every** copy; erasing by iterator removes one."
+    },
+    {
+      "id": "x07-12",
+      "type": "trap",
+      "front": "```cpp\nsort(v.begin(), v.end(), [](int a, int b) {\n    return key(a) <= key(b);\n});\n```",
+      "back": "`<=` makes `cmp(x, x)` true, breaking strict weak ordering; with equal elements `sort` can run past the array and crash.\nFix: use `<`."
+    },
+    {
+      "id": "x07-13",
+      "type": "trap",
+      "front": "Comparator `t[a]/w[a] < t[b]/w[b]` with doubles.",
+      "back": "Rounding can make equal ratios compare unequal (or vice versa).\nFix: cross-multiply in `long long`: `t[a]*w[b] < t[b]*w[a]`."
+    },
+    {
+      "id": "x07-14",
+      "type": "cloze",
+      "front": "Largest Number (LeetCode): sort the digit strings.\n```cpp\nsort(s.begin(), s.end(),\n  [](const string& a, const string& b) {\n    return ____;\n  });\n```",
+      "back": "`a + b > b + a`\nThe neighbour-swap rule on concatenation. Return `\"0\"` if `s[0] == \"0\"`."
+    },
+    {
+      "id": "x07-15",
+      "type": "trigger",
+      "front": "Each day buy one, sell one, or skip; maximize profit (Buy Low, Sell High).",
+      "back": "Regret min-heap: if `top < p`, add `p − top`, pop, push `p` (regret ticket); then push `p` again as a buy option."
+    }
+  ]
+}

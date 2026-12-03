@@ -1,0 +1,83 @@
+{
+  "lesson": "p24",
+  "cards": [
+    {
+      "id": "p24-01",
+      "type": "trigger",
+      "front": "\"Count the distinct substrings of s\" (|s| up to 10^5).",
+      "back": "Suffix array + LCP: **n(n+1)/2 − Σ lcp**. Use `long long`."
+    },
+    {
+      "id": "p24-02",
+      "type": "trigger",
+      "front": "\"Longest substring that occurs at least twice.\"",
+      "back": "**max lcp[i]**: the best pair of suffixes is always adjacent in sorted order. Print `s.substr(sa[i], lcp[i])`."
+    },
+    {
+      "id": "p24-03",
+      "type": "trigger",
+      "front": "\"Longest common substring of s and t.\"",
+      "back": "SA of `s + '#' + t`; max lcp[i] over adjacent pairs whose suffixes start in **different** strings."
+    },
+    {
+      "id": "p24-04",
+      "type": "trigger",
+      "front": "\"k-th smallest distinct substring in dictionary order.\"",
+      "back": "Walk sa in order; suffix sa[i] adds prefixes of length lcp[i−1]+1 … n−sa[i]. Subtract counts until k fits, then print prefix of length lcp[i−1] + k."
+    },
+    {
+      "id": "p24-05",
+      "type": "concept",
+      "front": "Why do suffix arrays answer \"all substrings\" questions?",
+      "back": "Every substring is a prefix of some suffix; equal substrings form a block of neighbouring sorted suffixes, and the block size = number of occurrences."
+    },
+    {
+      "id": "p24-06",
+      "type": "concept",
+      "front": "LCP of the suffixes at sorted positions i < j?",
+      "back": "min(lcp[i..j−1]): a prefix shared by both is shared by everything sorted between them."
+    },
+    {
+      "id": "p24-07",
+      "type": "output",
+      "front": "s = \"abab\". Print sa, then lcp (lcp[i] = sa[i] vs sa[i+1]).",
+      "back": "```\nsa:  2 0 3 1\nlcp: 2 0 1\n```\nSorted: ab, abab, b, bab. Distinct substrings = 10 − 3 = 7."
+    },
+    {
+      "id": "p24-08",
+      "type": "cloze",
+      "front": "Prefix doubling: key of suffix i in round k.\n```cpp\nauto key = [&](int i) {\n    return make_pair(rk[i], ____);\n};\n```",
+      "back": "`i + k < n ? rk[i + k] : -1`\nFirst 2k chars = first k of i, then first k of i + k; −1 if off the end (shorter sorts first)."
+    },
+    {
+      "id": "p24-09",
+      "type": "cloze",
+      "front": "Kasai, inside the loop over i in text order:\n```cpp\nint j = sa[rnk[i] + 1];\nwhile (i + h < n && j + h < n\n       && s[i + h] == s[j + h]) h++;\nlcp[rnk[i]] = h;\n____;\n```",
+      "back": "`if (h > 0) h--`\nDropping the first character shrinks the LCP by at most 1, so total work is O(n)."
+    },
+    {
+      "id": "p24-10",
+      "type": "complexity",
+      "front": "Suffix array by doubling (std::sort vs counting sort), and Kasai's LCP.",
+      "back": "std::sort per round: O(n log² n). Counting-sort rounds: O(n log n). Kasai: O(n) (h decreases ≤ 1 per step)."
+    },
+    {
+      "id": "p24-11",
+      "type": "trap",
+      "front": "Gluing s and t as `s + t` for longest common substring.",
+      "back": "A common prefix can run across the boundary and fake a match. Use a separator absent from both: `s + '#' + t`."
+    },
+    {
+      "id": "p24-12",
+      "type": "trap",
+      "front": "`int` used for n(n+1)/2 − Σ lcp with n = 10^5.",
+      "back": "5·10^9 overflows `int`. Every substring count must be `long long`."
+    },
+    {
+      "id": "p24-13",
+      "type": "trap",
+      "front": "Sum over subarrays of lcp where lcp[i] is the minimum, both stacks strict.",
+      "back": "Equal minimums are counted twice (or missed). Strict on one side, non-strict on the other."
+    }
+  ]
+}

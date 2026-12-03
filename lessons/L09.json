@@ -1,0 +1,14 @@
+{
+  "id": "L09",
+  "title": "Move semantics and modern C++",
+  "phase": "L",
+  "hours": 3,
+  "needs": ["L08"],
+  "problems": [
+    {"id": "L09-p1", "name": "Predict the output: who gets copied?", "judge": "none", "url": "", "level": "core"},
+    {"id": "L09-p2", "name": "Predict the output: range-for", "judge": "none", "url": "", "level": "core"},
+    {"id": "L09-p3", "name": "Finish the rule of five", "judge": "none", "url": "", "level": "core"},
+    {"id": "L09-p4", "name": "optional and structured bindings", "judge": "none", "url": "", "level": "core"},
+    {"id": "L09-p5", "name": "Count the transfers", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

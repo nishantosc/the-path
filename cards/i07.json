@@ -1,0 +1,83 @@
+{
+  "lesson": "i07",
+  "cards": [
+    {
+      "id": "i07-01",
+      "type": "trigger",
+      "front": "Linked list: find the **middle** node, or detect a **cycle**, with O(1) memory.",
+      "back": "**Fast/slow pointers**: slow moves 1, fast moves 2. Fast reaching the end ⇒ slow is the middle; fast meeting slow ⇒ cycle."
+    },
+    {
+      "id": "i07-02",
+      "type": "trigger",
+      "front": "A list operation might change the **head** (delete the first node, merge two lists).",
+      "back": "**Dummy node**: `ListNode dummy(0); dummy.next = head;` … `return dummy.next;`. Every real node now has a predecessor, so no head special case."
+    },
+    {
+      "id": "i07-03",
+      "type": "cloze",
+      "front": "Iterative list reversal:\n```cpp\nListNode* prev = nullptr;\nListNode* cur = head;\nwhile (cur) {\n    ListNode* nxt = cur->next;\n    ____\n    prev = cur;\n    cur = nxt;\n}\n```",
+      "back": "`cur->next = prev;`\nFlip the arrow backwards (after saving `nxt`, or the rest of the list is lost). Then return `prev`."
+    },
+    {
+      "id": "i07-04",
+      "type": "cloze",
+      "front": "Fast/slow loop (middle of list):\n```cpp\nListNode* slow = head; ListNode* fast = head;\nwhile (____) {\n    slow = slow->next;\n    fast = fast->next->next;\n}\nreturn slow;\n```",
+      "back": "`fast && fast->next`\nFast needs two valid steps; checking `fast` first avoids reading through `nullptr`."
+    },
+    {
+      "id": "i07-05",
+      "type": "output",
+      "front": "```cpp\n// list: 1 -> 2 -> 3 -> 4\nListNode* slow = head; ListNode* fast = head;\nwhile (fast && fast->next) {\n    slow = slow->next;\n    fast = fast->next->next;\n}\ncout << slow->val;\n```",
+      "back": "```\n3\n```\nEven length: this loop gives the **second** middle."
+    },
+    {
+      "id": "i07-06",
+      "type": "concept",
+      "front": "`cur = cur->next;` vs `cur->next = nullptr;`",
+      "back": "The first only moves your pointer; the list is unchanged. The second **rewires** the list: it cuts off everything after `cur`."
+    },
+    {
+      "id": "i07-07",
+      "type": "trap",
+      "front": "Reversal loop that does `cur->next = prev;` before saving `cur->next`.",
+      "back": "The way forward is lost; the rest of the list is cut off. Save `nxt = cur->next` first."
+    },
+    {
+      "id": "i07-08",
+      "type": "trap",
+      "front": "Returning `head` after reversing the list.",
+      "back": "The old head is now the **tail**. Return `prev`, the last node flipped."
+    },
+    {
+      "id": "i07-09",
+      "type": "trap",
+      "front": "Fast/slow loop written as `while (fast->next && fast)`.",
+      "back": "If `fast` is `nullptr`, `fast->next` crashes before the check. Order matters: `fast && fast->next`."
+    },
+    {
+      "id": "i07-10",
+      "type": "cloze",
+      "front": "Merge two sorted lists:\n```cpp\nListNode dummy(0);\nListNode* tail = &dummy;\nwhile (a && b) {\n    if (a->val <= b->val) { tail->next = a; a = a->next; }\n    else                  { tail->next = b; b = b->next; }\n    tail = tail->next;\n}\n____\n```",
+      "back": "`tail->next = a ? a : b;`\nAttach whatever remains of the list that didn't run out; then `return dummy.next;`."
+    },
+    {
+      "id": "i07-11",
+      "type": "trigger",
+      "front": "\"Remove the n-th node from the end\", one pass.",
+      "back": "**Dummy + gap pointers**: both start at the dummy, move `fast` n steps ahead, then move both until `fast->next` is null. `slow` is right before the target: `slow->next = slow->next->next`."
+    },
+    {
+      "id": "i07-12",
+      "type": "concept",
+      "front": "Cycle detection: why compare `slow == fast` and not `slow->val == fast->val`?",
+      "back": "Different nodes can hold equal values. A cycle means landing on the **same node**, so compare pointers."
+    },
+    {
+      "id": "i07-13",
+      "type": "complexity",
+      "front": "Recursive vs iterative list reversal.",
+      "back": "Both O(n) time. Iterative uses O(1) extra space; recursive uses O(n) call-stack space, so the iterative one is preferred."
+    }
+  ]
+}

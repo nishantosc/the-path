@@ -1,0 +1,95 @@
+{
+  "lesson": "L01",
+  "cards": [
+    {
+      "id": "L01-01",
+      "type": "output",
+      "front": "```cpp\nint x = 1, y = 2;\nint &r = x;\nr = 5;\nr = y;\ny = 9;\ncout << x << ' ' << y << ' ' << r;\n```",
+      "back": "`2 9 2`\n`r = y` does **not** re-bind `r`; it copies y's value (2) into x. Later changes to y don't affect x."
+    },
+    {
+      "id": "L01-02",
+      "type": "output",
+      "front": "```cpp\nint x = 10;\nint *p = &x;\n*p = 99;\nint y = 1;\np = &y;\n*p += 5;\ncout << x << ' ' << y;\n```",
+      "back": "`99 6`\n`*p = 99` writes x; `p = &y` re-points the pointer (pointers *can* change target)."
+    },
+    {
+      "id": "L01-03",
+      "type": "concept",
+      "front": "Pointer vs reference: three differences.",
+      "back": "A pointer can be `nullptr`, can be re-pointed, and needs `*` to reach the value. A reference is always bound, never re-bound, used like the object itself.\nRule: reference when you can, pointer when you must."
+    },
+    {
+      "id": "L01-04",
+      "type": "concept",
+      "front": "Where do `int local;`, a `vector` object, and the vector's elements live?",
+      "back": "`local` and the vector object (pointer + size + capacity) are on the **stack**; the elements are on the **heap**, which is why the vector can grow."
+    },
+    {
+      "id": "L01-05",
+      "type": "trap",
+      "front": "```cpp\nint main() {\n    int a[10000000];\n    ...\n}\n```",
+      "back": "10^7 ints = 40 MB on the **stack** (only ~1–8 MB): stack overflow crash.\nFix: `vector<int> a(10000000)` (heap) or make the array global."
+    },
+    {
+      "id": "L01-06",
+      "type": "output",
+      "front": "```cpp\nint a[5] = {10, 20, 30, 40, 50};\nint *p = a;\np++;\ncout << *p << ' ' << *(p + 2) << ' '\n     << p[1] << ' ' << (a + 5) - p;\n```",
+      "back": "`20 40 30 4`\n`p + k` moves k **elements**; `p[k]` is `*(p + k)`; pointer difference counts elements."
+    },
+    {
+      "id": "L01-07",
+      "type": "output",
+      "front": "```cpp\nint a[6] = {5, 8, 1, 9, 4, 7};\nint *p = a + 1;\ncout << *p + 1 << ' ' << *(p + 1);\n```",
+      "back": "`9 1`\n`*p + 1` adds to the value (8 + 1); `*(p + 1)` moves first, then reads `a[2]`."
+    },
+    {
+      "id": "L01-08",
+      "type": "output",
+      "front": "```cpp\nint a[6] = {5, 8, 1, 9, 4, 7};\nint *q = &a[5];\n*q-- = 0;\ncout << *q << ' ' << a[5] << ' ' << q[-1];\n```",
+      "back": "`4 0 9`\n`*q-- = 0` writes a[5] = 0, then moves q back to a[4]. Negative index `q[-1]` = a[3] is fine inside the array."
+    },
+    {
+      "id": "L01-09",
+      "type": "trap",
+      "front": "```cpp\nint &bad() {\n    int x = 5;\n    return x;\n}\n```",
+      "back": "Dangling reference: `x` dies at `return`, so using the result is **UB** (g++ warns \"reference to local variable returned\").\nFix: return `int` by value."
+    },
+    {
+      "id": "L01-10",
+      "type": "trap",
+      "front": "```cpp\nvector<int> v = {1, 2, 3};\nint *p = &v[0];\nv.push_back(4);\ncout << *p;\n```",
+      "back": "UB: `push_back` past capacity reallocates, moving elements and freeing the old block; `p` dangles.\nFix: store the index, or take the address after growing."
+    },
+    {
+      "id": "L01-11",
+      "type": "trap",
+      "front": "```cpp\nint *arr = new int[5];\n// ...\ndelete arr;\n```",
+      "back": "`new[]` must pair with `delete[]`; `delete arr` is UB.\nBetter: use `vector` and never write `new`/`delete`."
+    },
+    {
+      "id": "L01-12",
+      "type": "output",
+      "front": "```cpp\nint n = 0;\nauto f1 = [](int x)  { x++; };\nauto f2 = [](int &x) { x++; };\nauto f3 = [](int *x) { (*x)++; };\nauto f4 = [](int *x) { x++; };\nf1(n); f2(n); f3(&n); f4(&n);\ncout << n;\n```",
+      "back": "`2`\nf1 changes a copy; f2 (reference) and f3 (through pointer) add 1 each; f4 moves its **own copy** of the pointer."
+    },
+    {
+      "id": "L01-13",
+      "type": "concept",
+      "front": "Why does `int &counterRef() { static int x = 0; return x; }` not dangle?",
+      "back": "A `static` local is created once and lives until the program ends, so the reference stays valid (and keeps its value between calls)."
+    },
+    {
+      "id": "L01-14",
+      "type": "trap",
+      "front": "Freeing a linked list:\n```cpp\nwhile (head) {\n    delete head;\n    head = head->next;\n}\n```",
+      "back": "Reads `head->next` from a deleted node: UB.\nFix: `Node *nxt = head->next; delete head; head = nxt;`"
+    },
+    {
+      "id": "L01-15",
+      "type": "concept",
+      "front": "Why use `nullptr` instead of `0` or `NULL`?",
+      "back": "`nullptr` has its own type (`std::nullptr_t`), so it can't be confused with the integer 0 (e.g. in overload resolution). Dereferencing it is UB."
+    }
+  ]
+}

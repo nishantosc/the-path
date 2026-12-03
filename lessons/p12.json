@@ -1,0 +1,15 @@
+{
+  "id": "p12",
+  "title": "Advanced graphs: SCC, bridges, DAG DP",
+  "phase": "3",
+  "hours": 4.5,
+  "needs": ["x08", "x09", "i13"],
+  "problems": [
+    {"id": "p12-p1", "name": "Game Routes", "judge": "CSES", "url": "https://cses.fi/problemset/task/1681", "level": "core"},
+    {"id": "p12-p2", "name": "Flight Routes Check", "judge": "CSES", "url": "https://cses.fi/problemset/task/1682", "level": "core"},
+    {"id": "p12-p3", "name": "Coin Collector", "judge": "CSES", "url": "https://cses.fi/problemset/task/1686", "level": "core"},
+    {"id": "p12-p4", "name": "Necessary Roads", "judge": "CSES", "url": "https://cses.fi/problemset/task/2076", "level": "core"},
+    {"id": "p12-p5", "name": "Necessary Cities", "judge": "CSES", "url": "https://cses.fi/problemset/task/2077", "level": "stretch"},
+    {"id": "p12-p6", "name": "Checkposts", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/427/C", "level": "stretch"}
+  ]
+}

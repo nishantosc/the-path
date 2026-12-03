@@ -1,0 +1,71 @@
+{
+  "lesson": "p18",
+  "cards": [
+    {
+      "id": "p18-01",
+      "type": "concept",
+      "front": "The 5-step routine for a constructive (\"print any valid answer\") problem?",
+      "back": "1. Solve n = 1..5 by hand/brute force. 2. Find impossible cases and why.\n3. Guess a simple pattern. 4. Argue it (check the joins).\n5. Write a checker, run it on all small n."
+    },
+    {
+      "id": "p18-02",
+      "type": "trigger",
+      "front": "\"Can the start state be turned into the goal with these moves?\" and you suspect not.",
+      "back": "Look for an **invariant** (parity of a count, sum mod k, XOR, inversions mod 2, chessboard colour). Different values at start and goal = proof of impossible."
+    },
+    {
+      "id": "p18-03",
+      "type": "trigger",
+      "front": "Interactive: judge hides x in [1, n], answers \"is x ≥ m?\", query budget ~30.",
+      "back": "**Interactive binary search:** ⌈log₂ n⌉ queries (30 for 10^9, 20 for 10^6)."
+    },
+    {
+      "id": "p18-04",
+      "type": "trigger",
+      "front": "Arrange 1..n so no two neighbours differ by 1.",
+      "back": "n = 2, 3 impossible. Otherwise all evens, then all odds (at the join, the largest even ≥ 4 sits next to 1)."
+    },
+    {
+      "id": "p18-05",
+      "type": "cloze",
+      "front": "Last-true binary search (x ≥ mid → lo = mid):\n```cpp\nwhile (lo < hi) {\n    long long mid = ____;\n    if (atLeast(mid)) lo = mid;\n    else hi = mid - 1;\n}\n```",
+      "back": "`lo + (hi - lo + 1) / 2`\nRound **up**; rounding down on [6, 7] gives mid = 6, lo = 6 again: infinite loop."
+    },
+    {
+      "id": "p18-06",
+      "type": "cloze",
+      "front": "Ask the judge one query:\n```cpp\ncout << \"? \" << m << ____;\nstring reply;\ncin >> reply;\nif (reply == \"-1\") exit(0);\n```",
+      "back": "`endl`\nendl flushes; without a flush the query sits in the buffer and both programs wait."
+    },
+    {
+      "id": "p18-07",
+      "type": "output",
+      "front": "```cpp\nfor (int i = 0; i < 4; i++)\n    cout << (i ^ (i >> 1)) << ' ';\n```",
+      "back": "```\n0 1 3 2\n```\ni ^ (i >> 1) is the i-th Gray code: neighbours differ in one bit."
+    },
+    {
+      "id": "p18-08",
+      "type": "trap",
+      "front": "Interactive solution gets \"Idleness limit exceeded\" on test 1.",
+      "back": "Missing flush: `'\\n'` doesn't flush. Use `endl` or `cout.flush()` after every query and the answer."
+    },
+    {
+      "id": "p18-09",
+      "type": "trap",
+      "front": "Interactive solution answers correctly but uses one query more than allowed.",
+      "back": "That's Wrong Answer. Count worst-case queries with a fake judge (`-DLOCAL`), especially at n = 1 and powers of two."
+    },
+    {
+      "id": "p18-10",
+      "type": "trap",
+      "front": "A helper named `count`, `next` or `distance` with `using namespace std`.",
+      "back": "It can clash with std names: compile error or the wrong function called. Use specific names like `isDivisor`."
+    },
+    {
+      "id": "p18-11",
+      "type": "concept",
+      "front": "How do you test an interactive solution locally?",
+      "back": "Put all judge I/O in one function; compile with `-DLOCAL` to swap it for a fake judge that knows the hidden answer and counts queries."
+    }
+  ]
+}

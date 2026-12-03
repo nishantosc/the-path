@@ -1,0 +1,83 @@
+{
+  "lesson": "d05",
+  "cards": [
+    {
+      "id": "d05-01",
+      "type": "concept",
+      "front": "What is \"carry forward\"?",
+      "back": "When each position needs a summary of everything before (or after) it, and the summary updates in O(1) per element (sum, count, max), keep it in a variable instead of recomputing it. Saves a factor of n."
+    },
+    {
+      "id": "d05-02",
+      "type": "trigger",
+      "front": "Count pairs i < j with `s[i] == 'A'` and `s[j] == 'G'`, n = 10⁵.",
+      "back": "Carry forward: scan right to left keeping `g` = G's seen; at each 'A' add g. (Or left to right counting A's, adding at each 'G'.) O(n)."
+    },
+    {
+      "id": "d05-03",
+      "type": "cloze",
+      "front": "AG pairs, scanning right to left:\n```cpp\nlong long g = 0, ans = 0;\nfor (int i = n - 1; i >= 0; i--) {\n    if (s[i] == 'G') g++;\n    else if (s[i] == 'A') ans += ____;\n}\n```",
+      "back": "`g`\nWhen we reach an 'A', `g` already holds the number of G's to its right."
+    },
+    {
+      "id": "d05-04",
+      "type": "trap",
+      "front": "AG pairs with n = 10⁵, answer stored in `int ans`.",
+      "back": "The count can reach (n/2)² = 2.5·10⁹: overflows `int`.\nUse `long long ans`."
+    },
+    {
+      "id": "d05-05",
+      "type": "trigger",
+      "front": "Print the sum of every subarray (n ≤ 2000), ordered by start, then end.",
+      "back": "Fix the start l, let r grow, and carry the sum: `sum += a[r]`. Reset to 0 for each new l.\nO(n²), O(1) extra memory."
+    },
+    {
+      "id": "d05-06",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nvector<int> a = {2, 4, 1};\nfor (int l = 0; l < 3; l++) {\n    long long sum = 0;\n    for (int r = l; r < 3; r++) {\n        sum += a[r];\n        cout << sum << ' ';\n    }\n}\n```",
+      "back": "```\n2 6 7 4 5 1\n```\nEach subarray is the previous one plus `a[r]`."
+    },
+    {
+      "id": "d05-07",
+      "type": "trap",
+      "front": "```cpp\nlong long sum = 0;\nfor (int l = 0; l < n; l++)\n    for (int r = l; r < n; r++) {\n        sum += a[r];\n        cout << sum << ' ';\n    }\n```",
+      "back": "`sum` is never reset, so rows starting at l = 1, 2, ... include earlier elements.\nFix: declare `long long sum = 0;` inside the `l` loop."
+    },
+    {
+      "id": "d05-08",
+      "type": "complexity",
+      "front": "Printing the sum of every subarray: triple loop vs carry forward.",
+      "back": "Triple loop: O(n³) (≈ 1.3·10⁹ for n = 2000).\nCarry forward: O(n²), which is optimal: there are n(n+1)/2 sums to print."
+    },
+    {
+      "id": "d05-09",
+      "type": "trigger",
+      "front": "Count subarrays whose sum equals K, n ≤ 2000 or so.",
+      "back": "All (l, r) pairs with a carried sum: `sum += a[r]`, then `if (sum == K) cnt++`. O(n²), no third loop."
+    },
+    {
+      "id": "d05-10",
+      "type": "trigger",
+      "front": "Find all \"leaders\": elements greater than everything to their right.",
+      "back": "Scan right to left carrying `mx` = max seen so far. Compare `a[i]` with `mx` *before* updating it; collect, then reverse."
+    },
+    {
+      "id": "d05-11",
+      "type": "cloze",
+      "front": "Leaders, scanning right to left:\n```cpp\nlong long mx = LLONG_MIN;\nfor (int i = n - 1; i >= 0; i--) {\n    if (a[i] > mx) lead.push_back(a[i]);\n    mx = ____;\n}\n```",
+      "back": "`max(mx, a[i])`\nUpdate *after* the comparison, so a[i] is compared only with the elements to its right."
+    },
+    {
+      "id": "d05-12",
+      "type": "trap",
+      "front": "Leaders:\n```cpp\nmx = max(mx, a[i]);\nif (a[i] > mx) lead.push_back(a[i]);\n```",
+      "back": "Updating first means mx already includes a[i], so `a[i] > mx` is never true: no leaders found.\nCompare first, then update."
+    },
+    {
+      "id": "d05-13",
+      "type": "trigger",
+      "front": "Shortest subarray that contains both the array's minimum and its maximum.",
+      "back": "Scan left to right carrying `lastMin` and `lastMax` (latest index of each). On a max, the best subarray ending here starts at lastMin, and vice versa."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "d12",
+  "title": "Recursion I: thinking recursively",
+  "phase": "1B",
+  "hours": 3,
+  "needs": ["d01"],
+  "problems": [
+    {"id": "d12-p1", "name": "Print 1 to N and N to 1", "judge": "none", "url": "", "level": "core"},
+    {"id": "d12-p2", "name": "Sum of digits", "judge": "none", "url": "", "level": "core"},
+    {"id": "d12-p3", "name": "Weird Algorithm", "judge": "CSES", "url": "https://cses.fi/problemset/task/1068", "level": "core"},
+    {"id": "d12-p4", "name": "Fibonacci Number", "judge": "LeetCode", "url": "https://leetcode.com/problems/fibonacci-number/", "level": "core"},
+    {"id": "d12-p5", "name": "Count the calls", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

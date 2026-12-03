@@ -1,0 +1,89 @@
+{
+ "lesson": "d10",
+ "cards": [
+  {
+   "id": "d10-01",
+   "type": "complexity",
+   "front": "Building a string of n chars in a loop: `s = s + c` vs `s += c`.",
+   "back": "`s = s + c`: O(n²), each step copies all of s (1 + 2 + … + n).\n`s += c`: O(n) total, amortized O(1) append."
+  },
+  {
+   "id": "d10-02",
+   "type": "concept",
+   "front": "Can you write `s[2] = 'x';` on a C++ `std::string`? On a Java `String`?",
+   "back": "C++: yes, `std::string` is mutable (changed in place).\nJava: no, strings are immutable; \"changing\" one builds a new string."
+  },
+  {
+   "id": "d10-03",
+   "type": "concept",
+   "front": "How do you check if two lowercase strings are anagrams in O(n)?",
+   "back": "Count letters with `int cnt[26]`, index `c - 'a'`. They're anagrams exactly when all 26 counts are equal."
+  },
+  {
+   "id": "d10-04",
+   "type": "trigger",
+   "front": "Count substrings of B that are a permutation of A.",
+   "back": "**Fixed sliding window** of length |A| over B with a `win[26]` count array; compare with `need[26]` (26 steps). O(26·|B|)."
+  },
+  {
+   "id": "d10-05",
+   "type": "cloze",
+   "front": "Fixed window with counts:\n```cpp\nfor (int r = 0; r < m; r++) {\n    win[b[r] - 'a']++;\n    ____\n    if (r >= n - 1 && equal(need, need + 26, win))\n        ans++;\n}\n```",
+   "back": "`if (r >= n) win[b[r - n] - 'a']--;`\n\nThe char leaving on the left keeps the window length at n."
+  },
+  {
+   "id": "d10-06",
+   "type": "trap",
+   "front": "Fixed window: you compare `win` with `need` on every `r`, from r = 0.",
+   "back": "The first n−1 windows aren't full yet. Only check when `r >= n - 1`."
+  },
+  {
+   "id": "d10-07",
+   "type": "trigger",
+   "front": "Shortest substring of A containing all characters of B (with multiplicity).",
+   "back": "**Variable window:** grow `r` until valid, then shrink `l` while still valid, recording the length. Track `need[128]` and `missing`."
+  },
+  {
+   "id": "d10-08",
+   "type": "cloze",
+   "front": "Variable window, adding `a[r]`:\n```cpp\n____\nneed[a[r]]--;\nwhile (missing == 0) {\n    // record a[l..r], then drop a[l]\n}\n```",
+   "back": "`if (need[a[r]] > 0) missing--;`\n\nOnly a still-needed copy reduces `missing`; extras just push `need` negative."
+  },
+  {
+   "id": "d10-09",
+   "type": "concept",
+   "front": "Variable window: `need[c]` is −2. What does that mean?",
+   "back": "The window holds two more copies of `c` than B needs. Dropping one from the left keeps the window valid."
+  },
+  {
+   "id": "d10-10",
+   "type": "complexity",
+   "front": "Variable (grow/shrink) window over A of length n. Time?",
+   "back": "O(n). `l` never moves back, so each index enters once and leaves once."
+  },
+  {
+   "id": "d10-11",
+   "type": "output",
+   "front": "```cpp\nstring s = \"\";\ncout << ('A' - 'a') << ' ' << s.size() - 1;\n```",
+   "back": "`-32 18446744073709551615`\n\nUppercase breaks `c - 'a'` indexing; `size()` is unsigned, so `0 - 1` wraps (64-bit)."
+  },
+  {
+   "id": "d10-12",
+   "type": "trap",
+   "front": "Input may contain uppercase letters and spaces; you count with `cnt[c - 'a']`.",
+   "back": "`'A' - 'a'` is −32: out of bounds.\n\nFix: `int cnt[128]` indexed by the char itself."
+  },
+  {
+   "id": "d10-13",
+   "type": "trap",
+   "front": "`cin >> n;` then `getline(cin, s);` to read a sentence. `s` comes out empty. Why?",
+   "back": "`getline` reads the leftover newline after n.\n\nFix: `getline(cin >> ws, s);` (skips the whitespace first). `cin.ignore();` also works if exactly one newline is left. (Also: `cin >> s` stops at spaces.)"
+  },
+  {
+   "id": "d10-14",
+   "type": "trap",
+   "front": "`int f(string s)` called in a loop on a long string.",
+   "back": "Passing by value copies the whole string each call.\n\nFix: `int f(const string& s)`."
+  }
+ ]
+}

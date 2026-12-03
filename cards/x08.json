@@ -1,0 +1,95 @@
+{
+  "lesson": "x08",
+  "cards": [
+    {
+      "id": "x08-01",
+      "type": "trigger",
+      "front": "Fewest button presses / moves, but no graph is given (e.g. \"double it or subtract 1\").",
+      "back": "BFS over **states**: each state is a node, each legal move an edge. Compute neighbours when you pop; size the array by the number of useful states."
+    },
+    {
+      "id": "x08-02",
+      "type": "trigger",
+      "front": "Shortest path where every edge costs **0 or 1**.",
+      "back": "0-1 BFS with a `deque`: cost-0 neighbour → `push_front`, cost-1 → `push_back`. O(n + m)."
+    },
+    {
+      "id": "x08-03",
+      "type": "trigger",
+      "front": "Split people into two teams so that every \"enemy\" pair is on different teams.",
+      "back": "Bipartite check: BFS 2-colouring from every uncoloured node; an edge with both ends the same colour → impossible."
+    },
+    {
+      "id": "x08-04",
+      "type": "trigger",
+      "front": "Find and print a cycle in a **directed** graph (Round Trip II).",
+      "back": "DFS with 3 colours (0 new, 1 on stack, 2 done). Edge into a colour-1 node closes a cycle; climb `par[]`, then **reverse**."
+    },
+    {
+      "id": "x08-05",
+      "type": "cloze",
+      "front": "0-1 BFS relaxation step:\n```cpp\nif (dist[u] + w < dist[v]) {\n    dist[v] = dist[u] + w;\n    ____\n}\n```",
+      "back": "`if (w == 0) dq.push_front(v); else dq.push_back(v);`\nKeeps the deque sorted by distance, like Dijkstra's heap."
+    },
+    {
+      "id": "x08-06",
+      "type": "concept",
+      "front": "In an undirected DFS, where can a non-tree (\"extra\") edge point?",
+      "back": "Only to an **ancestor** of the current node. So an edge `u – v` with `v` visited and not the parent closes a cycle `v → … → u → v`."
+    },
+    {
+      "id": "x08-07",
+      "type": "cloze",
+      "front": "Undirected cycle DFS (Round Trip):\n```cpp\nfor (int v : adj[u]) {\n    ____\n    if (vis[v]) { cycStart = v; cycEnd = u;\n                  return true; }\n    par[v] = u; if (dfs(v, u)) return true;\n}\n```",
+      "back": "`if (v == p) continue;`\nWalking straight back to the parent isn't a cycle."
+    },
+    {
+      "id": "x08-08",
+      "type": "cloze",
+      "front": "Directed cycle DFS:\n```cpp\ncolor[u] = 1;\nfor (int v : adj[u]) {\n  if (color[v] == 1) return true;   // cycle\n  if (color[v] == 0 && dfs(v)) return true;\n}\n____\nreturn false;\n```",
+      "back": "`color[u] = 2;`\nMark finished: edges into a finished node never close a cycle."
+    },
+    {
+      "id": "x08-09",
+      "type": "trap",
+      "front": "Directed graph `1→2, 1→3, 3→2`. Cycle check: \"a visited neighbour means a cycle\".",
+      "back": "False positive: at `3→2`, node 2 is visited but **finished**. Only an edge into a node on the current path (colour 1) is a cycle. Use 3 colours."
+    },
+    {
+      "id": "x08-10",
+      "type": "trap",
+      "front": "Undirected cycle search skips `v == p`, but the input can contain two roads between the same cities.",
+      "back": "The second parallel road is a real 2-cycle and gets skipped. Skip by **edge id** instead of by parent node when multi-edges matter."
+    },
+    {
+      "id": "x08-11",
+      "type": "trap",
+      "front": "Printing a directed cycle by climbing `par[]` from `cycEnd` to `cycStart`.",
+      "back": "`par[]` points against the edges, so the route comes out backwards. `reverse` it before printing."
+    },
+    {
+      "id": "x08-12",
+      "type": "trap",
+      "front": "0-1 BFS with a `visited` array: mark a node when first pushed, never touch it again.",
+      "back": "A node can be improved after its first push (via a 0-edge). Relax with `dist[u] + w < dist[v]` like Dijkstra."
+    },
+    {
+      "id": "x08-13",
+      "type": "concept",
+      "front": "When is a graph **not** bipartite?",
+      "back": "Exactly when it has a cycle of **odd** length (e.g. a triangle or a 5-cycle): alternating colours clash when the cycle closes."
+    },
+    {
+      "id": "x08-14",
+      "type": "trap",
+      "front": "Two Buttons (`×2` or `−1`, from n to m ≤ 10^4): BFS array sized `m + 1`.",
+      "back": "The best path can go **above** the target (4 → 8 → 7 → 6). Size for the largest useful state, here 2·10^4."
+    },
+    {
+      "id": "x08-15",
+      "type": "concept",
+      "front": "Labyrinth: why does minimising **left** moves alone handle both left and right limits?",
+      "back": "For any path to column `j`: right − left = `j − c`. So the fewest left moves also gives the fewest right moves; 0-1 BFS with left = 1, others = 0."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "lesson": "d02",
+  "cards": [
+    {
+      "id": "d02-01",
+      "type": "concept",
+      "front": "Rough speed of a judge machine, for estimating TLE?",
+      "back": "About 10⁸ simple operations per second in C++.\nPlug the **largest** n into your complexity and compare with 10⁸ × the time limit."
+    },
+    {
+      "id": "d02-02",
+      "type": "complexity",
+      "front": "n = 10⁵ with an O(n²) idea, 1-second limit.",
+      "back": "10¹⁰ operations ≈ 100 seconds: TLE.\nO(n log n) would be ≈ 1.7·10⁶: instant."
+    },
+    {
+      "id": "d02-03",
+      "type": "trigger",
+      "front": "Constraint: n ≤ 2·10⁵.",
+      "back": "Need O(n log n) or O(n); a double loop is out.\nSetters pick limits to kill the slow idea."
+    },
+    {
+      "id": "d02-04",
+      "type": "trigger",
+      "front": "Constraint: n ≤ 20.",
+      "back": "O(2ⁿ) fits: you can try all subsets (≈ 10⁶)."
+    },
+    {
+      "id": "d02-05",
+      "type": "trigger",
+      "front": "Constraint: n ≤ 5000 (or n ≤ 500).",
+      "back": "n ≤ 5000: O(n²) fits (2.5·10⁷).\nn ≤ 500: even O(n³) fits."
+    },
+    {
+      "id": "d02-06",
+      "type": "trigger",
+      "front": "Constraint: n ≤ 10¹⁸.",
+      "back": "You can't even loop to n: need O(log n) or O(1), i.e. a formula."
+    },
+    {
+      "id": "d02-07",
+      "type": "trigger",
+      "front": "Find the element appearing more than n/2 times, using O(1) extra memory.",
+      "back": "Boyer-Moore voting: keep a `candidate` and a `count`; different values cancel each other. O(n) time, O(1) space."
+    },
+    {
+      "id": "d02-08",
+      "type": "cloze",
+      "front": "Boyer-Moore voting:\n```cpp\nint candidate = 0, count = 0;\nfor (int x : a) {\n    if (count == 0) { ____ }\n    else if (x == candidate) count++;\n    else count--;\n}\n```",
+      "back": "`candidate = x; count = 1;`\nAn empty \"room\": the current element takes over with one vote."
+    },
+    {
+      "id": "d02-09",
+      "type": "trap",
+      "front": "You run Boyer-Moore on `[1, 2, 3]` and print the candidate as the majority.",
+      "back": "It returns 3, which isn't a majority: the result is only valid if a majority is guaranteed.\nOtherwise do a second pass counting the candidate, check `> n / 2`."
+    },
+    {
+      "id": "d02-10",
+      "type": "complexity",
+      "front": "Majority Element by counting every value in an `unordered_map`.",
+      "back": "O(n) time, but O(n) extra space (all values but the majority could be distinct).\nBoyer-Moore gets O(1) space."
+    },
+    {
+      "id": "d02-11",
+      "type": "trap",
+      "front": "```cpp\nint main() {\n    int a[10000000];\n```",
+      "back": "40 MB of locals on the small stack (often 1–8 MB): stack overflow, crash.\nFix: `vector<int> a(10000000);` (heap) or a global array."
+    },
+    {
+      "id": "d02-12",
+      "type": "concept",
+      "front": "How much memory: 10⁷ ints? 10⁸ ints? (Limit is usually 256 MB.)",
+      "back": "An int is 4 bytes: 10⁷ ints = 40 MB (fine), 10⁸ ints = 400 MB (over the limit)."
+    },
+    {
+      "id": "d02-13",
+      "type": "trap",
+      "front": "n = 10⁵. Your O(n²) DP fits in time if you're lucky, so you allocate `vector<vector<int>> t(n, vector<int>(n));`",
+      "back": "10¹⁰ ints = 4·10¹⁰ bytes (40 GB): impossible.\nMemory rules out an n × n table at this size."
+    }
+  ]
+}

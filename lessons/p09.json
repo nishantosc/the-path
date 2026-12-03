@@ -1,0 +1,15 @@
+{
+  "id": "p09",
+  "title": "Digit DP and interval DP",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["x11"],
+  "problems": [
+    {"id": "p09-p1", "name": "Counting Numbers", "judge": "CSES", "url": "https://cses.fi/problemset/task/2220", "level": "core"},
+    {"id": "p09-p2", "name": "Removal Game", "judge": "CSES", "url": "https://cses.fi/problemset/task/1097", "level": "core"},
+    {"id": "p09-p3", "name": "Merging stones", "judge": "none", "url": "", "level": "core"},
+    {"id": "p09-p4", "name": "Palindrome partitioning", "judge": "none", "url": "", "level": "core"},
+    {"id": "p09-p5", "name": "Classy Numbers", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1036/C", "level": "stretch"},
+    {"id": "p09-p6", "name": "Zuma", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/607/B", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "d04",
+  "title": "Prefix sums",
+  "phase": "1B",
+  "hours": 3,
+  "needs": ["d03"],
+  "problems": [
+    {"id": "d04-p1", "name": "Static Range Sum Queries", "judge": "CSES", "url": "https://cses.fi/problemset/task/1646", "level": "core"},
+    {"id": "d04-p2", "name": "Sum of even-indexed elements in a range", "judge": "none", "url": "", "level": "core"},
+    {"id": "d04-p3", "name": "Find Pivot Index", "judge": "LeetCode", "url": "https://leetcode.com/problems/find-pivot-index/", "level": "core"},
+    {"id": "d04-p4", "name": "Special index (Ways to Make a Fair Array)", "judge": "LeetCode", "url": "https://leetcode.com/problems/ways-to-make-a-fair-array/", "level": "core"},
+    {"id": "d04-p5", "name": "Continuous sum queries", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

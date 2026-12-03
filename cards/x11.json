@@ -1,0 +1,95 @@
+{
+  "lesson": "x11",
+  "cards": [
+    {
+      "id": "x11-01",
+      "type": "trigger",
+      "front": "DP where \"position\" alone can't tell two situations apart (e.g. \"you may delete **at most one** element\").",
+      "back": "Add a small extra dimension: a **flag** (used / not used, holding / not holding). E.g. `f[i]` nothing deleted, `g[i]` one deleted."
+    },
+    {
+      "id": "x11-02",
+      "type": "trigger",
+      "front": "Count ways to make a sum where `2+3` and `3+2` count as **the same** way.",
+      "back": "Combinations: coins in the **outer** loop, sums inner going up. Each multiset is built in exactly one order."
+    },
+    {
+      "id": "x11-03",
+      "type": "trigger",
+      "front": "Knapsack where item `i` has `k_i` copies and W · Σk is too slow.",
+      "back": "Binary splitting: bundles of 1, 2, 4, … plus a remainder, each a 0/1 item. O(W · Σ log k)."
+    },
+    {
+      "id": "x11-04",
+      "type": "trigger",
+      "front": "DP transition: \"add `dp[x]` to `dp[y]` for **every** `y` in `[lo, hi]`\".",
+      "back": "Difference array: `add[lo] += v; add[hi+1] -= v;`, then one prefix-sum pass per layer. O(n) instead of O(n²)."
+    },
+    {
+      "id": "x11-05",
+      "type": "cloze",
+      "front": "Coin Combinations II (combinations):\n```cpp\ndp[0] = 1;\nfor (int coin : coins)\n    ____\n        dp[s] = (dp[s] + dp[s - coin]) % MOD;\n```",
+      "back": "`for (int s = coin; s <= x; s++)`\nCoins outside → combinations; going **up** lets a coin be reused."
+    },
+    {
+      "id": "x11-06",
+      "type": "output",
+      "front": "```cpp\nvector<int> dp(5, 0); dp[0] = 1;\nfor (int s = 1; s <= 4; s++)\n    for (int c : {1, 2})\n        if (s >= c) dp[s] += dp[s - c];\ncout << dp[4];\n```",
+      "back": "`5`\nSums outside counts **orderings**: 1111, 112, 121, 211, 22."
+    },
+    {
+      "id": "x11-07",
+      "type": "cloze",
+      "front": "Remove One Element, `g[i]` = run ending at i, one removed:\n```cpp\nif (a[i] > a[i-1]) {\n    f[i] = f[i-1] + 1; g[i] = g[i-1] + 1;\n}\nif (i >= 2 && a[i] > a[i-2])\n    g[i] = max(g[i], ____);\n```",
+      "back": "`f[i-2] + 1`\nRemove `a[i-1]` right now and extend the run that had removed nothing."
+    },
+    {
+      "id": "x11-08",
+      "type": "concept",
+      "front": "Unbounded vs 0/1 knapsack: which way does the capacity loop go?",
+      "back": "Unbounded (any number of copies): **up**. 0/1 (each item once): **down**, so `dp[c - w]` is still the old layer."
+    },
+    {
+      "id": "x11-09",
+      "type": "concept",
+      "front": "Binary-splitting bundles for `k = 13` copies?",
+      "back": "`1, 2, 4, 6` (remainder 13 − 7). Every count 0..13 is a subset sum, e.g. 9 = 1 + 2 + 6."
+    },
+    {
+      "id": "x11-10",
+      "type": "cloze",
+      "front": "LIS with reconstruction, after placing `a[i]` at slot `k`:\n```cpp\nprv[i] = (k > 0) ? ____ : -1;\n```",
+      "back": "`tailIdx[k - 1]`\nTaken *now*: an earlier, smaller element ending a length-k subsequence. Later that slot may hold an element after `i`."
+    },
+    {
+      "id": "x11-11",
+      "type": "output",
+      "front": "```cpp\nvector<int> a = {3,1,4,1,5,9,2,6}, t;\nfor (int x : a) {\n    auto it = lower_bound(t.begin(), t.end(), x);\n    if (it == t.end()) t.push_back(x);\n    else *it = x;\n}\nfor (int x : t) cout << x << ' ';\n```",
+      "back": "`1 2 5 6`\nLength 4 is right, but `tails` is **not** a real subsequence (2 comes after 5). Use `tailIdx`/`prv` to print one."
+    },
+    {
+      "id": "x11-12",
+      "type": "trap",
+      "front": "LIS for **non-decreasing** subsequences, still using `lower_bound` on `tails`.",
+      "back": "Equal values overwrite instead of extending, so the length is too short. Non-decreasing → `upper_bound`; strictly increasing → `lower_bound`."
+    },
+    {
+      "id": "x11-13",
+      "type": "output",
+      "front": "```cpp\nint MOD = 7, a = 2, b = 5;\ncout << (a - b) % MOD << ' '\n     << (a - b + MOD) % MOD;\n```",
+      "back": "`-3 4`\nIn C++ `%` keeps the sign of the left side. Add `MOD` before taking `%` after a subtraction."
+    },
+    {
+      "id": "x11-14",
+      "type": "trap",
+      "front": "Grid path counting with traps: `dp[0][0] = 1;` unconditionally.",
+      "back": "If the start cell is a trap the answer must be 0. Set `dp[0][0] = 1` only when `g[0][0] == '.'`."
+    },
+    {
+      "id": "x11-15",
+      "type": "trap",
+      "front": "`vector<vector<long long>> dp(5000, vector<long long>(5000));`",
+      "back": "25·10^6 × 8 bytes = 200 MB: memory limit exceeded. If the transition only looks one layer back, keep just two rows."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "i06",
+  "title": "Stacks and monotonic stacks",
+  "phase": "2",
+  "hours": 3,
+  "needs": [
+    "c03"
+  ],
+  "problems": [
+    {
+      "id": "i06-p1",
+      "name": "Valid Parentheses",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "level": "core"
+    },
+    {
+      "id": "i06-p2",
+      "name": "Min Stack",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/min-stack/",
+      "level": "core"
+    },
+    {
+      "id": "i06-p3",
+      "name": "Next Greater Element I",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/next-greater-element-i/",
+      "level": "core"
+    },
+    {
+      "id": "i06-p4",
+      "name": "Daily Temperatures",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/daily-temperatures/",
+      "level": "core"
+    },
+    {
+      "id": "i06-p5",
+      "name": "Largest Rectangle in Histogram",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "level": "stretch"
+    }
+  ]
+}

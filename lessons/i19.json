@@ -1,0 +1,16 @@
+{
+  "id": "i19",
+  "title": "Tries and design problems",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i07", "i09", "i10"],
+  "problems": [
+    {"id": "i19-p1", "name": "Implement Trie (Prefix Tree)", "judge": "LeetCode", "url": "https://leetcode.com/problems/implement-trie-prefix-tree/", "level": "core"},
+    {"id": "i19-p2", "name": "Design Add and Search Words Data Structure", "judge": "LeetCode", "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/", "level": "core"},
+    {"id": "i19-p3", "name": "LRU Cache", "judge": "LeetCode", "url": "https://leetcode.com/problems/lru-cache/", "level": "core"},
+    {"id": "i19-p4", "name": "Time Based Key-Value Store", "judge": "LeetCode", "url": "https://leetcode.com/problems/time-based-key-value-store/", "level": "core"},
+    {"id": "i19-p5", "name": "Design a hit counter", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "i19-p6", "name": "Word Search II", "judge": "LeetCode", "url": "https://leetcode.com/problems/word-search-ii/", "level": "stretch"},
+    {"id": "i19-p7", "name": "LFU Cache", "judge": "LeetCode", "url": "https://leetcode.com/problems/lfu-cache/", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "lesson": "i19",
+  "cards": [
+    {
+      "id": "i19-01",
+      "type": "trigger",
+      "front": "Queries about **prefixes** of words (\"does any word start with `ca`?\"), or many words searched at once.",
+      "back": "**Trie**: words stored as root-to-node paths, one letter per edge, shared prefixes stored once. Each node: children + an `isEnd` flag."
+    },
+    {
+      "id": "i19-02",
+      "type": "trigger",
+      "front": "Design a class needing \"find by key\" **and** \"remove the oldest / least recently used\", all O(1).",
+      "back": "**Hash map + doubly linked list**: the map gives key → node pointer; the list keeps recency order with O(1) move-to-front and remove-from-back."
+    },
+    {
+      "id": "i19-03",
+      "type": "cloze",
+      "front": "Trie insert (lowercase words):\n```cpp\nNode* cur = root;\nfor (char ch : w) {\n    int c = ch - 'a';\n    ____\n    cur = cur->child[c];\n}\ncur->isEnd = true;\n```",
+      "back": "`if (!cur->child[c]) cur->child[c] = new Node();`\nCreate the edge only if it's missing; otherwise follow the shared prefix."
+    },
+    {
+      "id": "i19-04",
+      "type": "trap",
+      "front": "Trie `search(\"ca\")` returns true when only `car` is stored.",
+      "back": "`search` must check `isEnd` at the last node (`return n && n->isEnd;`). Only `startsWith` is satisfied by the path merely existing."
+    },
+    {
+      "id": "i19-05",
+      "type": "complexity",
+      "front": "Trie insert / search / startsWith for a word of length L.",
+      "back": "O(L) each, no matter how many words are stored (a hash set also pays O(L) just to hash the string)."
+    },
+    {
+      "id": "i19-06",
+      "type": "concept",
+      "front": "Trie children: `Node* child[26]` vs `unordered_map<char, Node*>`.",
+      "back": "Array: fastest and simplest, but 26 pointers per node. Map: only existing edges use memory, but a hash lookup per step; use it when the alphabet is big or unknown (`ch - 'a'` would go out of bounds)."
+    },
+    {
+      "id": "i19-07",
+      "type": "concept",
+      "front": "Why does an LRU list node store its **key**, not just its value?",
+      "back": "Eviction starts from the list (`tail->prev`), not from a key. To erase that entry from the map you need its key, and only the node knows it."
+    },
+    {
+      "id": "i19-08",
+      "type": "concept",
+      "front": "What do sentinel `head` and `tail` nodes buy you in the LRU list?",
+      "back": "Every real node always has a real `prev` and `next`, so `unlink` and `pushFront` need no null checks for the first, last or only node."
+    },
+    {
+      "id": "i19-09",
+      "type": "cloze",
+      "front": "Cut node `x` out of a doubly linked list with sentinels:\n```cpp\nvoid unlink(Node* x) {\n    x->prev->next = x->next;\n    ____\n}\n```",
+      "back": "`x->next->prev = x->prev;`\nBoth neighbours must skip `x`: the left one's `next` and the right one's `prev`."
+    },
+    {
+      "id": "i19-10",
+      "type": "output",
+      "front": "LRU cache, both `get` and `put` count as a use:\n```cpp\nLRUCache c(2);\nc.put(1, 1); c.put(2, 2);\ncout << c.get(1) << ' ';\nc.put(3, 3);\ncout << c.get(2) << ' ' << c.get(3);\n```",
+      "back": "```\n1 -1 3\n```\n`get(1)` made 2 the least recent, so `put(3,3)` evicted key 2."
+    },
+    {
+      "id": "i19-11",
+      "type": "trap",
+      "front": "LRU `put` on a key that already exists, in a full cache: the code evicts first, then inserts.",
+      "back": "Another key is wrongly thrown out. Handle \"key exists\" first: update the value, move it to the front, return; nothing is evicted (size didn't grow)."
+    },
+    {
+      "id": "i19-12",
+      "type": "trigger",
+      "front": "Trie word search where `.` matches any one letter.",
+      "back": "**DFS on the trie**: a letter follows its one child; `.` tries all 26 children and returns true if any succeeds; at the word's end return `isEnd`."
+    },
+    {
+      "id": "i19-13",
+      "type": "trigger",
+      "front": "`get(key, t)`: the value set for `key` at the latest time ≤ t (set times strictly increase).",
+      "back": "**Hash map key → vector of (time, value)**: appending keeps it sorted; `get` binary searches for the last time ≤ t. `set` O(1), `get` O(log n)."
+    },
+    {
+      "id": "i19-14",
+      "type": "trigger",
+      "front": "\"Count hits in the past 300 seconds\"; calls arrive in time order.",
+      "back": "**Queue of timestamps**: `hit` pushes; `getHits(t)` pops while `front() <= t - 300`, then returns the size. O(1) amortized."
+    },
+    {
+      "id": "i19-15",
+      "type": "trigger",
+      "front": "\"Find all words from a list that appear in the letter grid.\"",
+      "back": "**Trie + grid backtracking** (Word Search II): one DFS from each cell walks the trie too; stop when no child matches; record and clear a word at its end node."
+    }
+  ]
+}

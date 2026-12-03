@@ -1,0 +1,15 @@
+{
+  "id": "p07",
+  "title": "Bitmask DP",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["x05", "x11", "x12"],
+  "problems": [
+    {"id": "p07-p1", "name": "Hamiltonian Flights", "judge": "CSES", "url": "https://cses.fi/problemset/task/1690", "level": "core"},
+    {"id": "p07-p2", "name": "Elevator Rides", "judge": "CSES", "url": "https://cses.fi/problemset/task/1653", "level": "core"},
+    {"id": "p07-p3", "name": "Kefa and Dishes", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/580/D", "level": "core"},
+    {"id": "p07-p4", "name": "Bit Problem", "judge": "CSES", "url": "https://cses.fi/problemset/task/1654", "level": "core"},
+    {"id": "p07-p5", "name": "Grouping", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "p07-p6", "name": "Counting Tilings", "judge": "CSES", "url": "https://cses.fi/problemset/task/2181", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "L03",
+  "title": "Classes and RAII",
+  "phase": "L",
+  "hours": 3,
+  "needs": ["L02"],
+  "problems": [
+    {"id": "L03-p1", "name": "Predict: members and locals", "judge": "none", "url": "", "level": "core"},
+    {"id": "L03-p2", "name": "Predict: count the copies", "judge": "none", "url": "", "level": "core"},
+    {"id": "L03-p3", "name": "A Stack class", "judge": "none", "url": "", "level": "core"},
+    {"id": "L03-p4", "name": "An RAII call tracer", "judge": "none", "url": "", "level": "core"},
+    {"id": "L03-p5", "name": "A list that frees itself", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

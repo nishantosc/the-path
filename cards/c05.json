@@ -1,0 +1,89 @@
+{
+  "lesson": "c05",
+  "cards": [
+    {
+      "id": "c05-01",
+      "type": "trigger",
+      "front": "Count occurrences of values in −10⁹..10⁹ (or of strings).",
+      "back": "`map<int,int> cnt;` then `cnt[x]++;`\nA missing key starts at 0. It stores only keys that appear, so no giant array."
+    },
+    {
+      "id": "c05-02",
+      "type": "trigger",
+      "front": "\"How many distinct values are there?\"",
+      "back": "Insert them all into a `set` and print `size()`:\n`set<int>(a.begin(), a.end()).size()`"
+    },
+    {
+      "id": "c05-03",
+      "type": "trigger",
+      "front": "Key → value lookups. When `map`, when `unordered_map`?",
+      "back": "`map`: you need keys in sorted order (O(log n) per op).\n`unordered_map`: fastest, O(1) average, order doesn't matter."
+    },
+    {
+      "id": "c05-04",
+      "type": "trigger",
+      "front": "Count values, but keys are only letters or 0..10⁶.",
+      "back": "Skip the map: a plain array / `vector<int> cnt(1000001)` is simpler and several times faster."
+    },
+    {
+      "id": "c05-05",
+      "type": "trap",
+      "front": "```cpp\nif (m[k]) cout << \"seen\";\n```\nWhat side effect does this have?",
+      "back": "`m[k]` *inserts* `k` with value 0 if it's missing.\nCheck with `if (m.count(k))` (or `find`), which doesn't insert."
+    },
+    {
+      "id": "c05-06",
+      "type": "cloze",
+      "front": "Print the count of key 7 only if it exists:\n```cpp\nauto it = cnt.find(7);\nif (____) cout << it->second;\n```",
+      "back": "`it != cnt.end()`\n`find` returns `end()` when the key is missing; `it->first` is the key, `it->second` the value."
+    },
+    {
+      "id": "c05-07",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nset<int> s;\ns.insert(4); s.insert(1); s.insert(4);\ncout << s.size() << \":\";\nfor (int x : s) cout << \" \" << x;\n```",
+      "back": "```\n2: 1 4\n```\nA set keeps one copy of each value, in sorted order."
+    },
+    {
+      "id": "c05-08",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nmap<int,int> cnt = {{5, 2}, {1, 3}, {9, 1}};\nfor (auto [k, v] : cnt) cout << k << v << \" \";\n```",
+      "back": "```\n13 52 91\n```\nA `map` always iterates keys in increasing order."
+    },
+    {
+      "id": "c05-09",
+      "type": "complexity",
+      "front": "One insert / lookup / erase in `map` or `set` vs `unordered_map` / `unordered_set`.",
+      "back": "`map`/`set`: O(log n), a balanced tree (≈18 steps for 2·10⁵).\n`unordered_*`: O(1) on average, hashing."
+    },
+    {
+      "id": "c05-10",
+      "type": "complexity",
+      "front": "Count n values with `map<int,int>`, then print each with its count.",
+      "back": "O(n log n) time (n map operations at O(log n) each).\nO(number of distinct values) memory."
+    },
+    {
+      "id": "c05-11",
+      "type": "trap",
+      "front": "Correct idea with `unordered_map`, but Codeforces gives a surprising TLE.",
+      "back": "Anti-hash tests can push many keys into one bucket, making operations slow.\nSwitch to `map`."
+    },
+    {
+      "id": "c05-12",
+      "type": "trap",
+      "front": "You print an `unordered_map`'s counts, and the problem wants keys in increasing order.",
+      "back": "`unordered_map` iterates in a jumbled order.\nUse `map`, which keeps keys sorted."
+    },
+    {
+      "id": "c05-13",
+      "type": "trap",
+      "front": "```cpp\nfor (auto [k, c] : cnt)\n    if (c == 1) cnt.erase(k);\n```",
+      "back": "Erasing inside a range-for over the map breaks the loop.\nCollect the keys first, erase them after the loop."
+    },
+    {
+      "id": "c05-14",
+      "type": "trap",
+      "front": "You store values in a `set<int>`, then need how many copies of each there were.",
+      "back": "A set keeps only one copy, so the counts are lost.\nUse `map<int,int>` to count copies."
+    }
+  ]
+}

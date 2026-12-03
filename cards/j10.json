@@ -1,0 +1,17 @@
+{
+  "lesson": "j10",
+  "cards": [
+    {"id": "j10-01", "type": "cloze", "front": "Prefix sums of size n + 1 in Java:\n```java\nlong[] pf = new long[n + 1];\nfor (int i = 0; i < n; i++) pf[i + 1] = pf[i] + arr[i];\nlong sum = ____;  // sum of arr[l..r]\n```", "back": "`pf[r + 1] - pf[l]`\n\nNo special case for l = 0. `long` because sums can pass 2·10⁹."},
+    {"id": "j10-02", "type": "output", "front": "```java\nfinal int MOD = 1_000_000_007;\nint a = 999_999_999, b = 999_999_999;\nint wrong = (a * b) % MOD;\nlong right = (1L * a * b) % MOD;\nSystem.out.println(wrong + \" \" + right);\n```", "back": "`808348673 64`\n\nThe int product overflowed before `%`; the wrong value looks normal. Write `1L * a * b`."},
+    {"id": "j10-03", "type": "cloze", "front": "Count frequencies with a HashMap:\n```java\nHashMap<Integer, Integer> freq = new HashMap<>();\nfor (int x : arr)\n    ____;\n```", "back": "`freq.put(x, freq.getOrDefault(x, 0) + 1)`\n\n(or `freq.merge(x, 1, Integer::sum)`). O(1) average per update."},
+    {"id": "j10-04", "type": "trap", "front": "```java\nint c = freq.get(9);   // 9 is not a key\n```", "back": "`NullPointerException`: `get` returns `null`, and unboxing `null` to `int` crashes.\n\nFix: `freq.getOrDefault(9, 0)`."},
+    {"id": "j10-05", "type": "output", "front": "```java\nint[] arr = {4, 2, 4, 5, 2, 4};\nHashSet<Integer> seen = new HashSet<>();\nfor (int x : arr)\n    if (!seen.add(x)) System.out.print(x + \" \");\nSystem.out.println(\"| \" + seen.size());\n```", "back": "`4 2 4 | 3`\n\n`add` returns `false` if the value was already in the set."},
+    {"id": "j10-06", "type": "trigger", "front": "Count pairs i < j with `(a[i] + a[j]) % M == 0` in O(n + M).", "back": "Count remainders in `long[M]`. For each x: `r = x % M`, add `cnt[(M - r) % M]`, then `cnt[r]++`. Counting before inserting keeps i < j."},
+    {"id": "j10-07", "type": "output", "front": "```java\nint[][] iv = {{5, 7}, {1, 3}, {2, 4}};\nArrays.sort(iv, (x, y) -> Integer.compare(x[0], y[0]));\nSystem.out.println(Arrays.deepToString(iv));\n```", "back": "`[[1, 3], [2, 4], [5, 7]]`\n\nA comparator returns negative (x first), 0, or positive (y first)."},
+    {"id": "j10-08", "type": "trap", "front": "Comparator `(x, y) -> x[0] - y[0]` on values near ±2·10⁹.", "back": "The subtraction overflows and the sort comes out wrong.\n\nFix: `Integer.compare(x[0], y[0])`."},
+    {"id": "j10-09", "type": "concept", "front": "Can you sort an `int[]` in descending order with a lambda comparator?", "back": "No: comparators work only on object arrays (`int[][]`, `Integer[]`). Sort ascending and read backwards (or use `Integer[]`)."},
+    {"id": "j10-10", "type": "trigger", "front": "Java program must read ~10⁵ or more numbers quickly.", "back": "`BufferedReader` + `StringTokenizer` (`main ... throws IOException`) instead of `Scanner`; build output in a `StringBuilder` / `PrintWriter`."},
+    {"id": "j10-11", "type": "trap", "front": "You print everything with a `PrintWriter out = new PrintWriter(System.out);` and the program shows no output.", "back": "You forgot `out.flush();` at the end: the buffer is never written."},
+    {"id": "j10-12", "type": "complexity", "front": "Java costs: `list.add(0, x)`, `s.substring(a, b)`, `HashMap.get`, `Arrays.sort`.", "back": "`add(0, x)`: O(n) (shift). `substring`: O(b − a) (copy).\n`HashMap.get`: O(1) average. `Arrays.sort`: O(n log n)."}
+  ]
+}

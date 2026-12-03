@@ -1,0 +1,48 @@
+{
+  "id": "i14",
+  "title": "Greedy and intervals",
+  "phase": "2",
+  "hours": 3,
+  "needs": [
+    "c04",
+    "d09",
+    "i11"
+  ],
+  "problems": [
+    {
+      "id": "i14-p1",
+      "name": "Jump Game",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/jump-game/",
+      "level": "core"
+    },
+    {
+      "id": "i14-p2",
+      "name": "Merge Intervals",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/merge-intervals/",
+      "level": "core"
+    },
+    {
+      "id": "i14-p3",
+      "name": "Insert Interval",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/insert-interval/",
+      "level": "core"
+    },
+    {
+      "id": "i14-p4",
+      "name": "Meeting Rooms",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "i14-p5",
+      "name": "Gas Station",
+      "judge": "LeetCode",
+      "url": "https://leetcode.com/problems/gas-station/",
+      "level": "stretch"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "lesson": "p07",
+  "cards": [
+    {
+      "id": "p07-01",
+      "type": "trigger",
+      "front": "n ≤ 20 and the answer depends on which **set** of items has been used.",
+      "back": "**Bitmask DP**: one answer per set, `dp[mask]` (plus extras like the last item). About 2ⁿ·n or 2ⁿ·n² work."
+    },
+    {
+      "id": "p07-02",
+      "type": "trigger",
+      "front": "Visit all n ≤ 20 cities; the next cost depends on where you stand.",
+      "back": "Path shape: `dp[mask][last]`, try every unvisited next u. O(2ⁿ·n²)."
+    },
+    {
+      "id": "p07-03",
+      "type": "trigger",
+      "front": "n ≤ 20 workers and jobs, assign each worker one job, minimise cost.",
+      "back": "`dp[mask]` over taken jobs; the next worker is **implied**: i = popcount(mask). O(2ⁿ·n)."
+    },
+    {
+      "id": "p07-04",
+      "type": "trigger",
+      "front": "n ≤ 16 items; split them into groups, each group has a score.",
+      "back": "`dp[mask]` = best over submasks sub: score[sub] + dp[mask ^ sub]. Enumerate submasks: O(3ⁿ) ≈ 4.3·10⁷."
+    },
+    {
+      "id": "p07-05",
+      "type": "trigger",
+      "front": "Values < 2²⁰. For every x, count the inputs y that are submasks of x.",
+      "back": "**SOS DP**: for each bit b (outer), for each mask with b on, `g[m] += g[m ^ (1<<b)]`. O(B·2^B) instead of 3^B."
+    },
+    {
+      "id": "p07-06",
+      "type": "cloze",
+      "front": "Fill the blank (all non-empty submasks of mask):\n```cpp\nfor (int sub = mask; sub > 0; ____) {\n    // use sub and mask ^ sub\n}\n```",
+      "back": "`sub = (sub - 1) & mask`\n−1 clears the lowest set bit and sets the bits below; `& mask` drops bits outside mask."
+    },
+    {
+      "id": "p07-07",
+      "type": "cloze",
+      "front": "Fill the blank (SOS DP):\n```cpp\nfor (int b = 0; b < B; b++)\n    for (int m = 0; m < (1 << B); m++) {\n        if (m >> b & 1) sub[m] += sub[m ^ (1 << b)];\n        else            ____;\n    }\n```",
+      "back": "`sup[m] += sup[m | (1 << b)]`\nWith bit b off, pull from the mask with b turned on: sums over supermasks."
+    },
+    {
+      "id": "p07-08",
+      "type": "cloze",
+      "front": "Fill the blank (assignment DP):\n```cpp\nfor (int mask = 0; mask < (1 << n); mask++) {\n    int i = ____;\n    if (dp[mask] >= INF || i == n) continue;\n    for (int j = 0; j < n; j++) if (!(mask >> j & 1))\n        dp[mask | 1 << j] = min(dp[mask | 1 << j],\n                                dp[mask] + c[i][j]);\n}\n```",
+      "back": "`__builtin_popcount(mask)`\nWorkers go in fixed order, so k taken jobs means worker k is next."
+    },
+    {
+      "id": "p07-09",
+      "type": "complexity",
+      "front": "Enumerating every submask of every mask over n bits.",
+      "back": "O(3ⁿ): each element is out of mask, in mask but not sub, or in both. n = 16 → 4.3·10⁷ fine; n = 20 → 3.5·10⁹ too slow."
+    },
+    {
+      "id": "p07-10",
+      "type": "complexity",
+      "front": "`dp[mask][last]` with an O(n) transition at n = 20.",
+      "back": "2²⁰·20·20 ≈ 4·10⁸: borderline but usually passes with `int` and tight loops; prune unreachable masks."
+    },
+    {
+      "id": "p07-11",
+      "type": "trap",
+      "front": "Splitting mask into groups by trying every submask sub as \"the next group\".",
+      "back": "{A, B} and {B, A} get counted twice. Only take sub containing the **lowest set bit** of mask."
+    },
+    {
+      "id": "p07-12",
+      "type": "trap",
+      "front": "SOS DP written with the mask loop outside and the bit loop inside.",
+      "back": "Values get added more than once. The bit loop must be the **outer** loop."
+    },
+    {
+      "id": "p07-13",
+      "type": "trap",
+      "front": "`long long dp[1 << 20][20];`",
+      "back": "160 MB. Use `int` if values fit (counts mod p do), or drop a dimension with the implied-index trick."
+    }
+  ]
+}

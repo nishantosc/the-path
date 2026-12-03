@@ -1,0 +1,15 @@
+{
+  "id": "x05",
+  "title": "Search and brute force, contest depth",
+  "phase": "2",
+  "hours": 3.5,
+  "needs": ["i08"],
+  "problems": [
+    {"id": "x05-p1", "name": "Preparing Olympiad", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/550/B", "level": "core"},
+    {"id": "x05-p2", "name": "Petr and a Combination Lock", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1097/B", "level": "core"},
+    {"id": "x05-p3", "name": "Creating Strings", "judge": "CSES", "url": "https://cses.fi/problemset/task/1622", "level": "core"},
+    {"id": "x05-p4", "name": "Meet in the Middle", "judge": "CSES", "url": "https://cses.fi/problemset/task/1628", "level": "core"},
+    {"id": "x05-p5", "name": "Grid Path Description", "judge": "CSES", "url": "https://cses.fi/problemset/task/1625", "level": "stretch"},
+    {"id": "x05-p6", "name": "Maximum Subsequence", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/888/E", "level": "stretch"}
+  ]
+}

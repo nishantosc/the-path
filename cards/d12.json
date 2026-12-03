@@ -1,0 +1,19 @@
+{
+  "lesson": "d12",
+  "cards": [
+    {"id": "d12-01", "type": "trigger", "front": "The answer for n is easy to build from the answer for a smaller n (e.g. n! = n × (n−1)!).", "back": "**Recursion:** base case for the smallest input, then trust `solve(smaller)` and do one step to combine."},
+    {"id": "d12-02", "type": "concept", "front": "The 3-step recipe for writing any recursive function?", "back": "1. Say in one sentence what it returns.\n2. Base case: smallest input and its answer.\n3. Recursive step: assume it works on smaller input, build the answer."},
+    {"id": "d12-03", "type": "concept", "front": "What happens on the call stack when a function calls itself?", "back": "Each call pushes a frame (its own variables + return point). On return the frame is popped and the caller resumes where it paused."},
+    {"id": "d12-04", "type": "cloze", "front": "Sum of digits, recursively:\n```cpp\nint digitSum(long long n) {\n    if (n == 0) return 0;\n    return ____;\n}\n```", "back": "`n % 10 + digitSum(n / 10)`\n\nLast digit plus the sum of the rest. `digitSum(4096)` = 19."},
+    {"id": "d12-05", "type": "output", "front": "```cpp\nvoid g(int n) {\n    if (n == 0) return;\n    g(n - 1);\n    cout << n << ' ';\n}\n// main: g(3);\n```", "back": "`1 2 3`\n\nWork after the call happens on the way back up. Print before the call → `3 2 1`."},
+    {"id": "d12-06", "type": "output", "front": "```cpp\nvoid f(int n) {\n    if (n == 0) return;\n    f(n - 1);\n    cout << n;\n    f(n - 1);\n}\n// main: f(3);\n```", "back": "`1213121`\n\nf(1) = `1`, f(2) = `121`, f(3) = `121` `3` `121`."},
+    {"id": "d12-07", "type": "trap", "front": "```cpp\nint sum(int n) { return n + sum(n - 1); }\n```", "back": "No base case: n goes negative forever → stack overflow crash.\n\nFix: `if (n == 0) return 0;` first."},
+    {"id": "d12-08", "type": "trap", "front": "`fact` uses base case `if (n == 1) return 1;`. You call `fact(0)`.", "back": "The base case is skipped: n goes to −1, −2, … → stack overflow.\n\nFix: base case `n == 0` (or `n <= 1`)."},
+    {"id": "d12-09", "type": "complexity", "front": "Recursive `fact(n)`: time and space?", "back": "O(n) time (n+1 calls, O(1) each). O(n) space: up to n+1 frames on the stack at once."},
+    {"id": "d12-10", "type": "complexity", "front": "Naive `fib(n) = fib(n-1) + fib(n-2)`: time and space?", "back": "Time exponential (~1.6ⁿ): counts every node of the recursion tree. Space O(n): only one root-to-leaf path is on the stack."},
+    {"id": "d12-11", "type": "concept", "front": "How many calls does naive `fib(5)` make in total (counting the first)?", "back": "15. calls(n) = 1 + calls(n−1) + calls(n−2), calls(0) = calls(1) = 1."},
+    {"id": "d12-12", "type": "trigger", "front": "A recursion tree recomputes the same subproblems many times (like naive Fibonacci).", "back": "**Memoization:** store each answer the first time; later calls return it in O(1). Fibonacci becomes O(n)."},
+    {"id": "d12-13", "type": "cloze", "front": "```cpp\nlong long fibMemo(int n) {\n    if (n <= 1) return n;\n    ____\n    done[n] = true;\n    return memo[n] = fibMemo(n - 1) + fibMemo(n - 2);\n}\n```", "back": "`if (done[n]) return memo[n];`\n\nAlready computed: return the stored answer."},
+    {"id": "d12-14", "type": "trap", "front": "Recursive solution with depth around 10⁶ on your machine.", "back": "May crash: each frame uses stack memory (10⁴ is fine). If n can be huge, use a loop."}
+  ]
+}
