@@ -1370,39 +1370,98 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   $("#sfx-btn").addEventListener("click", () => { G.prefs.sfx = !G.prefs.sfx; saveGame(); syncToggles(); sfx("tick"); });
   $("#fx-btn").addEventListener("click", () => { G.prefs.fx = !G.prefs.fx; saveGame(); syncToggles(); if (G.prefs.fx) { startStars(); burst(here().x, here().y, 30); } });
 
-  // Christmas music: synthesised bell tune (Jingle Bells, then We Wish You a Merry Christmas), looped softly
-  const XM = { timer: 0, ctx: null, gain: null, idx: 0 };
-  const XM_TUNES = [
-    [["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
-     ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2]],
-    [["D4",1],["G4",1],["G4",.5],["A4",.5],["G4",.5],["F#4",.5],["E4",1],["E4",1],["E4",1],["A4",1],["A4",.5],["B4",.5],["A4",.5],["G4",.5],
-     ["F#4",1],["D4",1],["D4",1],["B4",1],["B4",.5],["C5",.5],["B4",.5],["A4",.5],["G4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["A4",1],["F#4",1],["G4",3]]
+  // Christmas music: generated live, never the same twice. Random key, chords, tempo and music-box melody over a
+  // soft lo-fi beat with sleigh bells; now and then it quotes Jingle Bells or Joy to the World.
+  const XM = { timer: 0, ctx: null, out: null, noise: null, next: 0, step: 0, bar: 0, key: 0, bpm: 84, dens: 1, drums: false, chords: [0, 5, 3, 4], quote: null, mel: 4 };
+  const XM_MAJ = [0, 2, 4, 5, 7, 9, 11];
+  const XM_PROGS = [[0, 5, 3, 4], [0, 3, 4, 0], [0, 5, 1, 4], [0, 2, 3, 4], [0, 3, 0, 4], [0, 4, 5, 3]];
+  const XM_QUOTES = [
+    { len: 64, oct: 7, chords: [0, 0, 0, 4], notes: [[0, 9], [4, 9], [8, 9], [16, 9], [20, 9], [24, 9], [32, 9], [36, 11], [40, 7], [46, 8], [48, 9]].map(([t, d]) => [t, d - 7]) },
+    { len: 32, oct: 0, chords: null, notes: [[0, 7], [6, 6], [8, 5], [12, 4], [18, 3], [20, 2], [24, 1], [28, 0]] }
   ];
-  const noteHz = (n) => { const m = /^([A-G])(#?)(\d)$/.exec(n); const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0); return 440 * Math.pow(2, (base + (parseInt(m[3], 10) - 4) * 12 - 9) / 12); };
-  function stopXmusic() { clearTimeout(XM.timer); XM.timer = 0; if (XM.gain) { try { XM.gain.disconnect(); } catch (e) {} XM.gain = null; } }
+  const rnd = (a, b) => a + Math.random() * (b - a), pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const degMidi = (d) => 60 + XM.key + XM_MAJ[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
+  const mHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  function xmEnv(g, t, peak, atk, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + atk); g.gain.exponentialRampToValueAtTime(0.0001, t + atk + dec); }
+  function xmOsc(type, f, t, peak, atk, dec, dest) {
+    const c = XM.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); xmEnv(g, t, peak, atk, dec);
+    o.connect(g).connect(dest || XM.out); o.start(t); o.stop(t + atk + dec + 0.05); return o;
+  }
+  function xmNoise(t, dur, peak, type, freq, q) {
+    const c = XM.ctx, n = c.createBufferSource(); n.buffer = XM.noise; const f = c.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
+    const g = c.createGain(); xmEnv(g, t, peak, 0.002, dur); n.connect(f).connect(g).connect(XM.out); n.start(t, Math.random() * 0.8); n.stop(t + dur + 0.05);
+  }
+  const xmBell = (t, m, v) => { const f = mHz(m); xmOsc("sine", f, t, v, 0.004, 1.4, XM.send); xmOsc("sine", f * 3, t, v * 0.25, 0.003, 0.5, XM.send); xmOsc("sine", f * 5.4, t, v * 0.08, 0.002, 0.25, XM.send); };
+  function xmPad(t, ms, dur) { const c = XM.ctx; ms.forEach((m) => { const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = "triangle"; o.frequency.value = mHz(m); o.detune.value = rnd(-6, 6);
+    lp.type = "lowpass"; lp.frequency.value = 900; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.028, t + dur * 0.35); g.gain.linearRampToValueAtTime(0.0001, t + dur * 1.05);
+    o.connect(lp).connect(g).connect(XM.out); o.start(t); o.stop(t + dur * 1.1); }); }
+  function xmKick(t) { const o = xmOsc("sine", 130, t, 0.5, 0.003, 0.22); o.frequency.exponentialRampToValueAtTime(42, t + 0.18); }
+  function xmBar() { // start of a bar: choose chords, key, tempo and mood
+    if (XM.bar % 8 === 0) { XM.key = pick([0, 2, 5, 7, -5, -3]); XM.bpm = Math.round(rnd(74, 96)); XM.dens = rnd(0.55, 1.2); XM.prog = pick(XM_PROGS); }
+    if (XM.bar % 4 === 0) {
+      XM.quote = null; XM.drums = XM.bar >= 2 && Math.random() > 0.25; XM.chords = XM.prog.slice();
+      if (XM.bar > 0 && Math.random() < 0.3) { const q = pick(XM_QUOTES); XM.quote = { q, at: 0 }; if (q.chords) XM.chords = q.chords.slice(); }
+    }
+  }
+  function xmStep() {
+    const c = XM.ctx, s = XM.step % 16, t = XM.next, sd = 60 / XM.bpm / 4;
+    if (s === 0) {
+      xmBar(); const root = XM.chords[XM.bar % 4];
+      xmPad(t, [root, root + 2, root + 4].map((d) => degMidi(d) - 12), sd * 16);
+      if (XM.quote && XM.quote.at === 0) XM.quote.start = XM.step - 0;
+    }
+    const root = XM.chords[XM.bar % 4], tones = [root, root + 2, root + 4, root + 7];
+    if (s === 0 || s === 8 || (s === 10 && Math.random() < 0.3)) xmOsc("sine", mHz(degMidi(root) - 24), t, 0.22, 0.01, 0.7);
+    if (XM.drums) {
+      if (s === 0 || s === 8 || (s === 11 && Math.random() < 0.25)) xmKick(t);
+      if (s === 4 || s === 12) xmNoise(t, 0.12, 0.09, "bandpass", 1900, 0.8);
+    }
+    if (XM.bar >= 1) {
+      if (s % 2 === 0) xmNoise(t, 0.045, (s % 4 === 0 ? 0.035 : 0.055) * rnd(0.6, 1), "highpass", 7000);
+      else if (Math.random() < 0.25) xmNoise(t, 0.03, 0.03, "highpass", 8000);
+      if (s % 4 === 2 && Math.random() < 0.4) [0, 0.012, 0.024].forEach((d) => xmOsc("sine", rnd(4200, 6800), t + d, 0.012, 0.002, 0.18));
+    }
+    // melody
+    const qn = XM.quote;
+    if (qn) {
+      const pos = (XM.step - qn.start);
+      qn.q.notes.forEach(([st, d]) => { if (st === pos) xmBell(t, degMidi(d + qn.q.oct), 0.13); });
+      if (pos >= qn.q.len) XM.quote = null;
+    } else {
+      const p = (s % 4 === 0 ? 0.62 : s % 2 === 0 ? 0.34 : 0.1) * XM.dens;
+      if (XM.bar >= 1 && Math.random() < p) {
+        let d = XM.mel + pick([-2, -1, -1, 0, 1, 1, 2]);
+        if (s % 4 === 0) d = [...tones, ...tones.map((x) => x + 7)].filter((x) => x >= 2 && x <= 12).sort((x, y) => Math.abs(x - d) - Math.abs(y - d))[0];
+        XM.mel = Math.max(2, Math.min(12, d)); xmBell(t, degMidi(XM.mel + 7 - 7), rnd(0.07, 0.14));
+      }
+    }
+    XM.step++; XM.next += sd; if (s === 15) XM.bar++;
+  }
+  function stopXmusic() {
+    clearTimeout(XM.timer); XM.timer = 0;
+    if (XM.out && XM.ctx) { const o = XM.out, c = XM.ctx; try { o.gain.cancelScheduledValues(c.currentTime); o.gain.setTargetAtTime(0, c.currentTime, 0.15); } catch (e) {} setTimeout(() => { try { o.disconnect(); } catch (e) {} }, 900); }
+    XM.out = null;
+  }
   function startXmusic() {
     if (XM.timer || !G.prefs.xmas || !G.prefs.xmusic) return;
     try {
       XM.ctx = XM.ctx || actx || new (window.AudioContext || window.webkitAudioContext)(); actx = actx || XM.ctx;
       if (XM.ctx.state === "suspended") XM.ctx.resume();
     } catch (e) { return; }
-    const c = XM.ctx; XM.gain = c.createGain(); XM.gain.gain.value = 0.5; XM.gain.connect(c.destination);
-    const playTune = () => {
+    const c = XM.ctx;
+    if (!XM.noise) { XM.noise = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = XM.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    XM.out = c.createGain(); XM.out.gain.setValueAtTime(0.0001, c.currentTime); XM.out.gain.linearRampToValueAtTime(0.7, c.currentTime + 2.5); XM.out.connect(c.destination);
+    // shimmering echo for the bells
+    XM.send = c.createGain(); XM.send.connect(XM.out);
+    const dl = c.createDelay(1.5); dl.delayTime.value = 0.43; const fb = c.createGain(); fb.gain.value = 0.38; const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200;
+    const wet = c.createGain(); wet.gain.value = 0.4; XM.send.connect(dl); dl.connect(lp).connect(fb).connect(dl); lp.connect(wet).connect(XM.out);
+    XM.step = 0; XM.bar = 0; XM.quote = null; XM.mel = 4; XM.prog = pick(XM_PROGS); XM.next = c.currentTime + 0.15;
+    const tick = () => {
       if (!G.prefs.xmas || !G.prefs.xmusic) { stopXmusic(); return; }
-      const beat = 0.4; let t = c.currentTime + 0.1;
-      for (const [n, b] of XM_TUNES[XM.idx % XM_TUNES.length]) {
-        const f = noteHz(n), d = b * beat;
-        [[1, 0.1], [2, 0.035], [3, 0.012]].forEach(([mul, v]) => {
-          const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f * mul;
-          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.5);
-          o.connect(g).connect(XM.gain); o.start(t); o.stop(t + d + 0.55);
-        });
-        t += d;
-      }
-      XM.idx++;
-      XM.timer = setTimeout(playTune, Math.max(0, (t - c.currentTime) * 1000 + 1200));
+      while (XM.next < c.currentTime + 0.5) xmStep();
+      XM.timer = setTimeout(tick, 100);
     };
-    playTune();
+    tick();
   }
   $("#xmusic-btn").addEventListener("click", () => { G.prefs.xmusic = !G.prefs.xmusic; saveGame(); syncToggles(); startXmusic(); });
   // browsers only allow sound after a click, so a saved "music on" starts on the first interaction
