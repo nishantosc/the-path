@@ -418,6 +418,32 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 #readbar { position: fixed; top: 0; left: var(--rail); right: 0; height: 3px; z-index: 30; pointer-events: none; }
 #readbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #c04dff); box-shadow: 0 0 10px var(--glow); }
 @media (max-width: 860px) { #readbar { left: 0; } .hero h1 { font-size: 30px; } .ring { width: 96px; height: 96px; } .ring .in b { font-size: 26px; } }
+
+/* ================= Optional Christmas theme (toggle in the rail; off by default) ================= */
+:root[data-xmas="on"] { --accent: #b3202e; --accent-soft: #fbe3e5; --on-accent: #ffffff; --ac: #1f7a3d; --ac-soft: #dcf2e3;
+  --glow: rgba(179,32,46,.28); --blob1: #ffb3b9; --blob2: #bfeccb; --blob3: #ffe7a3; --gold: #c99200;
+  --heat-1: #f3c9cd; --heat-2: #e48f98; --heat-3: #cc5561; --heat-4: #b3202e; }
+@media (prefers-color-scheme: dark) { :root[data-xmas="on"]:not([data-theme="light"]) {
+  --bg: #0b1410; --panel: #121e18; --line: #25382d; --code-bg: #17261e;
+  --accent: #ff7b86; --accent-soft: #3a1a1f; --on-accent: #2a0a0e; --ac: #5fd88a; --ac-soft: #14301f;
+  --glow: rgba(255,123,134,.35); --blob1: #7a1620; --blob2: #14602f; --blob3: #6b5a12; --gold: #ffd25a;
+  --heat-0: #1b2a22; --heat-1: #4a2128; --heat-2: #7d2f3a; --heat-3: #c24b59; --heat-4: #ff7b86; } }
+:root[data-xmas="on"][data-theme="dark"] {
+  --bg: #0b1410; --panel: #121e18; --line: #25382d; --code-bg: #17261e;
+  --accent: #ff7b86; --accent-soft: #3a1a1f; --on-accent: #2a0a0e; --ac: #5fd88a; --ac-soft: #14301f;
+  --glow: rgba(255,123,134,.35); --blob1: #7a1620; --blob2: #14602f; --blob3: #6b5a12; --gold: #ffd25a;
+  --heat-0: #1b2a22; --heat-1: #4a2128; --heat-2: #7d2f3a; --heat-3: #c24b59; --heat-4: #ff7b86; }
+.garland { display: none; }
+:root[data-xmas="on"] .garland { display: block; height: 14px; margin: -6px -4px 10px; pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 8px, #e53946 0 4px, transparent 5px) 0 0 / 40px 14px repeat-x,
+    radial-gradient(circle at 30px 8px, #ffd25a 0 4px, transparent 5px) 0 0 / 40px 14px repeat-x,
+    radial-gradient(circle at 20px 10px, #2fa65a 0 3.5px, transparent 4.5px) 0 0 / 40px 14px repeat-x; }
+:root[data-xmas="on"] .garland::before { content: ""; display: block; height: 2px; margin-top: 0; background: #2f7a47; opacity: .6; }
+:root[data-xmas="on"] .brand a::after { content: " 🎄"; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-xmas="on"] .garland { animation: xm-twinkle 2.4s ease-in-out infinite alternate; }
+  @keyframes xm-twinkle { from { filter: brightness(.85); } to { filter: brightness(1.25); } } }
 </style>
 
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="gridl"></div></div>
@@ -434,8 +460,9 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   </header>
   <nav class="rail" id="rail-nav" aria-label="Lessons">
     <div class="brand"><a href="#home">The Path</a><span class="sound-slot" id="sound-slot-rail" hidden></span><span class="sync" id="sync">Saved in this browser</span></div>
+    <div class="garland" aria-hidden="true"></div>
     <div class="xpbox" id="xpbox"></div>
-    <div class="tools"><button type="button" id="sfx-btn" aria-pressed="true">🔔 Sounds on</button><button type="button" id="fx-btn" aria-pressed="true">✨ Effects on</button></div>
+    <div class="tools"><button type="button" id="sfx-btn" aria-pressed="true">🔔 Sounds on</button><button type="button" id="fx-btn" aria-pressed="true">✨ Effects on</button><button type="button" id="xmas-btn" aria-pressed="false">🎄 Christmas off</button></div>
     <div class="quicknav">
       <button type="button" data-route="home" id="qn-home">Home</button>
       <button type="button" data-route="review" id="qn-review">Review cards <span class="badge zero" id="rail-due">0</span></button>
@@ -1143,7 +1170,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 
   // ---------- game layer: XP, levels, quests, achievements, juice ----------
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const G = { prefs: { sfx: true, fx: true }, pt: null, combo: 0 };
+  const G = { prefs: { sfx: true, fx: true, xmas: false }, pt: null, combo: 0 };
   const GAME_KEY = "the-path-game";
   try { Object.assign(G.prefs, JSON.parse(localStorage.getItem(GAME_KEY) || "{}")); } catch (e) {}
   const saveGame = () => { try { localStorage.setItem(GAME_KEY, JSON.stringify(G.prefs)); } catch (e) {} };
@@ -1330,16 +1357,25 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     s.textContent = G.prefs.sfx ? "🔔 Sounds on" : "🔕 Sounds off"; s.setAttribute("aria-pressed", String(G.prefs.sfx));
     f.textContent = G.prefs.fx ? "✨ Effects on" : "▫️ Effects off"; f.setAttribute("aria-pressed", String(G.prefs.fx));
     $("#stars").style.display = G.prefs.fx ? "" : "none";
+    const x = $("#xmas-btn");
+    x.textContent = G.prefs.xmas ? "🎄 Christmas on" : "🎄 Christmas off"; x.setAttribute("aria-pressed", String(!!G.prefs.xmas));
+    if (G.prefs.xmas) document.documentElement.setAttribute("data-xmas", "on"); else document.documentElement.removeAttribute("data-xmas");
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", G.prefs.xmas ? "#0b1410" : "#0a0c16");
   }
   $("#sfx-btn").addEventListener("click", () => { G.prefs.sfx = !G.prefs.sfx; saveGame(); syncToggles(); sfx("tick"); });
   $("#fx-btn").addEventListener("click", () => { G.prefs.fx = !G.prefs.fx; saveGame(); syncToggles(); if (G.prefs.fx) { startStars(); burst(here().x, here().y, 30); } });
 
-  // starfield / constellation background
+  $("#xmas-btn").addEventListener("click", () => { G.prefs.xmas = !G.prefs.xmas; saveGame(); syncToggles(); sizeStars(); startStars(); sfx("tick"); if (G.prefs.xmas && G.prefs.fx) burst(here().x, here().y, 30); });
+
+  // starfield / constellation background (snowfall when the Christmas theme is on)
   const sc = $("#stars"); const sx = sc.getContext("2d"); let stars = [], mouse = { x: -999, y: -999 }, starRaf = 0, starColor = "143,151,255";
   function sizeStars() {
     const r = devicePixelRatio || 1; sc.width = innerWidth * r; sc.height = innerHeight * r; sx.setTransform(r, 0, 0, r, 0, 0);
     const n = Math.min(90, Math.round((innerWidth * innerHeight) / 16000));
-    stars = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: 0.6 + Math.random() * 1.6, tw: Math.random() * 6.28 }));
+    const snow = !!G.prefs.xmas;
+    stars = Array.from({ length: snow ? Math.min(140, n * 2) : n }, () => snow
+      ? { x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - 0.5) * 0.3, vy: 0.4 + Math.random() * 0.9, r: 1 + Math.random() * 2.4, tw: Math.random() * 6.28 }
+      : { x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: 0.6 + Math.random() * 1.6, tw: Math.random() * 6.28 });
     const a = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
     const m = /^#([0-9a-f]{6})$/i.exec(a); if (m) { const v = parseInt(m[1], 16); starColor = [(v >> 16) & 255, (v >> 8) & 255, v & 255].join(","); }
     if (reduceMotion() || !starRaf) drawStars();
@@ -1347,6 +1383,14 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   function drawStars() {
     sx.clearRect(0, 0, innerWidth, innerHeight);
     const move = !reduceMotion();
+    if (G.prefs.xmas) {
+      const dark = getComputedStyle(document.documentElement).colorScheme.includes("dark");
+      for (const s of stars) {
+        if (move) { s.x += s.vx + Math.sin(s.tw) * 0.15; s.y += s.vy; s.tw += 0.02; if (s.y > innerHeight + 10) { s.y = -10; s.x = Math.random() * innerWidth; } if (s.x < -10) s.x = innerWidth + 10; if (s.x > innerWidth + 10) s.x = -10; }
+        sx.beginPath(); sx.fillStyle = dark ? "rgba(255,255,255,.8)" : "rgba(120,150,190,.55)"; sx.arc(s.x, s.y, s.r, 0, 6.28); sx.fill();
+      }
+      return;
+    }
     for (const s of stars) {
       if (move) { s.x += s.vx; s.y += s.vy; s.tw += 0.03; if (s.x < -10) s.x = innerWidth + 10; if (s.x > innerWidth + 10) s.x = -10; if (s.y < -10) s.y = innerHeight + 10; if (s.y > innerHeight + 10) s.y = -10; }
       sx.beginPath(); sx.fillStyle = `rgba(${starColor},${0.35 + 0.35 * Math.sin(s.tw)})`; sx.arc(s.x, s.y, s.r, 0, 6.28); sx.fill();
