@@ -421,17 +421,18 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 
 /* ================= Optional Christmas theme (toggle in the rail; off by default) ================= */
 :root[data-xmas="on"] { --accent: #b3202e; --accent-soft: #fbe3e5; --on-accent: #ffffff; --ac: #1f7a3d; --ac-soft: #dcf2e3;
-  --glow: rgba(179,32,46,.28); --blob1: #ffb3b9; --blob2: #bfeccb; --blob3: #ffe7a3; --gold: #c99200;
+  --bg: #f6f9fc; --panel: #ffffff; --line: #dbe6f0; --code-bg: #eef4fa; --glass: rgba(255,255,255,.85); --gridc: rgba(120,160,200,.08);
+  --glow: rgba(179,32,46,.2); --blob1: #e3effa; --blob2: #ffffff; --blob3: #e6f4ee; --gold: #c99200;
   --heat-1: #f3c9cd; --heat-2: #e48f98; --heat-3: #cc5561; --heat-4: #b3202e; }
 @media (prefers-color-scheme: dark) { :root[data-xmas="on"]:not([data-theme="light"]) {
-  --bg: #0b1410; --panel: #121e18; --line: #25382d; --code-bg: #17261e;
+  --bg: #0c1522; --panel: #121e30; --line: #263550; --code-bg: #182640;
   --accent: #ff7b86; --accent-soft: #3a1a1f; --on-accent: #2a0a0e; --ac: #5fd88a; --ac-soft: #14301f;
-  --glow: rgba(255,123,134,.35); --blob1: #7a1620; --blob2: #14602f; --blob3: #6b5a12; --gold: #ffd25a;
+  --glow: rgba(255,123,134,.35); --blob1: #1d3a63; --blob2: #3a4f73; --blob3: #5a1c28; --gold: #ffd25a;
   --heat-0: #1b2a22; --heat-1: #4a2128; --heat-2: #7d2f3a; --heat-3: #c24b59; --heat-4: #ff7b86; } }
 :root[data-xmas="on"][data-theme="dark"] {
-  --bg: #0b1410; --panel: #121e18; --line: #25382d; --code-bg: #17261e;
+  --bg: #0c1522; --panel: #121e30; --line: #263550; --code-bg: #182640;
   --accent: #ff7b86; --accent-soft: #3a1a1f; --on-accent: #2a0a0e; --ac: #5fd88a; --ac-soft: #14301f;
-  --glow: rgba(255,123,134,.35); --blob1: #7a1620; --blob2: #14602f; --blob3: #6b5a12; --gold: #ffd25a;
+  --glow: rgba(255,123,134,.35); --blob1: #1d3a63; --blob2: #3a4f73; --blob3: #5a1c28; --gold: #ffd25a;
   --heat-0: #1b2a22; --heat-1: #4a2128; --heat-2: #7d2f3a; --heat-3: #c24b59; --heat-4: #ff7b86; }
 .garland { display: none; }
 :root[data-xmas="on"] .garland { display: block; height: 14px; margin: -6px -4px 10px; pointer-events: none;
@@ -462,7 +463,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     <div class="brand"><a href="#home">The Path</a><span class="sound-slot" id="sound-slot-rail" hidden></span><span class="sync" id="sync">Saved in this browser</span></div>
     <div class="garland" aria-hidden="true"></div>
     <div class="xpbox" id="xpbox"></div>
-    <div class="tools"><button type="button" id="sfx-btn" aria-pressed="true">🔔 Sounds on</button><button type="button" id="fx-btn" aria-pressed="true">✨ Effects on</button><button type="button" id="xmas-btn" aria-pressed="false">🎄 Christmas off</button></div>
+    <div class="tools"><button type="button" id="sfx-btn" aria-pressed="true">🔔 Sounds on</button><button type="button" id="fx-btn" aria-pressed="true">✨ Effects on</button><button type="button" id="xmas-btn" aria-pressed="false">🎄 Christmas off</button><button type="button" id="xmusic-btn" aria-pressed="false" hidden>🎶 Music off</button></div>
     <div class="quicknav">
       <button type="button" data-route="home" id="qn-home">Home</button>
       <button type="button" data-route="review" id="qn-review">Review cards <span class="badge zero" id="rail-due">0</span></button>
@@ -1170,7 +1171,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 
   // ---------- game layer: XP, levels, quests, achievements, juice ----------
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const G = { prefs: { sfx: true, fx: true, xmas: false }, pt: null, combo: 0 };
+  const G = { prefs: { sfx: true, fx: true, xmas: false, xmusic: true }, pt: null, combo: 0 };
   const GAME_KEY = "the-path-game";
   try { Object.assign(G.prefs, JSON.parse(localStorage.getItem(GAME_KEY) || "{}")); } catch (e) {}
   const saveGame = () => { try { localStorage.setItem(GAME_KEY, JSON.stringify(G.prefs)); } catch (e) {} };
@@ -1360,12 +1361,53 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     const x = $("#xmas-btn");
     x.textContent = G.prefs.xmas ? "🎄 Christmas on" : "🎄 Christmas off"; x.setAttribute("aria-pressed", String(!!G.prefs.xmas));
     if (G.prefs.xmas) document.documentElement.setAttribute("data-xmas", "on"); else document.documentElement.removeAttribute("data-xmas");
-    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", G.prefs.xmas ? "#0b1410" : "#0a0c16");
+    const mb = $("#xmusic-btn"); mb.hidden = !G.prefs.xmas;
+    const on = !!(G.prefs.xmas && G.prefs.xmusic);
+    mb.textContent = on ? "🎶 Music on" : "🎶 Music off"; mb.setAttribute("aria-pressed", String(on));
+    if (!on) stopXmusic();
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", G.prefs.xmas ? "#f6f9fc" : "#0a0c16");
   }
   $("#sfx-btn").addEventListener("click", () => { G.prefs.sfx = !G.prefs.sfx; saveGame(); syncToggles(); sfx("tick"); });
   $("#fx-btn").addEventListener("click", () => { G.prefs.fx = !G.prefs.fx; saveGame(); syncToggles(); if (G.prefs.fx) { startStars(); burst(here().x, here().y, 30); } });
 
-  $("#xmas-btn").addEventListener("click", () => { G.prefs.xmas = !G.prefs.xmas; saveGame(); syncToggles(); sizeStars(); startStars(); sfx("tick"); if (G.prefs.xmas && G.prefs.fx) burst(here().x, here().y, 30); });
+  // Christmas music: synthesised bell tune (Jingle Bells, then We Wish You a Merry Christmas), looped softly
+  const XM = { timer: 0, ctx: null, gain: null, idx: 0 };
+  const XM_TUNES = [
+    [["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
+     ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2]],
+    [["D4",1],["G4",1],["G4",.5],["A4",.5],["G4",.5],["F#4",.5],["E4",1],["E4",1],["E4",1],["A4",1],["A4",.5],["B4",.5],["A4",.5],["G4",.5],
+     ["F#4",1],["D4",1],["D4",1],["B4",1],["B4",.5],["C5",.5],["B4",.5],["A4",.5],["G4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["A4",1],["F#4",1],["G4",3]]
+  ];
+  const noteHz = (n) => { const m = /^([A-G])(#?)(\d)$/.exec(n); const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0); return 440 * Math.pow(2, (base + (parseInt(m[3], 10) - 4) * 12 - 9) / 12); };
+  function stopXmusic() { clearTimeout(XM.timer); XM.timer = 0; if (XM.gain) { try { XM.gain.disconnect(); } catch (e) {} XM.gain = null; } }
+  function startXmusic() {
+    if (XM.timer || !G.prefs.xmas || !G.prefs.xmusic) return;
+    try {
+      XM.ctx = XM.ctx || actx || new (window.AudioContext || window.webkitAudioContext)(); actx = actx || XM.ctx;
+      if (XM.ctx.state === "suspended") XM.ctx.resume();
+    } catch (e) { return; }
+    const c = XM.ctx; XM.gain = c.createGain(); XM.gain.gain.value = 0.5; XM.gain.connect(c.destination);
+    const playTune = () => {
+      if (!G.prefs.xmas || !G.prefs.xmusic) { stopXmusic(); return; }
+      const beat = 0.4; let t = c.currentTime + 0.1;
+      for (const [n, b] of XM_TUNES[XM.idx % XM_TUNES.length]) {
+        const f = noteHz(n), d = b * beat;
+        [[1, 0.1], [2, 0.035], [3, 0.012]].forEach(([mul, v]) => {
+          const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f * mul;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.5);
+          o.connect(g).connect(XM.gain); o.start(t); o.stop(t + d + 0.55);
+        });
+        t += d;
+      }
+      XM.idx++;
+      XM.timer = setTimeout(playTune, Math.max(0, (t - c.currentTime) * 1000 + 1200));
+    };
+    playTune();
+  }
+  $("#xmusic-btn").addEventListener("click", () => { G.prefs.xmusic = !G.prefs.xmusic; saveGame(); syncToggles(); startXmusic(); });
+  // browsers only allow sound after a click, so a saved "music on" starts on the first interaction
+  document.addEventListener("pointerdown", () => startXmusic(), { once: true, capture: true });
+  $("#xmas-btn").addEventListener("click", () => { G.prefs.xmas = !G.prefs.xmas; saveGame(); syncToggles(); startXmusic(); sizeStars(); startStars(); sfx("tick"); if (G.prefs.xmas && G.prefs.fx) burst(here().x, here().y, 30); });
 
   // starfield / constellation background (snowfall when the Christmas theme is on)
   const sc = $("#stars"); const sx = sc.getContext("2d"); let stars = [], mouse = { x: -999, y: -999 }, starRaf = 0, starColor = "143,151,255";
