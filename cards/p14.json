@@ -78,6 +78,30 @@
       "type": "output",
       "front": "```cpp\nlong long ax=0, ay=0, bx=2, by=2;\nlong long cx=3, cy=1;\nlong long c = (bx-ax)*(cy-ay)\n            - (by-ay)*(cx-ax);\ncout << c << (c > 0 ? \" L\" : \" R\");\n```",
       "back": "```\n-4 R\n```\n2·1 − 2·3 = −4: C is right of A → B."
+    },
+    {
+      "id": "p14-14",
+      "type": "concept",
+      "front": "Why does the sign of `cross(a, b)` tell left vs right?",
+      "back": "`cross(a, b)` = dot(left(a), b), where left(a) = (−a.y, a.x) is a turned 90° CCW.\nSo it's positive exactly when b leans toward a's left side."
+    },
+    {
+      "id": "p14-15",
+      "type": "trap",
+      "front": "Segment test: \"if any orientation is 0, they touch\".\nA=(0,0) B=(1,1), C=(2,2) D=(3,3)?",
+      "back": "All four orientations are 0, but there's a gap: answer is NO.\nCollinear isn't touching; also check the point lies between the endpoints (dot ≤ 0 or bounding box)."
+    },
+    {
+      "id": "p14-16",
+      "type": "concept",
+      "front": "Cross vs dot product: which question does each answer?",
+      "back": "Cross: which side? (left / right / collinear)\nDot: ahead or behind? (>0 acute, 0 perpendicular, <0 obtuse)"
+    },
+    {
+      "id": "p14-17",
+      "type": "concept",
+      "front": "Ray casting: why does an odd number of crossings mean \"inside\"?",
+      "back": "Far to the right you're outside, and each boundary crossing toggles inside/outside. Odd toggles back to outside means you started inside."
     }
   ]
 }

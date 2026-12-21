@@ -84,6 +84,12 @@
       "type": "complexity",
       "front": "Searching for a value in a BST of height h.",
       "back": "O(h): O(log n) if balanced, O(n) if it's a chain (e.g. values inserted in sorted order)."
+    },
+    {
+      "id": "i10-15",
+      "type": "concept",
+      "front": "Why does a **queue** visit a tree level by level?",
+      "back": "Children join at the back, behind every node already waiting, so no deeper node can cut in front of a shallower one. A stack would give depth-first order instead."
     }
   ]
 }

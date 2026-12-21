@@ -1,0 +1,77 @@
+{
+  "lesson": "s01",
+  "cards": [
+    {
+      "id": "s01-01",
+      "type": "concept",
+      "front": "Stuck on a new problem. What are the first three things to do with the statement?",
+      "back": "Restate it in one sentence, write down the exact input and output, and read the constraints as a hint about the target complexity."
+    },
+    {
+      "id": "s01-02",
+      "type": "trigger",
+      "front": "The statement says n ≤ 10⁹ or n ≤ 10¹⁸.",
+      "back": "No loop over n. Look for a formula, pattern or invariant: make a table of tiny cases (n = 1..5) and explain it."
+    },
+    {
+      "id": "s01-03",
+      "type": "concept",
+      "front": "Why write the brute force even when it's too slow to submit?",
+      "back": "It proves you understand the problem, gives correct answers for small inputs, and lets you test the fast idea against it. Often the fast solution is the brute force with the waste removed."
+    },
+    {
+      "id": "s01-04",
+      "type": "concept",
+      "front": "What's the one question to ask about a working brute force?",
+      "back": "\"What does it compute again and again, or check needlessly?\" Removing that waste is behind most speed-ups (prefix sums, carry forward, sliding window)."
+    },
+    {
+      "id": "s01-05",
+      "type": "trigger",
+      "front": "\"Repeat this operation until…\" or \"is it possible to reach…\", with huge numbers.",
+      "back": "Look for an invariant: something every operation keeps the same, very often a parity."
+    },
+    {
+      "id": "s01-06",
+      "type": "trigger",
+      "front": "\"Fewest operations to turn A into B\", with a choice at every step going forwards.",
+      "back": "Work backwards from the target: the last step is often forced (e.g. odd → it must have been +1)."
+    },
+    {
+      "id": "s01-07",
+      "type": "concept",
+      "front": "Name four ways to simplify a problem you can't solve.",
+      "back": "Drop a constraint; solve 1D before 2D; fix one variable; try small or special values (all 0/1, sorted)."
+    },
+    {
+      "id": "s01-08",
+      "type": "concept",
+      "front": "Frog: exactly k jumps of ±1 from 0. When can it end at x?",
+      "back": "When |x| ≤ k and k − |x| is even. Each jump flips the parity of the position (invariant); spare jumps cancel in left-right pairs."
+    },
+    {
+      "id": "s01-09",
+      "type": "concept",
+      "front": "Count pairs i < j in 1..n with i + j even: the key observation?",
+      "back": "Only parity matters: both even or both odd. Answer e(e−1)/2 + o(o−1)/2 with e = n/2, o = n − n/2."
+    },
+    {
+      "id": "s01-10",
+      "type": "concept",
+      "front": "When should you stop and read the solution?",
+      "back": "After about 45 minutes and both hints with no progress. If you're still making real progress, another 15 minutes can be worth it."
+    },
+    {
+      "id": "s01-11",
+      "type": "concept",
+      "front": "After reading a solution, how do you make the idea transfer?",
+      "back": "Write its one key sentence, ask which move would have found it, name the trigger in the statement, then code it from scratch and re-solve it later."
+    },
+    {
+      "id": "s01-12",
+      "type": "trap",
+      "front": "Your table of tiny answers fits a formula, so you submit it.",
+      "back": "A pattern can fit 6 values and break on the 7th. Find the reason behind it, or at least check it against the brute force on many more inputs."
+    }
+  ]
+}

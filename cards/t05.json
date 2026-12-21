@@ -1,0 +1,77 @@
+{
+  "lesson": "t05",
+  "cards": [
+    {
+      "id": "t05-01",
+      "type": "concept",
+      "front": "What is a behavioral question really sampling, for a first-year intern?",
+      "back": "Evidence of: communication, ownership, learning from mistakes, being easy to work with, curiosity and motivation. Not titles or famous projects."
+    },
+    {
+      "id": "t05-02",
+      "type": "concept",
+      "front": "STAR, with rough time shares?",
+      "back": "**S**ituation ~10%, **T**ask ~10%, **A**ction ~60%, **R**esult ~20%.\nThe Action is the only part being scored; most rambling answers spend half on the Situation."
+    },
+    {
+      "id": "t05-03",
+      "type": "trap",
+      "front": "Your team story says \"we decided… we built… we fixed…\" throughout.",
+      "back": "The interviewer can't hire your team, so there's no evidence about you.\n\nFix: credit teammates in one clause, then tell the Action with \"I\"."
+    },
+    {
+      "id": "t05-04",
+      "type": "concept",
+      "front": "The single most powerful sentence to end a story's Result?",
+      "back": "\"Since then, I always…\"\nIt turns a story about the past into a promise about how you'll work at their company."
+    },
+    {
+      "id": "t05-05",
+      "type": "concept",
+      "front": "Story bank coverage rule?",
+      "back": "6–8 true stories. Every question theme has at least two candidate stories, and no story is the first choice for more than two themes."
+    },
+    {
+      "id": "t05-06",
+      "type": "trigger",
+      "front": "Question: \"Tell me about a time something went wrong.\"",
+      "back": "Theme word \"went wrong\" → a **failure** story.\nIt tests ownership and learning: a real failure, \"I\" for the mistake, real time on what changed."
+    },
+    {
+      "id": "t05-07",
+      "type": "concept",
+      "front": "\"Tell me about yourself\": shape and length?",
+      "back": "**Present, past, now, next.** 60–90 s ≈ 150–220 words.\nEnd on the topic you want to be asked about. Memorize the beats, not a script."
+    },
+    {
+      "id": "t05-08",
+      "type": "concept",
+      "front": "\"What's your biggest weakness?\" The four-step formula?",
+      "back": "1. Name a real one, with an example.\n2. What it cost you.\n3. What you're doing about it, concretely.\n4. How it's going (honestly unfinished)."
+    },
+    {
+      "id": "t05-09",
+      "type": "concept",
+      "front": "\"Why this company?\" Three parts, and the test?",
+      "back": "What they build (your words), one specific thing only true of them, a connection to you.\n**Swap test:** with a competitor's name it should stop making sense."
+    },
+    {
+      "id": "t05-10",
+      "type": "trigger",
+      "front": "Asked about a situation you've never been in.",
+      "back": "Pause honestly, then: nearest true story with an honest bridge → a smaller true story → a clearly labelled hypothetical.\nNever invent: follow-ups break it."
+    },
+    {
+      "id": "t05-11",
+      "type": "concept",
+      "front": "The four depths to prepare for each resume project?",
+      "back": "1. What it does, who used it.\n2. How it works: pieces and data flow.\n3. Decisions: what you rejected and why.\n4. Reflection: what broke, what you'd change, 100× users."
+    },
+    {
+      "id": "t05-12",
+      "type": "trap",
+      "front": "\"What would you change about this project?\"\n\"Nothing, it works fine.\"",
+      "back": "Every real project has regrets; this sounds shallow or evasive.\n\nFix: a specific regret (tests earlier, a design choice, what breaks at scale)."
+    }
+  ]
+}

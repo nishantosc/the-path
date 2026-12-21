@@ -90,6 +90,12 @@
       "type": "trap",
       "front": "Overloading `operator<<` as a member of `Student`.",
       "back": "A member's left operand is the object, so you'd need `s << cout`. Make it a free function `ostream &operator<<(ostream &, const Student &)`."
+    },
+    {
+      "id": "L05-16",
+      "type": "cloze",
+      "front": "A modular int that stays in [0, MOD), negatives included:\n```cpp\nMint(long long x = 0) {\n    v = x % MOD;\n    ____\n}\n```",
+      "back": "`if (v < 0) v += MOD;`\nIn C++ `-2 % MOD` is `-2`. Normalising once in the constructor lets every operator just return `Mint(result)`."
     }
   ]
 }

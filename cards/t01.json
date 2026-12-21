@@ -48,6 +48,12 @@
       "type": "trap",
       "front": "Coding in silence, then saying \"I think it works.\"",
       "back": "No credit for unheard thoughts, and bugs live in the code. Narrate in short phrases; prove it by tracing real values."
+    },
+    {
+      "id": "t01-09",
+      "type": "concept",
+      "front": "The four areas an interviewer's feedback form usually scores.",
+      "back": "**Problem solving**, **communication**, **coding** (correct, readable), **testing** (you verify your own code). Only one is \"the code works\"."
     }
   ]
 }

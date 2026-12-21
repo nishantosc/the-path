@@ -1,0 +1,14 @@
+{
+  "id": "L11",
+  "title": "Git, GitHub and the terminal",
+  "phase": "L",
+  "hours": 3.5,
+  "needs": ["c01"],
+  "problems": [
+    {"id": "L11-p1", "name": "Build your CP template repo", "judge": "none", "url": "", "level": "core"},
+    {"id": "L11-p2", "name": "Cause and resolve a merge conflict", "judge": "none", "url": "", "level": "core"},
+    {"id": "L11-p3", "name": "Recover a deleted file", "judge": "none", "url": "", "level": "core"},
+    {"id": "L11-p4", "name": "A stress-test script with a pipe and diff", "judge": "none", "url": "", "level": "core"},
+    {"id": "L11-p5", "name": "Publish your image editor with a README", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

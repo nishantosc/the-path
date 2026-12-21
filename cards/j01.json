@@ -12,6 +12,8 @@
     {"id": "j01-09", "type": "output", "front": "```java\nSystem.out.printf(\"%.2f\", 2.0 / 3);\n```", "back": "`0.67`\n\n`%.2f` rounds. Truncating with `(int)(x*100)/100.0` would give 0.66."},
     {"id": "j01-10", "type": "concept", "front": "`printf` vs `String.format`, and how to end the line?", "back": "Same format arguments; `printf` prints, `String.format` **returns** a String. Neither adds a newline: end with `%n` (or `\\n`)."},
     {"id": "j01-11", "type": "trap", "front": "```java\nSystem.out.printf(\"%d\", 3.5);\n```", "back": "Runtime crash: `IllegalFormatConversionException` (`%d` needs an integer). Use `%f` / `%.2f` for doubles."},
-    {"id": "j01-12", "type": "concept", "front": "Java `\"a\" + 5` vs C++ `\"a\" + 5`?", "back": "Java: `\"a5\"` (concatenation).\nC++: pointer arithmetic past the end of the literal (undefined behaviour). Use `string(\"a\") + to_string(5)`."}
+    {"id": "j01-12", "type": "concept", "front": "Java `\"a\" + 5` vs C++ `\"a\" + 5`?", "back": "Java: `\"a5\"` (concatenation).\nC++: pointer arithmetic past the end of the literal (undefined behaviour). Use `string(\"a\") + to_string(5)`."},
+    {"id": "j01-13", "type": "output", "front": "```java\nSystem.out.println(5.0);\nSystem.out.println(3 > 2);\nSystem.out.println(10000000.0);\n```", "back": "```\n5.0\ntrue\n1.0E7\n```\nUnlike C++ (`5`, `1`): a double always shows a decimal point, booleans print as words, and doubles ≥ 10⁷ switch to E-notation."},
+    {"id": "j01-14", "type": "trap", "front": "```java\nSystem.out.println(\"C:\\new\");\nSystem.out.println(\"C:\\data\");\n```", "back": "Line 1 prints `C:` and `ew` on two lines (`\\n` is a newline). Line 2 does not compile: `\\d` is an illegal escape.\n\nFix: write a real backslash as `\\\\`."}
   ]
 }

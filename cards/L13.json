@@ -1,0 +1,89 @@
+{
+  "lesson": "L13",
+  "cards": [
+    {
+      "id": "L13-01",
+      "type": "trigger",
+      "front": "Look a key up in a map and use its value only if it exists, with one search and no stray iterator.",
+      "back": "`if (auto it = m.find(k); it != m.end()) use(it->second);`\nC++17 if-with-initializer: one lookup, `it` lives only inside the if/else. (`contains` + `m[k]` searches twice.)"
+    },
+    {
+      "id": "L13-02",
+      "type": "trap",
+      "front": "```cpp\nstring makeName();\nstring_view a = makeName();\ncout << a;\n```",
+      "back": "Dangling: the returned `string` is a temporary that dies at the semicolon; `a` points into freed memory (no `-Wall` warning).\nFix: `string a = makeName();`"
+    },
+    {
+      "id": "L13-03",
+      "type": "concept",
+      "front": "What is a `string_view`, and why is its `substr` O(1)?",
+      "back": "A non-owning pointer + length into someone else's characters. `substr` just makes a new pointer and length, no copy. Price: the original string must outlive the view."
+    },
+    {
+      "id": "L13-04",
+      "type": "concept",
+      "front": "`const` vs `constexpr` vs `consteval`?",
+      "back": "`const`: can't change. `constexpr`: computable at compile time (a function *may* run there when given constants). `consteval` (C++20): *must* run at compile time."
+    },
+    {
+      "id": "L13-05",
+      "type": "output",
+      "front": "```cpp\nint k = 10;\nauto byVal = [k] { return k; };\nauto byRef = [&k] { return k; };\nk = 20;\nauto c = [n = 0]() mutable { return ++n; };\nc(); c();\ncout << byVal() << byRef() << c();\n```",
+      "back": "`10203`\nBy-value froze k at creation (10); by-reference sees 20; the init-captured counter keeps its state: 3."
+    },
+    {
+      "id": "L13-06",
+      "type": "cloze",
+      "front": "Y-combinator for recursive lambdas:\n```cpp\ntemplate <class F> struct y_combinator {\n  F f;\n  template <class... A>\n  decltype(auto) operator()(A&&... a) {\n    return f(____, forward<A>(a)...);\n  }\n};\n```",
+      "back": "`*this`\nThe wrapper passes itself as `self`, so the lambda recurses with `self(v, u)` instead of `self(self, v, u)`."
+    },
+    {
+      "id": "L13-07",
+      "type": "trigger",
+      "front": "Sort a `vector<Team>` by one field, e.g. penalty ascending (C++20 available).",
+      "back": "Projection: `ranges::sort(t, {}, &Team::penalty);`\n`{}` = default `less`; `greater{}` for descending. No comparator to get backwards."
+    },
+    {
+      "id": "L13-08",
+      "type": "concept",
+      "front": "Ranges/views run as fast as loops at `-O2`. What do they really cost in a contest?",
+      "back": "Compile time (C++20 `<bits/stdc++.h>` alone is over a second slower per compile), long template errors, and they need a judge offering C++20: check its language list."
+    },
+    {
+      "id": "L13-09",
+      "type": "trap",
+      "front": "A struct has a hand-written `operator<=>`, and `unique(v.begin(), v.end())` fails: `no match for 'operator=='`.",
+      "back": "Only a **defaulted** `<=>` brings `==` along. Add:\n`bool operator==(const T&) const = default;`"
+    },
+    {
+      "id": "L13-10",
+      "type": "cloze",
+      "front": "Inside `operator<=>`: more `solved` first, then less `penalty`.\n```cpp\nif (auto c = ____; c != 0) return c;\nreturn penalty <=> o.penalty;\n```",
+      "back": "`o.solved <=> solved`\nSwapping the operands reverses the order (descending)."
+    },
+    {
+      "id": "L13-11",
+      "type": "trap",
+      "front": "```cpp\nint n = 22;\ncout << popcount(n);\n```",
+      "back": "Compile error: `<bit>` functions accept only **unsigned** types.\nFix: `popcount((unsigned)n)` or `__builtin_popcount(n)`."
+    },
+    {
+      "id": "L13-12",
+      "type": "output",
+      "front": "```cpp\nunsigned x = 22;   // 10110\ncout << midpoint(1, 4) << ' ' << midpoint(4, 1)\n     << ' ' << bit_width(x) << ' ' << countr_zero(x);\n```",
+      "back": "`2 3 5 1`\n`midpoint` rounds towards its first argument; `bit_width` = ⌊log₂ x⌋ + 1; one trailing zero."
+    },
+    {
+      "id": "L13-13",
+      "type": "concept",
+      "front": "What is `std::span<const int>` good for?",
+      "back": "The array version of `string_view`: pointer + length, owns nothing. One helper accepts a `vector`, `array` or C array, and `subspan`/`last` give O(1) slices. Mustn't outlive the data."
+    },
+    {
+      "id": "L13-14",
+      "type": "trap",
+      "front": "```cpp\nauto evens(const vector<int>& v) {\n  return v | views::filter(isEven);\n}\nauto ev = evens({1, 2, 3, 4});\nfor (int x : ev) cout << x;\n```",
+      "back": "Dangling view: the temporary vector dies at the end of the `auto ev` line.\nFix: `vector<int> nums = {1, 2, 3, 4}; auto ev = evens(nums);`"
+    }
+  ]
+}

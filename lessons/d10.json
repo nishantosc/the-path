@@ -1,8 +1,8 @@
 {
   "id": "d10",
-  "title": "Strings in C++",
+  "title": "Strings: immutability, words and windows",
   "phase": "1B",
-  "hours": 3,
+  "hours": 3.5,
   "needs": ["c03", "d06"],
   "problems": [
     {"id": "d10-p1", "name": "Longest word", "judge": "none", "url": "", "level": "core"},

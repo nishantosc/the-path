@@ -78,6 +78,24 @@
       "type": "trap",
       "front": "Persistent value tree built directly on values up to 10^9 (some negative).",
       "back": "Compress values to 0..m−1 first, and map the answer back with `vals[idx]`."
+    },
+    {
+      "id": "p22-14",
+      "type": "trigger",
+      "front": "Range queries are \"encoded\" with the previous answer (l = (x + last) mod n).",
+      "back": "The problem forces **online** answers: offline tricks (sorting queries, Mo's) are out. Think persistent segment tree."
+    },
+    {
+      "id": "p22-15",
+      "type": "trigger",
+      "front": "Count distinct values in a[l..r].",
+      "back": "Count each value at its **first** occurrence in the range: # of i in [l, r] with prev[i] < l. Offline: Fenwick sweep; online: persistent tree over prev[i]."
+    },
+    {
+      "id": "p22-16",
+      "type": "concept",
+      "front": "Segment tree indexed by value (after compression): how do you find the k-th smallest inserted element?",
+      "back": "Descend from the root: if the left child's count ≥ k, go left; else subtract it from k and go right. O(log m)."
     }
   ]
 }

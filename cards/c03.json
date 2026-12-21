@@ -66,6 +66,24 @@
       "type": "complexity",
       "front": "Most frequent letter of s with a frequency array: time and extra memory?",
       "back": "O(|s| + 26) time, O(26) memory: one pass to count, one pass over the 26 counters.\n(Scanning s once per letter would be 26 passes.)"
+    },
+    {
+      "id": "c03-12",
+      "type": "concept",
+      "front": "`vector<vector<int>> g(4, vector<int>(6, -1));`\nWhat are `g.size()` and `g[0].size()`?",
+      "back": "4 rows and 6 columns: `g.size()` is 4, `g[0].size()` is 6.\n`g[r][c]` is row r, column c."
+    },
+    {
+      "id": "c03-13",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nstring s = \"hello world!\";\ncout << s.substr(6, 5) << \" \" << s.find(\"lo\");\n```",
+      "back": "```\nworld 3\n```\n`substr(start, length)`: the 2nd argument is a length, not an end index."
+    },
+    {
+      "id": "c03-14",
+      "type": "trigger",
+      "front": "\"How many different letters does the string contain?\"",
+      "back": "Frequency array, then count the non-zero counters.\n(Or a `bool seen[26]` if you only need presence.)"
     }
   ]
 }

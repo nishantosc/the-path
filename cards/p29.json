@@ -1,0 +1,19 @@
+{
+  "lesson": "p29",
+  "cards": [
+    {"id": "p29-01", "type": "trigger", "front": "Count pairs in an array (values ≤ 10⁶) whose gcd is 1.", "back": "**Möbius:** answer = Σ_d μ(d)·C(c_d, 2), where c_d = how many values d divides (harmonic loop over a frequency array). O(V log V)."},
+    {"id": "p29-02", "type": "trigger", "front": "Compute Σ over d = 1..n of f(d)·⌊n/d⌋ with n up to 10¹².", "back": "**Floor-division blocks.** ⌊n/d⌋ takes ≤ 2√n values; for block start l, q = n/l and the block ends at r = n/q. O(√n)."},
+    {"id": "p29-03", "type": "trigger", "front": "Test or factor a handful of numbers up to 10¹⁸.", "back": "**Miller–Rabin** (bases 2..37, exact below 2⁶⁴) + **Pollard rho**, every product via `unsigned __int128`. ~n^(1/4) steps per split."},
+    {"id": "p29-04", "type": "concept", "front": "Define the Möbius function μ(n).", "back": "μ(1) = 1; μ(n) = 0 if a prime squared divides n; otherwise (−1)^k for k distinct primes. E.g. μ(6) = 1, μ(12) = 0, μ(30) = −1."},
+    {"id": "p29-05", "type": "concept", "front": "What is Σ μ(d) over the divisors d of n, and why?", "back": "1 if n = 1, else 0. With k distinct primes it's C(k,0) − C(k,1) + C(k,2) − … = (1 − 1)^k = 0. This turns \"gcd = 1?\" into a sum over common divisors."},
+    {"id": "p29-06", "type": "concept", "front": "Linear sieve: from which pair (i, p) is each composite m built?", "back": "Only from p = spf(m), i = m / p. The inner loop over primes stops at the first p with i % p == 0, so each composite is written exactly once: O(N)."},
+    {"id": "p29-07", "type": "cloze", "front": "Linear sieve, inner loop:\n```cpp\nfor (int p : primes) {\n    if ((ll)i * p > n) break;\n    if (i % p == 0) {\n        phi[i * p] = ____; break;\n    }\n    phi[i * p] = phi[i] * (p - 1);\n}\n```", "back": "`phi[i] * p`\n\np already divides i, so no new (1 − 1/p) factor appears; φ only gains a factor p."},
+    {"id": "p29-08", "type": "output", "front": "```cpp\nll n = 10;\nfor (ll l = 1, r; l <= n; l = r + 1) {\n    r = n / (n / l);\n    cout << \"[\" << l << \",\" << r << \"] \";\n}\n```", "back": "`[1,1] [2,2] [3,3] [4,5] [6,10] `\n\nThe five values of ⌊10/d⌋: 10, 5, 3, 2, 1."},
+    {"id": "p29-09", "type": "concept", "front": "a·x + b·y = c: when is it solvable, and what are all solutions?", "back": "Solvable iff g = gcd(a, b) divides c. From one solution (extgcd scaled by c/g): x + k·b/g, y − k·a/g for every integer k."},
+    {"id": "p29-10", "type": "concept", "front": "What does Miller–Rabin check that the Fermat test misses?", "back": "The squaring chain a^d, a^(2d), …, a^(n−1) (n − 1 = d·2^s). Modulo a prime the only square roots of 1 are ±1, so reaching 1 from something other than ±1 proves n composite (561: …, 67, 1)."},
+    {"id": "p29-11", "type": "trap", "front": "Miller–Rabin on n ≈ 10¹⁸ with\n```cpp\nll mulmod(ll a, ll b, ll m) { return a * b % m; }\n```", "back": "a·b overflows 64 bits, so results are garbage and primes get rejected. Use `(unsigned __int128)a * b % m`."},
+    {"id": "p29-12", "type": "trap", "front": "Product of divisors: you raise a base to the divisor count, reduced mod 10⁹+7.", "back": "Exponents reduce mod p − 1 (Fermat), not mod p. Keep a second copy of the count mod 10⁹+6 for exponents."},
+    {"id": "p29-13", "type": "complexity", "front": "Pollard rho: expected cost to split a composite n.", "back": "About √p ≤ n^(1/4) steps, p = smallest prime factor (birthday paradox mod p). ~3·10⁴ steps for n near 10¹⁸."},
+    {"id": "p29-14", "type": "concept", "front": "Why does Σ σ(k) for k = 1..n equal Σ d·⌊n/d⌋?", "back": "Swap the order: each d is a divisor of exactly ⌊n/d⌋ numbers up to n (its multiples), contributing d each time."}
+  ]
+}

@@ -11,7 +11,7 @@
       "id": "x08-02",
       "type": "trigger",
       "front": "Shortest path where every edge costs **0 or 1**.",
-      "back": "0-1 BFS with a `deque`: cost-0 neighbour → `push_front`, cost-1 → `push_back`. O(n + m)."
+      "back": "0-1 BFS with a `deque`: cost-0 neighbour → `push_front`, cost-1 → `push_back`. The deque stays sorted by distance. O(n + m)."
     },
     {
       "id": "x08-03",
@@ -77,7 +77,7 @@
       "id": "x08-13",
       "type": "concept",
       "front": "When is a graph **not** bipartite?",
-      "back": "Exactly when it has a cycle of **odd** length (e.g. a triangle or a 5-cycle): alternating colours clash when the cycle closes."
+      "back": "Exactly when it has a cycle of **odd** length (triangle, 5-cycle): colours alternate along a path, so an odd loop returns to the start needing the other colour."
     },
     {
       "id": "x08-14",
@@ -90,6 +90,24 @@
       "type": "concept",
       "front": "Labyrinth: why does minimising **left** moves alone handle both left and right limits?",
       "back": "For any path to column `j`: right − left = `j − c`. So the fewest left moves also gives the fewest right moves; 0-1 BFS with left = 1, others = 0."
+    },
+    {
+      "id": "x08-16",
+      "type": "trigger",
+      "front": "The cities form several separate pieces. Fewest new roads to connect everything?",
+      "back": "Count components with the outer loop (new traversal from each unvisited node). Answer `k − 1`: chain one leader per component."
+    },
+    {
+      "id": "x08-17",
+      "type": "concept",
+      "front": "0-1 BFS: why is each node pushed at most twice?",
+      "back": "Deque holds only distances `D` and `D+1`. A node first gets `D` or `D+1`, can drop from `D+1` to `D` once, never lower. So O(n + m)."
+    },
+    {
+      "id": "x08-18",
+      "type": "concept",
+      "front": "BFS 2-colouring hits a same-colour edge. Why does that prove **no** colouring exists?",
+      "back": "Only the start's colour was a choice; every other colour was forced. Flipping the start flips everything, so the clash stays."
     }
   ]
 }

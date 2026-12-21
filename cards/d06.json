@@ -77,7 +77,25 @@
       "id": "d06-13",
       "type": "trigger",
       "front": "Sum of all **odd-length** subarrays in O(n).",
-      "back": "Contribution again: count only the odd-length subarrays containing i. The length (i−l) + (r−i) + 1 is odd when i−l and r−i are both even or both odd."
+      "back": "Contribution again, counting only odd-length subarrays through i. Length (i−l)+(r−i)+1 is odd when both distances are even or both odd:\n((L+1)/2)((R+1)/2) + (L/2)(R/2), with L = i+1, R = n−i."
+    },
+    {
+      "id": "d06-14",
+      "type": "concept",
+      "front": "Why is it valid to sum contributions element by element instead of subarray by subarray?",
+      "back": "Addition ignores grouping. The grand total is a pile of elements; a[i] is in it once per subarray containing it. Like totalling a shop's day by product × units sold instead of by receipt."
+    },
+    {
+      "id": "d06-15",
+      "type": "concept",
+      "front": "Fixed sliding window: what is true about `sum` right after processing index i?",
+      "back": "`sum` = a[i−K+1] + … + a[i] (the K elements ending at i). Each step keeps this by adding the new right end and subtracting the old left end."
+    },
+    {
+      "id": "d06-16",
+      "type": "concept",
+      "front": "How many ways to choose 2 from n? Why?",
+      "back": "n(n−1)/2. Each of n items pairs with n−1 others, but every pair is counted from both ends, so halve."
     }
   ]
 }

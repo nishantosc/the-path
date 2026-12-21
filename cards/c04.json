@@ -59,7 +59,7 @@
       "id": "c04-10",
       "type": "complexity",
       "front": "`sort` on n = 2·10⁵ elements.",
-      "back": "O(n log n): about 3.5 million steps, instant."
+      "back": "O(n log n): about 2·10⁵ × 18 ≈ 3.5 million comparisons, a few ms.\nBubble sort's n²/2 would be 2·10¹⁰: far too slow."
     },
     {
       "id": "c04-11",
@@ -71,7 +71,7 @@
       "id": "c04-12",
       "type": "concept",
       "front": "How do two `pair`s compare?",
-      "back": "By `first`; if those tie, by `second`.\nSo sorting a `vector<pair<int,int>>` sorts by first, then second, with no comparator."
+      "back": "By `first`; only if those tie, by `second` (dictionary order).\nSo sorting a `vector<pair<int,int>>` sorts by first, then second, with no comparator."
     },
     {
       "id": "c04-13",
@@ -84,6 +84,30 @@
       "type": "output",
       "front": "What does this print?\n```cpp\nvector<int> v = {4, 1, 4, 2, 4};\ncout << count(v.begin(), v.end(), 4) << \" \"\n     << *min_element(v.begin(), v.end()) << \" \"\n     << max_element(v.begin(), v.end()) - v.begin();\n```",
       "back": "```\n3 1 0\n```\n`*` reads the value at a position; subtracting `begin()` gives the index (the first max)."
+    },
+    {
+      "id": "c04-15",
+      "type": "trigger",
+      "front": "Change every value to one common target; minimize the total of `|a[i] - target|`.",
+      "back": "Sort and use the **median** `a[n/2]`, not the average.\nMoving the target toward the side with more values always helps, until both sides balance."
+    },
+    {
+      "id": "c04-16",
+      "type": "concept",
+      "front": "Is `sort` stable (do equal elements keep their input order)?",
+      "back": "Not guaranteed. Use `stable_sort` (same arguments, O(n log n)) or add the original index as a final tie-break."
+    },
+    {
+      "id": "c04-17",
+      "type": "concept",
+      "front": "Why does `v.erase(...)` have to follow `unique`?",
+      "back": "`unique` only sees positions, so it can't shrink the vector. It moves kept values to the front and returns where they end; `erase` cuts off the junk tail."
+    },
+    {
+      "id": "c04-18",
+      "type": "trigger",
+      "front": "A list problem where the original order doesn't matter, and you're stuck.",
+      "back": "Ask: would it be easier **sorted**? Sorting groups equal values and puts extremes at the ends; O(n log n) is affordable for n ≤ 2·10⁵."
     }
   ]
 }

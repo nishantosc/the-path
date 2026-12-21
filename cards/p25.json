@@ -23,7 +23,7 @@
       "id": "p25-04",
       "type": "concept",
       "front": "Why does a root-to-vertex path cross at most log₂ n light edges?",
-      "back": "A light child isn't the biggest, so its subtree is at most half its parent's. Sizes start at n and can halve only log₂ n times."
+      "back": "A light child isn't the biggest, so a sibling is at least as big: 2·size(c) ≤ s − 1, size(c) < s/2. Sizes start at n and halve each light edge: ≤ log₂ n of them."
     },
     {
       "id": "p25-05",
@@ -59,13 +59,13 @@
       "id": "p25-10",
       "type": "concept",
       "front": "At which centroid is a given path counted?",
-      "back": "The first removed centroid lying on it: before, the path is inside one piece; after, it's broken."
+      "back": "The first removed centroid lying on it. Before that, the path sits inside one piece; at that moment its ends are in different pieces around c; after, c is gone and the path is broken."
     },
     {
       "id": "p25-11",
       "type": "trap",
       "front": "HLD `path` jumps based on `dep[u] < dep[v]`.",
-      "back": "Comparing vertex depths can jump past the meeting point. Compare the depths of the chain heads: `dep[head[u]]` vs `dep[head[v]]`."
+      "back": "A deep vertex can sit on a chain whose head is the root, so you jump past the LCA (even to parent −1). Compare chain heads: `dep[head[u]]` vs `dep[head[v]]`."
     },
     {
       "id": "p25-12",
@@ -78,6 +78,18 @@
       "type": "trap",
       "front": "HLD with values on **edges**, querying `f(pos[u], pos[v])` on the last chain.",
       "back": "Store each edge at its lower endpoint and skip the top vertex: `f(pos[u] + 1, pos[v])`."
+    },
+    {
+      "id": "p25-14",
+      "type": "concept",
+      "front": "Why does centroid decomposition have only O(log n) levels?",
+      "back": "After removing a centroid every piece has ≤ half the vertices, so the piece holding any vertex halves each level. An arbitrary vertex (e.g. a path's endpoint) can leave n − 1: n levels, O(n²)."
+    },
+    {
+      "id": "p25-15",
+      "type": "concept",
+      "front": "How do you find a centroid by walking, and why does the walk end?",
+      "back": "From u, if some piece has > n/2 vertices, step into it. The piece left behind has < n/2, so you never step back; the big piece shrinks each step, so you stop at a centroid."
     }
   ]
 }

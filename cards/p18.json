@@ -66,6 +66,24 @@
       "type": "concept",
       "front": "How do you test an interactive solution locally?",
       "back": "Put all judge I/O in one function; compile with `-DLOCAL` to swap it for a fake judge that knows the hidden answer and counts queries."
+    },
+    {
+      "id": "p18-12",
+      "type": "trigger",
+      "front": "Permutation of 1..n where all neighbour differences |p_i − p_(i+1)| are distinct.",
+      "back": "Zigzag: 1, n, 2, n−1, 3, … gives differences n−1, n−2, …, 1.\nCounting forces the gaps to be exactly 1..n−1, so 1 and n must be adjacent."
+    },
+    {
+      "id": "p18-13",
+      "type": "concept",
+      "front": "Why can't 19 yes/no queries always find a hidden number in [1, 10^6]?",
+      "back": "k answers distinguish at most 2^k cases. 2^19 ≈ 5·10^5 < 10^6, so you need ⌈log₂ 10^6⌉ = 20."
+    },
+    {
+      "id": "p18-14",
+      "type": "concept",
+      "front": "Constructive problem: what proves \"possible\" and what proves \"impossible\"?",
+      "back": "Possible: an explicit construction (plus a checker).\nImpossible: an invariant (parity, sum mod k, XOR…) that differs between start and goal."
     }
   ]
 }

@@ -78,6 +78,24 @@
       "type": "concept",
       "front": "Several sources/sinks, or an undirected edge of capacity c: how to model?",
       "back": "Super source s → every source (cap = supply), every sink → super sink t. Undirected: edges a→b and b→a, each cap c."
+    },
+    {
+      "id": "p20-14",
+      "type": "concept",
+      "front": "Why is any flow ≤ the capacity of any s-t cut?",
+      "back": "Every unit starts on s's side and ends on t's side, so it must cross the cut outward. Outward pipes carry at most their capacity, and flow coming back in only wastes room."
+    },
+    {
+      "id": "p20-15",
+      "type": "complexity",
+      "front": "Edmonds-Karp (always augment along a BFS shortest path).",
+      "back": "O(V·E²), independent of capacities. Plain DFS augmenting (Ford-Fulkerson) can need as many rounds as the flow value."
+    },
+    {
+      "id": "p20-16",
+      "type": "concept",
+      "front": "Why does Dinic need at most V phases?",
+      "back": "A phase ends when no level d → d+1 path is left, so the next BFS finds a strictly longer s→t distance. Distances are ≤ V − 1."
     }
   ]
 }

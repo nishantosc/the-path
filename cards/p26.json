@@ -35,7 +35,7 @@
       "id": "p26-06",
       "type": "concept",
       "front": "What does the inverse FFT do differently?",
-      "back": "Uses the conjugate roots (angle −2πk/n) and divides every result by n."
+      "back": "Uses the reversed roots (angle −2πk/n) and divides every result by n. Summing over evenly spread roots cancels every coefficient except the one you want (times n)."
     },
     {
       "id": "p26-07",
@@ -83,7 +83,13 @@
       "id": "p26-14",
       "type": "trap",
       "front": "NTT used with MOD = 10^9 + 7.",
-      "back": "Needs p = c·2^k + 1 with 2^k ≥ size. 10^9 + 7 isn't; 998244353 is."
+      "back": "A size-len transform needs len | p − 1. 998244353 − 1 = 119·2²³; 10⁹ + 6 has only one factor of 2, so no big power-of-two roots exist."
+    },
+    {
+      "id": "p26-15",
+      "type": "concept",
+      "front": "How do you compute P(x)^k with transforms, without repeated squaring?",
+      "back": "Transform P once, raise **each value** to the k-th power, transform back. Size must exceed deg(P)·k, or high coefficients wrap around."
     }
   ]
 }

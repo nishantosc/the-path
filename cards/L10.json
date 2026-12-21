@@ -41,7 +41,7 @@
       "id": "L10-07",
       "type": "concept",
       "front": "`-fsanitize=address,undefined`: what does it add, and the Windows catch?",
-      "back": "ASan: raw array / heap / stack memory errors; UBSan: signed overflow, bad shifts, with file:line. MinGW can't link them: use WSL, or `-fsanitize=undefined -fsanitize-undefined-trap-on-error` (dies with \"Illegal instruction\")."
+      "back": "ASan: raw array / heap / stack memory errors. UBSan: signed overflow, bad shifts. Both print file:line.\nWindows MinGW can't link them: use WSL, or `-fsanitize=undefined -fsanitize-undefined-trap-on-error` (dies with \"Illegal instruction\")."
     },
     {
       "id": "L10-08",
@@ -53,7 +53,7 @@
       "id": "L10-09",
       "type": "trigger",
       "front": "WA you can't find by staring, and you can write a slow solution.",
-      "back": "Stress test: `brute.cpp` (obviously correct, any speed) + `gen.cpp` (**small** random test from a seed) + a loop comparing outputs until the first mismatch."
+      "back": "Stress test: `brute.cpp` (obviously correct, any speed) + `gen.cpp` (**small** random test from a seed) + a loop comparing outputs, stopping at the first mismatch. Then dry-run that tiny case."
     },
     {
       "id": "L10-10",
@@ -90,6 +90,12 @@
       "type": "concept",
       "front": "Interview: overloading vs overriding?",
       "back": "Overloading: same name, different parameters, chosen at compile time. Overriding: a derived class replaces a **virtual** function with the same signature, chosen at run time (mark it `override`)."
+    },
+    {
+      "id": "L10-16",
+      "type": "trap",
+      "front": "The stress test found a failing case; you fix it and submit immediately.",
+      "back": "Your fix may break other cases. **Rerun the stress test** until it passes all rounds, then submit."
     }
   ]
 }

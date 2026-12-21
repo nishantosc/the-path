@@ -1,0 +1,19 @@
+{
+  "lesson": "d16",
+  "cards": [
+    {"id": "d16-01", "type": "concept", "front": "What does log₂ n mean in algorithms? Give log₂ of 10³, 10⁶, 10⁹, 10¹⁸.", "back": "How many times you can halve n before reaching 1.\n\n2¹⁰ ≈ 10³, so: ≈10, ≈20, ≈30, ≈60."},
+    {"id": "d16-02", "type": "concept", "front": "1 + 2 + … + n = ? And the trick behind it.", "back": "n(n+1)/2. Write the sum forwards and backwards: every column adds to n+1, n columns, counted twice.\n\nAny arithmetic series: (first + last)/2 × count."},
+    {"id": "d16-03", "type": "concept", "front": "Geometric series rule: what decides 1 + r + r² + … for a fixed ratio r?", "back": "The biggest term. r > 1 → Θ(last term); r < 1 → Θ(first term); r = 1 → count × term.\n\nE.g. n + n/2 + n/4 + … < 2n."},
+    {"id": "d16-04", "type": "complexity", "front": "```cpp\nfor (int i = 1; i <= n; i++)\n    for (int j = i; j <= n; j += i) {}\n```", "back": "O(n log n). Inner loop runs n/i times: n(1 + 1/2 + … + 1/n) ≈ n ln n (harmonic). About 1.4·10⁷ steps for n = 10⁶."},
+    {"id": "d16-05", "type": "complexity", "front": "```cpp\nfor (int i = n; i > 0; i /= 2)\n    for (int j = 0; j < i; j++) {}\n```", "back": "O(n), not O(n log n). Inner runs n + n/2 + n/4 + … < 2n (shrinking geometric series)."},
+    {"id": "d16-06", "type": "trigger", "front": "Need some count for every number up to 10⁶ (divisors, multiples).", "back": "**Harmonic loop:** for every d, walk its multiples d, 2d, 3d, … and update them. Total n/1 + n/2 + … ≈ n ln n."},
+    {"id": "d16-07", "type": "cloze", "front": "Master theorem for T(n) = a·T(n/b) + n^d:\n- a < b^d → ____\n- a = b^d → O(n^d log n)\n- a > b^d → O(n^(log_b a))", "back": "O(n^d)\n\nLevel sums shrink geometrically (ratio a/b^d < 1), so the root's work dominates."},
+    {"id": "d16-08", "type": "trigger", "front": "Recurrence of the form T(n) = a·T(n/b) + n^d.", "back": "**Master theorem:** compare a with b^d. Root wins, tie (× log n), or leaves win (n^(log_b a))."},
+    {"id": "d16-09", "type": "trap", "front": "\"T(n) = 2T(n−1) + 1 → master theorem → O(n).\"", "back": "No n/b: the theorem doesn't apply. Unroll: 2ᵏT(n−k) + (2ᵏ − 1) → O(2ⁿ) (the Hanoi shape)."},
+    {"id": "d16-10", "type": "trap", "front": "```cpp\nreturn power(a, n/2) * power(a, n/2);\n```\n\"One line, halving, so O(log n).\"", "back": "Two calls: T(n) = 2T(n/2) + c → leaves win → O(n).\n\nFix: store `half` once and square it."},
+    {"id": "d16-11", "type": "complexity", "front": "Solve T(n) = 2T(n/2) + n with a recursion tree.", "back": "Each level does n work (2ⁱ nodes × n/2ⁱ), log₂ n levels → O(n log n). Merge sort."},
+    {"id": "d16-12", "type": "output", "front": "```cpp\nint a = 7, b = 2;\ncout << (a + b - 1) / b << ' ' << -7 / 2;\n```", "back": "`4 -3`\n\n`(a + b - 1) / b` is ⌈a/b⌉ for positives. C++ division rounds toward zero, so −7/2 is −3, not the floor −4."},
+    {"id": "d16-13", "type": "complexity", "front": "```cpp\nfor (long long i = 2; i <= n; i = i * i) {}\n```", "back": "O(log log n). i = 2, 2², 2⁴, 2⁸, …: after k steps i = 2^(2ᵏ), which passes n when k > log₂ log₂ n."},
+    {"id": "d16-14", "type": "concept", "front": "Why is log(n!) = Θ(n log n)? (squeeze trick)", "back": "log 1 + … + log n ≤ n · log n, and the top half alone gives ≥ (n/2)·log(n/2). Both are Θ(n log n)."}
+  ]
+}

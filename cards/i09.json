@@ -78,6 +78,18 @@
       "type": "complexity",
       "front": "Recursive DFS on a binary tree with n nodes and height h.",
       "back": "O(n) time (each node once), O(h) stack space: O(log n) if balanced, O(n) for a chain."
+    },
+    {
+      "id": "i09-14",
+      "type": "concept",
+      "front": "Why must diameter update `best` at **every** node, not just compute `hl + hr` at the root?",
+      "back": "Every path bends at its highest node, which may be deep in the tree. The longest path can avoid the root entirely, e.g. bending at the root's left child."
+    },
+    {
+      "id": "i09-15",
+      "type": "concept",
+      "front": "A quick way to write pre-, in- and post-order by hand?",
+      "back": "Trace the tree's outline with a pencil from above the root. List a node the **first** time you pass it (pre), when you pass **under** it (in), or the **last** time (post)."
     }
   ]
 }

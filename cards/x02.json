@@ -35,7 +35,7 @@
    "id": "x02-06",
    "type": "concept",
    "front": "Why does the counting window need `while (l <= r && sum > S)`?",
-   "back": "atMost(S − 1) with S = 0 asks for sum ≤ −1: even the empty window fails, so l would run past r. The guard leaves an empty window and adds 0."
+   "back": "atMost(S − 1) with S = 0 asks for sum ≤ −1: even the empty window fails, so `l` would run past `r` and off the array. The guard stops at an empty window and adds 0."
   },
   {
    "id": "x02-07",
@@ -78,6 +78,18 @@
    "type": "concept",
    "front": "Non-negative numbers: for each l, the first r with sum(l..r) ≥ S. Faster than n binary searches?",
    "back": "That r never moves left as l grows: one moving pointer plus prefix sums, O(n) total."
+  },
+  {
+   "id": "x02-14",
+   "type": "trigger",
+   "front": "Count subarrays with sum **at least** S (numbers ≥ 0).",
+   "back": "Complement: n(n+1)/2 − atMost(S − 1). Every subarray is either ≥ S or ≤ S − 1."
+  },
+  {
+   "id": "x02-15",
+   "type": "concept",
+   "front": "Sliding median with two multisets `lo`, `hi`: which two promises do you keep?",
+   "back": "1. every element of `lo` ≤ every element of `hi`.\n2. `|lo| = |hi|` or `|hi| + 1`.\nThen the median is `*lo.rbegin()`."
   }
  ]
 }

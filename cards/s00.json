@@ -36,6 +36,18 @@
    "type": "concept",
    "front": "When can you move to the next lesson?",
    "back": "When the lesson's **core** problems are done. Stretch problems can wait."
+  },
+  {
+   "id": "s00-07",
+   "type": "concept",
+   "front": "Why rewrite the worked example from memory instead of rereading it?",
+   "back": "**Active recall**: pulling an idea out of your head builds memory far more than rereading. Where you get stuck shows what you hadn't understood."
+  },
+  {
+   "id": "s00-08",
+   "type": "concept",
+   "front": "The Path's five phases, in order?",
+   "back": "C++ for problem solving → Uni DSA course → Foundations to finish → Core DSA (+ C++ language, Internship) → ICPC topics."
   }
  ]
 }

@@ -1,0 +1,15 @@
+{
+  "id": "d19",
+  "title": "Project: CLI image editor",
+  "phase": "1B",
+  "hours": 6,
+  "needs": ["d03"],
+  "problems": [
+    {"id": "d19-p1", "name": "Milestone 1: load, show and save a PGM", "judge": "none", "url": "", "level": "core"},
+    {"id": "d19-p2", "name": "Milestone 2: the menu loop", "judge": "none", "url": "", "level": "core"},
+    {"id": "d19-p3", "name": "Milestone 3: invert and brightness", "judge": "none", "url": "", "level": "core"},
+    {"id": "d19-p4", "name": "Milestone 4: rotate and flip", "judge": "none", "url": "", "level": "core"},
+    {"id": "d19-p5", "name": "Milestone 5: crop, grayscale and blur", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "d19-p6", "name": "Stretch: undo", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

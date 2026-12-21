@@ -1,0 +1,83 @@
+{
+  "lesson": "p28",
+  "cards": [
+    {
+      "id": "p28-01",
+      "type": "trigger",
+      "front": "Longest palindrome ending at every position; n up to 10⁶.",
+      "back": "**Manacher**, O(n). d11's expand-around-centre is O(n²) on `aaaa…a`."
+    },
+    {
+      "id": "p28-02",
+      "type": "trigger",
+      "front": "Count strings of length n over A letters that contain (or avoid) a given pattern.",
+      "back": "**DP over (length, KMP state)** with the automaton table. Count the avoiders, answer = Aⁿ − avoiders. O(n·m·A)."
+    },
+    {
+      "id": "p28-03",
+      "type": "trigger",
+      "front": "One text, hundreds of thousands of patterns: count each pattern's occurrences.",
+      "back": "**Aho–Corasick**: trie + suffix links + full `go` table. Scan once, count visits per node, push counts to suffix links deepest-first."
+    },
+    {
+      "id": "p28-04",
+      "type": "trigger",
+      "front": "Lexicographically smallest cyclic shift of a string, n = 10⁶.",
+      "back": "**Minimal-rotation two pointers** (i, j, k): the loser and the k starts after it are skipped. O(n)."
+    },
+    {
+      "id": "p28-05",
+      "type": "concept",
+      "front": "What is Manacher's key idea, in terms of the Z-function?",
+      "back": "Same box trick: keep the palindrome box `[l, r)` reaching farthest right. Inside it, position i copies its **mirror**'s radius (capped at the box edge) instead of re-expanding."
+    },
+    {
+      "id": "p28-06",
+      "type": "cloze",
+      "front": "```cpp\nfor (int i = 0, l = 0, r = 0; i < m; i++) {\n  int k = (i < r) ? ____ : 1;\n  while (i-k >= 0 && i+k < m\n         && t[i-k] == t[i+k]) k++;\n  d[i] = k;\n  if (i + k > r) { l = i-k+1; r = i+k; }\n}\n```",
+      "back": "`min(r - i, d[l + r - 1 - i])`\n\nMirror radius, capped at the box edge: beyond r nothing is known."
+    },
+    {
+      "id": "p28-07",
+      "type": "concept",
+      "front": "Manacher on t = \"#s0#s1#…#\" gives radius `d[i]`. Length and start of the palindrome in s?",
+      "back": "Length `d[i] − 1`, start `(i − d[i] + 1) / 2`.\nNumber of palindromic substrings = Σ `d[i] / 2`."
+    },
+    {
+      "id": "p28-08",
+      "type": "complexity",
+      "front": "Manacher: time, and why the inner `while` doesn't make it O(n²).",
+      "back": "O(n). Every successful comparison pushes the box's right end r further right, and r never moves left, so ≤ m successes in total plus one failure per i."
+    },
+    {
+      "id": "p28-09",
+      "type": "cloze",
+      "front": "KMP automaton, state q, letter c:\n```cpp\nif (p[q] - 'A' == c) go[q][c] = q + 1;\nelse go[q][c] = (q == 0) ? 0 : ____;\n```",
+      "back": "`go[pi[q - 1]][c]`\n\nWhere the fallback loop would end; that row is already filled since pi[q−1] < q."
+    },
+    {
+      "id": "p28-10",
+      "type": "trap",
+      "front": "Aho–Corasick counting: you add each node's count to `link[v]` in BFS order (shallow first).",
+      "back": "A node passes its count on before its deeper descendants have added theirs, so short patterns get undercounted. Push in **reverse** BFS order (deepest first)."
+    },
+    {
+      "id": "p28-11",
+      "type": "trap",
+      "front": "\"Strings containing p\" DP: you keep strings in state m and sum dp[m] at the end.",
+      "back": "A string can leave state m and come back, so it's lost or double-counted. Drop branches that reach m, count the avoiders, subtract from Aⁿ."
+    },
+    {
+      "id": "p28-12",
+      "type": "output",
+      "front": "```cpp\nlong long cnt = 1;\nvector<long long> last(26, 0);\nfor (char ch : string(\"aab\")) {\n  long long before = cnt;\n  cnt = 2 * cnt - last[ch - 'a'];\n  last[ch - 'a'] = before;\n}\ncout << cnt - 1;\n```",
+      "back": "`5`\n\nDistinct non-empty subsequences of `aab`: a, b, aa, ab, aab."
+    },
+    {
+      "id": "p28-13",
+      "type": "concept",
+      "front": "Minimal rotation: why may the loser i jump to i + k + 1?",
+      "back": "Rotations i+t and j+t (t ≤ k) agree for k−t chars, then hit the same differing pair, so every start i..i+k loses to some j+t."
+    }
+  ]
+}

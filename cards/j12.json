@@ -12,6 +12,8 @@
     {"id": "j12-09", "type": "concept", "front": "Swap two `int` variables inside a helper function: Java vs C++?", "back": "Java: impossible (primitives are copied); return values or use a 1-element array.\nC++: `void f(int& a, int& b)` or `swap(a, b)`."},
     {"id": "j12-10", "type": "concept", "front": "Last element and remove-last: `ArrayList` vs `vector`?", "back": "Java: `v.get(v.size() - 1)`, `v.remove(v.size() - 1)`.\nC++: `v.back()`, `v.pop_back()`."},
     {"id": "j12-11", "type": "concept", "front": "Sort a list descending: Java vs C++?", "back": "Java: `Collections.sort(v, Collections.reverseOrder());`\nC++: `sort(v.rbegin(), v.rend());`"},
-    {"id": "j12-12", "type": "concept", "front": "Edge cases to test before submitting a Java exam answer?", "back": "n = 0 / empty input, n = 1, all negative, all equal / duplicates, largest values (overflow), exact output format."}
+    {"id": "j12-12", "type": "concept", "front": "Edge cases to test before submitting a Java exam answer?", "back": "n = 0 / empty input, n = 1, all negative, all equal / duplicates, largest values (overflow), exact output format."},
+    {"id": "j12-13", "type": "trap", "front": "```java\nArrayList<Integer> v = ...;\nif (v.get(0) == v.get(1)) { ... }\n```\nWorks in tests with small numbers, fails on big ones.", "back": "`==` compares `Integer` **objects**; Java caches only -128..127, so small values happen to match.\n\nFix: `v.get(0).equals(v.get(1))` or unbox to `int`."},
+    {"id": "j12-14", "type": "trap", "front": "```java\nArrayList<Integer> v = ...;   // [5, 7, 9]\nv.remove(7);                  // remove the value 7?\n```", "back": "`remove(int)` removes by **index**: index 7 is out of bounds (exception).\n\nFix: `v.remove(Integer.valueOf(7));`"}
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "t07",
+  "title": "OOP design interviews (low-level design) for interns",
+  "phase": "T",
+  "hours": 4,
+  "needs": [
+    "t04"
+  ],
+  "problems": [
+    {"id": "t07-p1", "name": "Vending machine", "judge": "none", "url": "", "level": "core"},
+    {"id": "t07-p2", "name": "Elevator (simplified)", "judge": "none", "url": "", "level": "core"},
+    {"id": "t07-p3", "name": "Snake and ladder", "judge": "none", "url": "", "level": "core"},
+    {"id": "t07-p4", "name": "Rate limiter class", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "t07-p5", "name": "File system ls and mkdir", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "lesson": "L11",
+  "cards": [
+    {
+      "id": "L11-01",
+      "type": "trigger",
+      "front": "`g++ : The term 'g++' is not recognized...` right after installing MSYS2.",
+      "back": "Its folder isn't on **PATH**, or the terminal was opened before you added it. Add `C:\\msys64\\ucrt64\\bin` to your user Path, then open a **new** terminal (restart VS Code)."
+    },
+    {
+      "id": "L11-02",
+      "type": "concept",
+      "front": "Standing in `~/cp/contest`, what do `a.cpp`, `../a.cpp` and `/c/Users/you/cp/a.cpp` mean?",
+      "back": "`a.cpp` in this folder; `a.cpp` one level up (`~/cp`); an absolute path (Git Bash spelling of `C:\\Users\\you\\cp\\a.cpp`) that works from anywhere."
+    },
+    {
+      "id": "L11-03",
+      "type": "trigger",
+      "front": "Check your output against the expected output without reading it by eye (Git Bash, Windows).",
+      "back": "```\n./a < in.txt > out.txt\ndiff --strip-trailing-cr out.txt expected.txt\n```\nSilence = identical. The flag ignores the `\\r` of Windows line endings."
+    },
+    {
+      "id": "L11-04",
+      "type": "trap",
+      "front": "In PowerShell:\n```\n.\\a.exe < in.txt > out.txt\nfc out.txt expected.txt\n```",
+      "back": "`<` isn't allowed, `>` re-encodes the file in PowerShell 5.1, and `fc` is an alias for `Format-Custom`.\nFix: `cmd /c \".\\a.exe < in.txt > out.txt\"` then `fc.exe out.txt expected.txt` (or use Git Bash)."
+    },
+    {
+      "id": "L11-05",
+      "type": "concept",
+      "front": "Git's three places, and the commands that move work between them.",
+      "back": "**Working tree** (your files) → `git add` → **staging area** (the next commit, being packed) → `git commit` → **repository** (snapshots in `.git`)."
+    },
+    {
+      "id": "L11-06",
+      "type": "concept",
+      "front": "What is a commit, a branch, and HEAD?",
+      "back": "Commit: a snapshot of the whole project + message + parent pointer. Branch: a movable name tag on a commit. HEAD: which tag you're working on (\"you are here\")."
+    },
+    {
+      "id": "L11-07",
+      "type": "cloze",
+      "front": "The daily loop:\n```\ngit status\ngit diff\n____\ngit commit -m \"Solve 4A Watermelon\"\ngit push\n```",
+      "back": "`git add <files>`\nPuts the chosen changes in the staging area; `commit` only saves what's staged."
+    },
+    {
+      "id": "L11-08",
+      "type": "concept",
+      "front": "You ran `git add` on everything and now `git diff` shows nothing. Where are your changes?",
+      "back": "In the staging area. `git diff` compares working tree vs staging; use `git diff --staged` to see what's about to be committed."
+    },
+    {
+      "id": "L11-09",
+      "type": "concept",
+      "front": "`git merge` stops with `CONFLICT (content)`. What do you do?",
+      "back": "Edit the file to the version you want and delete the `<<<<<<<`, `=======`, `>>>>>>>` lines; compile; `git add` it; `git commit`. Or bail out with `git merge --abort`."
+    },
+    {
+      "id": "L11-10",
+      "type": "trap",
+      "front": "`a.exe` was committed, then you added `*.exe` to `.gitignore`. Every recompile still shows it as modified.",
+      "back": "`.gitignore` only hides **untracked** files. Run `git rm --cached a.exe` (keeps it on disk) and commit."
+    },
+    {
+      "id": "L11-11",
+      "type": "concept",
+      "front": "`git reset --soft HEAD~1` vs `git reset --hard HEAD~1`?",
+      "back": "Both move the branch back one commit. `--soft` keeps its changes staged (recommit them). `--hard` also overwrites your files: uncommitted edits are **gone for good**."
+    },
+    {
+      "id": "L11-12",
+      "type": "trigger",
+      "front": "A bad commit is already pushed to GitHub. How do you undo it?",
+      "back": "`git revert <id>`: a new commit that does the opposite. Never `reset` pushed history; it breaks everyone else's copy and your next push is rejected."
+    },
+    {
+      "id": "L11-13",
+      "type": "trigger",
+      "front": "You deleted `notes.md`, committed that, and made more commits since. Get it back.",
+      "back": "```\ngit log --oneline -- notes.md\ngit restore --source=<deleting-id>~1 notes.md\n```\nthen `git add` and `git commit`. Older snapshots still contain it."
+    },
+    {
+      "id": "L11-14",
+      "type": "trap",
+      "front": "You create the GitHub repo **with** a README, then push your existing local repo.",
+      "back": "Push is rejected (`fetch first`), and `git pull` says `refusing to merge unrelated histories`. Create GitHub repos empty; or `git pull --allow-unrelated-histories origin main` once, then push."
+    }
+  ]
+}

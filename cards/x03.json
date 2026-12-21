@@ -84,6 +84,12 @@
    "type": "concept",
    "front": "How many iterations for a real-valued binary search?",
    "back": "Each halves the range: 60 is usually enough, 100 is safe if the check is cheap (10¹⁸ shrinks by 2¹⁰⁰ ≈ 10³⁰)."
+  },
+  {
+   "id": "x03-15",
+   "type": "trigger",
+   "front": "k-th smallest value of a huge multiset you can't store (e.g. an n×n multiplication table).",
+   "back": "**Binary search x by counting**: the answer is the first x with count(values ≤ x) ≥ k. Count is monotone in x."
   }
  ]
 }

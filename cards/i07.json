@@ -41,7 +41,7 @@
       "id": "i07-07",
       "type": "trap",
       "front": "Reversal loop that does `cur->next = prev;` before saving `cur->next`.",
-      "back": "The way forward is lost; the rest of the list is cut off. Save `nxt = cur->next` first."
+      "back": "The way forward is lost: `cur->next` was the only arrow to the rest of the list. Save `nxt = cur->next` first, then flip."
     },
     {
       "id": "i07-08",
@@ -78,6 +78,12 @@
       "type": "complexity",
       "front": "Recursive vs iterative list reversal.",
       "back": "Both O(n) time. Iterative uses O(1) extra space; recursive uses O(n) call-stack space, so the iterative one is preferred."
+    },
+    {
+      "id": "i07-14",
+      "type": "trigger",
+      "front": "Build a new linked list from pieces (merge, partition, filter).",
+      "back": "**Dummy node + `tail` pointer**: `tail->next = node; tail = tail->next;` each time, then `return dummy.next;`."
     }
   ]
 }

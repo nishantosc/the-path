@@ -1,0 +1,53 @@
+{
+  "id": "p27",
+  "title": "Contest-day and team playbook",
+  "phase": "3",
+  "hours": 3,
+  "needs": [
+    "p18"
+  ],
+  "problems": [
+    {
+      "id": "p27-p1",
+      "name": "Penalty arithmetic drill",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "p27-p2",
+      "name": "Triage drill: 10 minutes for a whole set",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "p27-p3",
+      "name": "Full team virtual with the playbook",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "p27-p4",
+      "name": "Paper-only debugging drill",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "p27-p5",
+      "name": "Codeforces round with a written plan",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    },
+    {
+      "id": "p27-p6",
+      "name": "Contest-day kit",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

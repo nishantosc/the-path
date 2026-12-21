@@ -2,7 +2,7 @@
   "id": "d03",
   "title": "Dynamic arrays and 2D traversals",
   "phase": "1B",
-  "hours": 3.5,
+  "hours": 4,
   "needs": ["c03", "d01"],
   "problems": [
     {"id": "d03-p1", "name": "Boundary traversal", "judge": "none", "url": "", "level": "core"},

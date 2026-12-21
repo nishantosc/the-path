@@ -1,0 +1,14 @@
+{
+  "id": "L12",
+  "title": "CP setup and speed tooling",
+  "phase": "L",
+  "hours": 2.5,
+  "needs": ["c01"],
+  "problems": [
+    {"id": "L12-p1", "name": "One-key build and run", "judge": "none", "url": "", "level": "core"},
+    {"id": "L12-p2", "name": "Your template and snippets", "judge": "none", "url": "", "level": "core"},
+    {"id": "L12-p3", "name": "Samples in one click", "judge": "none", "url": "", "level": "core"},
+    {"id": "L12-p4", "name": "Stress test a deliberately buggy solution", "judge": "none", "url": "", "level": "core"},
+    {"id": "L12-p5", "name": "Debug with breakpoints", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

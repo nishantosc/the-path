@@ -3,7 +3,7 @@
   {
    "id": "1A",
    "title": "C++ for problem solving",
-   "when": "Days 1–3 · recap and brush-up",
+   "when": "Start here · recap and brush-up",
    "lessons": [
     "s00",
     "c00a",
@@ -12,14 +12,16 @@
     "c02",
     "c03",
     "c04",
-    "c05"
+    "c05",
+    "s01"
    ]
   },
   {
    "id": "1B",
-   "title": "Uni DSA syllabus",
-   "when": "Days 4–14 · in C++",
+   "title": "Uni DSA course",
+   "when": "Your uni modules, in the uni's order · in C++ with a Java corner",
    "lessons": [
+    "u00",
     "d01",
     "d02",
     "d03",
@@ -29,36 +31,29 @@
     "d07",
     "d08",
     "d09",
+    "d18",
+    "d19",
     "d10",
-    "d11",
-    "d12",
-    "d13"
+    "d11"
    ]
   },
   {
-   "id": "J",
-   "title": "Java for the exam",
-   "when": "Days 15–20 · before your uni exam",
+   "id": "1C",
+   "title": "Foundations to finish",
+   "when": "Right after the uni block · before interviews and ICPC",
    "lessons": [
-    "j01",
-    "j02",
-    "j03",
-    "j04",
-    "j05",
-    "j06",
-    "j07",
-    "j08",
-    "j09",
-    "j10",
-    "j11",
-    "j12",
-    "j13"
+    "d12",
+    "d13",
+    "d16",
+    "d14",
+    "d15",
+    "d17"
    ]
   },
   {
    "id": "2",
    "title": "Core DSA",
-   "when": "Weeks 4–13 · interview lesson, then contest depth",
+   "when": "Interview lesson, then contest depth",
    "lessons": [
     "i01",
     "x01",
@@ -98,6 +93,7 @@
    "title": "C++ language",
    "when": "One lesson every ~3 core lessons",
    "lessons": [
+    "L12",
     "L01",
     "L02",
     "L03",
@@ -107,28 +103,36 @@
     "L07",
     "L08",
     "L09",
-    "L10"
+    "L10",
+    "L11",
+    "L13"
    ]
   },
   {
    "id": "T",
    "title": "Internship track",
-   "when": "From week 6 · alongside Core DSA",
+   "when": "Alongside Core DSA",
    "lessons": [
     "t01",
     "t02",
     "t03",
-    "t04"
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09"
    ]
   },
   {
    "id": "3",
    "title": "ICPC topics",
-   "when": "Months 4–7 · toward Codeforces 1800–2000",
+   "when": "After Core DSA · toward Codeforces 1800–2000",
    "lessons": [
     "p01",
     "p02",
     "p03",
+    "p30",
     "p04",
     "p05",
     "p06",
@@ -143,16 +147,42 @@
     "p22",
     "p23",
     "p13",
+    "p29",
     "p14",
     "p15",
     "p16",
     "p17",
     "p18",
     "p24",
+    "p28",
     "p25",
     "p26",
+    "p27",
     "p19"
    ]
+  },
+  {
+   "id": "J",
+   "title": "Java (later)",
+   "when": "Whenever you need Java · not in Next up",
+   "lessons": [
+    "j01",
+    "j02",
+    "j03",
+    "j04",
+    "j05",
+    "j06",
+    "j07",
+    "j08",
+    "j09",
+    "j10",
+    "j11",
+    "j12",
+    "j13",
+    "j14",
+    "e01"
+   ],
+   "track": false
   },
   {
    "id": "R",
@@ -161,6 +191,19 @@
    "lessons": [
     "r03",
     "r04"
+   ],
+   "nextUp": false,
+   "track": false
+  },
+  {
+   "id": "K",
+   "title": "Toolkit",
+   "when": "Open any time · pattern finder, glossary, debugging, complexity",
+   "lessons": [
+    "k01",
+    "k02",
+    "k03",
+    "k04"
    ],
    "nextUp": false,
    "track": false
@@ -503,6 +546,63 @@
    ],
    "cards": true
   },
+  "s01": {
+   "title": "How to think when you're stuck",
+   "hours": 3,
+   "file": "lessons/s01.md",
+   "problems": [
+    {
+     "id": "s01-p1",
+     "name": "Number Spiral",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1071",
+     "level": "core"
+    },
+    {
+     "id": "s01-p2",
+     "name": "Last ball standing",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "s01-p3",
+     "name": "Pairs divisible by 5",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "s01-p4",
+     "name": "Two buttons",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "s01-p5",
+     "name": "Coin piles",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "s01-p6",
+     "name": "Two Knights",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1072",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "u00": {
+   "title": "Your uni DSA course, mapped",
+   "hours": 0.3,
+   "file": "lessons/u00.md",
+   "problems": [],
+   "cards": false
+  },
   "d01": {
    "title": "Counting work: Big O",
    "hours": 3,
@@ -591,7 +691,7 @@
   },
   "d03": {
    "title": "Dynamic arrays and 2D traversals",
-   "hours": 3.5,
+   "hours": 4,
    "file": "lessons/d03.md",
    "problems": [
     {
@@ -918,9 +1018,109 @@
    ],
    "cards": true
   },
+  "d18": {
+   "title": "Prime numbers and the sieve",
+   "hours": 3.5,
+   "file": "lessons/d18.md",
+   "problems": [
+    {
+     "id": "d18-p1",
+     "name": "Count Primes",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/count-primes/",
+     "level": "core"
+    },
+    {
+     "id": "d18-p2",
+     "name": "Count of divisors for 1 to N",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d18-p3",
+     "name": "Factorize many numbers",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d18-p4",
+     "name": "T-primes",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/230/B",
+     "level": "core"
+    },
+    {
+     "id": "d18-p5",
+     "name": "Almost Prime",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/26/A",
+     "level": "stretch"
+    },
+    {
+     "id": "d18-p6",
+     "name": "Closest Prime Numbers in Range",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/closest-prime-numbers-in-range/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d19": {
+   "title": "Project: CLI image editor",
+   "hours": 6,
+   "file": "lessons/d19.md",
+   "problems": [
+    {
+     "id": "d19-p1",
+     "name": "Milestone 1: load, show and save a PGM",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d19-p2",
+     "name": "Milestone 2: the menu loop",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d19-p3",
+     "name": "Milestone 3: invert and brightness",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d19-p4",
+     "name": "Milestone 4: rotate and flip",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d19-p5",
+     "name": "Milestone 5: crop, grayscale and blur",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "d19-p6",
+     "name": "Stretch: undo",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
   "d10": {
-   "title": "Strings in C++",
-   "hours": 3,
+   "title": "Strings: immutability, words and windows",
+   "hours": 3.5,
    "file": "lessons/d10.md",
    "problems": [
     {
@@ -1104,370 +1304,198 @@
    ],
    "cards": true
   },
-  "j01": {
-   "title": "Java 01 · Basic Output",
-   "hours": 1.5,
-   "file": "java/01-basic-output.md",
-   "problems": [],
-   "cards": true
-  },
-  "j02": {
-   "title": "Java 02 · Data Types, Input & Operators",
-   "hours": 1.5,
-   "file": "java/02-data-types-input-operators.md",
-   "problems": [],
-   "cards": true
-  },
-  "j03": {
-   "title": "Java 03 · if-else and switch",
-   "hours": 1.5,
-   "file": "java/03-if-else-and-switch.md",
-   "problems": [],
-   "cards": true
-  },
-  "j04": {
-   "title": "Java 04 · Loops and Pattern Printing",
-   "hours": 2,
-   "file": "java/04-loops-and-patterns.md",
-   "problems": [],
-   "cards": true
-  },
-  "j05": {
-   "title": "Java 05 · Functions and Recursion",
-   "hours": 2,
-   "file": "java/05-functions-and-recursion.md",
-   "problems": [],
-   "cards": true
-  },
-  "j06": {
-   "title": "Java 06 · Strings and StringBuilder",
-   "hours": 2,
-   "file": "java/06-strings-and-stringbuilder.md",
-   "problems": [],
-   "cards": true
-  },
-  "j07": {
-   "title": "Java 07 · 1D Arrays",
-   "hours": 1.5,
-   "file": "java/07-1d-arrays.md",
-   "problems": [],
-   "cards": true
-  },
-  "j08": {
-   "title": "Java 08 · 2D Arrays",
-   "hours": 1.5,
-   "file": "java/08-2d-arrays.md",
-   "problems": [],
-   "cards": true
-  },
-  "j09": {
-   "title": "Java 09 · ArrayList and 2D ArrayList",
-   "hours": 2,
-   "file": "java/09-arraylist.md",
-   "problems": [],
-   "cards": true
-  },
-  "j10": {
-   "title": "Java 10 · Java for DSA",
-   "hours": 2,
-   "file": "java/10-java-for-dsa.md",
-   "problems": [],
-   "cards": true
-  },
-  "j11": {
-   "title": "Java 11 · OOP Essentials",
-   "hours": 2,
-   "file": "java/11-oop-essentials.md",
-   "problems": [],
-   "cards": true
-  },
-  "j12": {
-   "title": "Java 12 · Java vs C++ Cheatsheet",
-   "hours": 0.5,
-   "file": "java/12-java-vs-cpp-cheatsheet.md",
-   "problems": [],
-   "cards": true
-  },
-  "j13": {
-   "title": "Java 13 · Re-solve the syllabus in Java",
-   "hours": 3,
-   "file": "java/13-resolve-in-java.md",
+  "d16": {
+   "title": "Math for DSA: sums, logs and recurrences",
+   "hours": 3.5,
+   "file": "lessons/d16.md",
    "problems": [
     {
-     "id": "j13-d01-p1",
-     "name": "Count of factors",
+     "id": "d16-p1",
+     "name": "Loop detective II",
      "judge": "none",
      "url": "",
      "level": "core"
     },
     {
-     "id": "j13-d01-p2",
-     "name": "Is it prime?",
+     "id": "d16-p2",
+     "name": "Write the recurrence",
      "judge": "none",
      "url": "",
      "level": "core"
     },
     {
-     "id": "j13-d01-p3",
-     "name": "Loop detective",
+     "id": "d16-p3",
+     "name": "Master theorem drill",
      "judge": "none",
      "url": "",
      "level": "core"
     },
     {
-     "id": "j13-d02-p1",
-     "name": "Read the constraints",
+     "id": "d16-p4",
+     "name": "Most divisors up to N",
      "judge": "none",
      "url": "",
      "level": "core"
     },
     {
-     "id": "j13-d02-p2",
-     "name": "Majority Element",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/majority-element/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d02-p3",
-     "name": "Majority or not",
+     "id": "d16-p5",
+     "name": "Sum of floor(N/i)",
      "judge": "none",
      "url": "",
-     "level": "core"
+     "level": "stretch"
     },
     {
-     "id": "j13-d03-p1",
-     "name": "Boundary traversal",
+     "id": "d16-p6",
+     "name": "Growth factor 1.5",
      "judge": "none",
      "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d03-p2",
-     "name": "Spiral Matrix",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/spiral-matrix/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d03-p3",
-     "name": "All diagonals of a rectangular matrix",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d04-p1",
-     "name": "Static Range Sum Queries",
-     "judge": "CSES",
-     "url": "https://cses.fi/problemset/task/1646",
-     "level": "core"
-    },
-    {
-     "id": "j13-d04-p2",
-     "name": "Sum of even-indexed elements in a range",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d04-p3",
-     "name": "Find Pivot Index",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/find-pivot-index/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d05-p1",
-     "name": "Count AG pairs",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d05-p2",
-     "name": "Print all subarrays",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d05-p3",
-     "name": "Count subarrays with sum K",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d06-p1",
-     "name": "Count equal pairs",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d06-p2",
-     "name": "Sum of all subarray sums",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d06-p3",
-     "name": "Maximum Average Subarray I",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d07-p1",
-     "name": "Powers by hand",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d07-p2",
-     "name": "A, B and modulo",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d07-p3",
-     "name": "Pair sum divisible by M",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d08-p1",
-     "name": "First missing positive (positives only)",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d08-p2",
-     "name": "First Missing Positive",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/first-missing-positive/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d08-p3",
-     "name": "Maximum Subarray",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/maximum-subarray/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d09-p1",
-     "name": "Best Time to Buy and Sell Stock",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d09-p2",
-     "name": "Best Time to Buy and Sell Stock II",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d09-p3",
-     "name": "Trapping Rain Water",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/trapping-rain-water/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d10-p1",
-     "name": "Longest word",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d10-p2",
-     "name": "Reverse Words in a String",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d10-p3",
-     "name": "Permutation in String",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/permutation-in-string/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d11-p1",
-     "name": "Valid Palindrome",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/valid-palindrome/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d11-p2",
-     "name": "Palindrome queries",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d11-p3",
-     "name": "Longest Palindromic Substring",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/longest-palindromic-substring/",
-     "level": "core"
-    },
-    {
-     "id": "j13-d12-p1",
-     "name": "Print 1 to N and N to 1",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d12-p2",
-     "name": "Sum of digits",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d12-p3",
-     "name": "Weird Algorithm",
-     "judge": "CSES",
-     "url": "https://cses.fi/problemset/task/1068",
-     "level": "core"
-    },
-    {
-     "id": "j13-d13-p1",
-     "name": "Count and indices of K",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d13-p2",
-     "name": "Palindrome using recursion",
-     "judge": "none",
-     "url": "",
-     "level": "core"
-    },
-    {
-     "id": "j13-d13-p3",
-     "name": "Pow(x, n)",
-     "judge": "LeetCode",
-     "url": "https://leetcode.com/problems/powx-n/",
-     "level": "core"
+     "level": "stretch"
     }
    ],
-   "cards": false
+   "cards": true
+  },
+  "d14": {
+   "title": "Data structures from scratch",
+   "hours": 4,
+   "file": "lessons/d14.md",
+   "problems": [
+    {
+     "id": "d14-p1",
+     "name": "Design Circular Queue",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/design-circular-queue/",
+     "level": "core"
+    },
+    {
+     "id": "d14-p2",
+     "name": "Design Linked List",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/design-linked-list/",
+     "level": "core"
+    },
+    {
+     "id": "d14-p3",
+     "name": "Insert into a sorted linked list",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d14-p4",
+     "name": "Implement Queue using Stacks",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+     "level": "core"
+    },
+    {
+     "id": "d14-p5",
+     "name": "Delete all occurrences in a doubly linked list",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d15": {
+   "title": "Elementary sorts and searching, traced",
+   "hours": 3.5,
+   "file": "lessons/d15.md",
+   "problems": [
+    {
+     "id": "d15-p1",
+     "name": "Trace bubble sort",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d15-p2",
+     "name": "Trace selection and insertion sort",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d15-p3",
+     "name": "Binary Search",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/binary-search/",
+     "level": "core"
+    },
+    {
+     "id": "d15-p4",
+     "name": "Which sort is this?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d15-p5",
+     "name": "Stable sort by marks",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "d15-p6",
+     "name": "First occurrence, exam style",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "d17": {
+   "title": "Hashing internals: how hash tables really work",
+   "hours": 3.5,
+   "file": "lessons/d17.md",
+   "problems": [
+    {
+     "id": "d17-p1",
+     "name": "Design HashSet",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/design-hashset/",
+     "level": "core"
+    },
+    {
+     "id": "d17-p2",
+     "name": "Design HashMap",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/design-hashmap/",
+     "level": "core"
+    },
+    {
+     "id": "d17-p3",
+     "name": "Trace three probing schemes",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d17-p4",
+     "name": "Distinct points with a custom hash",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "d17-p5",
+     "name": "Deletion without tombstones",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "d17-p6",
+     "name": "Colliding strings for Java's hashCode",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
   },
   "i01": {
    "title": "Hashing patterns",
@@ -2977,6 +3005,49 @@
    ],
    "cards": true
   },
+  "L12": {
+   "title": "CP setup and speed tooling",
+   "hours": 2.5,
+   "file": "lessons/L12.md",
+   "problems": [
+    {
+     "id": "L12-p1",
+     "name": "One-key build and run",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L12-p2",
+     "name": "Your template and snippets",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L12-p3",
+     "name": "Samples in one click",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L12-p4",
+     "name": "Stress test a deliberately buggy solution",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L12-p5",
+     "name": "Debug with breakpoints",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
   "L01": {
    "title": "Memory, pointers and references",
    "hours": 2.5,
@@ -3414,6 +3485,92 @@
    ],
    "cards": true
   },
+  "L11": {
+   "title": "Git, GitHub and the terminal",
+   "hours": 3.5,
+   "file": "lessons/L11.md",
+   "problems": [
+    {
+     "id": "L11-p1",
+     "name": "Build your CP template repo",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L11-p2",
+     "name": "Cause and resolve a merge conflict",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L11-p3",
+     "name": "Recover a deleted file",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L11-p4",
+     "name": "A stress-test script with a pipe and diff",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L11-p5",
+     "name": "Publish your image editor with a README",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "L13": {
+   "title": "Modern C++ deeper: C++17 and C++20 features worth knowing",
+   "hours": 3.5,
+   "file": "lessons/L13.md",
+   "problems": [
+    {
+     "id": "L13-p1",
+     "name": "Modernize the ranking",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L13-p2",
+     "name": "Predict the output: lambdas and captures",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L13-p3",
+     "name": "Fix the dangling view",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L13-p4",
+     "name": "Predict the output: bits and numbers",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "L13-p5",
+     "name": "Split a line without copying",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
   "t01": {
    "title": "How to solve in an interview",
    "hours": 3,
@@ -3579,6 +3736,206 @@
    ],
    "cards": true
   },
+  "t05": {
+   "title": "Behavioral interviews and telling your story",
+   "hours": 3.5,
+   "file": "lessons/t05.md",
+   "problems": [
+    {
+     "id": "t05-p1",
+     "name": "Build a six-story bank",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t05-p2",
+     "name": "Rewrite one story in STAR",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t05-p3",
+     "name": "Your 90-second introduction",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t05-p4",
+     "name": "Why us, and your weakness",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t05-p5",
+     "name": "Explain your project for ten minutes",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "t05-p6",
+     "name": "A recorded behavioral mock",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "t06": {
+   "title": "The final two weeks and interview day",
+   "hours": 3,
+   "file": "lessons/t06.md",
+   "problems": [
+    {
+     "id": "t06-p1",
+     "name": "Plan your fourteen days",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t06-p2",
+     "name": "Run a full timed mock",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t06-p3",
+     "name": "Do a 90-minute OA simulation",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t06-p4",
+     "name": "Re-solve ten from the top 30",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t06-p5",
+     "name": "Build your interview-day kit",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "t06-p6",
+     "name": "Write a post-interview debrief",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "t07": {
+   "title": "OOP design interviews (low-level design) for interns",
+   "hours": 4,
+   "file": "lessons/t07.md",
+   "problems": [
+    {
+     "id": "t07-p1",
+     "name": "Vending machine",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t07-p2",
+     "name": "Elevator (simplified)",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t07-p3",
+     "name": "Snake and ladder",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "t07-p4",
+     "name": "Rate limiter class",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "t07-p5",
+     "name": "File system ls and mkdir",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "t08": {
+   "title": "SQL and DBMS for online assessments",
+   "hours": 5,
+   "file": "lessons/t08.md",
+   "problems": [
+    {
+     "id": "t08-p1",
+     "name": "Customers Who Never Order",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/customers-who-never-order/",
+     "level": "core"
+    },
+    {
+     "id": "t08-p2",
+     "name": "Employees Earning More Than Their Managers",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/employees-earning-more-than-their-managers/",
+     "level": "core"
+    },
+    {
+     "id": "t08-p3",
+     "name": "Second Highest Salary",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/second-highest-salary/",
+     "level": "core"
+    },
+    {
+     "id": "t08-p4",
+     "name": "Rising Temperature",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/rising-temperature/",
+     "level": "core"
+    },
+    {
+     "id": "t08-p5",
+     "name": "Department Highest Salary",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/department-highest-salary/",
+     "level": "stretch"
+    },
+    {
+     "id": "t08-p6",
+     "name": "Department Top Three Salaries",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/department-top-three-salaries/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "t09": {
+   "title": "Master practice list: the problems to finish before interviews and contests",
+   "hours": 2,
+   "file": "lessons/t09.md",
+   "problems": [],
+   "cards": true
+  },
   "p01": {
    "title": "Number theory I: primes, divisors and inverses",
    "hours": 4,
@@ -3724,6 +4081,56 @@
      "name": "Covered Points Count",
      "judge": "Codeforces",
      "url": "https://codeforces.com/problemset/problem/1000/C",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "p30": {
+   "title": "Implementation and simulation: turning long statements into correct code",
+   "hours": 3.5,
+   "file": "lessons/p30.md",
+   "problems": [
+    {
+     "id": "p30-p1",
+     "name": "Young Physicist",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/69/A",
+     "level": "core"
+    },
+    {
+     "id": "p30-p2",
+     "name": "Queue at the School",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/266/B",
+     "level": "core"
+    },
+    {
+     "id": "p30-p3",
+     "name": "Minesweeper",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/984/B",
+     "level": "core"
+    },
+    {
+     "id": "p30-p4",
+     "name": "Chat Server's Outgoing Traffic",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/5/A",
+     "level": "core"
+    },
+    {
+     "id": "p30-p5",
+     "name": "Calendar",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/304/B",
+     "level": "stretch"
+    },
+    {
+     "id": "p30-p6",
+     "name": "Teleporters for a very long time",
+     "judge": "none",
+     "url": "",
      "level": "stretch"
     }
    ],
@@ -4422,6 +4829,56 @@
    ],
    "cards": true
   },
+  "p29": {
+   "title": "Number theory III: Möbius, linear sieve and 64-bit factoring",
+   "hours": 5,
+   "file": "lessons/p29.md",
+   "problems": [
+    {
+     "id": "p29-p1",
+     "name": "Counting Coprime Pairs",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2417",
+     "level": "core"
+    },
+    {
+     "id": "p29-p2",
+     "name": "Sum of Divisors",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1082",
+     "level": "core"
+    },
+    {
+     "id": "p29-p3",
+     "name": "Prime Multiples",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2185",
+     "level": "core"
+    },
+    {
+     "id": "p29-p4",
+     "name": "Line",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/7/C",
+     "level": "core"
+    },
+    {
+     "id": "p29-p5",
+     "name": "Divisor Analysis",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2182",
+     "level": "stretch"
+    },
+    {
+     "id": "p29-p6",
+     "name": "Factorize",
+     "judge": "Library Checker",
+     "url": "https://judge.yosupo.jp/problem/factorize",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
   "p14": {
    "title": "Geometry basics",
    "hours": 4,
@@ -4708,6 +5165,63 @@
    ],
    "cards": true
   },
+  "p28": {
+   "title": "Strings III: Manacher, automata and string DP",
+   "hours": 4.5,
+   "file": "lessons/p28.md",
+   "problems": [
+    {
+     "id": "p28-p1",
+     "name": "Longest Palindrome",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1111",
+     "level": "core"
+    },
+    {
+     "id": "p28-p2",
+     "name": "All Palindromes",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/3138",
+     "level": "core"
+    },
+    {
+     "id": "p28-p3",
+     "name": "Minimal Rotation",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1110",
+     "level": "core"
+    },
+    {
+     "id": "p28-p4",
+     "name": "Required Substring",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1112",
+     "level": "core"
+    },
+    {
+     "id": "p28-p5",
+     "name": "Distinct Subsequences",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1149",
+     "level": "stretch"
+    },
+    {
+     "id": "p28-p6",
+     "name": "Prefix-Suffix Palindrome (Hard version)",
+     "judge": "Codeforces",
+     "url": "https://codeforces.com/problemset/problem/1326/D2",
+     "level": "stretch"
+    },
+    {
+     "id": "p28-p7",
+     "name": "Counting Patterns",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/2103",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
   "p25": {
    "title": "Heavy-light and centroid decomposition",
    "hours": 4.5,
@@ -4794,6 +5308,56 @@
    ],
    "cards": true
   },
+  "p27": {
+   "title": "Contest-day and team playbook",
+   "hours": 3,
+   "file": "lessons/p27.md",
+   "problems": [
+    {
+     "id": "p27-p1",
+     "name": "Penalty arithmetic drill",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p27-p2",
+     "name": "Triage drill: 10 minutes for a whole set",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p27-p3",
+     "name": "Full team virtual with the playbook",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p27-p4",
+     "name": "Paper-only debugging drill",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "p27-p5",
+     "name": "Codeforces round with a written plan",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "p27-p6",
+     "name": "Contest-day kit",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
   "p19": {
    "title": "ICPC training system",
    "hours": 3,
@@ -4844,17 +5408,574 @@
    ],
    "cards": true
   },
+  "j01": {
+   "title": "Java 01 · Basic Output",
+   "hours": 1.5,
+   "file": "java/01-basic-output.md",
+   "problems": [],
+   "cards": true
+  },
+  "j02": {
+   "title": "Java 02 · Data Types, Input & Operators",
+   "hours": 1.5,
+   "file": "java/02-data-types-input-operators.md",
+   "problems": [],
+   "cards": true
+  },
+  "j03": {
+   "title": "Java 03 · if-else and switch",
+   "hours": 1.5,
+   "file": "java/03-if-else-and-switch.md",
+   "problems": [],
+   "cards": true
+  },
+  "j04": {
+   "title": "Java 04 · Loops and Pattern Printing",
+   "hours": 2,
+   "file": "java/04-loops-and-patterns.md",
+   "problems": [],
+   "cards": true
+  },
+  "j05": {
+   "title": "Java 05 · Functions and Recursion",
+   "hours": 2,
+   "file": "java/05-functions-and-recursion.md",
+   "problems": [],
+   "cards": true
+  },
+  "j06": {
+   "title": "Java 06 · Strings and StringBuilder",
+   "hours": 2,
+   "file": "java/06-strings-and-stringbuilder.md",
+   "problems": [],
+   "cards": true
+  },
+  "j07": {
+   "title": "Java 07 · 1D Arrays",
+   "hours": 1.5,
+   "file": "java/07-1d-arrays.md",
+   "problems": [],
+   "cards": true
+  },
+  "j08": {
+   "title": "Java 08 · 2D Arrays",
+   "hours": 1.5,
+   "file": "java/08-2d-arrays.md",
+   "problems": [],
+   "cards": true
+  },
+  "j09": {
+   "title": "Java 09 · ArrayList and 2D ArrayList",
+   "hours": 2,
+   "file": "java/09-arraylist.md",
+   "problems": [],
+   "cards": true
+  },
+  "j10": {
+   "title": "Java 10 · Java for DSA",
+   "hours": 2,
+   "file": "java/10-java-for-dsa.md",
+   "problems": [],
+   "cards": true
+  },
+  "j11": {
+   "title": "Java 11 · OOP Essentials",
+   "hours": 2,
+   "file": "java/11-oop-essentials.md",
+   "problems": [],
+   "cards": true
+  },
+  "j12": {
+   "title": "Java 12 · Java vs C++ Cheatsheet",
+   "hours": 0.5,
+   "file": "java/12-java-vs-cpp-cheatsheet.md",
+   "problems": [],
+   "cards": true
+  },
+  "j13": {
+   "title": "Java 13 · Re-solve the syllabus in Java",
+   "hours": 3,
+   "file": "java/13-resolve-in-java.md",
+   "problems": [
+    {
+     "id": "j13-d01-p1",
+     "name": "Count of factors",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d01-p2",
+     "name": "Is it prime?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d01-p3",
+     "name": "Loop detective",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d02-p1",
+     "name": "Read the constraints",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d02-p2",
+     "name": "Majority Element",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/majority-element/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d02-p3",
+     "name": "Majority or not",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d03-p1",
+     "name": "Boundary traversal",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d03-p2",
+     "name": "Spiral Matrix",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/spiral-matrix/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d03-p3",
+     "name": "All diagonals of a rectangular matrix",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d04-p1",
+     "name": "Static Range Sum Queries",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1646",
+     "level": "core"
+    },
+    {
+     "id": "j13-d04-p2",
+     "name": "Sum of even-indexed elements in a range",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d04-p3",
+     "name": "Find Pivot Index",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/find-pivot-index/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d05-p1",
+     "name": "Count AG pairs",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d05-p2",
+     "name": "Print all subarrays",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d05-p3",
+     "name": "Count subarrays with sum K",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d06-p1",
+     "name": "Count equal pairs",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d06-p2",
+     "name": "Sum of all subarray sums",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d06-p3",
+     "name": "Maximum Average Subarray I",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d07-p1",
+     "name": "Powers by hand",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d07-p2",
+     "name": "A, B and modulo",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d07-p3",
+     "name": "Pair sum divisible by M",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d08-p1",
+     "name": "First missing positive (positives only)",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d08-p2",
+     "name": "First Missing Positive",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/first-missing-positive/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d08-p3",
+     "name": "Maximum Subarray",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/maximum-subarray/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d09-p1",
+     "name": "Best Time to Buy and Sell Stock",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d09-p2",
+     "name": "Best Time to Buy and Sell Stock II",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d09-p3",
+     "name": "Trapping Rain Water",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/trapping-rain-water/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d10-p1",
+     "name": "Longest word",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d10-p2",
+     "name": "Reverse Words in a String",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d10-p3",
+     "name": "Permutation in String",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/permutation-in-string/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d11-p1",
+     "name": "Valid Palindrome",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/valid-palindrome/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d11-p2",
+     "name": "Palindrome queries",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d11-p3",
+     "name": "Longest Palindromic Substring",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+     "level": "core"
+    },
+    {
+     "id": "j13-d12-p1",
+     "name": "Print 1 to N and N to 1",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d12-p2",
+     "name": "Sum of digits",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d12-p3",
+     "name": "Weird Algorithm",
+     "judge": "CSES",
+     "url": "https://cses.fi/problemset/task/1068",
+     "level": "core"
+    },
+    {
+     "id": "j13-d13-p1",
+     "name": "Count and indices of K",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d13-p2",
+     "name": "Palindrome using recursion",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "j13-d13-p3",
+     "name": "Pow(x, n)",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/powx-n/",
+     "level": "core"
+    }
+   ],
+   "cards": false
+  },
+  "j14": {
+   "title": "Java 14 · Java Collections for DSA",
+   "hours": 3,
+   "file": "java/14-collections-for-dsa.md",
+   "problems": [],
+   "cards": true
+  },
+  "e01": {
+   "title": "Uni DSA exam revision sprint (Java)",
+   "hours": 8,
+   "file": "lessons/e01.md",
+   "problems": [
+    {
+     "id": "e01-p1",
+     "name": "Predict the output: Java basics",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "e01-p2",
+     "name": "Name the complexity",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "e01-p3",
+     "name": "Write it: elements with a greater element",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "e01-p4",
+     "name": "Trace it: Kadane's table",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "e01-p5",
+     "name": "Trace it: recursion output",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "e01-p6",
+     "name": "Fix the bugs",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "e01-p7",
+     "name": "Write it: total covered length",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
   "r03": {
-   "title": "Phase 3 roadmap: ICPC core (months 3-7)",
+   "title": "ICPC roadmap I: core (months 3-7)",
    "hours": 1,
    "file": "lessons/r03.md",
    "problems": [],
    "cards": true
   },
   "r04": {
-   "title": "Phase 4 roadmap: ICPC advanced (months 7-12)",
+   "title": "ICPC roadmap II: advanced (months 7-12)",
    "hours": 1,
    "file": "lessons/r04.md",
+   "problems": [],
+   "cards": true
+  },
+  "k01": {
+   "title": "Pattern finder: from problem statement to technique",
+   "hours": 1.5,
+   "file": "lessons/k01.md",
+   "problems": [
+    {
+     "id": "k01-p1",
+     "name": "Diagnose: subarrays with sum exactly K",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "k01-p2",
+     "name": "Diagnose: the fewest-day schedule",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "k01-p3",
+     "name": "Diagnose: the assignment office",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "k01-p4",
+     "name": "Diagnose: how many minutes until the line moves",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "k01-p5",
+     "name": "Diagnose: the subway with free transfers",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "k01-p6",
+     "name": "Diagnose: the busy ledger",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "k01-p7",
+     "name": "Diagnose: the pebble piles",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "k01-p8",
+     "name": "Diagnose: paths across the field",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "k02": {
+   "title": "Glossary: every term in plain words",
+   "hours": 1,
+   "file": "lessons/k02.md",
+   "problems": [],
+   "cards": true
+  },
+  "k03": {
+   "title": "Debugging playbook: when your code fails and you don't know why",
+   "hours": 1.5,
+   "file": "lessons/k03.md",
+   "problems": [
+    {
+     "id": "k03-p1",
+     "name": "Find the bug: the counter that remembers",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "k03-p2",
+     "name": "Find the bug: the square that overflowed",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "k03-p3",
+     "name": "Find the bug: the loop over nothing",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "k03-p4",
+     "name": "Find the bug: the binary search that never ends",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "k03-p5",
+     "name": "Find the bug: the sort that crashes",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    },
+    {
+     "id": "k03-p6",
+     "name": "Find the bug: fine on my laptop",
+     "judge": "none",
+     "url": "",
+     "level": "stretch"
+    }
+   ],
+   "cards": true
+  },
+  "k04": {
+   "title": "Complexity and STL cheat sheet",
+   "hours": 1,
+   "file": "lessons/k04.md",
    "problems": [],
    "cards": true
   }
@@ -4868,6 +5989,8 @@
   "c03",
   "c04",
   "c05",
+  "s01",
+  "u00",
   "d01",
   "d02",
   "d03",
@@ -4877,23 +6000,17 @@
   "d07",
   "d08",
   "d09",
+  "d18",
+  "d19",
   "d10",
   "d11",
   "d12",
   "d13",
-  "j01",
-  "j02",
-  "j03",
-  "j04",
-  "j05",
-  "j06",
-  "j07",
-  "j08",
-  "j09",
-  "j10",
-  "j11",
-  "j12",
-  "j13",
+  "d16",
+  "d14",
+  "d15",
+  "d17",
+  "L12",
   "i01",
   "x01",
   "i18",
@@ -4909,6 +6026,7 @@
   "x04",
   "L02",
   "t02",
+  "L11",
   "i07",
   "i08",
   "x05",
@@ -4919,11 +6037,14 @@
   "x06",
   "L04",
   "t04",
+  "t07",
   "i19",
   "i11",
   "i14",
   "x07",
   "L05",
+  "t05",
+  "t08",
   "i12",
   "x08",
   "i13",
@@ -4936,10 +6057,13 @@
   "L07",
   "i17",
   "x12",
+  "t06",
+  "t09",
   "L08",
   "p01",
   "p02",
   "p03",
+  "p30",
   "p04",
   "p05",
   "p06",
@@ -4951,19 +6075,23 @@
   "p11",
   "p12",
   "L10",
+  "L13",
   "p20",
   "p21",
   "p22",
   "p23",
   "p13",
+  "p29",
   "p14",
   "p15",
   "p16",
   "p17",
   "p18",
   "p24",
+  "p28",
   "p25",
   "p26",
+  "p27",
   "p19"
  ]
 }

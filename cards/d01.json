@@ -84,6 +84,30 @@
       "type": "concept",
       "front": "Is an O(N) algorithm always faster than an O(N²) one?",
       "back": "No. Big O hides constants: for small N (e.g. 10N vs N² below N = 10) the O(N²) one can win.\nIt only guarantees who wins for large N."
+    },
+    {
+      "id": "d01-15",
+      "type": "complexity",
+      "front": "```cpp\nfor (int i = 1; i <= N; i *= 2)\n    for (int j = 0; j < i; j++) { ... }\n```",
+      "back": "O(N), not N log N: the body runs 1 + 2 + 4 + ... ≤ N times, which is less than 2N.\nWhen the inner count depends on i, add the real counts."
+    },
+    {
+      "id": "d01-16",
+      "type": "trigger",
+      "front": "Number of trailing zeros of n! (n up to 10⁹).",
+      "back": "Count factors of 5 (2s are always plentiful): n/5 + n/25 + n/125 + ...\nKeep doing `n /= 5; zeros += n;`. O(log n)."
+    },
+    {
+      "id": "d01-17",
+      "type": "concept",
+      "front": "Why loop with `i * i <= n` instead of `i <= sqrt(n)`?",
+      "back": "`sqrt` uses floating point, which can round a hair off for big values, so the integer bound may be off by one.\n`i * i <= n` is exact (make `i` a `long long`)."
+    },
+    {
+      "id": "d01-18",
+      "type": "concept",
+      "front": "Why do we drop constants and smaller terms in Big O?",
+      "back": "For large N the smaller terms are a vanishing share of the total, and constants depend on the machine and on what you call a \"step\".\nThe growth rate is what belongs to the algorithm."
     }
   ]
 }

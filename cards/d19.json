@@ -1,0 +1,15 @@
+{
+  "lesson": "d19",
+  "cards": [
+    {"id": "d19-01", "type": "concept", "front": "What's in the header of a plain PGM file, in order?", "back": "`P2` (magic number), then **width**, then **height**, then maxval (usually 255).\nThen width × height values, row by row. `#` starts a comment.\nPPM is the same with `P3` and 3 values (R G B) per pixel."},
+    {"id": "d19-02", "type": "cloze", "front": "Rotate 90° clockwise (old image H rows, W cols):\n```cpp\nres.px.assign(W, vector<Pixel>(H));\nfor (int i = 0; i < H; i++)\n  for (int j = 0; j < W; j++)\n    ____ = img.px[i][j];\n```", "back": "`res.px[j][H - 1 - i]`\nOld column j becomes new row j; old row i becomes new column H−1−i (the top row ends up as the rightmost column)."},
+    {"id": "d19-03", "type": "trap", "front": "Your rotate works on a 3×3 test image but crashes on a 2×3 one. Likely cause?", "back": "You built the new grid with the **old** shape. A rotated H×W image is W×H.\nSet the new width/height first, build from them, and always test non-square images."},
+    {"id": "d19-04", "type": "trap", "front": "Box blur that writes each average straight back into the same grid it reads from.", "back": "Later pixels average already-blurred neighbours, so the blur smears and is lopsided.\nFix: read from the original, write into a separate output grid."},
+    {"id": "d19-05", "type": "concept", "front": "Why clamp after `bright <delta>`, and why can't `bright -delta` undo it?", "back": "Values must stay in 0..maxval: `max(0, min(maxval, v + delta))`.\nClamping merges different values into maxval (or 0), so the information is lost. Use the undo stack instead."},
+    {"id": "d19-06", "type": "trigger", "front": "Undo that walks back one edit at a time, newest first.", "back": "A **stack** of previous images (last in, first out).\nPush the current image just before a successful edit; `undo` pops it back."},
+    {"id": "d19-07", "type": "trigger", "front": "Each output cell depends on several neighbouring input cells (blur, edges, live-neighbour counts).", "back": "A neighbourhood operation: loop `di, dj` over −1..1, skip out-of-range cells, and write into a **separate** output grid."},
+    {"id": "d19-08", "type": "concept", "front": "Grayscale from RGB: why not just (R + G + B) / 3?", "back": "Eyes are most sensitive to green, least to blue. Luminance weights them:\n`Y = 0.299 R + 0.587 G + 0.114 B` (weights sum to 1).\nPure red → 76, pure blue → 29."},
+    {"id": "d19-09", "type": "trap", "front": "Menu loop reads `cin >> cmd >> r1 >> c1 >> r2 >> c2;` and the user types `crop a b c d`.", "back": "`cin` enters a failed state and every later read fails, so the loop spins or hangs.\nFix: `getline` the whole line and parse it with a `stringstream`."},
+    {"id": "d19-10", "type": "trap", "front": "Java undo: you push `cur` onto the stack, then `invert` changes `cur.px` in place. What does undo show?", "back": "The inverted image: the stack holds a reference to the same object.\nPush a deep copy (clone every row) or make operations return new images."}
+  ]
+}

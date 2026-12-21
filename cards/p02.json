@@ -23,7 +23,7 @@
       "id": "p02-04",
       "type": "trigger",
       "front": "Count strings of length n over 26 letters with **at least one** 'a'.",
-      "back": "Complement: everything minus the bad ones, 26ⁿ − 25ⁿ."
+      "back": "Complement: count everything, subtract the strings with **no** 'a':\n26ⁿ − 25ⁿ."
     },
     {
       "id": "p02-05",
@@ -59,7 +59,7 @@
       "id": "p02-10",
       "type": "concept",
       "front": "Stars and bars when every xᵢ ≥ 1 (x₁ + … + xₖ = m)?",
-      "back": "Hand one to everyone first: C(m − 1, k − 1). E.g. x₁+…+x₄ = 6, xᵢ ≥ 1 → C(5, 3) = 10."
+      "back": "Hand one to everyone first, then share the rest freely: C(m − 1, k − 1).\nE.g. x₁+…+x₄ = 6, xᵢ ≥ 1 → C(5, 3) = 10."
     },
     {
       "id": "p02-11",
@@ -90,6 +90,12 @@
       "type": "trap",
       "front": "In inclusion-exclusion you write `ans = (ans - ways) % MOD;`",
       "back": "In C++ `%` of a negative is negative. Write `(ans - ways + MOD) % MOD`."
+    },
+    {
+      "id": "p02-16",
+      "type": "concept",
+      "front": "Why does stars and bars count shares correctly?",
+      "back": "Each row of m stars and k − 1 bars gives exactly one share (group sizes), and each share gives exactly one row. One-to-one, so count rows: choose the bar slots, C(m + k − 1, k − 1)."
     }
   ]
 }

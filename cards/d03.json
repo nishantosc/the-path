@@ -5,13 +5,13 @@
       "id": "d03-01",
       "type": "complexity",
       "front": "`push_back` on a vector, given that a full vector reallocates and copies everything.",
-      "back": "Amortized O(1). Capacity doubles, so pushing n elements copies fewer than 2n in total (1 + 2 + 4 + ...).\nRare slow pushes, constant average."
+      "back": "Amortized O(1). Capacity doubles, so pushing n elements copies fewer than 2n in total (1 + 2 + 4 + ... < 2n).\nThe slow pushes are rare; the average per push is a constant."
     },
     {
       "id": "d03-02",
       "type": "concept",
       "front": "A vector's `size()` vs `capacity()`, and what `reserve(n)` does.",
-      "back": "size: elements stored; capacity: how many fit before it must grow into a bigger block.\n`reserve(n)` allocates once up front, skipping the regrowth copies."
+      "back": "size: elements stored. capacity: how many fit before it must grow into a bigger block.\n`reserve(n)` allocates once up front, so no regrowth copies happen."
     },
     {
       "id": "d03-03",
@@ -41,7 +41,7 @@
       "id": "d03-07",
       "type": "trigger",
       "front": "Print a matrix in clockwise spiral order (or fill it spirally).",
-      "back": "Four borders `top, bottom, left, right`. Walk one side, move that border inward; loop while `top <= bottom && left <= right`."
+      "back": "Four borders `top, bottom, left, right`. Walk one side, move that border inward; loop while `top <= bottom && left <= right`.\nO(n·m): each cell once."
     },
     {
       "id": "d03-08",
@@ -76,8 +76,20 @@
     {
       "id": "d03-13",
       "type": "complexity",
-      "front": "Spiral traversal of an n × m matrix.",
-      "back": "O(n·m) time: every cell visited once. O(1) extra besides the output."
+      "front": "Adding n elements one by one to an array that grows by exactly one slot each time.",
+      "back": "O(n²): adding element k copies the k − 1 already there, 0 + 1 + ... + (n − 1) = n(n − 1)/2.\nFor n = 1000: 499500 copies, vs 1023 with doubling."
+    },
+    {
+      "id": "d03-14",
+      "type": "cloze",
+      "front": "Return all anti-diagonals of an n × m matrix:\n```cpp\nvector<vector<int>> res(n + m - 1);\nfor (int i = 0; i < n; i++)\n  for (int j = 0; j < m; j++)\n    res[____].push_back(g[i][j]);\n```",
+      "back": "`i + j`\nOn an anti-diagonal i + j is constant (0 to n + m − 2); rows go top to bottom, so each list comes out top-right to bottom-left."
+    },
+    {
+      "id": "d03-15",
+      "type": "trigger",
+      "front": "\"Print the values that appear in every row\" of a 2D list (rows may repeat values).",
+      "back": "Turn each row into a `set` (drops repeats inside the row), then `map` value → number of rows containing it.\nKeep the values whose count equals n."
     }
   ]
 }

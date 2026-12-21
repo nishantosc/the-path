@@ -1,0 +1,15 @@
+{
+  "id": "d15",
+  "title": "Elementary sorts and searching, traced",
+  "phase": "1C",
+  "hours": 3.5,
+  "needs": ["d14"],
+  "problems": [
+    {"id": "d15-p1", "name": "Trace bubble sort", "judge": "none", "url": "", "level": "core"},
+    {"id": "d15-p2", "name": "Trace selection and insertion sort", "judge": "none", "url": "", "level": "core"},
+    {"id": "d15-p3", "name": "Binary Search", "judge": "LeetCode", "url": "https://leetcode.com/problems/binary-search/", "level": "core"},
+    {"id": "d15-p4", "name": "Which sort is this?", "judge": "none", "url": "", "level": "core"},
+    {"id": "d15-p5", "name": "Stable sort by marks", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "d15-p6", "name": "First occurrence, exam style", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

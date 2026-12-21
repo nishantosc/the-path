@@ -78,6 +78,18 @@
       "type": "trap",
       "front": "n = 10⁵. Your O(n²) DP fits in time if you're lucky, so you allocate `vector<vector<int>> t(n, vector<int>(n));`",
       "back": "10¹⁰ ints = 4·10¹⁰ bytes (40 GB): impossible.\nMemory rules out an n × n table at this size."
+    },
+    {
+      "id": "d02-14",
+      "type": "concept",
+      "front": "Stack vs heap: where do a function's locals live, and where do a `vector`'s elements live?",
+      "back": "Locals: the **stack** (small, often 1–8 MB; a function's frame is freed on return).\nVector elements: the **heap** (up to the memory limit). So big arrays go in a `vector` or a global."
+    },
+    {
+      "id": "d02-15",
+      "type": "concept",
+      "front": "Java: can `int[] a = new int[10000000];` inside `main` overflow the stack?",
+      "back": "No. Java arrays always live on the heap; only the reference `a` is on the stack. Memory is reclaimed by the garbage collector."
     }
   ]
 }

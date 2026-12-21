@@ -1,0 +1,89 @@
+{
+  "lesson": "p30",
+  "cards": [
+    {
+      "id": "p30-01",
+      "type": "trigger",
+      "front": "\"Print the position after k steps\", k ≤ 10¹⁸, and the next step depends only on a small state.",
+      "back": "**Cycle jump.** Record the first step each state was seen; on a repeat, `len = t - first`, skip whole cycles, simulate the rest. O(number of states)."
+    },
+    {
+      "id": "p30-02",
+      "type": "trigger",
+      "front": "Input is a list of lines with no count, and lines can contain spaces.",
+      "back": "`while (getline(cin, line))`, then parse each line (`find`, `substr`, or a `stringstream`). `cin >>` would split the text into words."
+    },
+    {
+      "id": "p30-03",
+      "type": "trigger",
+      "front": "The problem asks for the gap between two dates or two clock times.",
+      "back": "Convert each to **one number** (days since a fixed date, minutes since midnight), subtract, convert back only for output."
+    },
+    {
+      "id": "p30-04",
+      "type": "concept",
+      "front": "The three reading passes for a long statement.",
+      "back": "1. The goal in one sentence.\n2. Every rule as a written list.\n3. Input/output format and constraints.\nThen reproduce each sample by hand from the list."
+    },
+    {
+      "id": "p30-05",
+      "type": "concept",
+      "front": "How do you find the **state** of a simulation?",
+      "back": "Ask what you'd write on a sticky note to pause and resume tomorrow. Keep only what the future depends on (chat server: the *count* of people, not names)."
+    },
+    {
+      "id": "p30-06",
+      "type": "cloze",
+      "front": "Clockwise direction arrays (up, right, down, left):\n```cpp\nconst int dr[4] = {-1, 0, 1, 0};\nconst int dc[4] = {____};\n```",
+      "back": "`0, 1, 0, -1`\n\nUp/down change only the row; right is `c + 1`, left `c - 1`."
+    },
+    {
+      "id": "p30-07",
+      "type": "cloze",
+      "front": "With clockwise `dr/dc`, turn **left** without going negative:\n```cpp\nd = ____;\n```",
+      "back": "`(d + 3) % 4`\n\nRight is `(d + 1) % 4`, around is `(d + 2) % 4`."
+    },
+    {
+      "id": "p30-08",
+      "type": "concept",
+      "front": "Why pad a grid with a frame of extra cells?",
+      "back": "Every neighbour of a real cell lands on a real cell or the frame, so no bounds checks. The frame must act like \"outside\": `#` for walls, `.` for Minesweeper. Bonus: 1-based coordinates."
+    },
+    {
+      "id": "p30-09",
+      "type": "cloze",
+      "front": "```cpp\nbool isLeap(int y) {\n    return ____;\n}\n```",
+      "back": "`(y % 4 == 0 && y % 100 != 0) || y % 400 == 0`\n\n1900 and 2100 aren't leap years; 2000 is."
+    },
+    {
+      "id": "p30-10",
+      "type": "trap",
+      "front": "```cpp\ncin >> n;\ngetline(cin, line);\n```\n`line` comes out empty.",
+      "back": "`>>` left the newline after `n` in the input; `getline` reads that empty rest of line.\n\nFix: `cin >> ws;` before `getline`."
+    },
+    {
+      "id": "p30-11",
+      "type": "output",
+      "front": "```cpp\nstring s = \"BGGBG\";\nfor (int i = 0; i + 1 < 5; i++)\n  if (s[i] == 'B' && s[i + 1] == 'G')\n    swap(s[i], s[i + 1]);\ncout << s;\n```",
+      "back": "`GGBGB`\n\nThe first boy moves twice in one pass. For one simultaneous second, add `i++` after the swap (gives `GBGGB`)."
+    },
+    {
+      "id": "p30-12",
+      "type": "output",
+      "front": "```cpp\nint t = -20;\ncout << t % 1440 << ' '\n     << ((t % 1440) + 1440) % 1440;\n```",
+      "back": "`-20 1420`\n\nC++ `%` keeps the sign of the left side; add the modulus again to wrap negative times."
+    },
+    {
+      "id": "p30-13",
+      "type": "concept",
+      "front": "Robot state (row, col, dir) on an n × m grid: why must it cycle, and how soon?",
+      "back": "Only 4·n·m states exist, and the next state depends only on the current one. By pigeonhole a state repeats within 4nm + 1 steps, and from then on the path loops forever."
+    },
+    {
+      "id": "p30-14",
+      "type": "concept",
+      "front": "Your simulation is fast but you doubt it. What's the cheapest checker?",
+      "back": "The plain step-by-step simulation is a free **brute force**. Run both on many small random inputs and compare; a mismatch hands you a tiny failing test."
+    }
+  ]
+}

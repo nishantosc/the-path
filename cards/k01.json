@@ -1,0 +1,89 @@
+{
+  "lesson": "k01",
+  "cards": [
+    {
+      "id": "k01-01",
+      "type": "concept",
+      "front": "The three-step method for diagnosing an unseen problem?",
+      "back": "1. Read the constraints first: they set the speed limit.\n2. Strip the story to plain math; match signal words.\n3. Check the chosen technique on 4–5 numbers by hand."
+    },
+    {
+      "id": "k01-02",
+      "type": "trigger",
+      "front": "n ≤ 20 (any question).",
+      "back": "O(2ⁿ·n) fits: try every subset with a bitmask, or bitmask DP."
+    },
+    {
+      "id": "k01-03",
+      "type": "trigger",
+      "front": "n ≤ 5000.",
+      "back": "O(n²) fits (~2.5·10⁷): a pair loop or a 2D DP is likely intended."
+    },
+    {
+      "id": "k01-04",
+      "type": "trigger",
+      "front": "n ≤ 2·10⁵.",
+      "back": "Need O(n log n) or better: sorting, binary search, heaps, Fenwick/segment trees, Dijkstra. O(n²) = 4·10¹⁰, dead."
+    },
+    {
+      "id": "k01-05",
+      "type": "trigger",
+      "front": "Values up to 10⁹, and you want `cnt[value]`.",
+      "back": "Can't index by value (memory). Use a hash map, sorting, or coordinate compression. Also: sums need `long long`."
+    },
+    {
+      "id": "k01-06",
+      "type": "trigger",
+      "front": "Count subarrays with sum exactly K; values may be negative.",
+      "back": "**Prefix sums + hash map** of prefix counts, start `{0: 1}`; at each r add count[P − K]. O(n)."
+    },
+    {
+      "id": "k01-07",
+      "type": "trap",
+      "front": "\"Longest subarray with sum ≤ S\" solved with a sliding window, but the array has negatives.",
+      "back": "Shrinking can *raise* the sum, so validity isn't monotone and the window gives wrong answers.\n\nFix: prefix sums (+ map or sorted structure)."
+    },
+    {
+      "id": "k01-08",
+      "type": "trigger",
+      "front": "\"Minimize the largest …\" / \"smallest X such that it's possible\".",
+      "back": "**Binary search on the answer.** Check: can you test a guess X fast, and does yes/no flip only once as X grows?"
+    },
+    {
+      "id": "k01-09",
+      "type": "trigger",
+      "front": "For each element, the nearest element to its right that is strictly bigger.",
+      "back": "**Monotonic stack**, O(n): each index pushed and popped once."
+    },
+    {
+      "id": "k01-10",
+      "type": "trigger",
+      "front": "q ≤ 2·10⁵ range-sum queries: (a) no updates, (b) point updates, (c) range-add updates.",
+      "back": "(a) prefix sums, O(1).\n(b) Fenwick tree, O(log n).\n(c) lazy segment tree (or two Fenwicks).\nThe updates decide."
+    },
+    {
+      "id": "k01-11",
+      "type": "trigger",
+      "front": "\"Print the answer modulo 10⁹+7.\"",
+      "back": "You're **counting**: a counting DP if choices build up step by step; nCr with factorials + inverses if it's a closed-form selection."
+    },
+    {
+      "id": "k01-12",
+      "type": "trigger",
+      "front": "Grid, minimum time, some moves cost 0 and others 1.",
+      "back": "**0-1 BFS** with a deque: 0-edges to the front, 1-edges to the back. O(cells). Dijkstra also works."
+    },
+    {
+      "id": "k01-13",
+      "type": "trap",
+      "front": "Coins {1, 3, 4}, amount 6: \"take the biggest coin that fits\".",
+      "back": "Greedy: 4 + 1 + 1 = 3 coins; optimal 3 + 3 = 2.\n\nOne tiny counterexample kills greedy → use DP. Always try to break a greedy first."
+    },
+    {
+      "id": "k01-14",
+      "type": "trigger",
+      "front": "Two players, optimal play, \"choose one pile and remove …\".",
+      "back": "A sum of independent games: **Grundy number** per pile (mex), XOR them; nonzero → first player wins."
+    }
+  ]
+}

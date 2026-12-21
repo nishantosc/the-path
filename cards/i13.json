@@ -11,19 +11,19 @@
    "id": "i13-02",
    "type": "trigger",
    "front": "Edges arrive one by one; ask \"same group?\" or \"does this edge close a cycle?\" (undirected).",
-   "back": "Union-find (DSU) with path compression: nearly O(1) per operation."
+   "back": "Union-find (DSU): each group is a tree named by its root. Path compression + union by size: nearly O(1) per operation."
   },
   {
    "id": "i13-03",
    "type": "trigger",
    "front": "Cheapest path when edges have different non-negative costs.",
-   "back": "Dijkstra: BFS with a min-heap keyed by distance so far. (All costs equal → plain BFS.)"
+   "back": "Dijkstra: always finish the unfinished node with the smallest distance (min-heap), then relax its edges. All costs equal → plain BFS."
   },
   {
    "id": "i13-04",
    "type": "concept",
    "front": "Kahn's algorithm ends with 5 of 7 nodes in the order. Meaning?",
-   "back": "There's a cycle: the leftover nodes wait on each other forever, so no valid order exists."
+   "back": "There's a cycle: each leftover node still waits on another leftover node, and following those waits must loop. No valid order exists."
   },
   {
    "id": "i13-05",
@@ -59,7 +59,7 @@
    "id": "i13-10",
    "type": "trap",
    "front": "Dijkstra on a graph with negative edge weights.",
-   "back": "Breaks: a popped distance is no longer guaranteed final. Dijkstra needs non-negative weights."
+   "back": "Breaks: a popped distance is no longer guaranteed final (A→B 2, A→C 3, C→B −2: B 'finished' at 2, true 1). Needs non-negative weights."
   },
   {
    "id": "i13-11",
@@ -84,6 +84,18 @@
    "type": "complexity",
    "front": "Dijkstra with a binary heap (n nodes, m edges).",
    "back": "O((n + m) log m): each edge can push one heap entry; each pop/push is O(log m)."
+  },
+  {
+   "id": "i13-15",
+   "type": "concept",
+   "front": "Why is the smallest tentative distance in Dijkstra final?",
+   "back": "Any other route leaves the finished region through a node whose distance is already ≥ it, and the rest costs ≥ 0 (non-negative edges)."
+  },
+  {
+   "id": "i13-16",
+   "type": "concept",
+   "front": "Why does union by size keep DSU trees shallow?",
+   "back": "A node gets deeper only when its group joins one at least as big, so its group size doubles each time: depth ≤ log₂ n."
   }
  ]
 }

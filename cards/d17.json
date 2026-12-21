@@ -1,0 +1,89 @@
+{
+  "lesson": "d17",
+  "cards": [
+    {
+      "id": "d17-01",
+      "type": "concept",
+      "front": "What is a direct-address table, and why isn't it enough?",
+      "back": "The key *is* the array index: O(1) for everything.\nBut it needs one slot per possible key, so keys up to 10⁹ or strings would need absurd memory."
+    },
+    {
+      "id": "d17-02",
+      "type": "concept",
+      "front": "With h(k) = k mod m, why choose m prime?",
+      "back": "Keys stepping by d reach only m / gcd(d, m) slots.\nA prime m shares no factor with the pattern, so keys spread over the whole table (keys 0,10,…,490: m=100 uses 10 slots, m=97 uses 50)."
+    },
+    {
+      "id": "d17-03",
+      "type": "cloze",
+      "front": "Polynomial string hash (Horner's rule):\n```cpp\nlong long h = 0;\nfor (char c : s)\n    h = ____;\n```",
+      "back": "`(h * B + (c - 'a' + 1)) % M`\nMultiplying by B gives each position its own weight, so anagrams like \"cat\"/\"act\" differ."
+    },
+    {
+      "id": "d17-04",
+      "type": "concept",
+      "front": "Why are collisions inevitable, and how soon do they come?",
+      "back": "Pigeonhole: more possible keys than slots.\nBirthday paradox: with m slots the first collision comes after only ~1.25·√m keys (23 people → >50% shared birthday)."
+    },
+    {
+      "id": "d17-05",
+      "type": "complexity",
+      "front": "Separate chaining with n keys in m buckets: cost of a search?",
+      "back": "O(1 + α), where α = n / m is the load factor (average chain length).\nKeep α ≤ a constant → O(1) on average."
+    },
+    {
+      "id": "d17-06",
+      "type": "trap",
+      "front": "Linear probing: to delete a key you set its slot back to EMPTY. What breaks?",
+      "back": "Keys that were pushed *past* that slot become unreachable: search stops at the empty slot and says \"not found\".\nFix: mark the slot DELETED (tombstone) and keep walking past it."
+    },
+    {
+      "id": "d17-07",
+      "type": "trigger",
+      "front": "You need an `unordered_set` of a `struct Point {int x, y;}`.",
+      "back": "Give it `operator==` and a hash functor: pack x, y into one 64-bit number\n`((uint64_t)(uint32_t)x << 32) | (uint32_t)y`, then `hash<uint64_t>`."
+    },
+    {
+      "id": "d17-08",
+      "type": "concept",
+      "front": "Linear vs quadratic probing vs double hashing: the next slot on attempt i?",
+      "back": "Linear: (h + i) mod m → primary clustering.\nQuadratic: (h + i²) mod m → needs m prime, α ≤ ½.\nDouble: (h1 + i·h2) mod m, h2 never 0 → least clustering."
+    },
+    {
+      "id": "d17-09",
+      "type": "complexity",
+      "front": "Rehashing costs O(n). Why is insert still O(1)?",
+      "back": "The table doubles, so over n inserts the moves total 1 + 2 + … + n/2 < n.\nUnder 2n work for n inserts: O(1) *amortized* (one insert can still cost O(n))."
+    },
+    {
+      "id": "d17-10",
+      "type": "complexity",
+      "front": "Worst case of a hash table operation, and when does it happen?",
+      "back": "O(n): all keys land in one bucket (one long chain or one cluster).\nRare by chance, but an adversary who knows the hash (e.g. on Codeforces) can force it."
+    },
+    {
+      "id": "d17-11",
+      "type": "trap",
+      "front": "Rehashing a chaining table: you copy old bucket i into new bucket i. What goes wrong?",
+      "back": "Each key's bucket is k mod m, and m changed, so keys sit in the wrong buckets and lookups miss.\nRe-insert every key using the new size."
+    },
+    {
+      "id": "d17-12",
+      "type": "concept",
+      "front": "How is Java's HashMap built (capacity, load factor, long chains)?",
+      "back": "Chaining; capacity a power of two (16 default); doubles when size > 0.75 × capacity.\nJava 8: a bucket past 8 entries (table ≥ 64) becomes a red-black tree → O(log n) there."
+    },
+    {
+      "id": "d17-13",
+      "type": "trap",
+      "front": "A Java key class overrides `equals` but not `hashCode`. Symptom?",
+      "back": "`set.contains(new Point(1,2))` almost always returns false: the identity hash picks the wrong bucket, so `equals` never runs.\nOverride both, from the same fields."
+    },
+    {
+      "id": "d17-14",
+      "type": "trigger",
+      "front": "\"Design a HashMap without built-in hash table libraries.\"",
+      "back": "Array of buckets + hash (k mod prime).\nChaining (list per bucket) or linear probing with tombstones; rehash when the load factor passes a threshold."
+    }
+  ]
+}

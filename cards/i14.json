@@ -84,6 +84,18 @@
    "type": "complexity",
    "front": "Sort-then-sweep interval greedy.",
    "back": "O(n log n) for the sort, then O(n) for the sweep."
+  },
+  {
+   "id": "i14-15",
+   "type": "concept",
+   "front": "Why is \"earliest end first\" safe for keeping the most non-overlapping intervals?",
+   "back": "Swap a best schedule's first meeting for the earliest finisher: it ends no later, so nothing else clashes and the count is unchanged. It leaves the most room for the rest."
+  },
+  {
+   "id": "i14-16",
+   "type": "concept",
+   "front": "Meeting Rooms: why is the max heap size the true minimum number of rooms?",
+   "back": "The heap grows only when even the earliest-ending room is busy, so at that moment all those meetings overlap. No schedule can use fewer rooms."
   }
  ]
 }

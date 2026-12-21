@@ -1,19 +1,95 @@
 {
-  "lesson": "d11",
-  "cards": [
-    {"id": "d11-01", "type": "trigger", "front": "Check whether one substring `s[i..j]` is a palindrome.", "back": "**Two pointers** from both ends, moving inward while `s[i] == s[j]`. O(length)."},
-    {"id": "d11-02", "type": "trigger", "front": "n ≤ 2000, up to 10⁵ queries \"is `s[i..j]` a palindrome?\"", "back": "Precompute a table `p[i][j]` once in O(n²), then answer each query in O(1)."},
-    {"id": "d11-03", "type": "cloze", "front": "Palindrome table:\n```cpp\nfor (int i = n - 1; i >= 0; i--)\n    for (int j = i; j < n; j++)\n        p[i][j] = (s[i] == s[j]) && (____);\n```", "back": "`j - i < 2 || p[i + 1][j - 1]`\n\nThe inside must be a palindrome, or empty / one char (short-circuits the bad read)."},
-    {"id": "d11-04", "type": "trap", "front": "You fill the palindrome table with `for (int i = 0; i < n; i++)`.", "back": "`p[i][j]` reads `p[i+1][j-1]`, which isn't filled yet.\n\nFix: loop `i` from `n-1` down to `0`."},
-    {"id": "d11-05", "type": "trigger", "front": "Find the longest palindromic substring (n ≈ 1000).", "back": "**Expand around centre:** try all 2n − 1 centres (n chars + n−1 gaps), grow while ends match. O(n²) time, O(1) space."},
-    {"id": "d11-06", "type": "cloze", "front": "Expand-around-centre driver:\n```cpp\nfor (int c = 0; c < n; c++) {\n    expand(c, c);\n    ____\n}\n```", "back": "`expand(c, c + 1);`\n\nEven-length palindromes are centred on the gap after s[c]."},
-    {"id": "d11-07", "type": "output", "front": "```cpp\nstring s = \"cbbd\";\nint n = s.size(), bs = 0, bl = 0;\nfor (int c = 0; c < n; c++) {\n  int l = c, r = c;\n  while (l >= 0 && r < n && s[l] == s[r]) { l--; r++; }\n  if (r - l - 1 > bl) { bl = r - l - 1; bs = l + 1; }\n}\ncout << s.substr(bs, bl);\n```", "back": "`c`\n\nBug: only odd centres. The even centre `expand(c, c+1)` would find `bb`."},
-    {"id": "d11-08", "type": "concept", "front": "`expand` stopped with `l = 2`, `r = 7`. Which substring is the palindrome?", "back": "`s[3..6]`, length `r - l - 1` = 4. The loop overshot by one on each side, so start is `l + 1`."},
-    {"id": "d11-09", "type": "complexity", "front": "Why is expand-around-centre O(n²) while checking every substring is O(n³)?", "back": "O(n) centres, each expanding O(n) steps; each step checks one new pair instead of re-checking a whole substring."},
-    {"id": "d11-10", "type": "trigger", "front": "Binary string; flip at most one `0` to `1`. Longest block of consecutive `1`s?", "back": "Precompute `left[i]` (ones ending at i) and `right[i]` (ones starting at i). For each zero: `left[i-1] + 1 + right[i+1]`. O(n)."},
-    {"id": "d11-11", "type": "trap", "front": "One-flip problem: you take the max over all zeros. Input `\"111\"`.", "back": "No zero exists, so your max stays 0.\n\nFix: if there's no zero, the answer is n."},
-    {"id": "d11-12", "type": "trigger", "front": "Binary array; flip up to `k` zeros. Longest block of ones?", "back": "Longest subarray with at most k zeros: **variable window**, shrink from the left while zeros > k. O(n)."},
-    {"id": "d11-13", "type": "concept", "front": "One **swap** (move a `1` into a `0`'s place) instead of a flip: candidate for the zero at i? (T = total ones)", "back": "`min(L + 1 + R, T)`. A swap creates no new ones, so the block can't exceed T."},
-    {"id": "d11-14", "type": "trap", "front": "Palindrome table declared as `vector<vector<bool>>` for n = 5000.", "back": "`vector<bool>` is bit-packed and slow.\n\nUse `vector<vector<char>>`."}
-  ]
+ "lesson": "d11",
+ "cards": [
+  {
+   "id": "d11-01",
+   "type": "trigger",
+   "front": "Check whether one substring `s[i..j]` is a palindrome.",
+   "back": "**Two pointers** from both ends, moving inward while `s[i] == s[j]`. O(length)."
+  },
+  {
+   "id": "d11-02",
+   "type": "trigger",
+   "front": "n ≤ 2000, up to 10⁵ queries \"is `s[i..j]` a palindrome?\"",
+   "back": "Precompute a table `p[i][j]` once in O(n²), then answer each query in O(1)."
+  },
+  {
+   "id": "d11-03",
+   "type": "cloze",
+   "front": "Palindrome table:\n```cpp\nfor (int i = n - 1; i >= 0; i--)\n    for (int j = i; j < n; j++)\n        p[i][j] = (s[i] == s[j]) && (____);\n```",
+   "back": "`j - i < 2 || p[i + 1][j - 1]`\n\nThe inside must be a palindrome, or empty / one char (short-circuits the bad read)."
+  },
+  {
+   "id": "d11-04",
+   "type": "trap",
+   "front": "You fill the palindrome table with `for (int i = 0; i < n; i++)`.",
+   "back": "`p[i][j]` reads `p[i+1][j-1]`, which isn't filled yet.\n\nFix: loop `i` from `n-1` down to `0`."
+  },
+  {
+   "id": "d11-05",
+   "type": "trigger",
+   "front": "Find the longest palindromic substring (n ≈ 1000).",
+   "back": "**Expand around centre:** try all 2n − 1 centres (n chars + n−1 gaps), grow while ends match. O(n²) time, O(1) space."
+  },
+  {
+   "id": "d11-06",
+   "type": "cloze",
+   "front": "Expand-around-centre driver:\n```cpp\nfor (int c = 0; c < n; c++) {\n    expand(c, c);\n    ____\n}\n```",
+   "back": "`expand(c, c + 1);`\n\nEven-length palindromes are centred on the gap after s[c]."
+  },
+  {
+   "id": "d11-07",
+   "type": "output",
+   "front": "```cpp\nstring s = \"cbbd\";\nint n = s.size(), bs = 0, bl = 0;\nfor (int c = 0; c < n; c++) {\n  int l = c, r = c;\n  while (l >= 0 && r < n && s[l] == s[r]) { l--; r++; }\n  if (r - l - 1 > bl) { bl = r - l - 1; bs = l + 1; }\n}\ncout << s.substr(bs, bl);\n```",
+   "back": "`c`\n\nBug: only odd centres. The even centre `expand(c, c+1)` would find `bb`."
+  },
+  {
+   "id": "d11-08",
+   "type": "concept",
+   "front": "`expand` stopped with `l = 2`, `r = 7`. Which substring is the palindrome?",
+   "back": "`s[3..6]`, length `r - l - 1` = 4. The loop overshot by one on each side, so start is `l + 1`."
+  },
+  {
+   "id": "d11-09",
+   "type": "complexity",
+   "front": "Why is expand-around-centre O(n²) while checking every substring is O(n³)?",
+   "back": "O(n) centres, each expanding O(n) steps; each step checks one new pair instead of re-checking a whole substring."
+  },
+  {
+   "id": "d11-10",
+   "type": "trigger",
+   "front": "Binary string; flip at most one `0` to `1`. Longest block of consecutive `1`s?",
+   "back": "Precompute `left[i]` (ones ending at i) and `right[i]` (ones starting at i). For each zero: `left[i-1] + 1 + right[i+1]`. O(n)."
+  },
+  {
+   "id": "d11-11",
+   "type": "trap",
+   "front": "One-flip problem: you take the max over all zeros. Input `\"111\"`.",
+   "back": "No zero exists, so your max stays 0.\n\nFix: if there's no zero, the answer is n."
+  },
+  {
+   "id": "d11-12",
+   "type": "trigger",
+   "front": "Binary array; flip up to `k` zeros. Longest block of ones?",
+   "back": "Longest subarray with at most k zeros: **variable window**, shrink from the left while zeros > k. O(n)."
+  },
+  {
+   "id": "d11-13",
+   "type": "concept",
+   "front": "One **swap** (move a `1` into a `0`'s place) instead of a flip: candidate for the zero at i? (T = total ones)",
+   "back": "`min(L + 1 + R, T)`. A swap creates no new ones, so the block can't exceed T."
+  },
+  {
+   "id": "d11-14",
+   "type": "trap",
+   "front": "Palindrome table declared as `vector<vector<bool>>` for n = 5000.",
+   "back": "`vector<bool>` is bit-packed and slow.\n\nUse `vector<vector<char>>`."
+  },
+  {
+   "id": "d11-15",
+   "type": "concept",
+   "front": "Why does trying all 2n − 1 centres find the longest palindrome?",
+   "back": "Every palindrome is symmetric around a centre (a char or a gap), and palindromes with one centre are nested. Expanding from its centre finds the longest one."
+  }
+ ]
 }

@@ -29,7 +29,7 @@
       "id": "c00a-05",
       "type": "output",
       "front": "What does this print?\n```cpp\ndouble r = 17 / 5;\nint t = -3.99;\ncout << r << \" \" << t;\n```",
-      "back": "```\n3 -3\n```\n`17 / 5` is int division before the store; double to int truncates toward zero."
+      "back": "```\n3 -3\n```\n`17 / 5` is int division (3) *before* the store into a double; double to int chops the fraction toward zero."
     },
     {
       "id": "c00a-06",
@@ -47,7 +47,7 @@
       "id": "c00a-08",
       "type": "trap",
       "front": "```cpp\nif (x % 2 == 1) cout << \"odd\";\n```\nWhich numbers does this miss?",
-      "back": "Negative odd numbers: `-3 % 2` is `-1`.\nFix: `if (x % 2 != 0)`."
+      "back": "Negative odd numbers: `-3 % 2` is `-1` (the remainder takes the sign of the left side).\nFix: `if (x % 2 != 0)`."
     },
     {
       "id": "c00a-09",
@@ -90,6 +90,30 @@
       "type": "cloze",
       "front": "Pyramid, row `i`: n - i spaces, then the stars.\n```cpp\nfor (int i = 1; i <= n; i++) {\n  for (int j = 1; j <= n - i; j++)\n    cout << ' ';\n  for (int j = 1; j <= ____; j++)\n    cout << '*';\n  cout << '\\n';\n}\n```",
       "back": "`2 * i - 1`\nRows have 1, 3, 5, ... stars: odd numbers grow by 2 per row."
+    },
+    {
+      "id": "c00a-16",
+      "type": "concept",
+      "front": "Why is `-7 % 3` equal to `-1` in C++?",
+      "back": "`%` keeps `(a / b) * b + a % b == a` true.\n`-7 / 3` is −2 (toward zero), so −6 + r = −7 gives r = −1.\nThe remainder takes the sign of the left side."
+    },
+    {
+      "id": "c00a-17",
+      "type": "concept",
+      "front": "After `cin >> n;`, where is the input cursor?",
+      "back": "Right *before* the newline that followed `n`.\nThat's why a `getline` right after reads `\"\"`."
+    },
+    {
+      "id": "c00a-18",
+      "type": "concept",
+      "front": "Why does a `switch` without `break` run the cases below the match?",
+      "back": "`case` lines are labels, not boxes. `switch` jumps to the label and keeps executing downward until `break` or the end."
+    },
+    {
+      "id": "c00a-19",
+      "type": "concept",
+      "front": "What decides the type of `a * b` in `long long x = a * b;`?",
+      "back": "The operands, not the destination. Two `int`s multiply in `int` (and may overflow) before the store."
     }
   ]
 }

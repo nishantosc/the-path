@@ -1,0 +1,15 @@
+{
+  "id": "p30",
+  "title": "Implementation and simulation: turning long statements into correct code",
+  "phase": "3",
+  "hours": 3.5,
+  "needs": ["p03"],
+  "problems": [
+    {"id": "p30-p1", "name": "Young Physicist", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/69/A", "level": "core"},
+    {"id": "p30-p2", "name": "Queue at the School", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/266/B", "level": "core"},
+    {"id": "p30-p3", "name": "Minesweeper", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/984/B", "level": "core"},
+    {"id": "p30-p4", "name": "Chat Server's Outgoing Traffic", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/5/A", "level": "core"},
+    {"id": "p30-p5", "name": "Calendar", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/304/B", "level": "stretch"},
+    {"id": "p30-p6", "name": "Teleporters for a very long time", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

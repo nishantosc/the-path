@@ -1,0 +1,17 @@
+{
+  "lesson": "k04",
+  "cards": [
+    {"id": "k04-01", "type": "concept", "front": "The one number behind every complexity estimate?", "back": "About **10⁸ simple operations per second**. Plug the largest n into your complexity: ≤ 10⁸ per second of limit is safe."},
+    {"id": "k04-02", "type": "trigger", "front": "n ≤ 500.", "back": "O(n³) fits: 500³ ≈ 1.25·10⁸ with a simple loop body (Floyd-Warshall, interval DP)."},
+    {"id": "k04-03", "type": "trigger", "front": "n ≤ 10¹² (a single number).", "back": "O(√n) = 10⁶ fits: trial division, enumerate divisors. For n ≤ 10¹⁸ you need O(log n)."},
+    {"id": "k04-04", "type": "complexity", "front": "`std::lower_bound(s.begin(), s.end(), x)` on a `set`?", "back": "O(n): set iterators step one at a time. The member `s.lower_bound(x)` is O(log n)."},
+    {"id": "k04-05", "type": "output", "front": "```cpp\nmap<string,int> m;\nif (m[\"bob\"] > 0) {}\ncout << m.size();\n```", "back": "`1`: `operator[]` inserts a missing key with value 0. Use `count` or `find` to check."},
+    {"id": "k04-06", "type": "output", "front": "```cpp\nmultiset<int> ms = {2, 2, 2, 5};\nms.erase(ms.find(2));\ncout << ms.size() << ' ';\nms.erase(2);\ncout << ms.size();\n```", "back": "`3 1`: erasing an iterator removes one copy; erasing a value removes every copy."},
+    {"id": "k04-07", "type": "cloze", "front": "Remove duplicates from vector `v`:\n```cpp\nsort(v.begin(), v.end());\n____;\n```", "back": "`v.erase(unique(v.begin(), v.end()), v.end())`\n`unique` only moves consecutive duplicates to the end and returns the new end."},
+    {"id": "k04-08", "type": "trap", "front": "```cpp\nlong long s = accumulate(v.begin(), v.end(), 0);\n```", "back": "The start value `0` is an `int`, so the sum is computed in `int` and overflows. Write `0LL`."},
+    {"id": "k04-09", "type": "concept", "front": "Default `priority_queue` in C++ vs `PriorityQueue` in Java?", "back": "C++: **max**-heap; min-heap is `priority_queue<int, vector<int>, greater<int>>`.\nJava: **min**-heap by default."},
+    {"id": "k04-10", "type": "trap", "front": "Using plain `long` to hold values up to 10¹⁸.", "back": "`long` is 4 bytes on Windows, 8 on Linux. Use `long long` (8 bytes everywhere)."},
+    {"id": "k04-11", "type": "concept", "front": "Why not use `INT_MAX` as infinity for distances?", "back": "`dist + w` overflows into a negative number. Use `1e9` for `int`, `1e18` or `LLONG_MAX / 4` for `long long`."},
+    {"id": "k04-12", "type": "trigger", "front": "Need sorted order while inserting and deleting, plus \"first item ≥ x\".", "back": "`set` / `multiset` (or `map`) with the member `lower_bound`: O(log n) per operation. Fixed data: sorted vector + `lower_bound`."}
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "lesson": "e01",
+  "cards": [
+    {
+      "id": "e01-01",
+      "type": "concept",
+      "front": "The four kinds of question on a first-year DSA exam?",
+      "back": "1. Trace it / predict the output.\n2. Complexity, *with a justification*.\n3. Write a function.\n4. Dry-run a known algorithm.\nOnly #3 asks you to invent anything."
+    },
+    {
+      "id": "e01-02",
+      "type": "complexity",
+      "front": "```java\nfor (int i = 1; i < n; i *= 2)\n    for (int j = 0; j < i; j++) count++;\n```",
+      "back": "**O(n)**, not O(n log n).\nInner runs 1 + 2 + 4 + … < 2n times in total: a geometric sum."
+    },
+    {
+      "id": "e01-03",
+      "type": "trigger",
+      "front": "Largest sum of any k consecutive elements; the brute force is O(n·k).",
+      "back": "**Fixed sliding window**, O(n): `sum += a[i] - a[i - k]`.\nNeighbouring windows share k − 1 elements, so add the new one and drop the old one."
+    },
+    {
+      "id": "e01-04",
+      "type": "cloze",
+      "front": "```java\nlong[] P = new long[n + 1];\nfor (int i = 0; i < n; i++) P[i + 1] = P[i] + a[i];\nlong rangeSum = ____;   // sum of a[l..r]\n```",
+      "back": "`P[r + 1] - P[l]`\n\n`P[k]` is the sum of the first k elements; writing `P[r]` drops `a[r]`."
+    },
+    {
+      "id": "e01-05",
+      "type": "trigger",
+      "front": "Sum of the sums of all subarrays, in O(n).",
+      "back": "**Contribution:** element i lies in (i + 1)·(n − i) subarrays.\n`total += (long) a[i] * (i + 1) * (n - i);` (cast before multiplying)."
+    },
+    {
+      "id": "e01-06",
+      "type": "trap",
+      "front": "```java\nlong cur = 0, best = 0;   // Kadane\nfor (int x : a) {\n    cur = Math.max(x, cur + x);\n    best = Math.max(best, cur);\n}\n```",
+      "back": "On an all-negative array like {−3, −1, −2} it returns 0 (an empty subarray), not −1.\n\nFix: start `cur` and `best` at `a[0]` and loop from i = 1."
+    },
+    {
+      "id": "e01-07",
+      "type": "output",
+      "front": "```java\nSystem.out.println(1 + 2 + \"3\" + 4 + 5);\n```",
+      "back": "`3345`\n\nLeft to right: 1 + 2 = 3 (numbers), then a String appears and every later `+` concatenates."
+    },
+    {
+      "id": "e01-08",
+      "type": "output",
+      "front": "```java\nString s = \"data\";\ns.toUpperCase();\nSystem.out.println(s + s.length());\n```",
+      "back": "`data4`\n\nStrings are immutable: `toUpperCase()` returns a new string, which is thrown away. You'd need `s = s.toUpperCase();`."
+    },
+    {
+      "id": "e01-09",
+      "type": "output",
+      "front": "```java\nstatic void f(int n) {\n    if (n == 0) return;\n    f(n / 2);\n    System.out.print(n % 2);\n}\n// f(13)\n```",
+      "back": "`1101` (13 in binary).\n\nThe print runs *after* the inner call returns, so the deepest call prints first. O(log n) calls."
+    },
+    {
+      "id": "e01-10",
+      "type": "trap",
+      "front": "```java\n// fast power, even n:\nreturn power(a, n / 2, m) * power(a, n / 2, m) % m;\n```",
+      "back": "Still correct, but **O(n)**: two calls per level doubles the calls at each of log n levels.\n\nFix: `long half = power(a, n / 2, m);` once, then `half * half % m`."
+    },
+    {
+      "id": "e01-11",
+      "type": "trap",
+      "front": "Java: `-7 % 3` in a remainder-counting array index.",
+      "back": "`-7 % 3` is `-1` (sign of the left operand), so `cnt[-1]` throws.\n\nFix: `((x % m) + m) % m`."
+    },
+    {
+      "id": "e01-12",
+      "type": "trap",
+      "front": "```java\nstatic void change(int[] a) {\n    a[0] = 5;\n    a = new int[3];\n    a[1] = 7;\n}\n```",
+      "back": "The caller sees only `a[0] = 5`.\n\nJava passes a copy of the reference: writes through it reach the caller's array, but after `a = new int[3]` the parameter points elsewhere."
+    },
+    {
+      "id": "e01-13",
+      "type": "output",
+      "front": "```java\nSystem.out.println(\"abcdef\".substring(1, 3));\n```",
+      "back": "`bc`\n\n`substring(l, r)` excludes index r."
+    },
+    {
+      "id": "e01-14",
+      "type": "complexity",
+      "front": "First missing positive by swapping each value v into index v − 1: time and extra space?",
+      "back": "O(n) time, O(1) extra space.\nEach swap puts one value home for good, so at most n swaps in total."
+    },
+    {
+      "id": "e01-15",
+      "type": "concept",
+      "front": "Stuck on a \"write a function\" exam question. What do you hand in?",
+      "back": "A correct brute force, its complexity stated honestly, and one sentence on how you'd improve it. That earns most approach and correctness marks; a blank or half-finished clever answer earns few."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "t09",
+  "title": "Master practice list: the problems to finish before interviews and contests",
+  "phase": "T",
+  "hours": 2,
+  "needs": [
+    "t03"
+  ],
+  "problems": []
+}

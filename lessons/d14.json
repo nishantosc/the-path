@@ -1,0 +1,14 @@
+{
+  "id": "d14",
+  "title": "Data structures from scratch",
+  "phase": "1C",
+  "hours": 4,
+  "needs": ["d13"],
+  "problems": [
+    {"id": "d14-p1", "name": "Design Circular Queue", "judge": "LeetCode", "url": "https://leetcode.com/problems/design-circular-queue/", "level": "core"},
+    {"id": "d14-p2", "name": "Design Linked List", "judge": "LeetCode", "url": "https://leetcode.com/problems/design-linked-list/", "level": "core"},
+    {"id": "d14-p3", "name": "Insert into a sorted linked list", "judge": "none", "url": "", "level": "core"},
+    {"id": "d14-p4", "name": "Implement Queue using Stacks", "judge": "LeetCode", "url": "https://leetcode.com/problems/implement-queue-using-stacks/", "level": "core"},
+    {"id": "d14-p5", "name": "Delete all occurrences in a doubly linked list", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

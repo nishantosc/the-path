@@ -3,13 +3,53 @@
   "title": "ICPC training system",
   "phase": "3",
   "hours": 3,
-  "needs": ["r04", "p18"],
+  "needs": [
+    "r04",
+    "p18",
+    "p27"
+  ],
   "problems": [
-    {"id": "p19-p1", "name": "Build your stress-test kit", "judge": "none", "url": "", "level": "core"},
-    {"id": "p19-p2", "name": "CSES sprint", "judge": "CSES", "url": "https://cses.fi/problemset/", "level": "core"},
-    {"id": "p19-p3", "name": "Virtual contest with a full upsolve", "judge": "Codeforces", "url": "https://codeforces.com/contests", "level": "core"},
-    {"id": "p19-p4", "name": "Team mock regional", "judge": "Codeforces Gym", "url": "https://codeforces.com/gym", "level": "core"},
-    {"id": "p19-p5", "name": "Notebook version 1", "judge": "none", "url": "", "level": "stretch"},
-    {"id": "p19-p6", "name": "Rating audit", "judge": "none", "url": "", "level": "stretch"}
+    {
+      "id": "p19-p1",
+      "name": "Build your stress-test kit",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "p19-p2",
+      "name": "CSES sprint",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/",
+      "level": "core"
+    },
+    {
+      "id": "p19-p3",
+      "name": "Virtual contest with a full upsolve",
+      "judge": "Codeforces",
+      "url": "https://codeforces.com/contests",
+      "level": "core"
+    },
+    {
+      "id": "p19-p4",
+      "name": "Team mock regional",
+      "judge": "Codeforces Gym",
+      "url": "https://codeforces.com/gym",
+      "level": "core"
+    },
+    {
+      "id": "p19-p5",
+      "name": "Notebook version 1",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    },
+    {
+      "id": "p19-p6",
+      "name": "Rating audit",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
   ]
 }

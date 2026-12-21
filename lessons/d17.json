@@ -1,0 +1,15 @@
+{
+  "id": "d17",
+  "title": "Hashing internals: how hash tables really work",
+  "phase": "1C",
+  "hours": 3.5,
+  "needs": ["d15"],
+  "problems": [
+    {"id": "d17-p1", "name": "Design HashSet", "judge": "LeetCode", "url": "https://leetcode.com/problems/design-hashset/", "level": "core"},
+    {"id": "d17-p2", "name": "Design HashMap", "judge": "LeetCode", "url": "https://leetcode.com/problems/design-hashmap/", "level": "core"},
+    {"id": "d17-p3", "name": "Trace three probing schemes", "judge": "none", "url": "", "level": "core"},
+    {"id": "d17-p4", "name": "Distinct points with a custom hash", "judge": "none", "url": "", "level": "core"},
+    {"id": "d17-p5", "name": "Deletion without tombstones", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "d17-p6", "name": "Colliding strings for Java's hashCode", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

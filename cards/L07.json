@@ -1,95 +1,113 @@
 {
-  "lesson": "L07",
-  "cards": [
-    {
-      "id": "L07-01",
-      "type": "concept",
-      "front": "What happens inside `vector::push_back` when size == capacity?",
-      "back": "It allocates a new, bigger block (g++ doubles; others ~1.5×), copies/moves every element over, and frees the old block. All old pointers, references and iterators now dangle."
-    },
-    {
-      "id": "L07-02",
-      "type": "complexity",
-      "front": "`vector::push_back`, given that a reallocation copies O(n) elements.",
-      "back": "O(1) **amortized**: capacity doubles, so reaching n elements copies 1 + 2 + 4 + … < 2n in total."
-    },
-    {
-      "id": "L07-03",
-      "type": "trap",
-      "front": "```cpp\nvector<int> v = {1, 2, 3};\nint& first = v[0];\nfor (int i = 4; i <= 9; i++) v.push_back(i);\ncout << first;\n```",
-      "back": "UB: the first push reallocates; `first` still names the freed block (may \"work\" locally, fail on the judge).\nFix: keep the **index**, or `reserve` before taking the reference."
-    },
-    {
-      "id": "L07-04",
-      "type": "trap",
-      "front": "```cpp\nfor (int x : v)\n    if (x % 2) v.push_back(x);\n```",
-      "back": "UB: range-for's hidden iterators die when `v` reallocates.\nFix: loop by index up to a saved `n = v.size()`."
-    },
-    {
-      "id": "L07-05",
-      "type": "output",
-      "front": "```cpp\ndeque<int> d = {10, 20, 30};\nint* p = &d[1];\nfor (int i = 0; i < 100000; i++) {\n    d.push_back(i); d.push_front(-i);\n}\ncout << (p == &d[100001]) << ' ' << *p;\n```",
-      "back": "`1 20`\nA deque is blocks + a table: pushing at either end never moves elements, so **references** stay valid (iterators don't)."
-    },
-    {
-      "id": "L07-06",
-      "type": "concept",
-      "front": "How are `set` / `map` implemented, and why is iteration sorted?",
-      "back": "A balanced BST (red-black tree), height ~log₂ n: find/insert/erase/lower_bound O(log n). In-order traversal visits keys sorted. Inserts/erases don't invalidate other iterators."
-    },
-    {
-      "id": "L07-07",
-      "type": "output",
-      "front": "```cpp\nset<int> s = {1, 2, 3, 4, 5, 6};\nfor (auto it = s.begin(); it != s.end(); ) {\n    if (*it % 2 == 0) it = s.erase(it);\n    else ++it;\n}\nfor (int x : s) cout << x << ' ';\n```",
-      "back": "`1 3 5`\n`erase(it)` returns the **next** iterator; only `++it` when nothing was erased."
-    },
-    {
-      "id": "L07-08",
-      "type": "trap",
-      "front": "```cpp\nfor (auto it = s.begin(); it != s.end(); ++it)\n    if (*it == 2) s.erase(it);\n```",
-      "back": "UB: `++it` runs on the iterator that `erase` just killed.\nFix: `it = s.erase(it);` and `++it` only in the else branch."
-    },
-    {
-      "id": "L07-09",
-      "type": "concept",
-      "front": "How does `unordered_map` work, and what triggers a rehash?",
-      "back": "Hash the key → bucket `hash % bucket_count`, each a short chain: O(1) average. When load factor (size / buckets) would pass 1, it ~doubles the buckets and redistributes. Rehash invalidates iterators (not references)."
-    },
-    {
-      "id": "L07-10",
-      "type": "trap",
-      "front": "`unordered_map<int,int>` solution TLEs on Codeforces after hacks.",
-      "back": "g++ hashes an `int` to itself; keys that are multiples of the bucket count all land in one chain → O(n) per op (anti-hash test). Use a custom hash (or `map`)."
-    },
-    {
-      "id": "L07-11",
-      "type": "concept",
-      "front": "How is a `priority_queue` stored?",
-      "back": "A binary heap in a `vector`: root at 0, children of `i` at `2i+1`, `2i+2`, every parent ≥ its children. push sifts up, pop moves the last leaf to the root and sifts down: O(log n). Not sorted, no search."
-    },
-    {
-      "id": "L07-12",
-      "type": "cloze",
-      "front": "Min-heap `push` (parent of i is (i−1)/2):\n```cpp\nh.push_back(x);\nint i = h.size() - 1;\nwhile (i > 0 && ____) {\n    swap(h[(i - 1) / 2], h[i]);\n    i = (i - 1) / 2;\n}\n```",
-      "back": "`h[(i - 1) / 2] > h[i]`\nSift up while the parent is bigger."
-    },
-    {
-      "id": "L07-13",
-      "type": "trap",
-      "front": "`auto it = lower_bound(s.begin(), s.end(), x);` on a `set<int> s`.",
-      "back": "Set iterators can't jump, so the free `std::lower_bound` is O(n). Use the member `s.lower_bound(x)`: O(log n)."
-    },
-    {
-      "id": "L07-14",
-      "type": "cloze",
-      "front": "Remove all zeros from a vector in O(n):\n```cpp\nv.erase(____, v.end());\n```",
-      "back": "`remove(v.begin(), v.end(), 0)`\nErase-remove idiom: `remove` packs kept elements to the front and returns where the junk starts."
-    },
-    {
-      "id": "L07-15",
-      "type": "trigger",
-      "front": "Need O(1) get/put with least-recently-used eviction (LRU cache).",
-      "back": "`list<pair<key,val>>` ordered by recency + `unordered_map<key, list::iterator>`. `splice` a node to the front in O(1); list iterators never die while the node exists."
-    }
-  ]
+ "lesson": "L07",
+ "cards": [
+  {
+   "id": "L07-01",
+   "type": "concept",
+   "front": "What happens inside `vector::push_back` when size == capacity?",
+   "back": "It allocates a new, bigger block (g++ doubles; others ~1.5×), copies/moves every element over, and frees the old block. All old pointers, references and iterators now dangle."
+  },
+  {
+   "id": "L07-02",
+   "type": "complexity",
+   "front": "`vector::push_back`, given that a reallocation copies O(n) elements.",
+   "back": "O(1) **amortized**: capacity doubles, so reaching n elements copies 1 + 2 + 4 + … < 2n in total."
+  },
+  {
+   "id": "L07-03",
+   "type": "trap",
+   "front": "```cpp\nvector<int> v = {1, 2, 3};\nint& first = v[0];\nfor (int i = 4; i <= 9; i++) v.push_back(i);\ncout << first;\n```",
+   "back": "UB: the first push reallocates; `first` still names the freed block (may \"work\" locally, fail on the judge).\nFix: keep the **index**, or `reserve` before taking the reference."
+  },
+  {
+   "id": "L07-04",
+   "type": "trap",
+   "front": "```cpp\nfor (int x : v)\n    if (x % 2) v.push_back(x);\n```",
+   "back": "UB: range-for's hidden iterators die when `v` reallocates.\nFix: loop by index up to a saved `n = v.size()`."
+  },
+  {
+   "id": "L07-05",
+   "type": "output",
+   "front": "```cpp\ndeque<int> d = {10, 20, 30};\nint* p = &d[1];\nfor (int i = 0; i < 100000; i++) {\n    d.push_back(i); d.push_front(-i);\n}\ncout << (p == &d[100001]) << ' ' << *p;\n```",
+   "back": "`1 20`\nA deque is blocks + a table: pushing at either end never moves elements, so **references** stay valid (iterators don't)."
+  },
+  {
+   "id": "L07-06",
+   "type": "concept",
+   "front": "How are `set` / `map` implemented, and why is iteration sorted?",
+   "back": "A balanced BST (red-black tree), height ~log₂ n: find/insert/erase/lower_bound O(log n). In-order traversal visits keys sorted. Inserts/erases don't invalidate other iterators."
+  },
+  {
+   "id": "L07-07",
+   "type": "output",
+   "front": "```cpp\nset<int> s = {1, 2, 3, 4, 5, 6};\nfor (auto it = s.begin(); it != s.end(); ) {\n    if (*it % 2 == 0) it = s.erase(it);\n    else ++it;\n}\nfor (int x : s) cout << x << ' ';\n```",
+   "back": "`1 3 5`\n`erase(it)` returns the **next** iterator; only `++it` when nothing was erased."
+  },
+  {
+   "id": "L07-08",
+   "type": "trap",
+   "front": "```cpp\nfor (auto it = s.begin(); it != s.end(); ++it)\n    if (*it == 2) s.erase(it);\n```",
+   "back": "UB: `++it` runs on the iterator that `erase` just killed.\nFix: `it = s.erase(it);` and `++it` only in the else branch."
+  },
+  {
+   "id": "L07-09",
+   "type": "concept",
+   "front": "How does `unordered_map` work, and what triggers a rehash?",
+   "back": "Hash the key → bucket `hash % bucket_count`, each a short chain: O(1) average. When load factor (size / buckets) would pass 1, it ~doubles the buckets and redistributes. Rehash invalidates iterators (not references)."
+  },
+  {
+   "id": "L07-10",
+   "type": "trap",
+   "front": "`unordered_map<int,int>` solution TLEs on Codeforces after hacks.",
+   "back": "g++ hashes an `int` to itself; keys that are multiples of the bucket count all land in one chain → O(n) per op (anti-hash test). Use a custom hash (or `map`)."
+  },
+  {
+   "id": "L07-11",
+   "type": "concept",
+   "front": "How is a `priority_queue` stored?",
+   "back": "A binary heap in a `vector`: root at 0, children of `i` at `2i+1`, `2i+2`, every parent ≥ its children. push sifts up, pop moves the last leaf to the root and sifts down: O(log n). Not sorted, no search."
+  },
+  {
+   "id": "L07-12",
+   "type": "cloze",
+   "front": "Min-heap `push` (parent of i is (i−1)/2):\n```cpp\nh.push_back(x);\nint i = h.size() - 1;\nwhile (i > 0 && ____) {\n    swap(h[(i - 1) / 2], h[i]);\n    i = (i - 1) / 2;\n}\n```",
+   "back": "`h[(i - 1) / 2] > h[i]`\nSift up while the parent is bigger."
+  },
+  {
+   "id": "L07-13",
+   "type": "trap",
+   "front": "`auto it = lower_bound(s.begin(), s.end(), x);` on a `set<int> s`.",
+   "back": "Set iterators can't jump, so the free `std::lower_bound` is O(n). Use the member `s.lower_bound(x)`: O(log n)."
+  },
+  {
+   "id": "L07-14",
+   "type": "cloze",
+   "front": "Remove all zeros from a vector in O(n):\n```cpp\nv.erase(____, v.end());\n```",
+   "back": "`remove(v.begin(), v.end(), 0)`\nErase-remove idiom: `remove` packs kept elements to the front and returns where the junk starts."
+  },
+  {
+   "id": "L07-15",
+   "type": "trigger",
+   "front": "Need O(1) get/put with least-recently-used eviction (LRU cache).",
+   "back": "`list<pair<key,val>>` ordered by recency + `unordered_map<key, list::iterator>`. `splice` a node to the front in O(1); list iterators never die while the node exists."
+  },
+  {
+   "id": "L07-16",
+   "type": "concept",
+   "front": "Why does vector grow by a *factor* (×2) and not by +10 slots?",
+   "back": "×2: copies total 1+2+4+… < 2n, O(1) amortized per push. +10: copies total ≈ n²/20, O(n) per push on average."
+  },
+  {
+   "id": "L07-17",
+   "type": "trigger",
+   "front": "You repeatedly remove from the front of a sequence (a queue) and `v.erase(v.begin())` TLEs.",
+   "back": "Each front erase shifts everything: O(n). Use a `deque` (`pop_front` O(1)) or an index that moves forward."
+  },
+  {
+   "id": "L07-18",
+   "type": "concept",
+   "front": "Plain BST vs red-black tree: what goes wrong if you insert 1, 2, 3, …, n into a plain BST?",
+   "back": "It becomes a straight line of height n, so search is O(n). A red-black tree rebalances (rotations) to keep height O(log n)."
+  }
+ ]
 }

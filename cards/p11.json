@@ -78,6 +78,24 @@
       "type": "trap",
       "front": "Binary trie that inserts numbers starting from bit 0.",
       "back": "Breaks the greedy: the high bits must be decided first. Insert from bit BITS − 1 down to 0."
+    },
+    {
+      "id": "p11-14",
+      "type": "concept",
+      "front": "How do you list *all* borders of s with the prefix function?",
+      "back": "Walk the chain: k = pi[n−1], then k = pi[k−1], … until 0. A border of a border is a border."
+    },
+    {
+      "id": "p11-15",
+      "type": "trigger",
+      "front": "Max XOR with x over a multiset that supports insert and erase.",
+      "back": "Binary trie with a counter per node (+1/−1 along the path). Only step into children with a positive counter."
+    },
+    {
+      "id": "p11-16",
+      "type": "concept",
+      "front": "Count occurrences of every prefix of s with pi.",
+      "back": "occ[pi[i]]++ for all i; then for L = n..1: occ[pi[L−1]] += occ[L]; then +1 each for the prefix itself."
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "lesson": "L12",
+  "cards": [
+    {
+      "id": "L12-01",
+      "type": "concept",
+      "front": "Why keep three build tasks: **checks**, **fast** and **gdb**?",
+      "back": "**checks** (`-Wall -Wextra -Wshadow -D_GLIBCXX_DEBUG -DLOCAL`): find bugs, turn on `dbg`.\n**fast** (`-std=c++17 -O2`): what the judge runs; use it for timing.\n**gdb** (`-g -O0`): line-by-line debugging."
+    },
+    {
+      "id": "L12-02",
+      "type": "concept",
+      "front": "How does `dbg(...)` print at home but vanish on the judge, with no edits?",
+      "back": "The local build passes `-DLOCAL`. Under `#ifdef LOCAL`, `dbg` prints to `cerr`; in the `#else` branch it's `((void)0)`. The judge doesn't define `LOCAL`."
+    },
+    {
+      "id": "L12-03",
+      "type": "trap",
+      "front": "Your solution takes 3 s with the check build (`-D_GLIBCXX_DEBUG`). Rewrite it?",
+      "back": "Not yet. Debug mode checks every container access and can be many times slower. Time it with the **fast** build (`-std=c++17 -O2`) on a big input first."
+    },
+    {
+      "id": "L12-04",
+      "type": "trigger",
+      "front": "WA on the judge, samples pass, and you can't spot the bug in ~10 minutes.",
+      "back": "**Stress test**: `sol.cpp` + an obviously correct `brute.cpp` + `gen.cpp` making tiny random tests from a seed; loop until outputs differ, then read the small counterexample."
+    },
+    {
+      "id": "L12-05",
+      "type": "trap",
+      "front": "Your generator makes only positive numbers. The stress test passes 500 rounds, the judge still says WA. Why?",
+      "back": "A generator only finds bugs in inputs it can produce. Add the strange legal cases: n = 1 or 2, negatives, zeros, equal values. Size bugs (overflow, TLE) need one big test instead."
+    },
+    {
+      "id": "L12-06",
+      "type": "concept",
+      "front": "Why does the \"run with in.txt\" task use `cmd.exe` instead of PowerShell?",
+      "back": "It runs `.\\A.exe < in.txt`, and PowerShell doesn't allow `<` input redirection. Command Prompt does."
+    },
+    {
+      "id": "L12-07",
+      "type": "trap",
+      "front": "On Windows, `A.exe` compiles fine but exits instantly with no output (or \"entry point not found\").",
+      "back": "It loaded another program's older `libstdc++-6.dll` from your PATH. Move `C:\\msys64\\ucrt64\\bin` to the top of PATH, or build with `-static`."
+    },
+    {
+      "id": "L12-08",
+      "type": "concept",
+      "front": "What two things must every file in your `lib` folder have?",
+      "back": "A header comment (what it does, its limits, how it was tested) and a real test against an obviously correct slow version on many small inputs, edge cases included."
+    }
+  ]
+}

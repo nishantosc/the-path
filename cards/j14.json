@@ -1,0 +1,89 @@
+{
+  "lesson": "j14",
+  "cards": [
+    {
+      "id": "j14-01",
+      "type": "trigger",
+      "front": "Java: you need a C++ `multiset` (sorted, duplicates, remove one copy).",
+      "back": "`TreeMap<Integer, Integer>` value → count. Add with `merge(x, 1, Integer::sum)`; on removal **delete the key when the count hits 0**, or `firstKey()` lies."
+    },
+    {
+      "id": "j14-02",
+      "type": "output",
+      "front": "```java\nPriorityQueue<Integer> pq = new PriorityQueue<>();\nfor (int x : new int[]{5, 1, 8, 3}) pq.offer(x);\nSystem.out.println(pq.poll() + \" \" + pq.poll());\n```",
+      "back": "`1 3`\n\nJava's default heap is a **min**-heap (C++'s is max). For max: `new PriorityQueue<>(Collections.reverseOrder())`."
+    },
+    {
+      "id": "j14-03",
+      "type": "output",
+      "front": "```java\nTreeSet<Integer> s =\n    new TreeSet<>(List.of(10, 20, 30, 40));\nSystem.out.println(s.floor(25) + \" \" + s.ceiling(25));\nSystem.out.println(s.lower(20) + \" \" + s.higher(20));\n```",
+      "back": "```\n20 30\n10 30\n```\n`floor`/`ceiling` include x itself; `lower`/`higher` are strict."
+    },
+    {
+      "id": "j14-04",
+      "type": "cloze",
+      "front": "C++ → Java on a `TreeSet`:\n`*s.lower_bound(x)` → `____`\n`*prev(s.upper_bound(x))` → `____`",
+      "back": "`s.ceiling(x)` (smallest ≥ x) and `s.floor(x)` (largest ≤ x).\nComparisons with `end()` become `null` checks."
+    },
+    {
+      "id": "j14-05",
+      "type": "trap",
+      "front": "```java\nTreeSet<Integer> s = ...;\nint f = s.floor(x);\n```",
+      "back": "If nothing is ≤ x, `floor` returns `null`, and unboxing it throws `NullPointerException`.\n\nFix: `Integer f = s.floor(x); if (f != null) …`"
+    },
+    {
+      "id": "j14-06",
+      "type": "trap",
+      "front": "```java\nadj.putIfAbsent(u, new ArrayList<>()).add(v);\n```",
+      "back": "`putIfAbsent` returns the **previous** value: `null` for a new key, so `.add` throws.\n\nFix: `adj.computeIfAbsent(u, k -> new ArrayList<>()).add(v);`"
+    },
+    {
+      "id": "j14-07",
+      "type": "trap",
+      "front": "```java\nPriorityQueue<Integer> pq =\n    new PriorityQueue<>((a, b) -> b - a);\n```",
+      "back": "`b - a` overflows when values are far apart (e.g. ±2·10⁹), flipping the sign: wrong order, no error.\n\nFix: `(a, b) -> Integer.compare(b, a)`."
+    },
+    {
+      "id": "j14-08",
+      "type": "output",
+      "front": "```java\nDeque<Integer> d = new ArrayDeque<>();\nd.push(1); d.push(2); d.offer(3);\nSystem.out.println(d);\n```",
+      "back": "`[2, 1, 3]`\n\n`push` adds at the **front**, `offer` at the **back**; it prints front to back. Don't mix the two dialects."
+    },
+    {
+      "id": "j14-09",
+      "type": "output",
+      "front": "```java\nint[] a = {1, 2, 5, 9};\nSystem.out.println(Arrays.binarySearch(a, 5));\nSystem.out.println(Arrays.binarySearch(a, 4));\n```",
+      "back": "```\n2\n-3\n```\nAbsent → `-(insertionPoint) - 1`; 4 would go at index 2 (C++'s `lower_bound`)."
+    },
+    {
+      "id": "j14-10",
+      "type": "trap",
+      "front": "```java\nMap<Long, Integer> m = new HashMap<>();\nm.put(7L, 1);\nint x = 7;\nSystem.out.println(m.get(x));\n```",
+      "back": "Prints `null`: `x` boxes to an `Integer`, which never equals a `Long`.\n\nFix: `m.get((long) x)` or `m.get(7L)`."
+    },
+    {
+      "id": "j14-11",
+      "type": "trap",
+      "front": "```java\nfor (int x : list)\n    if (x % 2 == 0) list.remove(Integer.valueOf(x));\n```",
+      "back": "Changing a list inside its own for-each usually throws `ConcurrentModificationException`.\n\nFix: `list.removeIf(x -> x % 2 == 0);` or `Iterator.remove()`."
+    },
+    {
+      "id": "j14-12",
+      "type": "trap",
+      "front": "```java\nList<Integer> a = Arrays.asList(3, 1, 2);\nCollections.sort(a);\na.add(4);\n```",
+      "back": "`sort` works, but `add` throws `UnsupportedOperationException`: `Arrays.asList` is fixed-size (`List.of` is fully immutable).\n\nFix: `new ArrayList<>(Arrays.asList(3, 1, 2))`."
+    },
+    {
+      "id": "j14-13",
+      "type": "trigger",
+      "front": "Interview: LRU cache with O(1) `get`/`put`, in Java.",
+      "back": "`LinkedHashMap` with access order: `new LinkedHashMap<>(16, 0.75f, true)`, overriding `removeEldestEntry` to return `size() > cap`."
+    },
+    {
+      "id": "j14-14",
+      "type": "concept",
+      "front": "Heap of `int[]` by `a[0]`, ties by `a[1]`: why the explicit type?\n`comparingInt((int[] a) -> a[0])`\n`    .thenComparingInt(a -> a[1])`",
+      "back": "In a chain Java must type the first lambda before it knows the target, so without `(int[] a)` it guesses `Object` and fails to compile."
+    }
+  ]
+}

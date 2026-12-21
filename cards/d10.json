@@ -5,13 +5,13 @@
    "id": "d10-01",
    "type": "complexity",
    "front": "Building a string of n chars in a loop: `s = s + c` vs `s += c`.",
-   "back": "`s = s + c`: O(n²), each step copies all of s (1 + 2 + … + n).\n`s += c`: O(n) total, amortized O(1) append."
+   "back": "`s = s + c`: O(n²), each step copies all of s (1 + 2 + … + n).\n`s += c` (C++) or `StringBuilder.append` (Java): O(n) total, amortized O(1) per append."
   },
   {
    "id": "d10-02",
    "type": "concept",
    "front": "Can you write `s[2] = 'x';` on a C++ `std::string`? On a Java `String`?",
-   "back": "C++: yes, `std::string` is mutable (changed in place).\nJava: no, strings are immutable; \"changing\" one builds a new string."
+   "back": "C++: yes, `std::string` is mutable (changed in place).\nJava: no, `String` is immutable; \"changing\" one builds a new object and moves the reference."
   },
   {
    "id": "d10-03",
@@ -84,6 +84,12 @@
    "type": "trap",
    "front": "`int f(string s)` called in a loop on a long string.",
    "back": "Passing by value copies the whole string each call.\n\nFix: `int f(const string& s)`."
+  },
+  {
+   "id": "d10-15",
+   "type": "trap",
+   "front": "Java: `if (input == \"yes\")` fails even when the user typed yes.",
+   "back": "`==` compares references (same object?), not text. A runtime string is a different object from the pool literal.\n\nFix: `input.equals(\"yes\")`."
   }
  ]
 }

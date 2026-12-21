@@ -90,6 +90,18 @@
       "type": "trigger",
       "front": "Each day buy one, sell one, or skip; maximize profit (Buy Low, Sell High).",
       "back": "Regret min-heap: if `top < p`, add `p − top`, pop, push `p` (regret ticket); then push `p` again as a buy option."
+    },
+    {
+      "id": "x07-16",
+      "type": "concept",
+      "front": "Regret greedy (Potions): why does undoing the most negative potion never break an **earlier** health check?",
+      "back": "Health just went negative, so the dropped potion is negative. Removing a negative potion raises health at every moment after it was drunk."
+    },
+    {
+      "id": "x07-17",
+      "type": "trap",
+      "front": "Your guessed sort order passes all samples. Safe to submit?",
+      "back": "Not yet: samples often can't tell two plausible rules apart. Do the neighbour swap on paper, or stress-test against a `next_permutation` brute force for n ≤ 7."
     }
   ]
 }

@@ -1,0 +1,77 @@
+{
+  "lesson": "t06",
+  "cards": [
+    {
+      "id": "t06-01",
+      "type": "concept",
+      "front": "The three (and only three) jobs of the final two weeks?",
+      "back": "1. Sharpen recall: re-solve known problems.\n2. Practise recognition and pressure: mixed timed problems, mocks.\n3. Arrive rested.\nNo new topics."
+    },
+    {
+      "id": "t06-02",
+      "type": "concept",
+      "front": "The sped-up re-solve rule in the last two weeks?",
+      "back": "Clean in under ~20 min → done.\nSlow or buggy → back in 2 days.\nFailed → note the missed idea, back tomorrow, then 2 days after."
+    },
+    {
+      "id": "t06-03",
+      "type": "concept",
+      "front": "Why do Days 12–14 get *lighter*?",
+      "back": "A **taper**: arrive rested with a recent easy win. Sleep consolidates what you practised; a last-minute gap can't be fixed anyway."
+    },
+    {
+      "id": "t06-04",
+      "type": "concept",
+      "front": "Time checks for one medium problem in a 45-minute round?",
+      "back": "~min 5 understood · ~12 plan agreed · ~28 code written · ~35 traced and tested · ~38 complexity · 40+ your questions."
+    },
+    {
+      "id": "t06-05",
+      "type": "trap",
+      "front": "Minute 30, live round, code still broken, you keep typing silently.",
+      "back": "Unexplained silence scores nothing.\n\nFix: say you're behind, describe what's left and how you'd finish, then do the most important part."
+    },
+    {
+      "id": "t06-06",
+      "type": "trigger",
+      "front": "OA scored by the fraction of hidden tests passed; you're unsure of the fast solution.",
+      "back": "Write and **submit the brute force first** to bank the small tests, then try the fast version. Opposite of a live interview."
+    },
+    {
+      "id": "t06-07",
+      "type": "concept",
+      "front": "Hidden-test checklist before an OA submit?",
+      "back": "Constraints vs complexity · overflow (`long long`) · edge cases (n = 1, all equal, extremes, no answer) · exact output format, no debug prints."
+    },
+    {
+      "id": "t06-08",
+      "type": "trap",
+      "front": "Every hidden test fails on an OA problem whose logic is right.",
+      "back": "Likely a leftover debug `cout`, breaking the output format.\n\nFix: search for stray prints before every submit."
+    },
+    {
+      "id": "t06-09",
+      "type": "concept",
+      "front": "Stress testing: what, and why tiny inputs?",
+      "back": "Compare your fast solution with a slow surely-correct one on thousands of random inputs. Tiny inputs make the first mismatch small enough to trace by hand."
+    },
+    {
+      "id": "t06-10",
+      "type": "concept",
+      "front": "The four diagnoses after a bad interview, and the practice for each?",
+      "back": "Recognition → mixed tag-hidden practice.\nImplementation → re-solve that pattern.\nCommunication → recorded mocks.\nTesting → edge-case list before submit."
+    },
+    {
+      "id": "t06-11",
+      "type": "concept",
+      "front": "The morning of the interview, 60–90 minutes before?",
+      "back": "One easy, already-solved warm-up problem out loud (scales, not a test). Then intro once, set up 15 min early, join on time."
+    },
+    {
+      "id": "t06-12",
+      "type": "trap",
+      "front": "Invitation says \"10 AM PT\"; you put 10 AM in your calendar.",
+      "back": "Wrong time zone: PT is late evening in India.\n\nFix: convert it yourself, store it in your own time, re-check 48 hours before."
+    }
+  ]
+}

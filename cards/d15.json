@@ -1,0 +1,89 @@
+{
+  "lesson": "d15",
+  "cards": [
+    {
+      "id": "d15-01",
+      "type": "trigger",
+      "front": "Data is nearly sorted (each element only a few places off) and must be sorted in place, stably.",
+      "back": "**Insertion sort.** Work ≈ n + inversions, so O(n·k) when every element is at most k places off; O(n) if already sorted."
+    },
+    {
+      "id": "d15-02",
+      "type": "trigger",
+      "front": "Find a value in a sorted array; O(log n) expected.",
+      "back": "**Binary search** on the closed range: `lo = 0, hi = n-1, while (lo <= hi)`, move to `mid + 1` or `mid - 1`. At most ⌊log₂n⌋ + 1 iterations."
+    },
+    {
+      "id": "d15-03",
+      "type": "concept",
+      "front": "What does each elementary sort guarantee after pass k?",
+      "back": "Bubble: last k cells are the k largest, final.\nSelection: first k cells are the k smallest, final.\nInsertion: first k+1 cells are the *original* first k+1 values, sorted (not final)."
+    },
+    {
+      "id": "d15-04",
+      "type": "cloze",
+      "front": "```cpp\nfor (int i = 1; i < n; i++) {\n    int key = a[i], j = i - 1;\n    while (____) {\n        a[j + 1] = a[j]; j--;\n    }\n    a[j + 1] = key;\n}\n```",
+      "back": "`j >= 0 && a[j] > key`\n\n`j >= 0` first so `&&` stops before `a[-1]`; strict `>` keeps it stable."
+    },
+    {
+      "id": "d15-05",
+      "type": "cloze",
+      "front": "Bubble sort inner loop, pass i (0-based):\n```cpp\nfor (int j = 0; ____; j++)\n    if (a[j] > a[j + 1]) swap(a[j], a[j + 1]);\n```",
+      "back": "`j < n - 1 - i`\n\n`j + 1` must stay in range, and the last i cells are already final."
+    },
+    {
+      "id": "d15-06",
+      "type": "complexity",
+      "front": "Best / worst comparisons on n elements: bubble (with flag), selection, insertion.",
+      "back": "Bubble: n−1 / n(n−1)/2.\nSelection: n(n−1)/2 always.\nInsertion: n−1 / n(n−1)/2.\nSo best case O(n), O(n²), O(n)."
+    },
+    {
+      "id": "d15-07",
+      "type": "concept",
+      "front": "How many swaps does bubble sort make (and shifts insertion sort)?",
+      "back": "Exactly the number of **inversions** (pairs i < j with a[i] > a[j]). Each neighbour move fixes one inversion and creates none. Selection sort: at most n−1 swaps."
+    },
+    {
+      "id": "d15-08",
+      "type": "concept",
+      "front": "Why is selection sort unstable? Smallest example.",
+      "back": "Its long-distance swap can jump an element over an equal one:\n`(4,A) (4,B) (2,C)` → `(2,C) (4,B) (4,A)`.\nBubble/insertion only pass strictly bigger neighbours, so they're stable."
+    },
+    {
+      "id": "d15-09",
+      "type": "trap",
+      "front": "Closed binary search (`hi = n - 1`, `hi = mid - 1`) written with `while (lo < hi)`.",
+      "back": "Skips the one-element range `lo == hi`: searching 5 in `[5]` returns −1.\n\nFix: `while (lo <= hi)`."
+    },
+    {
+      "id": "d15-10",
+      "type": "trap",
+      "front": "`int mid = (lo + hi) / 2;`",
+      "back": "`lo + hi` can exceed the `int` limit and wrap negative.\n\nFix: `lo + (hi - lo) / 2` (Java also: `(lo + hi) >>> 1`)."
+    },
+    {
+      "id": "d15-11",
+      "type": "trap",
+      "front": "Bubble sort with `if (a[j] >= a[j + 1]) swap(...)`.",
+      "back": "Still sorts, but equal elements now swap past each other: **no longer stable**.\n\nFix: strict `>`."
+    },
+    {
+      "id": "d15-12",
+      "type": "output",
+      "front": "Insertion sort, printing after each pass:\n```cpp\nvector<int> a = {3, 1, 2};\nfor (int i = 1; i < 3; i++) {\n  int key = a[i], j = i - 1;\n  while (j >= 0 && a[j] > key) { a[j+1] = a[j]; j--; }\n  a[j + 1] = key;\n  cout << a[0] << a[1] << a[2] << ' ';\n}\n```",
+      "back": "`132 123 `\n\nPass 1 inserts 1 before 3; pass 2 inserts 2 between 1 and 3."
+    },
+    {
+      "id": "d15-13",
+      "type": "output",
+      "front": "```cpp\nvector<int> a = {1, 4, 6, 9, 12};\nint lo = 0, hi = 4, steps = 0;\nwhile (lo <= hi) {\n  int mid = lo + (hi - lo) / 2; steps++;\n  if (a[mid] == 10) break;\n  if (a[mid] < 10) lo = mid + 1; else hi = mid - 1;\n}\ncout << steps << ' ' << lo << ' ' << hi;\n```",
+      "back": "`3 4 3`\n\nmid 2 (6), mid 3 (9), mid 4 (12) → hi = 3 < lo = 4: not found."
+    },
+    {
+      "id": "d15-14",
+      "type": "concept",
+      "front": "Bubble sort with flag on `[2, 1, 3, 5, 4]`: how many passes?",
+      "back": "**2.** Pass 1 makes 2 swaps and sorts it; pass 2 makes 0 swaps, which is how the algorithm learns it's sorted. The checking pass counts (and is written in a trace)."
+    }
+  ]
+}

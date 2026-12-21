@@ -1,5 +1,7 @@
 # The Path: authoring guide (every writer reads this first)
 
+> **v2 note:** the voice and length rules below were replaced by [STYLE.md](STYLE.md) (explanatory mentor voice, lessons up to ~750 lines). Read STYLE.md first. The structure, sidecar, problem-heading and link rules here still apply.
+
 ## Who the learner is
 - First-year university student. Knows **basic C++ syntax** (variables, if/else, loops, functions, arrays) and has solved about 35 easy Codeforces problems. Has *used* `vector` and `string` but doesn't really know the STL.
 - Goals, in order: (1) the uni DSA syllabus, learned in C++; (2) **internship interviews** in about 4–6 months; (3) **ICPC** in 6–12 months.

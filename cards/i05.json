@@ -72,6 +72,18 @@
       "type": "trigger",
       "front": "\"Split the array into k contiguous parts minimizing the largest part sum.\"",
       "back": "Same as ship packages: binary search the allowed max part sum `m` in `[max, sum]`; greedy cut, check `parts <= k` (fewer parts is fine: you can always split further)."
+    },
+    {
+      "id": "i05-13",
+      "type": "concept",
+      "front": "Binary search on the answer: the five-step recipe.",
+      "back": "1. Name the answer. 2. Write `ok(x)` (usually greedy, O(n)). 3. Prove monotone: x works ⇒ x+1 works. 4. Pick `[lo, hi]`, `hi` surely works. 5. Run the first-Y template."
+    },
+    {
+      "id": "i05-14",
+      "type": "trap",
+      "front": "`ok(x)` = \"split into **exactly** k parts\" in a binary search on the answer.",
+      "back": "Not monotone, so the search returns garbage. Use \"**at most** k parts\": a part can always be split further without raising the maximum."
     }
   ]
 }

@@ -90,6 +90,12 @@
       "type": "concept",
       "front": "Why use `nullptr` instead of `0` or `NULL`?",
       "back": "`nullptr` has its own type (`std::nullptr_t`), so it can't be confused with the integer 0 (e.g. in overload resolution). Dereferencing it is UB."
+    },
+    {
+      "id": "L01-16",
+      "type": "trap",
+      "front": "```cpp\nint* p, q;\n```\nTwo pointers?",
+      "back": "No: the `*` binds to the name. `p` is `int*`, `q` is a plain `int`.\nWrite `int *p, *q;` or one declaration per line."
     }
   ]
 }

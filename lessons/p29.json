@@ -1,0 +1,15 @@
+{
+  "id": "p29",
+  "title": "Number theory III: Möbius, linear sieve and 64-bit factoring",
+  "phase": "3",
+  "hours": 5,
+  "needs": ["p13"],
+  "problems": [
+    {"id": "p29-p1", "name": "Counting Coprime Pairs", "judge": "CSES", "url": "https://cses.fi/problemset/task/2417", "level": "core"},
+    {"id": "p29-p2", "name": "Sum of Divisors", "judge": "CSES", "url": "https://cses.fi/problemset/task/1082", "level": "core"},
+    {"id": "p29-p3", "name": "Prime Multiples", "judge": "CSES", "url": "https://cses.fi/problemset/task/2185", "level": "core"},
+    {"id": "p29-p4", "name": "Line", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/7/C", "level": "core"},
+    {"id": "p29-p5", "name": "Divisor Analysis", "judge": "CSES", "url": "https://cses.fi/problemset/task/2182", "level": "stretch"},
+    {"id": "p29-p6", "name": "Factorize", "judge": "Library Checker", "url": "https://judge.yosupo.jp/problem/factorize", "level": "stretch"}
+  ]
+}

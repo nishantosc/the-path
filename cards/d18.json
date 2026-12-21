@@ -1,0 +1,19 @@
+{
+  "lesson": "d18",
+  "cards": [
+    {"id": "d18-01", "type": "trigger", "front": "Many \"is x prime?\" questions, every x ≤ 10⁷.", "back": "**Sieve of Eratosthenes** once, O(N log log N), then each query is an O(1) array lookup."},
+    {"id": "d18-02", "type": "trigger", "front": "Factorize 10⁵ numbers, each ≤ 10⁶.", "back": "**SPF table** (smallest prime factor). Then divide x by `spf[x]` until 1: O(log x) per number."},
+    {"id": "d18-03", "type": "trigger", "front": "Need the number of divisors of **every** x from 1 to N.", "back": "For each d = 1..N, add 1 to every multiple of d. N/1 + N/2 + … + N/N ≈ N ln N, so O(N log N)."},
+    {"id": "d18-04", "type": "trigger", "front": "Which numbers have exactly three divisors?", "back": "Squares of primes: 1, p, p². Divisors pair up (d, x/d), so an odd count needs a perfect square, and √x must be prime."},
+    {"id": "d18-05", "type": "concept", "front": "Why is 1 not a prime?", "back": "A prime has **exactly two** divisors; 1 has only one. Counting it would also break unique factorization (12 = 2·2·3 = 1·2·2·3 …)."},
+    {"id": "d18-06", "type": "concept", "front": "Why does a primality test only need to try divisors up to √n?", "back": "Divisors pair up as (d, n/d). Both can't exceed √n, or their product would exceed n. So any divisor pair has a member ≤ √n."},
+    {"id": "d18-07", "type": "cloze", "front": "Sieve:\n```cpp\nfor (long long i = 2; i * i <= n; i++)\n  if (isPrime[i])\n    for (long long j = ____; j <= n; j += i)\n      isPrime[j] = false;\n```", "back": "`i * i`\n\nSmaller multiples k·i (k < i) were already crossed by a prime factor of k."},
+    {"id": "d18-08", "type": "complexity", "front": "Sieve of Eratosthenes up to N.", "back": "O(N log log N) time, O(N) memory.\n\nWork is N/2 + N/3 + N/5 + … over primes; that sum over the sparse primes grows like ln ln N."},
+    {"id": "d18-09", "type": "complexity", "front": "Factorizing x with a ready SPF table.", "back": "O(log x): each step divides x by its smallest prime factor, which is at least 2, so x at least halves."},
+    {"id": "d18-10", "type": "trap", "front": "```cpp\nbool isPrime(long long n) {\n  for (long long i = 2; i * i <= n; i++)\n    if (n % i == 0) return false;\n  return true;\n}\n```\n`isPrime(1)`?", "back": "Returns `true`: the loop never runs for n = 1.\n\nFix: `if (n < 2) return false;` first."},
+    {"id": "d18-11", "type": "trap", "front": "`vector<bool> isPrime(n);` then the sieve sets `isPrime[n]`.", "back": "Index n is one past the end: undefined behaviour.\n\nFix: size `n + 1` when n itself is included (Count Primes wants < n, so size n there)."},
+    {"id": "d18-12", "type": "trap", "front": "One number x ≤ 10¹²: is it prime? You build a sieve up to x.", "back": "An array of 10¹² entries won't fit in memory.\n\nFix: trial division up to √x = 10⁶ steps. Sieves are for many small numbers."},
+    {"id": "d18-13", "type": "output", "front": "```cpp\nvector<int> c(7, 0);\nfor (int d = 1; d <= 6; d++)\n  for (int m = d; m <= 6; m += d) c[m]++;\nfor (int x = 1; x <= 6; x++) cout << c[x] << ' ';\n```", "back": "`1 2 2 3 2 4`\n\nDivisor counts of 1..6."},
+    {"id": "d18-14", "type": "output", "front": "```cpp\nint n = 100; vector<int> spf(n + 1, 0);\nfor (int i = 2; i <= n; i++)\n  if (!spf[i])\n    for (int j = i; j <= n; j += i)\n      if (!spf[j]) spf[j] = i;\nint x = 84;\nwhile (x > 1) { cout << spf[x] << ' '; x /= spf[x]; }\n```", "back": "`2 2 3 7`\n\n84 = 2² · 3 · 7, smallest prime first."}
+  ]
+}

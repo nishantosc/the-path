@@ -1,0 +1,83 @@
+{
+ "lesson": "t08",
+ "cards": [
+  {
+   "id": "t08-01",
+   "type": "trigger",
+   "front": "Question says \"customers who **never** ordered\". Which pattern?",
+   "back": "Anti-join: `LEFT JOIN Orders o ... WHERE o.id IS NULL`, or `NOT EXISTS`. Avoid `NOT IN` (a NULL in the list empties the result)."
+  },
+  {
+   "id": "t08-02",
+   "type": "trigger",
+   "front": "\"Top 3 distinct salaries in **each** department.\" Which tool?",
+   "back": "`DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC)` in a subquery, then `WHERE r <= 3` outside."
+  },
+  {
+   "id": "t08-03",
+   "type": "trigger",
+   "front": "\"Employees who earn more than **their manager**\" (manager_id in the same table).",
+   "back": "Self join: `FROM Employee e JOIN Employee m ON e.managerId = m.id WHERE e.salary > m.salary`."
+  },
+  {
+   "id": "t08-04",
+   "type": "concept",
+   "front": "Logical order in which SQL evaluates a query?",
+   "back": "FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT (incl. windows) → DISTINCT → ORDER BY → LIMIT."
+  },
+  {
+   "id": "t08-05",
+   "type": "concept",
+   "front": "WHERE vs HAVING?",
+   "back": "WHERE filters **rows** before grouping (no aggregates). HAVING filters **groups** after GROUP BY, so it can use `COUNT(*)`, `SUM(...)`."
+  },
+  {
+   "id": "t08-06",
+   "type": "output",
+   "front": "Salaries: 90, 70, NULL. What does this return?\n```sql\nSELECT COUNT(*), COUNT(salary), AVG(salary)\nFROM Employees;\n```",
+   "back": "`3 | 2 | 80.0` (SQLite; MySQL prints 80.0000) — `COUNT(*)` counts rows; `COUNT(col)` and `AVG` skip NULLs (160 / 2)."
+  },
+  {
+   "id": "t08-07",
+   "type": "trap",
+   "front": "```sql\nSELECT name FROM Employees\nWHERE manager_id = NULL;\n```\nWhy no rows?",
+   "back": "Any comparison with NULL is UNKNOWN and WHERE drops UNKNOWN. Use `WHERE manager_id IS NULL`."
+  },
+  {
+   "id": "t08-08",
+   "type": "trap",
+   "front": "Departments LEFT JOIN Employees, then `WHERE e.salary >= 60000`. Empty departments vanish. Why?",
+   "back": "Their NULL rows fail the WHERE, so the LEFT JOIN acts like an INNER JOIN. Move the condition into ON: `ON e.dept_id = d.id AND e.salary >= 60000`."
+  },
+  {
+   "id": "t08-09",
+   "type": "output",
+   "front": "Salaries 500, 400, 400, 300 (DESC). The 300 gets which ROW_NUMBER, RANK, DENSE_RANK?",
+   "back": "ROW_NUMBER 4, RANK 4, DENSE_RANK 3. DENSE_RANK counts distinct salary levels."
+  },
+  {
+   "id": "t08-10",
+   "type": "cloze",
+   "front": "Second highest salary, NULL if none:\n```sql\nSELECT (\n  SELECT ____ salary FROM Employee\n  ORDER BY salary DESC\n  LIMIT 1 OFFSET 1\n) AS SecondHighestSalary;\n```",
+   "back": "`DISTINCT` — so tied top salaries count once. The outer scalar `SELECT (...)` turns \"no row\" into NULL."
+  },
+  {
+   "id": "t08-11",
+   "type": "concept",
+   "front": "2NF vs 3NF violation, one example each?",
+   "back": "2NF: non-key column depends on **part** of a composite key (`product_name` on `product_id` in key `(order_id, product_id)`).\n3NF: non-key depends on another non-key (`emp_id → dept_id → dept_name`)."
+  },
+  {
+   "id": "t08-12",
+   "type": "concept",
+   "front": "Dirty read vs non-repeatable read vs phantom?",
+   "back": "Dirty: read another txn's **uncommitted** change.\nNon-repeatable: same row read twice gives different values.\nPhantom: same query returns **new rows** the second time."
+  },
+  {
+   "id": "t08-13",
+   "type": "trap",
+   "front": "Index on `hire_date`, but\n`WHERE YEAR(hire_date) = 2020` is slow. Why?",
+   "back": "A function on the column can't use the sorted index, so it scans. Rewrite as a range: `hire_date >= '2020-01-01' AND hire_date < '2021-01-01'`."
+  }
+ ]
+}

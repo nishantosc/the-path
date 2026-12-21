@@ -84,6 +84,18 @@
       "type": "trap",
       "front": "Recursive Kosaraju crashes locally on Windows at depth 10⁵.",
       "back": "Small default stack. Test with `g++ ... -Wl,--stack=268435456`; on a judge with a small stack, use an explicit stack."
+    },
+    {
+      "id": "p12-15",
+      "type": "concept",
+      "front": "Kosaraju: why does the vertex that finishes last in pass 1 lie in a source SCC?",
+      "back": "If an edge goes C → D between SCCs, C's latest finish is later than D's. So the last finisher's SCC has no incoming edges from other SCCs."
+    },
+    {
+      "id": "p12-16",
+      "type": "trigger",
+      "front": "Is a directed graph strongly connected? Print a failing pair if not.",
+      "back": "BFS from 1 on g and on the reversed graph. If v is unreached in g: (1, v); unreached in reversed: (v, 1)."
     }
   ]
 }

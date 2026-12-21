@@ -78,6 +78,18 @@
       "type": "trap",
       "front": "Sum over subarrays of lcp where lcp[i] is the minimum, both stacks strict.",
       "back": "Equal minimums are counted twice (or missed). Strict on one side, non-strict on the other."
+    },
+    {
+      "id": "p24-14",
+      "type": "concept",
+      "front": "Kasai: why may h start at h − 1 when moving from suffix i to i + 1?",
+      "back": "Chopping the first char off i and its sorted neighbour j keeps h − 1 shared chars, and j + 1 still sorts after i + 1. So i + 1's neighbour shares ≥ h − 1. Total work O(n)."
+    },
+    {
+      "id": "p24-15",
+      "type": "trigger",
+      "front": "\"How many times does pattern p occur in s?\" with a suffix array built.",
+      "back": "The suffixes starting with p form one block of sa. Binary-search both ends (compare p with the first |p| chars). Block size = occurrences. O(|p| log n)."
     }
   ]
 }

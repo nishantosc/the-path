@@ -1,0 +1,53 @@
+{
+  "id": "t05",
+  "title": "Behavioral interviews and telling your story",
+  "phase": "T",
+  "hours": 3.5,
+  "needs": [
+    "t04"
+  ],
+  "problems": [
+    {
+      "id": "t05-p1",
+      "name": "Build a six-story bank",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t05-p2",
+      "name": "Rewrite one story in STAR",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t05-p3",
+      "name": "Your 90-second introduction",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t05-p4",
+      "name": "Why us, and your weakness",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t05-p5",
+      "name": "Explain your project for ten minutes",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    },
+    {
+      "id": "t05-p6",
+      "name": "A recorded behavioral mock",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
       "id": "p07-01",
       "type": "trigger",
       "front": "n ≤ 20 and the answer depends on which **set** of items has been used.",
-      "back": "**Bitmask DP**: one answer per set, `dp[mask]` (plus extras like the last item). About 2ⁿ·n or 2ⁿ·n² work."
+      "back": "**Bitmask DP**: keep one answer per *set*, `dp[mask]` (plus extras like the last item), instead of one per ordering. About 2ⁿ·n or 2ⁿ·n² work."
     },
     {
       "id": "p07-02",
@@ -71,13 +71,31 @@
       "id": "p07-12",
       "type": "trap",
       "front": "SOS DP written with the mask loop outside and the bit loop inside.",
-      "back": "Values get added more than once. The bit loop must be the **outer** loop."
+      "back": "A value can travel through several bits in one pass and be added along different paths. The bit loop must be the **outer** loop."
     },
     {
       "id": "p07-13",
       "type": "trap",
       "front": "`long long dp[1 << 20][20];`",
-      "back": "160 MB. Use `int` if values fit (counts mod p do), or drop a dimension with the implied-index trick."
+      "back": "2²⁰·20·8 bytes = 160 MB. Store `int` if values fit (counts mod p do), or drop a dimension with the implied-index trick."
+    },
+    {
+      "id": "p07-14",
+      "type": "concept",
+      "front": "Why can a bitmask DP loop over masks in plain increasing order?",
+      "back": "Transitions only add items, turning 0 bits into 1 bits, so the number only grows. Every set is finished before any superset reads it."
+    },
+    {
+      "id": "p07-15",
+      "type": "trigger",
+      "front": "For every x, count y with `x & y != 0`.",
+      "back": "Count the complement: `x & y == 0` means y ⊆ ~x. Answer = n − sub[full ^ x] from SOS DP."
+    },
+    {
+      "id": "p07-16",
+      "type": "concept",
+      "front": "Elevator Rides: what does `best[mask]` store, and why only one value?",
+      "back": "The smallest pair (rides, load of open ride). Fewer rides, then a lighter open ride, is never worse for the future, so one pair per set suffices."
     }
   ]
 }

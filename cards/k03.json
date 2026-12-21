@@ -1,0 +1,17 @@
+{
+  "lesson": "k03",
+  "cards": [
+    {"id": "k03-01", "type": "concept", "front": "WA, TLE, RE, MLE: what family of bug does each verdict point to?", "back": "WA: logic, edge case, overflow or output format.\nTLE: slow algorithm, slow I/O or copies, or an infinite loop.\nRE: out of bounds, empty container, deep recursion, ÷0.\nMLE: a table or vector bigger than you thought."},
+    {"id": "k03-02", "type": "trigger", "front": "WA on test 2; test 1 (the sample) passes; input has t test cases.", "back": "Suspect a **multi-test reset bug**: state left over from the previous test. Check: paste the sample test twice; both answers must match."},
+    {"id": "k03-03", "type": "concept", "front": "The edge-case checklist to run before stress testing?", "back": "n = 1 · all equal · negatives and zero · max values (overflow) · empty · duplicates · sorted / reverse sorted."},
+    {"id": "k03-04", "type": "trap", "front": "```cpp\nlong long s = a[i] * a[i]; // int a[i] = 100000\n```", "back": "The product is computed in `int` and overflows **before** it's stored. Fix: `1LL * a[i] * a[i]`."},
+    {"id": "k03-05", "type": "output", "front": "```cpp\nvector<int> e;\ncout << e.size() - 1;\n```", "back": "`18446744073709551615`: `size()` is unsigned, so 0 − 1 wraps around. Loop with `i + 1 < (int)v.size()`."},
+    {"id": "k03-06", "type": "trigger", "front": "Your estimate says ~10⁷ operations, yet you get TLE.", "back": "Not the algorithm. Check fast I/O and `'\\n'` (no `endl`), containers passed by value, `s = s + c`, `v.erase(v.begin())` or `find` inside a loop, `std::lower_bound` on a set."},
+    {"id": "k03-07", "type": "trap", "front": "```cpp\nint mid = (lo + hi) / 2;\nif (a[mid] <= x) lo = mid;\nelse hi = mid - 1;\n```", "back": "Infinite loop when `hi = lo + 1`: `mid = lo`, so `lo = mid` changes nothing. Round up: `mid = (lo + hi + 1) / 2`."},
+    {"id": "k03-08", "type": "trap", "front": "`sort` with comparator `return a.second >= b.second;`", "back": "Not strict: an element \"comes before itself\", which is UB and can crash on equal keys. Use `>` (or `<`), never `>=` / `<=`."},
+    {"id": "k03-09", "type": "trigger", "front": "Correct output without `-O2`, wrong output with `-O2`.", "back": "Undefined behaviour, most often an **uninitialised local variable**. `g++ -Wall -O2` warns \"may be used uninitialized\". Initialise everything."},
+    {"id": "k03-10", "type": "concept", "front": "The three programs (plus a script) in a stress test, and when you add a fourth?", "back": "Brute force (from the statement), tiny random generator (seeded), your solution, and a loop that stops at the first mismatch. Add a **checker** when many answers are correct."},
+    {"id": "k03-11", "type": "trigger", "front": "Recursive DFS crashes only on the biggest test; debug mode finds no bad index.", "back": "Stack overflow from deep recursion. Locally: `-Wl,--stack=268435456` (MinGW) or `ulimit -s unlimited`. On the judge: explicit stack or BFS."},
+    {"id": "k03-12", "type": "concept", "front": "When should you stop debugging and rewrite?", "back": "30+ minutes with no new idea, or special cases piling up that each break something else. Write the idea and variable meanings first, then recode from a clean page."}
+  ]
+}

@@ -71,19 +71,31 @@
       "id": "p09-12",
       "type": "trap",
       "front": "`countUpTo(A - 1)` with A = 0.",
-      "back": "`to_string(-1)` gives \"-1\" and garbage digits. Return 0 for N < 0."
+      "back": "`to_string(-1)` is \"-1\": the first \"digit\" becomes a negative limit and the count is garbage. Return 0 for N < 0 first."
     },
     {
       "id": "p09-13",
       "type": "trap",
       "front": "Interval DP looping `l` from 0 up, then `r` from l up.",
-      "back": "dp[l][r] reads dp[l+1][r] before it's computed. Loop by length, or `l` from n−1 down to 0."
+      "back": "dp[l][r] reads dp[l+1][r] before it's computed (still 0), so the answer is silently too small. Loop by length, or `l` from n−1 down to 0."
     },
     {
       "id": "p09-14",
       "type": "trap",
       "front": "`long long dp[5000][5000];` for an O(n²) interval DP.",
       "back": "200 MB. When dp[len] needs only dp[len − 1], keep one row per length."
+    },
+    {
+      "id": "p09-15",
+      "type": "concept",
+      "front": "Interval DP for merging piles: why does the last merge cost sum(l..r) for every split k?",
+      "back": "The last merge always creates the pile of everything in l..r. Only the work before it depends on k."
+    },
+    {
+      "id": "p09-16",
+      "type": "concept",
+      "front": "Digit DP with many queries: which memo states can be shared across different N?",
+      "back": "Non-tight states, indexed by *digits left* (not position): \"fill k free digits\" doesn't depend on N. Tight states are one path per N."
     }
   ]
 }

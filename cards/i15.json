@@ -90,6 +90,18 @@
    "type": "trap",
    "front": "Counting ways (Dice Combinations) in `int` with no modulo.",
    "back": "Counts explode and overflow. Use `long long` and take `% MOD` after every addition."
+  },
+  {
+   "id": "i15-16",
+   "type": "concept",
+   "front": "How do you choose a DP state?",
+   "back": "Ask: to make the next decision, what must I know about what came before? If the state can't decide it, add that info (LIS: \"ends at i\")."
+  },
+  {
+   "id": "i15-17",
+   "type": "concept",
+   "front": "What is **optimal substructure**?",
+   "back": "A best solution is built from best solutions to smaller problems. Frog: the route before the last jump must itself be cheapest, or you could swap in a cheaper one."
   }
  ]
 }

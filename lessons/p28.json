@@ -1,0 +1,16 @@
+{
+  "id": "p28",
+  "title": "Strings III: Manacher, automata and string DP",
+  "phase": "3",
+  "hours": 4.5,
+  "needs": ["d11", "p11"],
+  "problems": [
+    {"id": "p28-p1", "name": "Longest Palindrome", "judge": "CSES", "url": "https://cses.fi/problemset/task/1111", "level": "core"},
+    {"id": "p28-p2", "name": "All Palindromes", "judge": "CSES", "url": "https://cses.fi/problemset/task/3138", "level": "core"},
+    {"id": "p28-p3", "name": "Minimal Rotation", "judge": "CSES", "url": "https://cses.fi/problemset/task/1110", "level": "core"},
+    {"id": "p28-p4", "name": "Required Substring", "judge": "CSES", "url": "https://cses.fi/problemset/task/1112", "level": "core"},
+    {"id": "p28-p5", "name": "Distinct Subsequences", "judge": "CSES", "url": "https://cses.fi/problemset/task/1149", "level": "stretch"},
+    {"id": "p28-p6", "name": "Prefix-Suffix Palindrome (Hard version)", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1326/D2", "level": "stretch"},
+    {"id": "p28-p7", "name": "Counting Patterns", "judge": "CSES", "url": "https://cses.fi/problemset/task/2103", "level": "stretch"}
+  ]
+}

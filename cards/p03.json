@@ -78,6 +78,18 @@
       "type": "complexity",
       "front": "Sweep over n intervals.",
       "back": "O(n log n) for sorting the 2n events, O(n) for the walk."
+    },
+    {
+      "id": "p03-14",
+      "type": "concept",
+      "front": "Why can a sweep jump from one event to the next instead of visiting every position?",
+      "back": "Between two consecutive events nothing starts or ends, so `active` is constant on the whole gap. Each gap is handled as one block."
+    },
+    {
+      "id": "p03-15",
+      "type": "concept",
+      "front": "In a 2D difference array, what does a single +v at (r1, c1) do after the prefix pass?",
+      "back": "It adds v to the whole quarter-plane right of c1 and below r1. The other three corners cut that down to the rectangle."
     }
   ]
 }

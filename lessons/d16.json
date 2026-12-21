@@ -1,0 +1,15 @@
+{
+  "id": "d16",
+  "title": "Math for DSA: sums, logs and recurrences",
+  "phase": "1C",
+  "hours": 3.5,
+  "needs": ["d13"],
+  "problems": [
+    {"id": "d16-p1", "name": "Loop detective II", "judge": "none", "url": "", "level": "core"},
+    {"id": "d16-p2", "name": "Write the recurrence", "judge": "none", "url": "", "level": "core"},
+    {"id": "d16-p3", "name": "Master theorem drill", "judge": "none", "url": "", "level": "core"},
+    {"id": "d16-p4", "name": "Most divisors up to N", "judge": "none", "url": "", "level": "core"},
+    {"id": "d16-p5", "name": "Sum of floor(N/i)", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "d16-p6", "name": "Growth factor 1.5", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "d18",
+  "title": "Prime numbers and the sieve",
+  "phase": "1B",
+  "hours": 3.5,
+  "needs": ["d09"],
+  "problems": [
+    {"id": "d18-p1", "name": "Count Primes", "judge": "LeetCode", "url": "https://leetcode.com/problems/count-primes/", "level": "core"},
+    {"id": "d18-p2", "name": "Count of divisors for 1 to N", "judge": "none", "url": "", "level": "core"},
+    {"id": "d18-p3", "name": "Factorize many numbers", "judge": "none", "url": "", "level": "core"},
+    {"id": "d18-p4", "name": "T-primes", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/230/B", "level": "core"},
+    {"id": "d18-p5", "name": "Almost Prime", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/26/A", "level": "stretch"},
+    {"id": "d18-p6", "name": "Closest Prime Numbers in Range", "judge": "LeetCode", "url": "https://leetcode.com/problems/closest-prime-numbers-in-range/", "level": "stretch"}
+  ]
+}

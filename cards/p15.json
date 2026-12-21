@@ -84,6 +84,30 @@
       "type": "complexity",
       "front": "Grundy values of a game on a DAG with n vertices, m edges (memoized DFS).",
       "back": "O(n + m): each vertex computed once, its mex in O(out-degree)."
+    },
+    {
+      "id": "p15-15",
+      "type": "concept",
+      "front": "Two-pile Nim: when does the mover lose, and why?",
+      "back": "When the piles are equal. The second player mirrors every move, keeping them equal until (0, 0).\nXOR = 0 is the generalization of \"equal\"."
+    },
+    {
+      "id": "p15-16",
+      "type": "concept",
+      "front": "A position can move to a *larger* Grundy value. Does that break Sprague-Grundy?",
+      "back": "No. The opponent moves that component straight back down to the old value, undoing it. Growing moves never change the winner."
+    },
+    {
+      "id": "p15-17",
+      "type": "trigger",
+      "front": "Balls on stairs; a move pushes some balls from stair k to k − 1. Who wins?",
+      "back": "Staircase Nim: XOR of the even stairs only. Odd→even moves can be undone by pushing the same balls one step further."
+    },
+    {
+      "id": "p15-18",
+      "type": "concept",
+      "front": "Misère Nim (last mover loses): what's the rule?",
+      "back": "If every pile is ≤ 1: mover wins iff the number of 1-piles is even.\nOtherwise: the normal rule (XOR ≠ 0 → mover wins)."
     }
   ]
 }

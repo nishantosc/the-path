@@ -90,6 +90,18 @@
       "type": "output",
       "front": "C++20, `-std=c++20`:\n```cpp\ntemplate <integral T>\nT g(T a, T b) { return b == 0 ? a : g(b, a % b); }\n// main:\ncout << g(12, 18) << ' ' << g(10LL, 4LL);\n// g(1.5, 2.5) -> \"constraints not satisfied\"\n```",
       "back": "`6 2`\nA **concept** (`integral`) states the requirement up front, giving a short error for `double`."
+    },
+    {
+      "id": "L06-16",
+      "type": "concept",
+      "front": "Array segment tree with leaves at `t[n..2n-1]`: where are the children and the parent of node `i`?",
+      "back": "Children `2i` and `2i+1`; parent `i / 2`. Root is `t[1]`. No pointers needed."
+    },
+    {
+      "id": "L06-17",
+      "type": "concept",
+      "front": "Bottom-up query: why take `t[l]` alone (and move right) when `l` is odd?",
+      "back": "Odd `l` is a right child: its parent also covers the element left of `l`, outside the range. So use `t[l]` itself."
     }
   ]
 }

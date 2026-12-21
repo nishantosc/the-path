@@ -5,7 +5,7 @@
       "id": "d07-01",
       "type": "trigger",
       "front": "\"Print the answer modulo 10⁹ + 7.\"",
-      "back": "Reduce with `% MOD` after **every** +, −, ×. Values stay below MOD, so a product stays below ≈ 10¹⁸ and fits in `long long`."
+      "back": "Reduce with `% MOD` after **every** +, −, ×. Values stay below MOD, so a product of two stays below ≈ 10¹⁸ and fits in `long long`. (Never divide.)"
     },
     {
       "id": "d07-02",
@@ -84,6 +84,36 @@
       "type": "trigger",
       "front": "Count subarrays whose sum is divisible by k.",
       "back": "Subarray sum = P[r+1] − P[l], divisible by k iff both prefix sums have the same remainder. Count equal-remainder pairs of prefix sums, including P[0] = 0; normalize negatives."
+    },
+    {
+      "id": "d07-15",
+      "type": "concept",
+      "front": "What does a ≡ b (mod m) mean, in two equivalent ways?",
+      "back": "a and b leave the same remainder mod m (same clock position).\nEquivalently: m divides a − b."
+    },
+    {
+      "id": "d07-16",
+      "type": "concept",
+      "front": "Why may you take `% m` after every +, −, × without changing the final remainder?",
+      "back": "Write a = q₁m + r₁, b = q₂m + r₂. In a + b and a·b every term except r₁+r₂ (or r₁r₂) is a multiple of m: whole laps of the clock, which don't move the final position."
+    },
+    {
+      "id": "d07-17",
+      "type": "trap",
+      "front": "```cpp\nint a = 999999999, b = 999999999;\nlong long p = a * b % MOD;\n```",
+      "back": "`a * b` is computed in `int` and overflows before the `%` and before conversion.\nFix: `1LL * a * b % MOD`, or keep modular values in `long long`."
+    },
+    {
+      "id": "d07-18",
+      "type": "concept",
+      "front": "Pair counting by remainder: why look up the partner count *before* `cnt[r]++`?",
+      "back": "So a number never pairs with itself. Remainders 0 (and M/2 for even M) are their own partners; recording first would count (x, x)."
+    },
+    {
+      "id": "d07-19",
+      "type": "concept",
+      "front": "Java: what do `-7 % 3` and `Math.floorMod(-7, 3)` give?",
+      "back": "`-1` and `2`.\nJava's `%` takes the sign of the left operand, like C++. `floorMod` gives the non-negative remainder for a positive modulus."
     }
   ]
 }

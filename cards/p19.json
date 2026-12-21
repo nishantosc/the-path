@@ -5,7 +5,7 @@
       "id": "p19-01",
       "type": "concept",
       "front": "The three rating-growth habits, in order of importance?",
-      "back": "1. Upsolve everything you were close to, within 2 days.\n2. Practise at R + 100 to R + 300.\n3. Virtual contests when there's no live round."
+      "back": "1. Upsolve what you were close to, **within 2 days**.\n2. Practise at R + 100 to R + 300.\n3. Virtual contests when there's no live round."
     },
     {
       "id": "p19-02",
@@ -40,14 +40,14 @@
     {
       "id": "p19-07",
       "type": "concept",
-      "front": "ICPC penalty: D accepted at 30 with no WA, B at 50 after two WAs. Total?",
-      "back": "30 + (50 + 2·20) = **120** minutes. Each earlier wrong submission on a solved problem costs 20; unsolved problems cost nothing."
+      "front": "Why upsolve within 2 days, not at the weekend?",
+      "back": "The almost-solved problem is exactly at your edge, and your head still holds the thinking you did on it. After a week the context is gone and you restart from zero."
     },
     {
       "id": "p19-08",
       "type": "concept",
-      "front": "What is the team problem board, and its statuses?",
-      "back": "A paper line per problem: status, owner, one-line note. Statuses: unread, read, idea, coding, AC, stuck. It answers who codes next and what the others think about."
+      "front": "After a team contest: what must the review produce?",
+      "back": "One cause per unsolved problem (not read / wrong idea / slow coding / bug), at most three actions, and an owner who upsolves each close problem within the week."
     },
     {
       "id": "p19-09",
@@ -65,7 +65,25 @@
       "id": "p19-11",
       "type": "trap",
       "front": "Eight hours a day of comfortable problems, rating doesn't move.",
-      "back": "Counting hours, not edge problems. Most of your last 30 solved should be rated R + 100 or higher."
+      "back": "Counting hours, not edge problems: comfortable problems feel productive but sit inside your boundary. Most of your last 30 solved should be rated R + 100 or higher."
+    },
+    {
+      "id": "p19-12",
+      "type": "concept",
+      "front": "Rating went down 80 after one round. What does it tell you?",
+      "back": "Very little: one round moves you 50–100 by noise. Judge over a month of rounds and by what you can now solve."
+    },
+    {
+      "id": "p19-13",
+      "type": "trap",
+      "front": "Stress-test script: the checker crashes at startup on Windows, though the code is correct.",
+      "back": "Two MinGW installs mixing runtime DLLs. Compile with `-static` (or fix PATH); don't debug correct code."
+    },
+    {
+      "id": "p19-14",
+      "type": "concept",
+      "front": "What's the monthly rating audit, and its rule?",
+      "back": "Count solved problems by rating band, upsolves, re-solves; compare with the 70/20/10 mix; find the biggest leak. Make **one** change for the next 4 weeks."
     }
   ]
 }

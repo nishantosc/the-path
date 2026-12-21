@@ -17,7 +17,7 @@
       "id": "x09-03",
       "type": "trigger",
       "front": "`n ≤ 500`, many queries asking the distance between **arbitrary pairs**.",
-      "back": "Floyd-Warshall once, O(n³), then answer each query by matrix lookup."
+      "back": "Floyd-Warshall once, O(n³), then answer each query by matrix lookup. (n = 500 → ~1.25·10⁸ simple steps.)"
     },
     {
       "id": "x09-04",
@@ -89,7 +89,25 @@
       "id": "x09-15",
       "type": "complexity",
       "front": "Bellman-Ford vs Floyd-Warshall vs Dijkstra.",
-      "back": "Bellman-Ford O(n·m); Floyd O(n³) (n ≤ ~500); Dijkstra O(m log n), weights ≥ 0 only."
+      "back": "Bellman-Ford O(n·m), any weights; Floyd O(n³), all pairs, n ≤ ~500; Dijkstra O(m log n), weights ≥ 0 only."
+    },
+    {
+      "id": "x09-16",
+      "type": "trap",
+      "front": "Prim written by copying Dijkstra: `pq.push({d + w, v})`.",
+      "back": "That builds a shortest-path tree, not an MST. Prim's key is the single edge cost: `pq.push({w, v})`."
+    },
+    {
+      "id": "x09-17",
+      "type": "concept",
+      "front": "Cycle Finding: node `x` relaxed in round `n`. Why step back `n` times along `par[]` first?",
+      "back": "`x` may hang after the cycle. `n` parent steps must repeat a node, so you end up inside the cycle."
+    },
+    {
+      "id": "x09-18",
+      "type": "trap",
+      "front": "High Score: print `-1` whenever round `n` relaxes **any** node.",
+      "back": "A positive cycle only matters if reachable from 1 **and** it can reach `n`. Precompute \"can reach n\" with a DFS on reversed edges."
     }
   ]
 }

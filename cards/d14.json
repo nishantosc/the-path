@@ -1,0 +1,19 @@
+{
+  "lesson": "d14",
+  "cards": [
+    {"id": "d14-01", "type": "trigger", "front": "Exam: implement a queue in a fixed-size array, with O(1) enqueue and dequeue.", "back": "**Circular queue:** store `front` and `count`, move every index with `% cap`. Rear slot = `(front + count) % cap`."},
+    {"id": "d14-02", "type": "trigger", "front": "You must remove a node in O(1) given only a pointer to it (e.g. an LRU cache).", "back": "**Doubly linked list** with `head` and `tail`: each node knows its `prev`, so unlinking needs no walk."},
+    {"id": "d14-03", "type": "concept", "front": "Circular queue with only `front` and `rear` (rear = next free slot): why is `front == rear` a problem?", "back": "It is true both when the queue is empty and when it is completely full. Fix: keep a `count`, or waste one slot so full is `(rear + 1) % cap == front`."},
+    {"id": "d14-04", "type": "cloze", "front": "```cpp\nbool enqueue(int x) {\n    if (count == cap) return false;\n    a[____] = x;\n    count++;\n    return true;\n}\n```", "back": "`(front + count) % cap`\n\nThe first free slot sits `count` steps after `front`, wrapping around."},
+    {"id": "d14-05", "type": "output", "front": "```cpp\nint cap = 4, front = 2, count = 3;\ncout << (front + count) % cap << ' '\n     << (front + count - 1) % cap;\n```", "back": "`1 0`\n\nNext free slot is 1; the last element (the rear) is in slot 0."},
+    {"id": "d14-06", "type": "output", "front": "```cpp\nint f = 0, c = 5;\ncout << (f - 1) % c << ' ' << (f - 1 + c) % c;\n```", "back": "`-1 4`\n\nC++ `%` keeps the left operand's sign. Step a circular index back with `(i - 1 + cap) % cap`."},
+    {"id": "d14-07", "type": "trap", "front": "Insert at the head:\n```cpp\nhead = node;\nnode->next = head;\n```", "back": "The new node points at itself and the old list is lost.\n\nFix: `node->next = head;` first, then `head = node;`."},
+    {"id": "d14-08", "type": "trap", "front": "Linked queue `dequeue` moves `head = head->next` and deletes the old node. Nothing else.", "back": "When the last node leaves, `tail` still points at freed memory; the next enqueue breaks.\n\nFix: `if (head == nullptr) tail = nullptr;`."},
+    {"id": "d14-09", "type": "trap", "front": "```cpp\nwhile (prev->next->val != x)\n    prev = prev->next;\n```", "back": "Crashes when `x` is not in the list: `prev->next` becomes null and is followed.\n\nFix: `while (prev->next != nullptr && prev->next->val != x)`."},
+    {"id": "d14-10", "type": "complexity", "front": "Dynamic array `push_back`: cost when growing ×2 vs growing +100 slots?", "back": "×2: amortized **O(1)** (copies total < 2n).\n+100: **O(n)** on average (copies total ~n²/200)."},
+    {"id": "d14-11", "type": "complexity", "front": "Singly linked list with `head` and `tail`: cost of deleting the last node?", "back": "**O(n).** You need the node *before* the tail to set its `next` to null, and only a walk from the head finds it."},
+    {"id": "d14-12", "type": "cloze", "front": "```cpp\nwhile (cur != nullptr) {\n    Node* nxt = cur->next;\n    ____;\n    prev = cur;\n    cur = nxt;\n}\nhead = prev;\n```", "back": "`cur->next = prev`\n\nFlip the arrow only after saving the way forward in `nxt`."},
+    {"id": "d14-13", "type": "concept", "front": "The paper checklist for any linked-list operation, in one line?", "back": "Draw before and after, change only the arrows that differ, save before you overwrite, guard every `->`, then test empty / one node / first / last."},
+    {"id": "d14-14", "type": "complexity", "front": "Queue built from two stacks (`in`, `out`, pour only when `out` is empty): cost per operation?", "back": "**Amortized O(1).** One pop may pour O(n), but each element moves from `in` to `out` at most once."}
+  ]
+}

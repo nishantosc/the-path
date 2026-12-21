@@ -41,7 +41,7 @@
    "id": "i16-07",
    "type": "trap",
    "front": "Subset-sum loop `for (s = x; s <= T; s++)`.",
-   "back": "Item x gets reused: `dp[5]` set by a 5 lets `dp[10]` use that same 5 again. Loop s down from T."
+   "back": "A single 5 sets `dp[5]`, then `dp[10]` reads that fresh `dp[5]` and uses the same 5 twice. Loop s **down** from T to x."
   },
   {
    "id": "i16-08",
@@ -89,7 +89,25 @@
    "id": "i16-15",
    "type": "complexity",
    "front": "LCS or Edit Distance on lengths n and m.",
-   "back": "O(n·m) time and space. n = m = 10⁴ means 10⁸ cells: too much memory (each row only needs the previous one)."
+   "back": "O(n·m) time and space: one O(1) decision per cell. n = m = 10⁴ is 10⁸ cells (~400 MB), too much; keep only the previous row."
+  },
+  {
+   "id": "i16-16",
+   "type": "concept",
+   "front": "2D DP design: the 5 steps?",
+   "back": "1. State in words. 2. Transition from the last choice. 3. Base cases. 4. Answer cell. 5. Fill order: every cell after the cells it reads."
+  },
+  {
+   "id": "i16-17",
+   "type": "concept",
+   "front": "Counting paths uses `+`, cheapest path uses `min`. Why?",
+   "back": "Counting: different last moves are separate groups of solutions, so add. Optimising: keep only the best last move."
+  },
+  {
+   "id": "i16-18",
+   "type": "concept",
+   "front": "LCS: how do you recover the subsequence itself from the table?",
+   "back": "Walk back from `(n, m)`: letters match → record it, go diagonal. Else step to the larger of up/left. Reverse at the end."
   }
  ]
 }

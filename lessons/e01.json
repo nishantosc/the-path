@@ -1,0 +1,60 @@
+{
+  "id": "e01",
+  "title": "Uni DSA exam revision sprint (Java)",
+  "phase": "J",
+  "hours": 8,
+  "needs": [
+    "j13"
+  ],
+  "problems": [
+    {
+      "id": "e01-p1",
+      "name": "Predict the output: Java basics",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "e01-p2",
+      "name": "Name the complexity",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "e01-p3",
+      "name": "Write it: elements with a greater element",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "e01-p4",
+      "name": "Trace it: Kadane's table",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "e01-p5",
+      "name": "Trace it: recursion output",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "e01-p6",
+      "name": "Fix the bugs",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "e01-p7",
+      "name": "Write it: total covered length",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

@@ -11,7 +11,7 @@
       "id": "i06-02",
       "type": "trigger",
       "front": "\"For each element, find the next greater (or smaller) element\" or \"how many days until warmer\".",
-      "back": "**Monotonic stack** of indices still waiting for their answer. O(n) instead of O(n²)."
+      "back": "**Monotonic stack** of indices still waiting for their answer; each new element pops and answers the smaller ones. O(n) instead of O(n²)."
     },
     {
       "id": "i06-03",
@@ -59,7 +59,7 @@
       "id": "i06-10",
       "type": "concept",
       "front": "One change to turn \"next greater\" into \"next smaller\"?",
-      "back": "Flip the comparison: pop while `a[st.top()] > a[i]`."
+      "back": "Flip the comparison: pop while `a[st.top()] > a[i]`.\nThe stack then stays **increasing** bottom to top."
     },
     {
       "id": "i06-11",
@@ -78,6 +78,18 @@
       "type": "trigger",
       "front": "\"Largest rectangle in a histogram.\"",
       "back": "For each bar as the shortest: stretch to the previous and next **smaller** bars. Monotonic stack of increasing heights; when bar i pops j, width = `i - newTop - 1`. Add a height-0 sentinel. O(n)."
+    },
+    {
+      "id": "i06-14",
+      "type": "concept",
+      "front": "Index `j` is popped by `i` in the next-greater loop. Why is `a[i]` the **first** greater element after `j`?",
+      "back": "Any bigger element between `j` and `i` would have popped `j` already. `j` still being on the stack proves nothing in between beat it."
+    },
+    {
+      "id": "i06-15",
+      "type": "cloze",
+      "front": "Previous greater element:\n```cpp\nwhile (!st.empty() && a[st.top()] <= a[i])\n    st.pop();\nif (!st.empty()) prv[i] = ____;\nst.push(i);\n```",
+      "back": "`a[st.top()]`\nThe answer is read **after** popping: whatever survives on top is bigger than `a[i]` and nearest."
     }
   ]
 }

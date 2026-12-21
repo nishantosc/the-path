@@ -90,6 +90,24 @@
       "type": "trap",
       "front": "`v` is empty:\n```cpp\nfor (int i = 0; i < v.size() - 1; i++)\n    cout << v[i];\n```",
       "back": "`size()` is unsigned: 0 - 1 wraps to a huge number, so the loop reads out of bounds.\nFix: `i < (int)v.size() - 1`."
+    },
+    {
+      "id": "c00b-16",
+      "type": "concept",
+      "front": "`s.substr(i, ?)` for indices `i` to `j` inclusive: what length?",
+      "back": "`j - i + 1`.\nThe second argument of `substr` is a length, not an end index."
+    },
+    {
+      "id": "c00b-17",
+      "type": "trap",
+      "front": "`int a[10000000];` declared inside `main` crashes at start. Why?",
+      "back": "Locals live on the stack (often a few MB); 40 MB doesn't fit.\nUse a `vector`, or declare the array globally (it then also starts zeroed)."
+    },
+    {
+      "id": "c00b-18",
+      "type": "concept",
+      "front": "Pass by value vs pass by reference, in one picture each.",
+      "back": "`int x`: a new box holding a copy; changes vanish.\n`int &x`: a second label on the caller's box; changes stick."
     }
   ]
 }

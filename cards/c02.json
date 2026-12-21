@@ -72,6 +72,24 @@
       "type": "trap",
       "front": "Theatre Square: n, m, a ≤ 10⁹, answer = ceil(n/a)·ceil(m/a). You read them as `int`.",
       "back": "With a = 1 the answer is 10¹⁸: overflows `int`.\nUse `long long n, m, a;` (10¹⁸ fits under 9.2·10¹⁸)."
+    },
+    {
+      "id": "c02-13",
+      "type": "trap",
+      "front": "```cpp\nint a = 1e9, b = 1e9;\nlong long x = a * b * 1LL;\n```\nIs `x` correct?",
+      "back": "No. `a * b` runs first, in `int`, and overflows before `1LL` joins.\nPut the big type first: `1LL * a * b`."
+    },
+    {
+      "id": "c02-14",
+      "type": "trap",
+      "front": "Theatre Square 6×6, stones 4×4. Why is ceil(area / stone area) = ceil(36/16) = 3 wrong?",
+      "back": "Stones can't be cut and rearranged. Count per side: ceil(6/4) · ceil(6/4) = 2 · 2 = 4."
+    },
+    {
+      "id": "c02-15",
+      "type": "trap",
+      "front": "`(long long)sqrt((double)n)` for n = 10¹⁸ − 1 gives 10⁹. Why, and the fix?",
+      "back": "`double` rounds n up to 10¹⁸. Use the result as a guess, then fix:\n`while (r*r > n) r--;`\n`while ((r+1)*(r+1) <= n) r++;`"
     }
   ]
 }

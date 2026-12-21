@@ -84,6 +84,18 @@
       "type": "trap",
       "front": "Deque CHT needs MAX, or slopes increase.",
       "back": "Transform first: negate slopes/queries/whole line so it becomes MIN with decreasing slopes and increasing queries. Write the transform down."
+    },
+    {
+      "id": "p23-15",
+      "type": "concept",
+      "front": "Why is opt monotone for cost = (group sum)² with non-negative elements?",
+      "back": "Extending the prefix adds a to the last group: cost rises by 2aS + a², more for longer groups (bigger S). So a later cut's advantage only grows: the best cut never moves left."
+    },
+    {
+      "id": "p23-16",
+      "type": "concept",
+      "front": "Why does the lower envelope of lines need only one deque, sorted by slope?",
+      "back": "Sorted steep → flat, the envelope's lines appear left → right in the same order, each owning one stretch of x. Lines that never own a stretch are dropped for good."
     }
   ]
 }

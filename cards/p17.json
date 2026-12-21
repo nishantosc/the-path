@@ -59,7 +59,7 @@
       "id": "p17-10",
       "type": "complexity",
       "front": "Small-to-large merging of sets over a tree of n vertices.",
-      "back": "Each element moves O(log n) times (its set at least doubles each move): O(n log n) inserts, O(n log² n) with `std::set`."
+      "back": "Charge each pour to the smaller group's vertices; each charged vertex lands in a group ≥ 2× bigger, so ≤ log n charges each.\nO(n log n) inserts, O(n log² n) with `std::set`."
     },
     {
       "id": "p17-11",
@@ -84,6 +84,18 @@
       "type": "concept",
       "front": "Sqrt decomposition: cost of one range query and one point update with B = √n.",
       "back": "Query: ≤ 2B for the partial blocks + n/B whole-block summaries = O(√n).\nPoint update: rebuild one block's summary, O(B)."
+    },
+    {
+      "id": "p17-15",
+      "type": "concept",
+      "front": "Sqrt decomposition: why choose B = √n?",
+      "back": "Query cost ≈ 2B (partial blocks) + n/B (whole blocks). The sum is smallest when B = n/B, i.e. B = √n."
+    },
+    {
+      "id": "p17-16",
+      "type": "concept",
+      "front": "Mo's: why does sorting by (l / B, r) beat input order?",
+      "back": "Within an l-block r only increases (≤ n moves per block, √n blocks), and l stays within one block (≤ B per query). Input order can cost n per query."
     }
   ]
 }

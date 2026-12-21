@@ -71,7 +71,7 @@
       "id": "d04-12",
       "type": "trigger",
       "front": "Many operations \"add x to every element of [i, j]\", then print the final array.",
-      "back": "Difference array: `d[i] += x; d[j + 1] -= x;` per operation, O(1).\nAt the end, the prefix sum of d is the final array."
+      "back": "Difference array: `d[i] += x; d[j + 1] -= x;` per operation, O(1).\nAt the end, the prefix sum of d is the final array.\n(\"i to the last index\": `d[i] += x` alone.)"
     },
     {
       "id": "d04-13",
@@ -84,6 +84,12 @@
       "type": "complexity",
       "front": "q range-sum queries on n numbers: brute force vs prefix sums.",
       "back": "Brute force: O(n·q) (4·10¹⁰ for 2·10⁵ each).\nPrefix sums: O(n + q) time, O(n) extra memory."
+    },
+    {
+      "id": "d04-15",
+      "type": "concept",
+      "front": "Size-n prefix array: `pf[i] = a[0] + ... + a[i]`.\nSum of `a[l..r]`?",
+      "back": "`pf[r] - pf[l - 1]` if l > 0, else `pf[r]`.\nSame totals as P shifted by one: `pf[i] = P[i + 1]`."
     }
   ]
 }

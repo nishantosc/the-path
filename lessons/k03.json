@@ -1,0 +1,15 @@
+{
+  "id": "k03",
+  "title": "Debugging playbook: when your code fails and you don't know why",
+  "phase": "K",
+  "hours": 1.5,
+  "needs": [],
+  "problems": [
+    {"id": "k03-p1", "name": "Find the bug: the counter that remembers", "judge": "none", "url": "", "level": "core"},
+    {"id": "k03-p2", "name": "Find the bug: the square that overflowed", "judge": "none", "url": "", "level": "core"},
+    {"id": "k03-p3", "name": "Find the bug: the loop over nothing", "judge": "none", "url": "", "level": "core"},
+    {"id": "k03-p4", "name": "Find the bug: the binary search that never ends", "judge": "none", "url": "", "level": "core"},
+    {"id": "k03-p5", "name": "Find the bug: the sort that crashes", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "k03-p6", "name": "Find the bug: fine on my laptop", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

@@ -84,6 +84,18 @@
       "type": "trap",
       "front": "(min, +) matrix power using the usual identity (1 on the diagonal, 0 elsewhere).",
       "back": "Wrong identity: it must be 0 on the diagonal and INF elsewhere. Also skip INF entries, or INF + INF overflows."
+    },
+    {
+      "id": "p13-15",
+      "type": "concept",
+      "front": "Why is a^φ(m) ≡ 1 (mod m) when gcd(a, m) = 1?",
+      "back": "Multiplying the φ(m) residues coprime to m by a just shuffles them. Equal products: a^φ(m)·Π r ≡ Π r. Cancel Π r (coprime to m)."
+    },
+    {
+      "id": "p13-16",
+      "type": "output",
+      "front": "By hand: 3^(10^18) mod 7.",
+      "back": "`4`\nφ(7) = 6 and 10^18 mod 6 = 4, so it's 3^4 = 81 ≡ 4 (mod 7)."
     }
   ]
 }

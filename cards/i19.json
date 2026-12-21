@@ -90,6 +90,12 @@
       "type": "trigger",
       "front": "\"Find all words from a list that appear in the letter grid.\"",
       "back": "**Trie + grid backtracking** (Word Search II): one DFS from each cell walks the trie too; stop when no child matches; record and clear a word at its end node."
+    },
+    {
+      "id": "i19-16",
+      "type": "concept",
+      "front": "Min stack: `push`, `pop`, `top`, `getMin` all O(1). What do you store?",
+      "back": "Push the pair `(x, min(x, min below))`. The top pair always knows the current minimum, and popping restores the old minimum automatically."
     }
   ]
 }

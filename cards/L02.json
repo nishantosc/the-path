@@ -41,7 +41,7 @@
       "id": "L02-07",
       "type": "concept",
       "front": "When is a static local born, and when does it die?",
-      "back": "Born the **first** time execution reaches it; dies after `main` ends, in reverse order of birth with globals."
+      "back": "Born the **first** time execution reaches it (later calls skip the initialization); dies after `main` ends, in reverse order of birth with globals."
     },
     {
       "id": "L02-08",
@@ -84,6 +84,12 @@
       "type": "trap",
       "front": "```cpp\nint ans = 0;\nif (ok) { int ans = 5; }\ncout << ans;\n```",
       "back": "Prints 0: the inner `int ans` shadows the outer one and dies at `}`. Drop the `int`; compile with `-Wshadow` to catch these."
+    },
+    {
+      "id": "L02-15",
+      "type": "trap",
+      "front": "```cpp\nint &bad() {\n    int x = 42;\n    return x;\n}\n```",
+      "back": "`x` dies when `bad` returns: the caller gets a **dangling reference** (UB). g++ warns \"reference to local variable returned\". Return by value: `int good()`."
     }
   ]
 }

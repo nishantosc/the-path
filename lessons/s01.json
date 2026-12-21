@@ -1,0 +1,15 @@
+{
+  "id": "s01",
+  "title": "How to think when you're stuck",
+  "phase": "1A",
+  "hours": 3,
+  "needs": ["c05"],
+  "problems": [
+    {"id": "s01-p1", "name": "Number Spiral", "judge": "CSES", "url": "https://cses.fi/problemset/task/1071", "level": "core"},
+    {"id": "s01-p2", "name": "Last ball standing", "judge": "none", "url": "", "level": "core"},
+    {"id": "s01-p3", "name": "Pairs divisible by 5", "judge": "none", "url": "", "level": "core"},
+    {"id": "s01-p4", "name": "Two buttons", "judge": "none", "url": "", "level": "core"},
+    {"id": "s01-p5", "name": "Coin piles", "judge": "none", "url": "", "level": "stretch"},
+    {"id": "s01-p6", "name": "Two Knights", "judge": "CSES", "url": "https://cses.fi/problemset/task/1072", "level": "stretch"}
+  ]
+}

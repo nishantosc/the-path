@@ -56,6 +56,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .quicknav button { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); background: var(--bg);
   border-radius: 8px; padding: 8px 10px; font-weight: 600; font-size: 14px; text-align: left; }
 .quicknav button[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
+.search { position: relative; margin-bottom: 12px; }
+.search input { width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  border-radius: 8px; padding: 8px 30px 8px 10px; font: inherit; font-size: 14px; }
+.search input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.search-key { position: absolute; right: 8px; top: 8px; font-size: 11px; color: var(--muted); border: 1px solid var(--line);
+  border-radius: 4px; padding: 0 5px; line-height: 18px; pointer-events: none; }
+.search input:focus ~ .search-key, .search input:not(:placeholder-shown) ~ .search-key { display: none; }
+.search-status { font-size: 11px; color: var(--muted); margin: 4px 2px 0; min-height: 0; }
+.search-status:empty { display: none; }
+.search-res { list-style: none; margin: 6px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  max-height: 60vh; overflow-y: auto; }
+.search-res li { padding: 7px 8px; border-radius: 6px; cursor: pointer; display: grid; gap: 2px; }
+.search-res li[aria-selected="true"], .search-res li:hover { background: var(--accent-soft); }
+.search-res .sr-top { display: flex; gap: 6px; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--ink); }
+.search-res .sr-kind { flex: none; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; }
+.search-res .sr-where { font-size: 11px; color: var(--muted); }
+.search-res .sr-snip { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.search-res mark { background: var(--accent-soft); color: var(--ink); border-radius: 2px; padding: 0 1px; }
+.search-res .sr-empty { cursor: default; color: var(--muted); font-size: 13px; }
+.search-res .sr-empty:hover { background: none; }
+.search-hit { animation: search-flash 2.2s ease-out; border-radius: 4px; }
+@keyframes search-flash { 0%, 30% { background: var(--accent-soft); box-shadow: 0 0 0 4px var(--accent-soft); } 100% { background: transparent; box-shadow: none; } }
 .badge { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 0 8px; min-width: 22px; text-align: center; }
 .badge.zero { background: var(--heat-0); color: var(--muted); }
 .phase { margin-top: 18px; }
@@ -171,6 +194,24 @@ input { font: inherit; color: var(--ink); background: var(--bg); border: 1px sol
 .md summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
 .md img { max-width: 100%; }
 .md hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+/* callouts: lesson blockquotes that open with a bold label (see QC.md) */
+.md blockquote { border-left: 4px solid var(--accent); }
+.md blockquote.co-meta { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); font-size: 14px; }
+.md blockquote.co-meta + blockquote.co-meta { margin-top: -6px; }
+.md blockquote.co-key { background: var(--accent-soft); border-left-color: var(--accent); }
+.md blockquote.co-remember { background: var(--ac-soft); border-left-color: var(--ac); }
+.md blockquote.co-watch { background: var(--sol-soft); border-left-color: var(--sol); }
+.md blockquote.co-angle { background: var(--hint-soft); border-left-color: var(--hint); }
+.md blockquote[class*="co-"] > p:first-child strong:first-child { display: inline-block; margin-right: 4px; letter-spacing: 0.01em; }
+.md blockquote p + p { margin-top: 6px; }
+.md .toc { margin: 14px 0 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 14px; }
+.md .toc b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.md .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+.md .toc li { break-inside: avoid; margin: 2px 0; }
+.md .toc a { text-decoration: none; }
+.md .toc a:hover { text-decoration: underline; }
+.md h2 { scroll-margin-top: 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+@media (max-width: 700px) { .md .toc ol { columns: 1; } }
 .verdict { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 2px 0 6px; flex-wrap: wrap; max-width: 100%; }
 .verdict button { border: 0; background: var(--panel); padding: 5px 11px; font-size: 13px; color: var(--muted); border-right: 1px solid var(--line); min-height: 36px; }
 .verdict button:last-child { border-right: 0; }
@@ -467,6 +508,13 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     <div class="quicknav">
       <button type="button" data-route="home" id="qn-home">Home</button>
       <button type="button" data-route="review" id="qn-review">Review cards <span class="badge zero" id="rail-due">0</span></button>
+    </div>
+    <div class="search" role="search">
+      <input type="search" id="search" placeholder="Search the path…" autocomplete="off" spellcheck="false"
+        aria-label="Search lessons, sections and problems" aria-controls="search-res" aria-expanded="false">
+      <kbd class="search-key" aria-hidden="true">/</kbd>
+      <div class="search-status" id="search-status" aria-live="polite"></div>
+      <ul class="search-res" id="search-res" role="listbox" aria-label="Search results" hidden></ul>
     </div>
     <div id="rail"></div>
   </nav>
@@ -937,6 +985,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     const art = $("#md");
     art.innerHTML = md(text);
     highlight(art);
+    decorateLesson(art);
     art.querySelectorAll("a[href]").forEach((a) => {
       const href = a.getAttribute("href");
       if (/^https?:/i.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
@@ -966,6 +1015,171 @@ body.reading .bg, body.reading #stars { opacity: .35; }
       renderRail(id);
     });
     window.scrollTo(0, 0);
+    applyPendingJump(art);
+  }
+
+  // ---------- search ----------
+  // Titles and problem names are searchable at once (they're in the manifest). The full text of every
+  // lesson is fetched the first time the search box is focused, and split into sections by heading.
+  const SR = { sections: null, loading: null, active: -1, results: [] };
+  let pendingJump = null;
+  function stripMd(s) {
+    return s.replace(/<\/?[a-zA-Z][a-zA-Z0-9-]*(\s[^<>]*)?>/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*>#|~]/g, " ").replace(/(^|\s)_+|_+(\s|$)/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function loadSearchText() {
+    if (SR.loading) return SR.loading;
+    const ids = S.allOrder;
+    SR.loading = Promise.all(ids.map(async (lid) => {
+      const l = lessonOf(lid); let text = "";
+      try { text = await fetchLesson(l.file); } catch (e) { return []; }
+      const out = []; let cur = { lid, heading: "", level: 1, lines: [] }; let fence = false;
+      for (const line of text.split("\n")) {
+        if (/^\s*```/.test(line)) { fence = !fence; cur.lines.push(line.replace(/```\w*/, "")); continue; }
+        const h = !fence && line.match(/^(#{2,4})\s+(.+?)\s*#*\s*$/);
+        if (h) { out.push(cur); cur = { lid, heading: stripMd(h[2]), level: h[1].length, lines: [] }; }
+        else cur.lines.push(line);
+      }
+      out.push(cur);
+      return out.map((s) => ({ lid: s.lid, heading: s.heading, level: s.level, text: stripMd(s.lines.join(" ")) }));
+    })).then((arr) => { SR.sections = arr.flat(); });
+    return SR.loading;
+  }
+  function snippet(text, terms) {
+    const low = text.toLowerCase(); let at = -1;
+    for (const t of terms) { const i = low.indexOf(t); if (i >= 0 && (at < 0 || i < at)) at = i; }
+    if (at < 0) return text.slice(0, 110);
+    const start = Math.max(0, at - 45), end = Math.min(text.length, at + 85);
+    return (start > 0 ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
+  }
+  function markTerms(s, terms) {
+    let h = esc(s);
+    terms.forEach((t) => { const re = new RegExp("(" + esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"); h = h.replace(re, "\u0001$1\u0002"); });
+    return h.replace(/\u0001/g, "<mark>").replace(/\u0002/g, "</mark>");
+  }
+  function runSearch(q) {
+    const terms = q.toLowerCase().split(/\s+/).filter((t) => t.length > 0);
+    if (!terms.length) return [];
+    const has = (s) => { const low = s.toLowerCase(); return terms.every((t) => low.includes(t)); };
+    const ord = (lid) => { const i = S.allOrder.indexOf(lid); return i < 0 ? 9999 : i; };
+    const res = [];
+    for (const lid of S.allOrder) {
+      const l = lessonOf(lid);
+      if (has(l.title) || has(lid)) res.push({ kind: "Lesson", lid, label: l.title, score: has(l.title) && l.title.toLowerCase().startsWith(terms[0]) ? 120 : 100 });
+      (l.problems || []).forEach((p, i) => { if (has(p.name)) res.push({ kind: "Problem", lid, label: `P${i + 1} · ${p.name}`, heading: null, pnum: i + 1, score: 70 }); });
+    }
+    if (SR.sections) {
+      const textHits = {};
+      for (const s of SR.sections) {
+        if (s.heading && !/^P\d+\s*·/.test(s.heading) && has(s.heading)) res.push({ kind: "Section", lid: s.lid, label: s.heading, heading: s.heading, score: 50 });
+        else if (has(s.heading + " " + s.text)) {
+          textHits[s.lid] = (textHits[s.lid] || 0) + 1;
+          const phrase = terms.length > 1 && s.text.toLowerCase().includes(terms.join(" "));
+          if (textHits[s.lid] <= 2) res.push({ kind: "Text", lid: s.lid, label: s.heading || lessonOf(s.lid).title, heading: s.heading || null,
+            snip: phrase ? snippet(s.text, [terms.join(" ")]) : snippet(s.text, terms), score: (phrase ? 30 : 10) - textHits[s.lid] });
+        }
+      }
+    }
+    res.sort((a, b) => b.score - a.score || ord(a.lid) - ord(b.lid));
+    return res.slice(0, 40).map((r) => ({ ...r, terms }));
+  }
+  function renderSearch() {
+    const inp = $("#search"), ul = $("#search-res"), q = inp.value.trim();
+    if (!q) { ul.hidden = true; ul.innerHTML = ""; inp.setAttribute("aria-expanded", "false"); $("#search-status").textContent = ""; SR.results = []; return; }
+    SR.results = runSearch(q); SR.active = SR.results.length ? 0 : -1;
+    $("#search-status").textContent = SR.sections ? `${SR.results.length}${SR.results.length === 40 ? "+" : ""} result${SR.results.length === 1 ? "" : "s"}` : "Searching titles… loading full text";
+    ul.innerHTML = SR.results.length ? SR.results.map((r, i) => {
+      const where = r.kind === "Lesson" ? `${r.lid}` : `${r.lid} · ${esc(lessonOf(r.lid).title)}`;
+      return `<li role="option" id="sr-${i}" data-i="${i}" aria-selected="${i === SR.active}">
+        <span class="sr-top"><span class="sr-kind">${r.kind}</span><span>${markTerms(r.label, r.terms)}</span></span>
+        <span class="sr-where">${where}</span>${r.snip ? `<span class="sr-snip">${markTerms(r.snip, r.terms)}</span>` : ""}</li>`;
+    }).join("") : `<li class="sr-empty" role="option" aria-disabled="true">No matches${SR.sections ? "" : " in titles yet"}. Try fewer or shorter words.</li>`;
+    ul.hidden = false; inp.setAttribute("aria-expanded", "true");
+  }
+  function setActive(i) {
+    if (!SR.results.length) return;
+    SR.active = (i + SR.results.length) % SR.results.length;
+    $("#search-res").querySelectorAll("li[role=option]").forEach((li, k) => li.setAttribute("aria-selected", String(k === SR.active)));
+    const li = $("#sr-" + SR.active); if (li) li.scrollIntoView({ block: "nearest" });
+    $("#search").setAttribute("aria-activedescendant", "sr-" + SR.active);
+  }
+  function openResult(i) {
+    const r = SR.results[i]; if (!r) return;
+    pendingJump = r.kind === "Lesson" ? null : { heading: r.heading, pnum: r.pnum || null, terms: r.kind === "Text" ? r.terms : null };
+    $("#search").blur(); $("#search-res").hidden = true;
+    if (location.hash === "#l-" + r.lid && $("#md")) { openDrawer(false); applyPendingJump($("#md")); }
+    else go(r.lid);
+  }
+  function applyPendingJump(art) {
+    const j = pendingJump; pendingJump = null; if (!j || !art) return;
+    let el = null;
+    if (j.pnum) el = [...art.querySelectorAll("h3")].find((h) => new RegExp("^\\s*P" + j.pnum + "\\s*[·.:-]").test(h.textContent));
+    if (!el && j.heading) el = [...art.querySelectorAll("h2, h3, h4")].find((h) => h.textContent.replace(/\s+/g, " ").trim() === j.heading);
+    // For a text hit, go to the paragraph-like element in that section that matches best: the exact phrase,
+    // then every word, then the most words. A section ends at the next heading of the same or higher level.
+    if (j.terms && !j.pnum) {
+      const blocks = [...art.querySelectorAll("p, li, td, pre, blockquote, summary, h2, h3, h4")];
+      let from = el ? blocks.indexOf(el) : 0, to = blocks.length;
+      if (el) { const lv = +el.tagName[1]; for (let k = from + 1; k < blocks.length; k++) { const m = /^H([2-4])$/.exec(blocks[k].tagName); if (m && +m[1] <= lv) { to = k; break; } } }
+      const scope = blocks.slice(Math.max(0, from), to), phrase = j.terms.join(" ");
+      const low = (b) => b.textContent.toLowerCase().replace(/\s+/g, " ");
+      const count = (b) => { const t = low(b); return j.terms.filter((x) => t.includes(x)).length; };
+      const hit = (j.terms.length > 1 && scope.find((b) => low(b).includes(phrase))) || scope.find((b) => count(b) === j.terms.length)
+        || scope.reduce((best, b) => (count(b) > (best ? count(best) : 0) ? b : best), null);
+      if (hit) el = hit;
+    }
+    if (!el) return;
+    for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      el.classList.remove("search-hit"); void el.offsetWidth; el.classList.add("search-hit");
+    });
+  }
+  (function initSearch() {
+    const inp = $("#search"), ul = $("#search-res");
+    let timer = null;
+    inp.addEventListener("focus", () => { if (S.m && !SR.loading) loadSearchText().then(() => { if (inp.value.trim()) renderSearch(); }); if (inp.value.trim()) renderSearch(); });
+    inp.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderSearch, 80); });
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(SR.active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(SR.active - 1); }
+      else if (e.key === "Enter") { e.preventDefault(); if (SR.active >= 0) openResult(SR.active); }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (inp.value) { inp.value = ""; renderSearch(); } else inp.blur(); }
+    });
+    ul.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus so the click lands
+    ul.addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li) openResult(parseInt(li.dataset.i, 10)); });
+    inp.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== inp) ul.hidden = true; }, 150));
+  })();
+  // Style labelled blockquotes as callouts and add an "On this page" list of sections.
+  function decorateLesson(art) {
+    const kinds = [
+      [/^(time|uni module|needs|optional)\b/i, "co-meta"],
+      [/^(in one sentence|mental model|the key idea|key idea)\b/i, "co-key"],
+      [/^(remember|rule of thumb)\b/i, "co-remember"],
+      [/^(watch out|warning|careful)\b/i, "co-watch"],
+      [/^(interview angle|contest angle|uni angle|exam angle)\b/i, "co-angle"],
+    ];
+    art.querySelectorAll(":scope > blockquote").forEach((bq) => {
+      const s = bq.querySelector("p > strong:first-child");
+      const label = s ? s.textContent.trim() : "";
+      const hit = kinds.find(([re]) => re.test(label));
+      if (hit) bq.classList.add(hit[1]);
+    });
+    const h2s = [...art.querySelectorAll(":scope > h2")];
+    if (h2s.length >= 4) {
+      const items = h2s.map((h, i) => { h.id = "sec-" + (i + 1); return `<li><a href="#" data-sec="${h.id}">${esc(h.textContent)}</a></li>`; });
+      const nav = document.createElement("nav");
+      nav.className = "toc"; nav.setAttribute("aria-label", "On this page");
+      nav.innerHTML = `<b>On this page</b><ol>${items.join("")}</ol>`;
+      nav.addEventListener("click", (e) => {
+        const a = e.target.closest("a[data-sec]"); if (!a) return;
+        e.preventDefault();
+        const t = document.getElementById(a.dataset.sec);
+        if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+      let anchor = art.querySelector(":scope > h1");
+      while (anchor && anchor.nextElementSibling && anchor.nextElementSibling.matches("blockquote.co-meta")) anchor = anchor.nextElementSibling;
+      if (anchor) anchor.insertAdjacentElement("afterend", nav); else art.prepend(nav);
+    }
   }
   function setVerdict(pid, v) {
     const before = S.progress.problems[pid];
@@ -1557,6 +1771,12 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     // Escape closes the lesson menu if it's open (and only then claims the key); otherwise it's left
     // alone, because the platform uses an unclaimed Escape to stop a reading.
     if (e.key === "Escape" && $("#rail-nav").classList.contains("open")) { e.preventDefault(); openDrawer(false); return; }
+    // "/" jumps to the search box (opening the lesson menu first on small screens).
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName || "") && !e.target.isContentEditable) {
+      e.preventDefault();
+      if (getComputedStyle($("#menu-btn")).display !== "none") openDrawer(true);
+      $("#search").focus(); $("#search").select(); return;
+    }
     if (routeOf().view === "review" && session && session.queue.length && !/input|textarea/i.test((e.target.tagName || ""))) {
       if (!session.shown && (e.key === " " || e.key === "Enter")) { e.preventDefault(); session.shown = true; sfx("flip"); if (A.prefs.autoCards) speakCard(session.speakBack); renderReview(); }
       else if (session.shown && ["1", "2", "3", "4"].includes(e.key)) grade(parseInt(e.key, 10) - 1);

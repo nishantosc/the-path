@@ -5,7 +5,7 @@
       "id": "d05-01",
       "type": "concept",
       "front": "What is \"carry forward\"?",
-      "back": "When each position needs a summary of everything before (or after) it, and the summary updates in O(1) per element (sum, count, max), keep it in a variable instead of recomputing it. Saves a factor of n."
+      "back": "Keep a summary of \"everything before (or after) me\" in a variable and update it in O(1) per step (sum, count, max), instead of rebuilding it in an inner loop. Saves a factor of n."
     },
     {
       "id": "d05-02",
@@ -77,7 +77,25 @@
       "id": "d05-13",
       "type": "trigger",
       "front": "Shortest subarray that contains both the array's minimum and its maximum.",
-      "back": "Scan left to right carrying `lastMin` and `lastMax` (latest index of each). On a max, the best subarray ending here starts at lastMin, and vice versa."
+      "back": "A shortest answer starts at a min and ends at a max (or vice versa). Scan left to right carrying `lastMin`, `lastMax`; at a max try `i - lastMin + 1`, at a min try `i - lastMax + 1`. O(n)."
+    },
+    {
+      "id": "d05-14",
+      "type": "concept",
+      "front": "How many subarrays does an array of n elements have?",
+      "back": "n(n+1)/2: n start at index 0, n−1 at index 1, …, 1 at the end.\nSo \"look at every subarray\" is at least O(n²)."
+    },
+    {
+      "id": "d05-15",
+      "type": "concept",
+      "front": "When can't carry forward beat the brute force?",
+      "back": "When the *output* is as big as the work. Printing every subarray's elements is ~n³/6 numbers, so O(n³) is optimal; printing every subarray sum is n(n+1)/2 numbers, so O(n²) is."
+    },
+    {
+      "id": "d05-16",
+      "type": "trigger",
+      "front": "Your inner loop rebuilds a sum/count/max over a range that differs from the last iteration's range by one element.",
+      "back": "Carry forward: keep the value from the previous iteration in a variable and add the one new element. Removes the inner loop."
     }
   ]
 }

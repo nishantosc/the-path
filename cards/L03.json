@@ -65,7 +65,7 @@
       "id": "L03-11",
       "type": "concept",
       "front": "Rule of 0, rule of 3, rule of 5?",
-      "back": "0: own resources only via self-managing members (`vector`, `string`, `unique_ptr`), write none. 3: write destructor, copy ctor, copy assignment together. 5: those plus move ctor and move assignment."
+      "back": "0: own resources only via self-managing members (`vector`, `string`, `unique_ptr`); write none.\n3: destructor + copy ctor + copy assignment, together.\n5: those three + move ctor + move assignment."
     },
     {
       "id": "L03-12",
@@ -77,13 +77,19 @@
       "id": "L03-13",
       "type": "concept",
       "front": "Why can't a `unique_ptr` be copied?",
-      "back": "It's the **sole owner** of its heap object and deletes it on death; two copies would delete twice. Hand ownership over with `std::move`."
+      "back": "It's the **sole owner** of its heap object and deletes it when it dies; two copies would delete twice (double free). Hand ownership over with `std::move`."
     },
     {
       "id": "L03-14",
       "type": "output",
       "front": "`Node` has `unique_ptr<Node> next;` and `~Node()` prints `free <val>`.\n```cpp\nunique_ptr<Node> head;\nfor (int i = 1; i <= 3; i++)\n    head = make_unique<Node>(i, move(head));\ncout << \"end\\n\";\n```",
       "back": "```\nend\nfree 3\nfree 2\nfree 1\n```\n`head` deletes node 3; its body prints, then its `next` member dies and deletes node 2, …"
+    },
+    {
+      "id": "L03-15",
+      "type": "concept",
+      "front": "`T b = a;` where `b` is new. Copy constructor or `operator=`?",
+      "back": "Copy **constructor**: `b` is being born from `a`.\n`operator=` only runs when the left side already exists (`b = a;` later)."
     }
   ]
 }

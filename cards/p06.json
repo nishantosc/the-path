@@ -78,6 +78,18 @@
       "type": "trap",
       "front": "Several sparse tables (one per column, m = 5, n = 2·10⁵) of `long long`.",
       "back": "5 · 18 · 2·10⁵ · 8 bytes ≈ 144 MB. Use `int` when the values fit."
+    },
+    {
+      "id": "p06-14",
+      "type": "concept",
+      "front": "Why do two blocks of length 2ᵏ, k = ⌊log₂ len⌋, cover [l, r] with no gap?",
+      "back": "Each fits (2ᵏ ≤ len), one anchored at each end, and 2ᵏ⁺¹ > len, so together they reach past the middle."
+    },
+    {
+      "id": "p06-15",
+      "type": "concept",
+      "front": "Why is the LCA the shallowest node in euler[first[u]..first[v]]?",
+      "back": "Going from u to v, the DFS climbs to the LCA and descends to v; it can't go higher until the LCA's subtree is done."
     }
   ]
 }

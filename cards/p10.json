@@ -78,6 +78,24 @@
       "type": "trap",
       "front": "Fixed base 131 and mod 10⁹+7 on Codeforces.",
       "back": "Gets hacked with crafted colliding strings. Seed a random base from the clock at program start."
+    },
+    {
+      "id": "p10-14",
+      "type": "concept",
+      "front": "Why is the collision chance for two different strings of length ≤ n at most about n/M?",
+      "back": "They collide only if B is a root of their difference polynomial (nonzero, degree < n). It has < n roots among M possible bases."
+    },
+    {
+      "id": "p10-15",
+      "type": "trap",
+      "front": "Window of length m written as `get(i, i + m - 1)`.",
+      "back": "`get(l, r)` is half-open (length r − l), so every window is one char short. Use `get(i, i + m)`."
+    },
+    {
+      "id": "p10-16",
+      "type": "concept",
+      "front": "Why is a sum of character codes a bad hash?",
+      "back": "It ignores position: every rearrangement (\"ab\", \"ba\") collides. The polynomial gives each position a place value B^k."
     }
   ]
 }

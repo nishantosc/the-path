@@ -1,0 +1,53 @@
+{
+  "id": "t06",
+  "title": "The final two weeks and interview day",
+  "phase": "T",
+  "hours": 3,
+  "needs": [
+    "t05"
+  ],
+  "problems": [
+    {
+      "id": "t06-p1",
+      "name": "Plan your fourteen days",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t06-p2",
+      "name": "Run a full timed mock",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t06-p3",
+      "name": "Do a 90-minute OA simulation",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t06-p4",
+      "name": "Re-solve ten from the top 30",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "t06-p5",
+      "name": "Build your interview-day kit",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    },
+    {
+      "id": "t06-p6",
+      "name": "Write a post-interview debrief",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

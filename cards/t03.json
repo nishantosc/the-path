@@ -11,13 +11,13 @@
       "id": "t03-02",
       "type": "concept",
       "front": "Why isn't pattern practice alone enough?",
-      "back": "In an interview nobody tells you the topic. Without mixed practice you ace problems when you know the chapter and freeze when you don't."
+      "back": "In an interview nobody tells you the topic. Only **mixed** practice (interleaving) trains recognising which pattern applies; without it you freeze on unlabelled problems."
     },
     {
       "id": "t03-03",
       "type": "concept",
       "front": "The re-solve rule?",
-      "back": "Any problem you needed help for goes on a list: re-solve from scratch, no peeking, ~3 days later, then again ~a week after. Fail again → write the one missed idea, reset."
+      "back": "Needed help? Re-solve from scratch, no peeking, ~3 days later, then ~a week after.\nWhy: retrieving just as it fades strengthens memory (spacing).\nFail again → write the missed idea, reset."
     },
     {
       "id": "t03-04",
@@ -47,7 +47,13 @@
       "id": "t03-08",
       "type": "trap",
       "front": "Re-solving by typing out the code you remember.",
-      "back": "That's recall, not solving. Re-derive the idea first, say it out loud, then code."
+      "back": "That's recalling text, not solving. Re-derive the idea first, say it out loud, then code."
+    },
+    {
+      "id": "t03-09",
+      "type": "concept",
+      "front": "An editorial \"made total sense\". Why isn't that enough?",
+      "back": "That's **recognition**, which feels like knowing. Interviews need **recall**: producing it from a blank page. Only a later re-solve tests (and builds) that."
     }
   ]
 }

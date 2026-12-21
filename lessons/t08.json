@@ -1,0 +1,17 @@
+{
+  "id": "t08",
+  "title": "SQL and DBMS for online assessments",
+  "phase": "T",
+  "hours": 5,
+  "needs": [
+    "t04"
+  ],
+  "problems": [
+    {"id": "t08-p1", "name": "Customers Who Never Order", "judge": "LeetCode", "url": "https://leetcode.com/problems/customers-who-never-order/", "level": "core"},
+    {"id": "t08-p2", "name": "Employees Earning More Than Their Managers", "judge": "LeetCode", "url": "https://leetcode.com/problems/employees-earning-more-than-their-managers/", "level": "core"},
+    {"id": "t08-p3", "name": "Second Highest Salary", "judge": "LeetCode", "url": "https://leetcode.com/problems/second-highest-salary/", "level": "core"},
+    {"id": "t08-p4", "name": "Rising Temperature", "judge": "LeetCode", "url": "https://leetcode.com/problems/rising-temperature/", "level": "core"},
+    {"id": "t08-p5", "name": "Department Highest Salary", "judge": "LeetCode", "url": "https://leetcode.com/problems/department-highest-salary/", "level": "stretch"},
+    {"id": "t08-p6", "name": "Department Top Three Salaries", "judge": "LeetCode", "url": "https://leetcode.com/problems/department-top-three-salaries/", "level": "stretch"}
+  ]
+}

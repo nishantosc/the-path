@@ -84,6 +84,12 @@
       "type": "trigger",
       "front": "Search for a target in a rotated sorted array.",
       "back": "Find k = index of the minimum (rotated-min search), then `lower_bound` only in `[k, n)` if `target <= nums.back()`, else in `[0, k)`. O(log n)."
+    },
+    {
+      "id": "i04-15",
+      "type": "concept",
+      "front": "Invariant of the first-Y template (`lo < hi`, `hi = mid`, `lo = mid + 1`)?",
+      "back": "Everything left of `lo` is N; `hi` is a Y (or the imaginary Y at n). So the first Y is always in `[lo, hi]`, and when `lo == hi` it's found."
     }
   ]
 }

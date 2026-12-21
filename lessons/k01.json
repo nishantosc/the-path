@@ -1,0 +1,65 @@
+{
+  "id": "k01",
+  "title": "Pattern finder: from problem statement to technique",
+  "phase": "K",
+  "hours": 1.5,
+  "needs": [],
+  "problems": [
+    {
+      "id": "k01-p1",
+      "name": "Diagnose: subarrays with sum exactly K",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "k01-p2",
+      "name": "Diagnose: the fewest-day schedule",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "k01-p3",
+      "name": "Diagnose: the assignment office",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "k01-p4",
+      "name": "Diagnose: how many minutes until the line moves",
+      "judge": "none",
+      "url": "",
+      "level": "core"
+    },
+    {
+      "id": "k01-p5",
+      "name": "Diagnose: the subway with free transfers",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    },
+    {
+      "id": "k01-p6",
+      "name": "Diagnose: the busy ledger",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    },
+    {
+      "id": "k01-p7",
+      "name": "Diagnose: the pebble piles",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    },
+    {
+      "id": "k01-p8",
+      "name": "Diagnose: paths across the field",
+      "judge": "none",
+      "url": "",
+      "level": "stretch"
+    }
+  ]
+}

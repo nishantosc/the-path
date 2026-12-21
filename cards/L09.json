@@ -16,20 +16,20 @@
     {
       "id": "L09-03",
       "type": "output",
-      "front": "`Tracer` prints `ctor`/`copy`/`move`/`dtor`; a copy appends `'`; a moved-from one prints `dtor (empty)`.\n```cpp\nTracer a(\"a\");\nTracer b = a;\nTracer c = move(a);\ncout << \"[\" << a.name << \"]\\n\";\n```",
-      "back": "```\nctor a\ncopy a'\nmove a\n[]\ndtor a\ndtor a'\ndtor (empty)\n```\n`a` is a moved-from shell (here empty); it's still destroyed, last."
+      "front": "The lesson's `Tracer` (copies append `'`, a moved-from one prints `dtor (moved-from)`).\n```cpp\nTracer a(\"a\");\nTracer b = a;\nTracer c = move(a);\ncout << \"[\" << a.name << \"]\\n\";\n```",
+      "back": "```\nctor a\ncopy -> a'\nmove a\n[]\ndtor a\ndtor a'\ndtor (moved-from)\n```\n`a` is a moved-from shell; it's still destroyed, last."
     },
     {
       "id": "L09-04",
       "type": "output",
-      "front": "`Tracer` prints `ctor`/`copy`/`move`/`dtor`; a copy appends `'`; a moved-from one prints `dtor (empty)`.\n```cpp\nvector<Tracer> v;\nv.reserve(2);\nv.push_back(Tracer(\"t\"));\nv.emplace_back(\"e\");\ncout << \"end\\n\";\n```",
-      "back": "```\nctor t\nmove t\ndtor (empty)\nctor e\nend\ndtor t\ndtor e\n```\n`push_back(T(...))` builds a temporary and moves it; `emplace_back` builds **in place** from the arguments."
+      "front": "The lesson's `Tracer` (copies append `'`, a moved-from one prints `dtor (moved-from)`).\n```cpp\nvector<Tracer> v;\nv.reserve(2);\nv.push_back(Tracer(\"t\"));\nv.emplace_back(\"e\");\ncout << \"end\\n\";\n```",
+      "back": "```\nctor t\nmove t\ndtor (moved-from)\nctor e\nend\ndtor t\ndtor e\n```\n`push_back(T(...))` builds a temporary and moves it; `emplace_back` builds **in place**."
     },
     {
       "id": "L09-05",
       "type": "output",
-      "front": "`Tracer` prints `ctor`/`copy`/`move`/`dtor`; a copy appends `'`; a moved-from one prints `dtor (empty)`.\n```cpp\nTracer pass(Tracer t) { return t; }\n// main:\nTracer x(\"x\");\nTracer y = pass(x);\ncout << \"B\\n\";\n```",
-      "back": "```\nctor x\ncopy x'\nmove x'\ndtor (empty)\nB\ndtor x'\ndtor x\n```\nPass-by-value copies; `return t` on a **parameter** can't be elided but moves automatically."
+      "front": "The lesson's `Tracer` (copies append `'`, a moved-from one prints `dtor (moved-from)`).\n```cpp\nTracer pass(Tracer t) { return t; }\n// main:\nTracer x(\"x\");\nTracer y = pass(x);\ncout << \"B\\n\";\n```",
+      "back": "```\nctor x\ncopy -> x'\nmove x'\ndtor (moved-from)\nB\ndtor x'\ndtor x\n```\nPass-by-value copies; `return t` on a **parameter** can't be elided but moves automatically."
     },
     {
       "id": "L09-06",
@@ -90,6 +90,12 @@
       "type": "output",
       "front": "C++20, `-std=c++20`:\n```cpp\nauto r = views::iota(1, 11)\n       | views::filter([](int x) { return x % 2 == 0; })\n       | views::transform([](int x) { return x * x; });\nfor (int x : r) cout << x << ' ';\n```",
       "back": "`4 16 36 64 100`\nLazy views chained with `|`: 1..10, keep evens, square them."
+    },
+    {
+      "id": "L09-16",
+      "type": "output",
+      "front": "```cpp\nconst string s = \"hello\";\nstring t = move(s);\ncout << s << ' ' << t;\n```",
+      "back": "`hello hello`\nYou can't steal from a `const` object, so `move(s)` picks the copy constructor."
     }
   ]
 }

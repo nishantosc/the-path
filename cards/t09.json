@@ -1,0 +1,15 @@
+{
+  "lesson": "t09",
+  "cards": [
+    {"id": "t09-01", "type": "concept", "front": "The three passes on the master list?", "back": "1. First solve (clean, from a blank file).\n2. Cold re-solve about a week later, no notes.\n3. Timed re-solve: 20 min interview, 30 min contest."},
+    {"id": "t09-02", "type": "concept", "front": "When is a master-list problem **done**?", "back": "A clean pass 3: on time, no hints, accepted with at most one wrong submission (not a missing idea), key idea said before coding and complexity after."},
+    {"id": "t09-03", "type": "trap", "front": "Pass 2 accepted, but only after you found you'd forgotten a key step (e.g. `count[0] = 1`). Count it?", "back": "No: a missing idea is a **fail**. Write the idea in the \"idea I missed\" column and send the problem back to pass 1."},
+    {"id": "t09-04", "type": "trap", "front": "You run passes 2 and 3 group by group, in list order. What's lost?", "back": "Recognition practice: the heading tells you the pattern. Shuffle passes 2 and 3 across groups and cover the headings."},
+    {"id": "t09-05", "type": "concept", "front": "Interview soon: which subset, and how long does it take?", "back": "The **interview 40** (t06's top 30 + 10). 3 passes × 40 = 120 sessions, about 3 weeks at ~6 a day."},
+    {"id": "t09-06", "type": "concept", "front": "The most valuable column in the tracking table?", "back": "**Idea I missed**: one line per failed pass. It's what you reread the night before an interview or contest."},
+    {"id": "t09-07", "type": "trigger", "front": "\"Minimum value such that…\" and a yes/no check that flips only once.", "back": "Binary search on the answer (Koko Eating Bananas, Factory Machines)."},
+    {"id": "t09-08", "type": "trigger", "front": "Count subarrays with sum exactly `x`; values can be negative.", "back": "Prefix sums + hash map of counts, seeded with `count[0] = 1`. Not a sliding window: negatives break monotonicity."},
+    {"id": "t09-09", "type": "trigger", "front": "\"Next greater\" / \"nearest smaller\" for every element.", "back": "Monotonic stack: each index is pushed and popped once, O(n)."},
+    {"id": "t09-10", "type": "trigger", "front": "Shortest number of steps in an unweighted grid vs. with weighted edges.", "back": "Unweighted: BFS. Non-negative weights: Dijkstra."}
+  ]
+}

@@ -65,7 +65,7 @@
       "id": "c05-11",
       "type": "trap",
       "front": "Correct idea with `unordered_map`, but Codeforces gives a surprising TLE.",
-      "back": "Anti-hash tests can push many keys into one bucket, making operations slow.\nSwitch to `map`."
+      "back": "Anti-hash tests push many keys into one bucket, so O(1) average becomes O(n) per op.\nSwitch to `map`: O(log n) guaranteed."
     },
     {
       "id": "c05-12",
@@ -77,13 +77,37 @@
       "id": "c05-13",
       "type": "trap",
       "front": "```cpp\nfor (auto [k, c] : cnt)\n    if (c == 1) cnt.erase(k);\n```",
-      "back": "Erasing inside a range-for over the map breaks the loop.\nCollect the keys first, erase them after the loop."
+      "back": "Erasing destroys the entry the loop stands on, so the loop can't step to the next one.\nCollect the keys in a vector first, erase them after the loop."
     },
     {
       "id": "c05-14",
       "type": "trap",
       "front": "You store values in a `set<int>`, then need how many copies of each there were.",
       "back": "A set keeps only one copy, so the counts are lost.\nUse `map<int,int>` to count copies."
+    },
+    {
+      "id": "c05-15",
+      "type": "trigger",
+      "front": "Find two positions whose values sum to x (n = 2·10⁵).",
+      "back": "One pass with a map value → index: at each a[i], look up `x - a[i]` **before** inserting a[i].\nO(n log n) with `map`, O(n) average with `unordered_map`."
+    },
+    {
+      "id": "c05-16",
+      "type": "trap",
+      "front": "```cpp\nunordered_map<pair<int,int>, int> seen;\n```",
+      "back": "Doesn't compile: there's no built-in hash for `pair`.\nUse `map<pair<int,int>, int>`: pairs already know how to compare."
+    },
+    {
+      "id": "c05-17",
+      "type": "concept",
+      "front": "Why is `map` O(log n) per operation but `unordered_map` O(1) on average?",
+      "back": "`map` is a balanced search tree: each step discards about half the keys.\n`unordered_map` hashes the key straight to a bucket, like a cloakroom hook number."
+    },
+    {
+      "id": "c05-18",
+      "type": "output",
+      "front": "What does this print?\n```cpp\nmap<int,int> cnt = {{5, 2}, {1, 3}};\nfor (auto [k, c] : cnt) c *= 2;\nfor (auto &[k, c] : cnt) c += 1;\nfor (auto [k, c] : cnt) cout << c << \" \";\n```",
+      "back": "```\n4 3 \n```\nPlain `auto` copies, so `*= 2` is lost; `auto &` changes the map's values."
     }
   ]
 }

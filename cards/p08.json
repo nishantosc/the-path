@@ -11,7 +11,7 @@
       "id": "p08-02",
       "type": "trigger",
       "front": "Sum of dist(u, v) over all pairs of a tree, n = 2·10⁵.",
-      "back": "Count per edge: edge (p, v) is on sz[v]·(n − sz[v]) paths. Total = Σ over edges of that, O(n)."
+      "back": "Count per edge: edge (p, v) lies on sz[v]·(n − sz[v]) paths (one end inside subtree(v), one outside). Sum that over edges: O(n)."
     },
     {
       "id": "p08-03",
@@ -71,7 +71,25 @@
       "id": "p08-12",
       "type": "trap",
       "front": "Distance-sum tree DP with `vector<int> sz, down`.",
-      "back": "Sums reach n²/2 ≈ 2·10¹⁰ (weighted: 8·10¹⁵). Use `long long` for the sz-based sums too, not just the answer."
+      "back": "Sums reach n²/2 ≈ 2·10¹⁰ (weighted: 8·10¹⁵), so `down` overflows before `ans` is even computed. Make every array feeding the sum `long long`."
+    },
+    {
+      "id": "p08-13",
+      "type": "cloze",
+      "front": "Fill the blank (max independent set):\n```cpp\nin[v]  = 1 + Σ out[c];\nout[v] = Σ ____;\n```",
+      "back": "`max(in[c], out[c])`\nIf v isn't picked, each child does whatever is best for its subtree."
+    },
+    {
+      "id": "p08-14",
+      "type": "concept",
+      "front": "Rerooting: why can the root slide from p to child v in O(1)?",
+      "back": "Every subtree stays the same except those of p and v. Only the edge (p, v)'s contribution changes, so ans[v] = ans[p] + a local fix."
+    },
+    {
+      "id": "p08-15",
+      "type": "trigger",
+      "front": "Orient every tree edge so all cities are reachable from the capital; find the best capital.",
+      "back": "Cost 0 along a road, 1 against. ans[1] = Σ costs; sliding p → v flips one edge: ans[v] = ans[p] − c + (1 − c)."
     }
   ]
 }

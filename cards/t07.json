@@ -1,0 +1,77 @@
+{
+ "lesson": "t07",
+ "cards": [
+  {
+   "id": "t07-01",
+   "type": "concept",
+   "front": "LLD round: the six steps of the method?",
+   "back": "Clarify requirements → nouns = classes, verbs = methods → has-a vs is-a → interface where change is likely → walk through a use case → extend for a change request."
+  },
+  {
+   "id": "t07-02",
+   "type": "concept",
+   "front": "What does an LLD interviewer actually score?",
+   "back": "Clarifying first, classes with one clear job, sensible relationships, a design that works on a walk-through, and one that absorbs a change request. All while thinking out loud."
+  },
+  {
+   "id": "t07-03",
+   "type": "trigger",
+   "front": "\"The pricing rule might change\" / \"support several ways to compute X\"",
+   "back": "**Strategy**: an abstract class (`PricingStrategy::fee`) held by pointer; each rule is a subclass, swappable at run time."
+  },
+  {
+   "id": "t07-04",
+   "type": "trigger",
+   "front": "\"When a book is returned, tell whoever is waiting\" / \"subscribe to updates\"",
+   "back": "**Observer**: the subject keeps a list of observers and calls each one when its state changes, without knowing what they do."
+  },
+  {
+   "id": "t07-05",
+   "type": "trigger",
+   "front": "\"Create an email or SMS notifier depending on a config string\"",
+   "back": "**Factory**: one function `unique_ptr<Notifier> makeNotifier(channel)` decides the concrete class; the rest of the code only sees `Notifier`."
+  },
+  {
+   "id": "t07-06",
+   "type": "concept",
+   "front": "Why is a singleton often called a smell?",
+   "back": "It's global state: dependencies are hidden (not visible in constructors) and tests can't swap in a fake. Prefer creating one object in `main` and injecting it."
+  },
+  {
+   "id": "t07-07",
+   "type": "concept",
+   "front": "SOLID: S and D in plain words?",
+   "back": "**S**: one class, one reason to change.\n**D**: depend on an abstract class passed in from outside (dependency injection), not on a concrete one."
+  },
+  {
+   "id": "t07-08",
+   "type": "trap",
+   "front": "`struct Penguin : Bird` where `Bird` has `fly()`, and `Penguin::fly()` throws.",
+   "back": "Breaks Liskov substitution: loops over `Bird*` now crash. Fix the hierarchy: only a `FlyingBird` subclass has `fly()`."
+  },
+  {
+   "id": "t07-09",
+   "type": "trap",
+   "front": "`class ParkingLot : public vector<ParkingSpot>` to save typing.",
+   "back": "A lot *has* spots, it isn't a vector: callers can now `clear()` or `push_back` and break it. Make the vector a private member (composition)."
+  },
+  {
+   "id": "t07-10",
+   "type": "concept",
+   "front": "`Car`, `Bike`, `Truck` subclasses differ only in `size()`. Good design?",
+   "back": "No: inheritance is for differing *behaviour*. A value difference is a field (`Vehicle{plate, size}`). Switch to subclasses only if types start acting differently."
+  },
+  {
+   "id": "t07-11",
+   "type": "concept",
+   "front": "Snake and ladder: how should snakes and ladders be modelled?",
+   "back": "As the same thing: a jump `from → to` in one `map<int,int>` on the board. Separate subclasses would add classes with no behavioural difference."
+  },
+  {
+   "id": "t07-12",
+   "type": "concept",
+   "front": "Java: interface vs abstract class?",
+   "back": "A class implements many interfaces but extends one class. Interfaces: only constants as fields, no constructors, `default` methods (Java 8+). Abstract classes: instance fields, constructors, any access."
+  }
+ ]
+}

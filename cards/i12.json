@@ -78,6 +78,18 @@
    "type": "concept",
    "front": "Clone Graph: what stops the DFS from looping on cycles?",
    "back": "A map original → copy, filled **before** recursing into neighbours. An already-cloned node returns its copy."
+  },
+  {
+   "id": "i12-14",
+   "type": "concept",
+   "front": "Why does BFS reach every node first along a shortest path (equal edge costs)?",
+   "back": "The queue always holds distance-d nodes at the front and distance-(d+1) nodes at the back, so nodes leave in order of distance. The first discovery is the shortest; later routes find `dist` already set."
+  },
+  {
+   "id": "i12-15",
+   "type": "concept",
+   "front": "Adjacency list vs adjacency matrix: memory, and when to use each?",
+   "back": "List: O(n + m), the default. Matrix: O(n²), O(1) edge check; only for small n (a few thousand at most)."
   }
  ]
 }

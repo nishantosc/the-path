@@ -84,6 +84,12 @@
       "type": "concept",
       "front": "Polymorphism only happens through what?",
       "back": "A **pointer or reference** to the base. Calling on an object directly (`c.f()`) always uses that object's own type."
+    },
+    {
+      "id": "L04-15",
+      "type": "concept",
+      "front": "`A::g` is virtual; `C : B : A` overrides `g` without writing `virtual`. Is `C::g` virtual?",
+      "back": "Yes. Once a function is virtual in a base, it stays virtual in every class below. (Still write `override` so the compiler checks it.)"
     }
   ]
 }

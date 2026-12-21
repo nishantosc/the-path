@@ -84,6 +84,24 @@
    "type": "trap",
    "front": "Calling `pq.top()` without a check.",
    "back": "On an empty heap `top()` is undefined behaviour (often a crash). Check `!pq.empty()` first."
+  },
+  {
+   "id": "i11-15",
+   "type": "concept",
+   "front": "A heap is stored in a plain array. Where are the children and parent of index `i`?",
+   "back": "Children at `2i+1` and `2i+2`, parent at `(i-1)/2`. The tree is filled level by level with no gaps, so positions alone define it."
+  },
+  {
+   "id": "i11-16",
+   "type": "concept",
+   "front": "Heap `push` and `pop`: how do they restore the rule?",
+   "back": "**push**: add at the end, sift **up** while bigger than the parent.\n**pop**: move the last element to the root, sift **down**, swapping with the **bigger** child. Each walks one path: O(log n)."
+  },
+  {
+   "id": "i11-17",
+   "type": "concept",
+   "front": "Top-K: how do you decide between a min-heap and a max-heap?",
+   "back": "The top should be the item you'd **throw away first**. Keep the K largest → throw away small → min-heap. Keep the K closest → throw away far → max-heap."
   }
  ]
 }

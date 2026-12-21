@@ -1,0 +1,83 @@
+{
+  "lesson": "p27",
+  "cards": [
+    {
+      "id": "p27-01",
+      "type": "concept",
+      "front": "How are ICPC teams ranked?",
+      "back": "1. Problems solved, most first.\n2. Ties: penalty time, lowest first.\nOne more problem beats any amount of penalty."
+    },
+    {
+      "id": "p27-02",
+      "type": "cloze",
+      "front": "ICPC penalty = sum over **solved** problems of\n(____) + 20 × (rejected tries on it before AC)",
+      "back": "the minute of the accepted submission, counted from the contest start (AC at 2:15 adds 135)."
+    },
+    {
+      "id": "p27-03",
+      "type": "concept",
+      "front": "4 wrong submissions on a problem you never solve: penalty?",
+      "back": "**Zero.** Only solved problems count, so submitting an unsure solution in the last minutes is free."
+    },
+    {
+      "id": "p27-04",
+      "type": "concept",
+      "front": "Two problems take 15 and 45 minutes, back to back. Penalty easy-first vs hard-first?",
+      "back": "Easy first: 15 + 60 = 75. Hard first: 45 + 60 = 105.\nPenalty sums finish times, so short jobs first."
+    },
+    {
+      "id": "p27-05",
+      "type": "concept",
+      "front": "Why does testing 5 minutes before submitting usually pay?",
+      "back": "It costs 5 min of penalty; a WA costs 20 plus debugging. If the chance of a bug is above ~1 in 4, testing wins."
+    },
+    {
+      "id": "p27-06",
+      "type": "trigger",
+      "front": "Minute 20: 25 teams have solved B; your team labelled B \"unknown\" or \"hard\".",
+      "back": "**Re-read B now** with fresh eyes: it probably has an easy idea you missed or misread. The scoreboard re-checks labels; it doesn't replace them."
+    },
+    {
+      "id": "p27-07",
+      "type": "concept",
+      "front": "The one-computer keyboard rule?",
+      "back": "Only type a solution that's complete on paper: algorithm, complexity checked, sample traced by hand, tricky parts written down. On WA: print, leave the seat, debug on paper."
+    },
+    {
+      "id": "p27-08",
+      "type": "concept",
+      "front": "Stuck alarms during a contest?",
+      "back": "20 min no progress → re-read the statement with the limits, explain it to a teammate.\n40 min no idea → park it, note what you tried, move on."
+    },
+    {
+      "id": "p27-09",
+      "type": "concept",
+      "front": "The last hour (4:00–5:00) plan?",
+      "back": "Scoreboard usually frozen: ignore others. Rank problems by chance of AC by 5:00, pick at most two, all three people on them. No new code after ~4:45."
+    },
+    {
+      "id": "p27-10",
+      "type": "trap",
+      "front": "After a WA you tweak one line and resubmit \"to see\".",
+      "back": "Each blind try costs 20 minutes if you later solve it.\n\nFix: every resubmit needs a specific bug fixed and a new test passed."
+    },
+    {
+      "id": "p27-11",
+      "type": "concept",
+      "front": "First lines of the WA-under-pressure checklist?",
+      "back": "0 breathe, print · 1 re-read the statement · 2 overflow anywhere? · 3 reset between test cases · 4 edge cases · 5 off-by-one."
+    },
+    {
+      "id": "p27-12",
+      "type": "trap",
+      "front": "70 minutes on G, no idea, \"we can't stop now\".",
+      "back": "Sunk cost: the 70 minutes are gone either way.\n\nFix: ask where the *next* 30 minutes earn most, and respect the 20/40-minute alarms."
+    },
+    {
+      "id": "p27-13",
+      "type": "concept",
+      "front": "The most valuable column in the debrief, and how to use it?",
+      "back": "**Cause** per unsolved problem (misread, wrong idea, bug, too slow to code…). Count causes over several contests to decide what to train."
+    }
+  ]
+}

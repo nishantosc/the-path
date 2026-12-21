@@ -71,7 +71,7 @@
    "id": "i17-12",
    "type": "trap",
    "front": "`__builtin_popcount(x)` with `long long x`.",
-   "back": "It only sees 32 bits. Use `__builtin_popcountll`."
+   "back": "It takes 32 bits, so a `long long` loses its top half: `1LL << 35` reports 0 ones. Use `__builtin_popcountll`."
   },
   {
    "id": "i17-13",
@@ -90,6 +90,24 @@
    "type": "concept",
    "front": "n = 4 items, mask = 10. Which items are chosen?",
    "back": "10 = 1010: bits 1 and 3, so items 1 and 3 (0-indexed)."
+  },
+  {
+   "id": "i17-16",
+   "type": "concept",
+   "front": "Two's complement: how is −x stored, and what is `~x`?",
+   "back": "−x = `~x + 1` (flip all bits, add 1). So `~x = −x − 1`: `~12 = −13`, `~0 = −1`."
+  },
+  {
+   "id": "i17-17",
+   "type": "output",
+   "front": "Output?\n```cpp\ncout << (12 & -12) << ' ' << (40 & -40);\n```",
+   "back": "```\n4 8\n```\n`x & -x` keeps only the lowest 1 bit: 12 = 1100, 40 = 101000."
+  },
+  {
+   "id": "i17-18",
+   "type": "concept",
+   "front": "Why does `x & (x - 1)` clear the lowest 1 bit?",
+   "back": "x − 1 turns the lowest 1 into 0 and the zeros below it into 1s; higher bits stay. The AND zeroes that lowest 1 and everything below."
   }
  ]
 }

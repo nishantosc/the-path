@@ -11,7 +11,7 @@
       "id": "p04-02",
       "type": "trigger",
       "front": "Many \"add v to a[l..r]\" updates mixed with \"what is a[k] now?\" queries.",
-      "back": "BIT over the **difference array**: `add(l, v); add(r + 1, -v)`; the value at k is `sum(k)`. Size n + 1."
+      "back": "BIT over the **difference array**: `add(l, v); add(r + 1, -v)`; the value at k is `sum(k)`. (Sizing it n + 1 keeps the r + 1 slot obvious.)"
     },
     {
       "id": "p04-03",
@@ -78,6 +78,24 @@
       "type": "trap",
       "front": "Using `kth` on a BIT that holds arbitrary (possibly negative) values.",
       "back": "The walk assumes prefix sums only grow. It's only valid when every a[i] ≥ 0 (counts)."
+    },
+    {
+      "id": "p04-14",
+      "type": "concept",
+      "front": "Why does `i & -i` give the lowest set bit?",
+      "back": "−i = ~i + 1. The +1 carries through the flipped trailing zeros and lands on i's lowest 1. Above it, −i is still flipped, so AND keeps only that bit."
+    },
+    {
+      "id": "p04-15",
+      "type": "concept",
+      "front": "Why does a Fenwick prefix query touch only O(log n) cells?",
+      "back": "Each step `i -= i & -i` clears one set bit of i, and i has at most log₂ n + 1 set bits."
+    },
+    {
+      "id": "p04-16",
+      "type": "trap",
+      "front": "Range sum on a BIT written as `sum(r) - sum(l)`.",
+      "back": "Drops a[l] from every range. It's `sum(r) - sum(l - 1)`, same as ordinary prefix sums."
     }
   ]
 }

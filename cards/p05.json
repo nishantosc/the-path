@@ -84,6 +84,18 @@
       "type": "trap",
       "front": "Range assign + range add tags. In `push` you apply the add, then the assign.",
       "back": "The assign wipes the add you just pushed. Tag means \"first assign, then add\": push assign first, then add."
+    },
+    {
+      "id": "p05-15",
+      "type": "concept",
+      "front": "Why does a segment tree query visit only O(log n) nodes?",
+      "back": "Only partial nodes recurse, and a partial node must contain a query endpoint. At most 2 per level → at most 4 visited per level, ~4 log n total."
+    },
+    {
+      "id": "p05-16",
+      "type": "concept",
+      "front": "Lazy propagation: why is it safe to leave children stale under a tagged node?",
+      "back": "Every path to them passes through the tagged node, and nobody goes below it without pushing first. No one can read a stale value."
     }
   ]
 }

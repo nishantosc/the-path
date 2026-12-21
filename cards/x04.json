@@ -1,89 +1,95 @@
 {
- "lesson": "x04",
- "cards": [
-  {
-   "id": "x04-01",
-   "type": "trigger",
-   "front": "Sum of `min` (or `max`) over all subarrays, n up to 10⁶.",
-   "back": "Previous smaller `L[i]` and next smaller-or-equal `R[i]` with a stack; answer = Σ a[i]·(i − L[i])·(R[i] − i). O(n)."
-  },
-  {
-   "id": "x04-02",
-   "type": "trigger",
-   "front": "Maximum of every window of size k.",
-   "back": "Monotonic deque of indices, values decreasing front → back; the front is the window max. O(n)."
-  },
-  {
-   "id": "x04-03",
-   "type": "trigger",
-   "front": "Largest all-free rectangle in a 0/1 grid.",
-   "back": "For each row, column heights of free cells ending there form a histogram; take its largest rectangle. O(n·m)."
-  },
-  {
-   "id": "x04-04",
-   "type": "cloze",
-   "front": "Previous strictly smaller index `L[i]` (−1 if none).\n```cpp\nfor (int i = 0; i < n; i++) {\n  while (!st.empty() && ____) st.pop();\n  L[i] = st.empty() ? -1 : st.top();\n  st.push(i);\n}\n```",
-   "back": "`a[st.top()] >= a[i]`\n\nPop everything not strictly smaller; the top left over is the previous strictly smaller."
-  },
-  {
-   "id": "x04-05",
-   "type": "cloze",
-   "front": "Sum of Subarray Minimums, given `L` (prev strictly smaller) and `R` (next smaller or equal).\n```cpp\nlong long ans = 0;\nfor (int i = 0; i < n; i++)\n  ans += 1LL * a[i] * (i - L[i]) * ____;\n```",
-   "back": "`(R[i] - i)`\n\nRight ends can be i..R[i]−1: that's `R[i] − i` choices."
-  },
-  {
-   "id": "x04-06",
-   "type": "concept",
-   "front": "Contribution counting with equal values: which side is strict?",
-   "back": "One side strict, the other not: strictly smaller on the left, smaller-or-equal on the right. Each subarray then belongs to its rightmost minimum."
-  },
-  {
-   "id": "x04-07",
-   "type": "cloze",
-   "front": "Sliding window maximum, window size k.\n```cpp\ndeque<int> dq;   // indices, values decreasing\nfor (int i = 0; i < n; i++) {\n  while (!dq.empty() && a[dq.back()] <= a[i])\n    dq.pop_back();\n  dq.push_back(i);\n  if (____) dq.pop_front();\n  if (i >= k - 1) cout << a[dq.front()] << ' ';\n}\n```",
-   "back": "`dq.front() <= i - k`\n\nThe front index has left the window [i − k + 1, i]."
-  },
-  {
-   "id": "x04-08",
-   "type": "concept",
-   "front": "a = [5, 1, 5]. On how many subarrays is the 1 the minimum?",
-   "back": "L = −1, R = 3, i = 1: (1 − (−1))·(3 − 1) = 4."
-  },
-  {
-   "id": "x04-09",
-   "type": "trap",
-   "front": "Contribution sum with both sides strict (or both non-strict).",
-   "back": "Subarrays with equal minimums get counted twice (or not at all). Make exactly one side strict."
-  },
-  {
-   "id": "x04-10",
-   "type": "trap",
-   "front": "Pushing values instead of indices on the monotonic stack/deque.",
-   "back": "You need positions to compute `i − L[i]` and to tell when a deque element has left the window."
-  },
-  {
-   "id": "x04-11",
-   "type": "trap",
-   "front": "`int cnt = (i - L[i]) * (R[i] - i);` for n = 10⁶.",
-   "back": "Up to ~2.5·10¹¹: overflow. Use `long long` (e.g. `1LL * ...`) and the modulus if asked."
-  },
-  {
-   "id": "x04-12",
-   "type": "trap",
-   "front": "Reusing the stack for the R pass right after the L pass.",
-   "back": "Leftover indices give wrong answers. Clear it: `st = stack<int>();`."
-  },
-  {
-   "id": "x04-13",
-   "type": "concept",
-   "front": "Window-max deque: why may an older, smaller element be dropped when a bigger one arrives?",
-   "back": "The older one leaves the window first, and while both are inside, the newer one is at least as big. It can never be the max again."
-  },
-  {
-   "id": "x04-14",
-   "type": "concept",
-   "front": "Sum over all subarrays of (max − min)?",
-   "back": "Σ a[i]·(cntMax[i] − cntMin[i]). Get cntMax by running the min-count function on −a."
-  }
- ]
+  "lesson": "x04",
+  "cards": [
+    {
+      "id": "x04-01",
+      "type": "trigger",
+      "front": "Sum of `min` (or `max`) over all subarrays, n up to 10⁶.",
+      "back": "Previous smaller `L[i]` and next smaller-or-equal `R[i]` with a stack; answer = Σ a[i]·(i − L[i])·(R[i] − i). O(n)."
+    },
+    {
+      "id": "x04-02",
+      "type": "trigger",
+      "front": "Maximum of every window of size k.",
+      "back": "Monotonic deque of indices, values decreasing front → back; the front is the window max. O(n)."
+    },
+    {
+      "id": "x04-03",
+      "type": "trigger",
+      "front": "Largest all-free rectangle in a 0/1 grid.",
+      "back": "For each row, column heights of free cells ending there form a histogram; take its largest rectangle. O(n·m)."
+    },
+    {
+      "id": "x04-04",
+      "type": "cloze",
+      "front": "Previous strictly smaller index `L[i]` (−1 if none).\n```cpp\nfor (int i = 0; i < n; i++) {\n  while (!st.empty() && ____) st.pop();\n  L[i] = st.empty() ? -1 : st.top();\n  st.push(i);\n}\n```",
+      "back": "`a[st.top()] >= a[i]`\n\nPop everything not strictly smaller; the top left over is the previous strictly smaller."
+    },
+    {
+      "id": "x04-05",
+      "type": "cloze",
+      "front": "Sum of Subarray Minimums, given `L` (prev strictly smaller) and `R` (next smaller or equal).\n```cpp\nlong long ans = 0;\nfor (int i = 0; i < n; i++)\n  ans += 1LL * a[i] * (i - L[i]) * ____;\n```",
+      "back": "`(R[i] - i)`\n\nRight ends can be i..R[i]−1: that's `R[i] − i` choices."
+    },
+    {
+      "id": "x04-06",
+      "type": "concept",
+      "front": "Contribution counting with equal values: which side is strict?",
+      "back": "One side strict, the other not: strictly smaller on the left, smaller-or-equal on the right. Each subarray then belongs to its rightmost minimum."
+    },
+    {
+      "id": "x04-07",
+      "type": "cloze",
+      "front": "Sliding window maximum, window size k.\n```cpp\ndeque<int> dq;   // indices, values decreasing\nfor (int i = 0; i < n; i++) {\n  while (!dq.empty() && a[dq.back()] <= a[i])\n    dq.pop_back();\n  dq.push_back(i);\n  if (____) dq.pop_front();\n  if (i >= k - 1) cout << a[dq.front()] << ' ';\n}\n```",
+      "back": "`dq.front() <= i - k`\n\nThe front index has left the window [i − k + 1, i]."
+    },
+    {
+      "id": "x04-08",
+      "type": "concept",
+      "front": "a = [5, 1, 5]. On how many subarrays is the 1 the minimum?",
+      "back": "L = −1, R = 3, i = 1: (1 − (−1))·(3 − 1) = 4.\n2 left ends × 2 right ends: [1], [5,1], [1,5], [5,1,5]."
+    },
+    {
+      "id": "x04-09",
+      "type": "trap",
+      "front": "Contribution sum with both sides strict (or both non-strict).",
+      "back": "Subarrays with equal minimums get counted twice (or not at all). Make exactly one side strict."
+    },
+    {
+      "id": "x04-10",
+      "type": "trap",
+      "front": "Pushing values instead of indices on the monotonic stack/deque.",
+      "back": "You need positions to compute `i − L[i]` and to tell when a deque element has left the window."
+    },
+    {
+      "id": "x04-11",
+      "type": "trap",
+      "front": "`int cnt = (i - L[i]) * (R[i] - i);` for n = 10⁶.",
+      "back": "Up to ~2.5·10¹¹: overflow. Use `long long` (e.g. `1LL * ...`) and the modulus if asked."
+    },
+    {
+      "id": "x04-12",
+      "type": "trap",
+      "front": "Reusing the stack for the R pass right after the L pass.",
+      "back": "Leftover indices from the L pass corrupt the first R values. Clear it: `st = stack<int>();` (or `st.clear()` for a vector)."
+    },
+    {
+      "id": "x04-13",
+      "type": "concept",
+      "front": "Window-max deque: why may an older, smaller element be dropped when a bigger one arrives?",
+      "back": "The older one leaves the window first, and while both are inside, the newer one is at least as big. It can never be the max again."
+    },
+    {
+      "id": "x04-14",
+      "type": "concept",
+      "front": "Sum over all subarrays of (max − min)?",
+      "back": "Σ a[i]·(cntMax[i] − cntMin[i]). Get cntMax by running the min-count function on −a."
+    },
+    {
+      "id": "x04-15",
+      "type": "concept",
+      "front": "Sum of subarray minimums on `[2, 2, 2]`: each element's count with strict-left, non-strict-right?",
+      "back": "1, 2, 3 (the rightmost 2 owns the most). Total 6 = number of subarrays; answer 2·6 = 12."
+    }
+  ]
 }

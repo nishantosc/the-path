@@ -1,83 +1,20 @@
 {
   "lesson": "i02",
   "cards": [
-    {
-      "id": "i02-01",
-      "type": "trigger",
-      "front": "Find a pair with a given sum in a **sorted** array, using O(1) extra memory.",
-      "back": "**Opposite-end two pointers**: L at start, R at end. Sum too big → `r--`; too small → `l++`; equal → done. O(n) time, O(1) space."
-    },
-    {
-      "id": "i02-02",
-      "type": "trigger",
-      "front": "Remove some elements from an array **in place**, keeping the rest in order.",
-      "back": "**Read/write pointers**: `r` scans everything, `w` is where the next kept element goes. `a[0..w-1]` is the result. O(n), O(1) space."
-    },
-    {
-      "id": "i02-03",
-      "type": "concept",
-      "front": "Sorted pair-sum: `a[L] + a[R]` is too big. Why may we drop `a[R]` for good?",
-      "back": "Its smallest possible partner is `a[L]` (the smallest value left), and even that sum is too big. So `a[R]` can't be in any answer."
-    },
-    {
-      "id": "i02-04",
-      "type": "cloze",
-      "front": "Two Sum II (sorted, 1-based answer):\n```cpp\nint l = 0, r = (int)a.size() - 1;\nwhile (l < r) {\n    int sum = a[l] + a[r];\n    if (sum == target) return {l + 1, r + 1};\n    ____\n    else l++;\n}\n```",
-      "back": "`if (sum > target) r--;`\n`a[r]` is too big even with the smallest value left, so discard it."
-    },
-    {
-      "id": "i02-05",
-      "type": "cloze",
-      "front": "Remove Duplicates from Sorted Array (n ≥ 1):\n```cpp\nint w = 1;\nfor (int r = 1; r < (int)nums.size(); r++)\n    if (____) nums[w++] = nums[r];\nreturn w;\n```",
-      "back": "`nums[r] != nums[w - 1]`\nKeep a value only if it differs from the last **kept** one."
-    },
-    {
-      "id": "i02-06",
-      "type": "output",
-      "front": "```cpp\nvector<int> a = {3, 2, 2, 3, 4};\nint w = 0;\nfor (int r = 0; r < 5; r++)\n    if (a[r] != 3) a[w++] = a[r];\nfor (int i = 0; i < w; i++) cout << a[i];\ncout << \" \" << w;\n```",
-      "back": "```\n224 3\n```\nRead/write filter: every non-3 is copied forward in order."
-    },
-    {
-      "id": "i02-07",
-      "type": "trap",
-      "front": "Pair-sum with two pointers written as `while (l <= r)`.",
-      "back": "When `l == r` an element gets paired with itself. Use `while (l < r)`."
-    },
-    {
-      "id": "i02-08",
-      "type": "trap",
-      "front": "Opposite-end pointers on an **unsorted** array to find a pair sum.",
-      "back": "The \"this end is useless\" argument needs sorted order, so pairs get skipped. Sort first (O(n log n)) if allowed, or use the hash map from i01."
-    },
-    {
-      "id": "i02-09",
-      "type": "trap",
-      "front": "3Sum outputs the same triplet several times.",
-      "back": "Skip duplicates: `if (i > 0 && a[i] == a[i-1]) continue;` in the outer loop, and after a hit move `l`/`r` past equal values."
-    },
-    {
-      "id": "i02-10",
-      "type": "complexity",
-      "front": "3Sum by sorting + two pointers.",
-      "back": "O(n²) time: for each of n first numbers, an O(n) pointer walk (sorting's O(n log n) is smaller). O(1) extra space besides the output."
-    },
-    {
-      "id": "i02-11",
-      "type": "trigger",
-      "front": "\"Container With Most Water\": pick two lines maximizing `min(h[l], h[r]) * (r - l)`.",
-      "back": "**Opposite ends, always move the shorter line**: with any closer partner it's narrower and still capped by its own height, so it's useless. O(n)."
-    },
-    {
-      "id": "i02-12",
-      "type": "trigger",
-      "front": "\"Squares of a sorted array (with negatives), output sorted\", in O(n).",
-      "back": "**Opposite ends, fill from the back**: the largest square is at one of the two ends. Write the bigger of `a[l]²`/`a[r]²` at position k, move that pointer, k−−."
-    },
-    {
-      "id": "i02-13",
-      "type": "concept",
-      "front": "Read/write pointers: why can `a[w++] = a[r]` never overwrite a value still needed?",
-      "back": "`w ≤ r` always, so we only write at positions already read."
-    }
+    {"id": "i02-01", "type": "trigger", "front": "Find a pair with a given sum in a **sorted** array, using O(1) extra memory.", "back": "**Opposite-end two pointers**: L at start, R at end. Sum too big → `r--`; too small → `l++`; equal → done. O(n) time, O(1) space."},
+    {"id": "i02-02", "type": "trigger", "front": "Remove some elements from an array **in place**, keeping the rest in order.", "back": "**Read/write pointers**: `r` scans everything, `w` is where the next kept element goes. `a[0..w-1]` is the result. O(n), O(1) space."},
+    {"id": "i02-03", "type": "concept", "front": "Sorted pair-sum: `a[L] + a[R]` is too big. Why may we drop `a[R]` for good?", "back": "Its smallest possible partner is `a[L]` (the smallest value left), and even that sum is too big. So `a[R]` can't be in any answer."},
+    {"id": "i02-04", "type": "cloze", "front": "Two Sum II (sorted, 1-based answer):\n```cpp\nint l = 0, r = (int)a.size() - 1;\nwhile (l < r) {\n    int sum = a[l] + a[r];\n    if (sum == target) return {l + 1, r + 1};\n    ____\n    else l++;\n}\n```", "back": "`if (sum > target) r--;`\n`a[r]` is too big even with the smallest value left, so discard it."},
+    {"id": "i02-05", "type": "cloze", "front": "Remove Duplicates from Sorted Array (n ≥ 1):\n```cpp\nint w = 1;\nfor (int r = 1; r < (int)nums.size(); r++)\n    if (____) nums[w++] = nums[r];\nreturn w;\n```", "back": "`nums[r] != nums[w - 1]`\nKeep a value only if it differs from the last **kept** one."},
+    {"id": "i02-06", "type": "output", "front": "```cpp\nvector<int> a = {3, 2, 2, 3, 4};\nint w = 0;\nfor (int r = 0; r < 5; r++)\n    if (a[r] != 3) a[w++] = a[r];\nfor (int i = 0; i < w; i++) cout << a[i];\ncout << \" \" << w;\n```", "back": "```\n224 3\n```\nRead/write filter: every non-3 is copied forward in order."},
+    {"id": "i02-07", "type": "trap", "front": "Pair-sum with two pointers written as `while (l <= r)`.", "back": "When `l == r` an element gets paired with itself. Use `while (l < r)`."},
+    {"id": "i02-08", "type": "trap", "front": "Opposite-end pointers on an **unsorted** array to find a pair sum.", "back": "The \"this end is useless\" argument needs sorted order, so pairs get skipped. Sort first (O(n log n)) if allowed, or use the hash map from i01."},
+    {"id": "i02-09", "type": "trap", "front": "3Sum outputs the same triplet several times.", "back": "Skip duplicates: `if (i > 0 && a[i] == a[i-1]) continue;` in the outer loop, and after a hit move `l`/`r` past equal values."},
+    {"id": "i02-10", "type": "complexity", "front": "3Sum by sorting + two pointers.", "back": "O(n²) time: for each of n first numbers, an O(n) pointer walk (sorting's O(n log n) is smaller). O(1) extra space besides the output."},
+    {"id": "i02-11", "type": "trigger", "front": "\"Container With Most Water\": pick two lines maximizing `min(h[l], h[r]) * (r - l)`.", "back": "**Opposite ends, always move the shorter line**: with any closer partner it's narrower and still capped by its own height, so it's useless. O(n)."},
+    {"id": "i02-12", "type": "trigger", "front": "\"Squares of a sorted array (with negatives), output sorted\", in O(n).", "back": "**Opposite ends, fill from the back**: the largest square is at one of the two ends. Write the bigger of `a[l]²`/`a[r]²` at position k, move that pointer, k−−."},
+    {"id": "i02-13", "type": "concept", "front": "Read/write pointers: why can `a[w++] = a[r]` never overwrite a value still needed?", "back": "`w ≤ r` always, so we only write at positions already read."},
+    {"id": "i02-14", "type": "trigger", "front": "Square every element of a **sorted** array (with negatives) and return the squares sorted, in O(n).", "back": "Opposite-end pointers: the largest square is at one of the ends. Compare `|a[l]|` and `|a[r]|`, fill the result **from the back**."},
+    {"id": "i02-15", "type": "concept", "front": "Container With Most Water isn't sorted. Why is moving the **shorter** line safe?", "back": "Any other container with that line is narrower and still capped by its height, so it can't beat the one just measured. Discard it."}
   ]
 }

@@ -78,6 +78,30 @@
       "type": "trap",
       "front": "```cpp\nint x = 3, k = 6;\ndouble p = x / k;\n```",
       "back": "Integer division: p = 0. Write `(double)x / k`."
+    },
+    {
+      "id": "p16-14",
+      "type": "concept",
+      "front": "Why does linearity of expectation need no independence?",
+      "back": "E[X+Y] = Σ P(outcome)·(X+Y) over outcomes. That sum splits into Σ P·X + Σ P·Y by regrouping. Nothing about how X and Y relate is used."
+    },
+    {
+      "id": "p16-15",
+      "type": "trigger",
+      "front": "Roll an n-sided die until every face has appeared. Expected rolls?",
+      "back": "Stages: with i faces unseen, success chance i/n, so n/i rolls.\nLinearity: E = n·(1 + 1/2 + … + 1/n)."
+    },
+    {
+      "id": "p16-16",
+      "type": "concept",
+      "front": "Process restarts from the start on failure. One run lasts L days on average and succeeds with probability S. Expected total?",
+      "back": "E = L + (1 − S)·E, so E = L / S.\nSame self-referencing equation as \"waiting for a success\"."
+    },
+    {
+      "id": "p16-17",
+      "type": "output",
+      "front": "Fixed points of a random permutation of n = 3:\n123 132 213 231 312 321.\nAverage number of fixed points?",
+      "back": "1 (counts 3, 1, 1, 0, 0, 1: total 6 over 6 perms).\nLinearity: n indicators, each with P = 1/n."
     }
   ]
 }

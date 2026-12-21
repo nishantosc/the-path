@@ -78,6 +78,12 @@
       "type": "concept",
       "front": "N-Queens: how do you check both diagonals of cell (r, c) in O(1)?",
       "back": "Cells on one `\\` diagonal share `r - c` (index `r - c + n - 1`); on one `/` diagonal they share `r + c`. Keep `used` arrays for columns and both diagonal kinds."
+    },
+    {
+      "id": "i08-14",
+      "type": "cloze",
+      "front": "Subsets II (sorted input with duplicates):\n```cpp\nfor (int i = start; i < n; i++) {\n    if (____) continue;\n    cur.push_back(a[i]);\n    go(i + 1);\n    cur.pop_back();\n}\n```",
+      "back": "`i > start && a[i] == a[i - 1]`\nSkip a repeated value only within the **same slot**; `i > start` still lets deeper slots use it."
     }
   ]
 }

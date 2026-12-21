@@ -90,6 +90,18 @@
       "type": "concept",
       "front": "Cow and Snacks: flavours = nodes, guests = edges. How many guests end up sad?",
       "back": "Exactly the guests whose `unite` **fails** (both flavours already connected). A component of `s` flavours feeds at most `s − 1` guests."
+    },
+    {
+      "id": "x10-16",
+      "type": "concept",
+      "front": "Weighted DSU: claim value(b) − value(a) = w, `find` gave `{ra, da}`, `{rb, db}`. What is `diff[rb]` after hanging `rb` under `ra`?",
+      "back": "`diff[rb] = w + da − db`\n= (value(b) − db) − (value(a) − da)."
+    },
+    {
+      "id": "x10-17",
+      "type": "trap",
+      "front": "Reverse processing: at each backward step you add the edge back, then record `comps`.",
+      "back": "Every answer shifts by one. The DSU shows the state right **after** that removal: record first, then add."
     }
   ]
 }

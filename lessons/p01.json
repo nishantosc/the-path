@@ -3,13 +3,53 @@
   "title": "Number theory I: primes, divisors and inverses",
   "phase": "3",
   "hours": 4,
-  "needs": ["d07", "d13"],
+  "needs": [
+    "d07",
+    "d13",
+    "d18"
+  ],
   "problems": [
-    {"id": "p01-p1", "name": "Counting Divisors", "judge": "CSES", "url": "https://cses.fi/problemset/task/1713", "level": "core"},
-    {"id": "p01-p2", "name": "Common Divisors", "judge": "CSES", "url": "https://cses.fi/problemset/task/1081", "level": "core"},
-    {"id": "p01-p3", "name": "Exponentiation II", "judge": "CSES", "url": "https://cses.fi/problemset/task/1712", "level": "core"},
-    {"id": "p01-p4", "name": "Row GCD", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1458/A", "level": "core"},
-    {"id": "p01-p5", "name": "Orac and LCM", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1349/A", "level": "stretch"},
-    {"id": "p01-p6", "name": "Two Divisors", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1366/D", "level": "stretch"}
+    {
+      "id": "p01-p1",
+      "name": "Counting Divisors",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1713",
+      "level": "core"
+    },
+    {
+      "id": "p01-p2",
+      "name": "Common Divisors",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1081",
+      "level": "core"
+    },
+    {
+      "id": "p01-p3",
+      "name": "Exponentiation II",
+      "judge": "CSES",
+      "url": "https://cses.fi/problemset/task/1712",
+      "level": "core"
+    },
+    {
+      "id": "p01-p4",
+      "name": "Row GCD",
+      "judge": "Codeforces",
+      "url": "https://codeforces.com/problemset/problem/1458/A",
+      "level": "core"
+    },
+    {
+      "id": "p01-p5",
+      "name": "Orac and LCM",
+      "judge": "Codeforces",
+      "url": "https://codeforces.com/problemset/problem/1349/A",
+      "level": "stretch"
+    },
+    {
+      "id": "p01-p6",
+      "name": "Two Divisors",
+      "judge": "Codeforces",
+      "url": "https://codeforces.com/problemset/problem/1366/D",
+      "level": "stretch"
+    }
   ]
 }
