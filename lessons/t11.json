@@ -1,0 +1,14 @@
+{
+  "id": "t11",
+  "title": "Aptitude, pseudocode and CS multiple-choice rounds",
+  "phase": "T",
+  "hours": 5,
+  "needs": ["t04", "d16"],
+  "problems": [
+    {"id": "t11-p1", "name": "Ten quantitative questions", "judge": "none", "url": "", "level": "core"},
+    {"id": "t11-p2", "name": "Seven logic questions", "judge": "none", "url": "", "level": "core"},
+    {"id": "t11-p3", "name": "Ten pseudocode traces", "judge": "none", "url": "", "level": "core"},
+    {"id": "t11-p4", "name": "Twelve CS questions", "judge": "none", "url": "", "level": "core"},
+    {"id": "t11-p5", "name": "A 15-minute mixed mock", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

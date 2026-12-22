@@ -1,0 +1,55 @@
+{
+ "id": "p36",
+ "title": "Counting II: Lucas, Stirling, Burnside and spanning trees",
+ "phase": "3",
+ "hours": 5,
+ "needs": [
+  "p02",
+  "p29",
+  "p31"
+ ],
+ "problems": [
+  {
+   "id": "p36-p1",
+   "name": "Counting Necklaces",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2209",
+   "level": "core"
+  },
+  {
+   "id": "p36-p2",
+   "name": "Tricolor Pyramid",
+   "judge": "AtCoder",
+   "url": "https://atcoder.jp/contests/arc117/tasks/arc117_c",
+   "level": "core"
+  },
+  {
+   "id": "p36-p3",
+   "name": "Placing Rooks",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/1342/E",
+   "level": "core"
+  },
+  {
+   "id": "p36-p4",
+   "name": "Team Work",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/932/E",
+   "level": "core"
+  },
+  {
+   "id": "p36-p5",
+   "name": "Counting Grids",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2210",
+   "level": "stretch"
+  },
+  {
+   "id": "p36-p6",
+   "name": "Clues",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/156/D",
+   "level": "stretch"
+  }
+ ]
+}

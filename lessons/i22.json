@@ -1,0 +1,54 @@
+{
+ "id": "i22",
+ "title": "Heaps from the inside, heapsort and linear-time sorts",
+ "phase": "2",
+ "hours": 4,
+ "needs": [
+  "i11",
+  "i18"
+ ],
+ "problems": [
+  {
+   "id": "i22-p1",
+   "name": "Take Gifts From the Richest Pile",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/take-gifts-from-the-richest-pile/",
+   "level": "core"
+  },
+  {
+   "id": "i22-p2",
+   "name": "Relative Sort Array",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/relative-sort-array/",
+   "level": "core"
+  },
+  {
+   "id": "i22-p3",
+   "name": "Sort Characters By Frequency",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/sort-characters-by-frequency/",
+   "level": "core"
+  },
+  {
+   "id": "i22-p4",
+   "name": "H-Index",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/h-index/",
+   "level": "core"
+  },
+  {
+   "id": "i22-p5",
+   "name": "Query Kth Smallest Trimmed Number",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/query-kth-smallest-trimmed-number/",
+   "level": "stretch"
+  },
+  {
+   "id": "i22-p6",
+   "name": "Maximum Gap",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/maximum-gap/",
+   "level": "stretch"
+  }
+ ]
+}

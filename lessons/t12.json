@@ -1,0 +1,40 @@
+{
+ "id": "t12",
+ "title": "Working in a real codebase: files, tests, debugging and review",
+ "phase": "T",
+ "hours": 4,
+ "needs": [
+  "L11",
+  "t07"
+ ],
+ "problems": [
+  {
+   "id": "t12-p1",
+   "name": "Read the linker",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "t12-p2",
+   "name": "Places with ties, test first",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "t12-p3",
+   "name": "Review this change",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "t12-p4",
+   "name": "Thirty minutes in a stranger's code",
+   "judge": "none",
+   "url": "",
+   "level": "stretch"
+  }
+ ]
+}

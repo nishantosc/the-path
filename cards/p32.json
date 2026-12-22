@@ -1,0 +1,89 @@
+{
+ "lesson": "p32",
+ "cards": [
+  {
+   "id": "p32-01",
+   "type": "trigger",
+   "front": "\"Assign n people to n tasks, each pair has a price, smallest total.\"",
+   "back": "**Min-cost flow:** s → person → task → t, all capacity 1, price on the middle edges. Send n units."
+  },
+  {
+   "id": "p32-02",
+   "type": "trigger",
+   "front": "\"Fewest rows and columns that together hit every marked cell.\"",
+   "back": "**Minimum vertex cover** in a bipartite graph (rows, columns, one edge per cell) = **maximum matching** (Kőnig)."
+  },
+  {
+   "id": "p32-03",
+   "type": "trigger",
+   "front": "\"Split all jobs into as few chains as possible; j can follow i only if it starts later.\"",
+   "back": "**Minimum path cover of a DAG** = n − maximum matching between out-copies and in-copies."
+  },
+  {
+   "id": "p32-04",
+   "type": "trigger",
+   "front": "\"Taking X pays, but forces you to buy Y and Z. Best profit?\"",
+   "back": "**Project selection:** sum of payments − min cut. s→X (payment), X→Y (infinite), Y→t (price)."
+  },
+  {
+   "id": "p32-05",
+   "type": "concept",
+   "front": "Min-cost flow: which path do you push along, and what does an undo edge cost?",
+   "back": "The **cheapest** path with room (Bellman-Ford with a queue). The undo edge costs **minus** the original price: cancelling refunds you."
+  },
+  {
+   "id": "p32-06",
+   "type": "concept",
+   "front": "When is a flow the cheapest one for its amount?",
+   "back": "Exactly when its residual graph has **no negative cycle**. Shortest-path pushes keep that true."
+  },
+  {
+   "id": "p32-07",
+   "type": "concept",
+   "front": "The prices of successive cheapest paths never go down. What is that good for?",
+   "back": "If each unit earns you something, stop as soon as a path costs more than it earns. All later paths cost at least as much."
+  },
+  {
+   "id": "p32-08",
+   "type": "cloze",
+   "front": "Min-cost flow, edges in pairs:\n```cpp\ng[a].push_back(e.size());\ne.push_back({b, cap, cost});\ng[b].push_back(e.size());\ne.push_back({a, ____, ____});\n```",
+   "back": "`0` and `-cost`\nNo room at first, and using it gives the money back."
+  },
+  {
+   "id": "p32-09",
+   "type": "concept",
+   "front": "Kőnig: after the walk from unmatched left vertices, which vertices form the cover?",
+   "back": "Left vertices **not** reached and right vertices **reached**. Exactly one end of every matching edge."
+  },
+  {
+   "id": "p32-10",
+   "type": "concept",
+   "front": "Largest independent set in a bipartite graph?",
+   "back": "Number of vertices − maximum matching. It is what remains when you remove a minimum vertex cover."
+  },
+  {
+   "id": "p32-11",
+   "type": "concept",
+   "front": "Hall's condition: when can every left vertex be matched?",
+   "back": "When every group X of left vertices has at least |X| different neighbours."
+  },
+  {
+   "id": "p32-12",
+   "type": "trap",
+   "front": "Path cover of a DAG, but the statement lets several paths use the same vertex.",
+   "back": "Plain n − matching is too large. First add an edge i → j for every j **reachable** from i."
+  },
+  {
+   "id": "p32-13",
+   "type": "concept",
+   "front": "An edge must carry between lo and hi. How do you model it?",
+   "back": "Capacity hi − lo, and lo forced: b has lo too many (S → b), a has lo too few (a → T). Possible if all S edges fill up."
+  },
+  {
+   "id": "p32-14",
+   "type": "trap",
+   "front": "Dijkstra on the raw prices in min-cost flow.",
+   "back": "Undo edges are negative from the second path on. Use Bellman-Ford with a queue, or **potentials**: cost + pot[v] − pot[u] ≥ 0."
+  }
+ ]
+}

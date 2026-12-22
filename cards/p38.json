@@ -1,0 +1,89 @@
+{
+ "lesson": "p38",
+ "cards": [
+  {
+   "id": "p38-01",
+   "type": "trigger",
+   "front": "Grid with one short side (about 12 or less) and rules between neighbouring cells. Count or optimise fillings.",
+   "back": "Broken profile DP: decide one cell at a time, with one bit per row of the short side."
+  },
+  {
+   "id": "p38-02",
+   "type": "concept",
+   "front": "Domino tiling cell by cell: what does bit r of the mask mean?",
+   "back": "Whether the next undecided cell of row r is already covered by an earlier domino."
+  },
+  {
+   "id": "p38-03",
+   "type": "cloze",
+   "front": "Current cell (row r) is already covered:\n```cpp\nif (mask >> r & 1)\n    add(nd[____], v);\n```",
+   "back": "`mask ^ (1 << r)`. The bit now describes the next cell of the row, which nothing covers yet."
+  },
+  {
+   "id": "p38-04",
+   "type": "complexity",
+   "front": "Domino tilings of an n × m grid, cell by cell (n is the short side)?",
+   "back": "O(n · m · 2ⁿ): at most two choices per cell and mask."
+  },
+  {
+   "id": "p38-05",
+   "type": "concept",
+   "front": "Kings on a grid, cell by cell: which neighbour does the mask not show?",
+   "back": "The upper-left one. The left cell has just overwritten it, so keep it in one extra bit."
+  },
+  {
+   "id": "p38-06",
+   "type": "trigger",
+   "front": "Cost |x − a| per element, values up to 10⁹, and a rule such as \"non-decreasing\".",
+   "back": "Slope trick: store the convex cost function as a minimum and heaps of corners."
+  },
+  {
+   "id": "p38-07",
+   "type": "concept",
+   "front": "Slope trick: what do L, R and `low` mean?",
+   "back": "L and R hold the corners left and right of the flat part, and `low` is the minimum. It's reached from the top of L to the top of R."
+  },
+  {
+   "id": "p38-08",
+   "type": "concept",
+   "front": "Slope trick: a new left corner a lies to the right of a right corner r. What now?",
+   "back": "Exchange them and pay a − r: r goes into L, a goes into R, and `low` grows by a − r."
+  },
+  {
+   "id": "p38-09",
+   "type": "cloze",
+   "front": "Fewest ±1 moves to make an array non-decreasing:\n```cpp\nL.push(a); ____\nlow += L.top() - a;\nL.pop();\n```",
+   "back": "`L.push(a);` a second time. The slope of |x − a| changes by 2 at a."
+  },
+  {
+   "id": "p38-10",
+   "type": "trigger",
+   "front": "\"At most k pieces\", and the DP would be easy without counting pieces.",
+   "back": "Aliens trick: charge a fee per piece and binary search the fee. The best value must be concave in k."
+  },
+  {
+   "id": "p38-11",
+   "type": "trap",
+   "front": "Aliens trick: at the end you compute `value + fee * count`, with the count from the DP.",
+   "back": "Wrong when there are ties. Give the fee back **k** times: `value + fee * k`."
+  },
+  {
+   "id": "p38-12",
+   "type": "concept",
+   "front": "Aliens trick, DP reports the **fewest** pieces on ties. Which fee do you search for?",
+   "back": "The smallest fee whose count is at most k."
+  },
+  {
+   "id": "p38-13",
+   "type": "trap",
+   "front": "The gains F(j) − F(j−1) are 3, 1, 5. Can you use the Aliens trick?",
+   "back": "No. F isn't concave: no fee makes 2 pieces the best choice, and you'd print a wrong number without any error."
+  },
+  {
+   "id": "p38-14",
+   "type": "concept",
+   "front": "How do you make an array **strictly** increasing with the non-decreasing solution?",
+   "back": "Replace a[i] by a[i] − i (whole numbers)."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "t13",
+  "title": "System design, a first look",
+  "phase": "T",
+  "hours": 4,
+  "needs": ["t04", "t08"],
+  "problems": [
+    {"id": "t13-p1", "name": "Three estimates on paper", "judge": "none", "url": "", "level": "core"},
+    {"id": "t13-p2", "name": "Token bucket", "judge": "none", "url": "", "level": "core"},
+    {"id": "t13-p3", "name": "Design a paste service", "judge": "none", "url": "", "level": "core"},
+    {"id": "t13-p4", "name": "Design a notice board for your college", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

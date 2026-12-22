@@ -1,0 +1,56 @@
+{
+ "id": "p37",
+ "title": "Graph techniques III: constraints, trees of components and rebuilding MSTs",
+ "phase": "3",
+ "hours": 6,
+ "needs": [
+  "p12",
+  "x09",
+  "x10",
+  "p06"
+ ],
+ "problems": [
+  {
+   "id": "p37-p1",
+   "name": "Specified Range Sums",
+   "judge": "AtCoder",
+   "url": "https://atcoder.jp/contests/abc404/tasks/abc404_g",
+   "level": "core"
+  },
+  {
+   "id": "p37-p2",
+   "name": "We Need More Bosses",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/1000/E",
+   "level": "core"
+  },
+  {
+   "id": "p37-p3",
+   "name": "New Roads Queries",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2101",
+   "level": "core"
+  },
+  {
+   "id": "p37-p4",
+   "name": "Minimum spanning tree for each edge",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/609/E",
+   "level": "core"
+  },
+  {
+   "id": "p37-p5",
+   "name": "Forbidden Cities",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/1705",
+   "level": "stretch"
+  },
+  {
+   "id": "p37-p6",
+   "name": "Kingdom and its Cities",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/613/D",
+   "level": "stretch"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "p34",
+ "title": "Offline divide and conquer",
+ "phase": "3",
+ "hours": 6,
+ "needs": [
+  "p22",
+  "x10"
+ ],
+ "problems": [
+  {
+   "id": "p34-p1",
+   "name": "Stamp Rally",
+   "judge": "AtCoder",
+   "url": "https://atcoder.jp/contests/agc002/tasks/agc002_d",
+   "level": "core"
+  },
+  {
+   "id": "p34-p2",
+   "name": "Dynamic Connectivity",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2133",
+   "level": "core"
+  },
+  {
+   "id": "p34-p3",
+   "name": "Bipartite Checking",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/813/F",
+   "level": "core"
+  },
+  {
+   "id": "p34-p4",
+   "name": "Intersection of Permutations",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/1093/E",
+   "level": "core"
+  },
+  {
+   "id": "p34-p5",
+   "name": "Extending Set of Points",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/1140/F",
+   "level": "stretch"
+  },
+  {
+   "id": "p34-p6",
+   "name": "Goodbye Souvenir",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/848/C",
+   "level": "stretch"
+  }
+ ]
+}

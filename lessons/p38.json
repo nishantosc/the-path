@@ -1,0 +1,15 @@
+{
+  "id": "p38",
+  "title": "DP techniques: broken profile, slope trick and the Aliens trick",
+  "phase": "3",
+  "hours": 5,
+  "needs": ["p07", "p23"],
+  "problems": [
+    {"id": "p38-p1", "name": "Avoid War", "judge": "AtCoder", "url": "https://atcoder.jp/contests/typical90/tasks/typical90_w", "level": "core"},
+    {"id": "p38-p2", "name": "Absolute Minima", "judge": "AtCoder", "url": "https://atcoder.jp/contests/abc127/tasks/abc127_f", "level": "core"},
+    {"id": "p38-p3", "name": "Increasing Array II", "judge": "CSES", "url": "https://cses.fi/problemset/task/2132", "level": "core"},
+    {"id": "p38-p4", "name": "Red and Blue Lamps", "judge": "AtCoder", "url": "https://atcoder.jp/contests/abc218/tasks/abc218_h", "level": "core"},
+    {"id": "p38-p5", "name": "Clear The Matrix", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/903/F", "level": "stretch"},
+    {"id": "p38-p6", "name": "New Year and Handle Change", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1279/F", "level": "stretch"}
+  ]
+}

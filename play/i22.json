@@ -1,0 +1,836 @@
+{
+ "items": [
+  {
+   "at": "1. The two repair moves, in code",
+   "type": "predict",
+   "q": "In the max-heap `[9, 7, 8, 3, 5]` you change the 7 at index 1 to a 2. What does the heap look like after the repair?",
+   "opts": [
+    "`[9, 2, 8, 3, 5]`",
+    "`[9, 3, 8, 2, 5]`",
+    "`[9, 5, 8, 3, 2]`"
+   ],
+   "a": 2,
+   "why": "The value shrank, so it sinks. Its children are 3 and 5, and the bigger one moves up. With 3 on top, the 5 below it would be bigger than its parent."
+  },
+  {
+   "at": "2. Building a heap in O(n)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Repair from the bottom up",
+   "say": "We start at the last parent and walk back to the root. Watch how few values travel far.",
+   "frames": [
+    {
+     "note": "Six numbers, straight into the array. The bottom three have no children, so they're fine already.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "3",
+         "x": 50,
+         "y": 8
+        },
+        {
+         "id": "1",
+         "label": "8",
+         "x": 27,
+         "y": 28
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 73,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "5",
+         "x": 15,
+         "y": 48,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "9",
+         "x": 39,
+         "y": 48,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "7",
+         "x": 61,
+         "y": 48,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1"
+        },
+        {
+         "a": "0",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        3,
+        8,
+        2,
+        5,
+        9,
+        7
+       ],
+       "st": {
+        "3": "ok",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "At which index do we start repairing?",
+      "opts": [
+       "0, the root",
+       "2, the last node with a child",
+       "5, the last node"
+      ],
+      "a": 1,
+      "why": "The trees below a node must be heaps before we repair it. So we begin at the last parent and walk back to the root."
+     }
+    },
+    {
+     "note": "Index 2 holds a 2, and its child 7 is bigger.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "3",
+         "x": 50,
+         "y": 8
+        },
+        {
+         "id": "1",
+         "label": "8",
+         "x": 27,
+         "y": 28
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 73,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "5",
+         "x": 15,
+         "y": 48
+        },
+        {
+         "id": "4",
+         "label": "9",
+         "x": 39,
+         "y": 48
+        },
+        {
+         "id": "5",
+         "label": "7",
+         "x": 61,
+         "y": 48,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1"
+        },
+        {
+         "a": "0",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        3,
+        8,
+        2,
+        5,
+        9,
+        7
+       ],
+       "st": {
+        "2": "cur",
+        "5": "win"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "They swapped. Next is index 1, the 8, with the children 5 and 9.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "3",
+         "x": 50,
+         "y": 8
+        },
+        {
+         "id": "1",
+         "label": "8",
+         "x": 27,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "7",
+         "x": 73,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "5",
+         "x": 15,
+         "y": 48
+        },
+        {
+         "id": "4",
+         "label": "9",
+         "x": 39,
+         "y": 48,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "2",
+         "x": 61,
+         "y": 48
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1"
+        },
+        {
+         "a": "0",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        3,
+        8,
+        7,
+        5,
+        9,
+        2
+       ],
+       "st": {
+        "1": "cur",
+        "4": "win"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "The 8 swapped with the 9. Only the root is left.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "3",
+         "x": 50,
+         "y": 8,
+         "st": "cur"
+        },
+        {
+         "id": "1",
+         "label": "9",
+         "x": 27,
+         "y": 28
+        },
+        {
+         "id": "2",
+         "label": "7",
+         "x": 73,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "5",
+         "x": 15,
+         "y": 48
+        },
+        {
+         "id": "4",
+         "label": "8",
+         "x": 39,
+         "y": 48
+        },
+        {
+         "id": "5",
+         "label": "2",
+         "x": 61,
+         "y": 48
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1"
+        },
+        {
+         "a": "0",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        3,
+        9,
+        7,
+        5,
+        8,
+        2
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "The 3 has the children 9 and 7. How many swaps will it make?",
+      "opts": [
+       "One",
+       "Two",
+       "Three"
+      ],
+      "a": 1,
+      "why": "First with the 9, the bigger child. In its new place it has 5 and 8 below it, so it swaps once more, with the 8."
+     }
+    },
+    {
+     "note": "The 3 went down one level and now sits above 5 and 8.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "9",
+         "x": 50,
+         "y": 8
+        },
+        {
+         "id": "1",
+         "label": "3",
+         "x": 27,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "7",
+         "x": 73,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "5",
+         "x": 15,
+         "y": 48
+        },
+        {
+         "id": "4",
+         "label": "8",
+         "x": 39,
+         "y": 48,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "2",
+         "x": 61,
+         "y": 48
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1"
+        },
+        {
+         "a": "0",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        9,
+        3,
+        7,
+        5,
+        8,
+        2
+       ],
+       "st": {
+        "1": "cur",
+        "4": "win"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Done. Every parent beats its children, and it took four swaps.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "9",
+         "x": 50,
+         "y": 8,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "8",
+         "x": 27,
+         "y": 28,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "7",
+         "x": 73,
+         "y": 28,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "5",
+         "x": 15,
+         "y": 48,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "3",
+         "x": 39,
+         "y": 48,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "2",
+         "x": 61,
+         "y": 48,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1"
+        },
+        {
+         "a": "0",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        9,
+        8,
+        7,
+        5,
+        3,
+        2
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. Heapsort: the sorted part grows where the heap shrinks",
+   "type": "recall",
+   "q": "You want ascending order. Why does heapsort use a max-heap and not a min-heap?",
+   "answer": "Each round takes the top out of the heap, and the place that becomes free is at the **end** of the array. The biggest value belongs there. With a min-heap you'd hold the smallest value, which belongs at the front, where the heap still is."
+  },
+  {
+   "at": "4. The wall: why comparing can't beat n log n",
+   "type": "predict",
+   "q": "Four different numbers can be in 24 orders. How many comparisons does any sort need in the worst case, at the very least?",
+   "opts": [
+    "3",
+    "4",
+    "5",
+    "24"
+   ],
+   "a": 2,
+   "why": "Four yes-or-no answers tell only 16 cases apart, and that's fewer than 24. Five answers cover 32. Three comparisons are enough only when you're lucky, for example to confirm that the input is sorted already."
+  },
+  {
+   "at": "5. Counting sort that carries its luggage",
+   "type": "type",
+   "title": "Place the records",
+   "prompt": "`start[g]` is the next free place for grade `g`. Put each record in its place, and move the place on by one for the next record with the same grade.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvoid place(const vector<pair<int,string>>& a, vector<int>& start, vector<pair<int,string>>& out) {",
+   "code": "for (auto& r : a) {\n    int spot = [[start[r.first]++]];\n    out[spot] = [[r]];\n}",
+   "post": "}\nint main() {}",
+   "hint": "`r.first` is the grade. Read the place first, then increase it.",
+   "why": "Because we read from left to right and each group fills from left to right, equal grades keep their order. That's stability, and radix sort needs it."
+  },
+  {
+   "at": "6. Radix sort: one digit at a time",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Ones first, then tens",
+   "say": "Starting with the last digit feels backwards. Watch what the second pass does with numbers that share their tens digit.",
+   "frames": [
+    {
+     "note": "We sort by the last digit first. Look only at the ones.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        42,
+        17,
+        45,
+        12,
+        47,
+        15
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "42 and 12 both end in 2. Which one comes first after this pass?",
+      "opts": [
+       "12, it's smaller",
+       "42, it stood first in the input"
+      ],
+      "a": 1,
+      "why": "This pass sees only the last digit, and a stable pass keeps equal ones in the order they came."
+     }
+    },
+    {
+     "note": "The ones are in order now: 2, 2, 5, 5, 7, 7. The whole numbers aren't sorted yet.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        42,
+        17,
+        45,
+        12,
+        47,
+        15
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "by the ones",
+       "cells": [
+        42,
+        12,
+        45,
+        15,
+        17,
+        47
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Now the tens. All the numbers with a 1 in front go first.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "by the ones",
+       "cells": [
+        42,
+        12,
+        45,
+        15,
+        17,
+        47
+       ],
+       "st": {
+        "1": "cur",
+        "3": "cur",
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "In what order do 12, 15 and 17 arrive?",
+      "opts": [
+       "12, 15, 17",
+       "17, 15, 12",
+       "It depends on luck"
+      ],
+      "a": 0,
+      "why": "They have the same tens digit, so this pass keeps their order. The first pass already put them in the right one."
+     }
+    },
+    {
+     "note": "Then the ones with a 4 in front, again in the order the first pass gave them.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "by the ones",
+       "cells": [
+        42,
+        12,
+        45,
+        15,
+        17,
+        47
+       ],
+       "st": {
+        "0": "cur",
+        "2": "cur",
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "by the tens",
+       "cells": [
+        12,
+        15,
+        17,
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Two passes, no comparisons between numbers, and everything is sorted.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "by the tens",
+       "cells": [
+        12,
+        15,
+        17,
+        42,
+        45,
+        47
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "7. Bucket sort: when the values are spread evenly",
+   "type": "predict",
+   "q": "Which of these can you order with buckets 0 to n, whatever the input looks like?",
+   "opts": [
+    "n salaries, by amount",
+    "the words of a text with n words, by how often they occur",
+    "n points, by their distance to a city"
+   ],
+   "a": 1,
+   "why": "A word in a text of n words occurs at most n times, so its count is always a valid index. Salaries and distances have no such limit. They could all land in one box."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Heapsort, both halves",
+   "prompt": "First build the max-heap. Then move the biggest value to the end, round by round.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvoid siftDown(vector<int>& a, int i, int n) {}",
+   "lines": [
+    "void heapSort(vector<int>& a) {",
+    "    int n = a.size();",
+    "    for (int i = n / 2 - 1; i >= 0; i--) siftDown(a, i, n);",
+    "    for (int end = n - 1; end > 0; end--) {",
+    "        swap(a[0], a[end]);",
+    "        siftDown(a, 0, end);",
+    "    }",
+    "}"
+   ],
+   "extra": [
+    "        siftDown(a, 0, n);"
+   ],
+   "post": "int main() {}",
+   "hint": "After the swap, how big is the heap?",
+   "why": "With `n` as the size, the sift would pull finished values from the sorted end back into the heap. The heap is one shorter after every swap."
+  }
+ ]
+}

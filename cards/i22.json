@@ -1,0 +1,89 @@
+{
+ "lesson": "i22",
+ "cards": [
+  {
+   "id": "i22-01",
+   "type": "concept",
+   "front": "One value inside a max-heap changes. When do you sift up, when down?",
+   "back": "It **grew**: sift up, only the parent can be wrong. It **shrank**: sift down, only the children can be wrong."
+  },
+  {
+   "id": "i22-02",
+   "type": "cloze",
+   "front": "Sift down in a max-heap `a[0..n-1]`, picking the child:\n```cpp\nint c = 2 * i + 1;\nif (____) c++;\nif (a[i] >= a[c]) return;\nswap(a[i], a[c]);\n```",
+   "back": "`c + 1 < n && a[c + 1] > a[c]`\nFirst check that the right child exists, then take the bigger one."
+  },
+  {
+   "id": "i22-03",
+   "type": "cloze",
+   "front": "Build a heap in O(n):\n```cpp\nfor (int i = ____; i >= 0; i--)\n    siftDown(a, i, n);\n```",
+   "back": "`n / 2 - 1`\nThat's the last node with a child. Everything after it is a leaf and already fine."
+  },
+  {
+   "id": "i22-04",
+   "type": "complexity",
+   "front": "Building a heap bottom-up from n numbers. Why isn't it n log n?",
+   "back": "**O(n)**. At most n/2 nodes can sink one level or more, n/4 two or more, n/8 three or more. The sum stays below n."
+  },
+  {
+   "id": "i22-05",
+   "type": "trap",
+   "front": "You build a heap with `siftDown` from index 0 **up to** n/2 - 1.",
+   "back": "The trees below a node aren't heaps yet when you repair it. `[1,2,3,4]` ends as `[3,4,1,2]`. Go from the last parent back to the root."
+  },
+  {
+   "id": "i22-06",
+   "type": "concept",
+   "front": "Heapsort in two sentences.",
+   "back": "Build a max-heap. Then swap `a[0]` with the heap's last element, shrink the heap by one, sift the new root down, and repeat."
+  },
+  {
+   "id": "i22-07",
+   "type": "concept",
+   "front": "Why does ascending heapsort use a **max**-heap?",
+   "back": "Each pop frees the place at the **end** of the array, and the biggest value belongs exactly there."
+  },
+  {
+   "id": "i22-08",
+   "type": "complexity",
+   "front": "Heapsort: time, extra space, stable?",
+   "back": "O(n log n) in every case, O(1) extra space, **not** stable. In practice slower than `std::sort`, because it jumps around in memory."
+  },
+  {
+   "id": "i22-09",
+   "type": "concept",
+   "front": "Why can't a comparison sort beat n log n in the worst case?",
+   "back": "There are n! possible orders, and k yes-or-no answers tell at most 2^k apart. So k ≥ log₂(n!), which grows like n log n."
+  },
+  {
+   "id": "i22-10",
+   "type": "trigger",
+   "front": "\"Do it in linear time\", and the values (or their counts) lie in a small range.",
+   "back": "Use the value **as an index**: counting sort, or buckets. No comparisons, so the n log n limit doesn't apply."
+  },
+  {
+   "id": "i22-11",
+   "type": "trigger",
+   "front": "Order things by a number that can't exceed n, such as a frequency.",
+   "back": "**Buckets** 0 to n: put each thing into the box with its number, then read the boxes in order. O(n)."
+  },
+  {
+   "id": "i22-12",
+   "type": "concept",
+   "front": "How does counting sort move whole records and stay stable?",
+   "back": "Prefix sums over the counts give each group's starting place. Go through the input left to right: `out[start[key]++] = record`."
+  },
+  {
+   "id": "i22-13",
+   "type": "trap",
+   "front": "You start radix sort at the last digit but use an unstable sort for each digit.",
+   "back": "Equal digits get shuffled, and the order from earlier passes is lost. Every pass must be **stable**."
+  },
+  {
+   "id": "i22-14",
+   "type": "complexity",
+   "front": "LSD radix sort of n numbers with d digits in base B.",
+   "back": "O(d · (n + B)) time and O(n + B) extra space. One stable counting pass per digit."
+  }
+ ]
+}

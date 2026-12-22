@@ -1,0 +1,89 @@
+{
+ "lesson": "p34",
+ "cards": [
+  {
+   "id": "p34-01",
+   "type": "trigger",
+   "front": "\"For each query, the first moment when ...\", and once true it stays true.",
+   "back": "**Parallel binary search:** bucket the queries by their middle, one sweep per round, about log m rounds."
+  },
+  {
+   "id": "p34-02",
+   "type": "trigger",
+   "front": "Edges appear and disappear, count components after each event. All input is known.",
+   "back": "**Segment tree over time + rollback DSU:** lifetimes on O(log T) nodes, DFS, undo on the way out."
+  },
+  {
+   "id": "p34-03",
+   "type": "trigger",
+   "front": "Points are added and removed, mixed with rectangle counts, offline.",
+   "back": "**CDQ** over the timeline: left updates affect right queries. Sort by x, Fenwick over y, four corners per rectangle."
+  },
+  {
+   "id": "p34-04",
+   "type": "trigger",
+   "front": "\"The next query is x xor the previous answer.\"",
+   "back": "Forced **online**: parallel binary search, time trees and CDQ all fail. Think persistent or other online structures."
+  },
+  {
+   "id": "p34-05",
+   "type": "concept",
+   "front": "Why does a DSU with undo give up path compression?",
+   "back": "A find would rewire many pointers, and each would have to be restored. Union by size alone keeps depth ≤ log₂ n."
+  },
+  {
+   "id": "p34-06",
+   "type": "concept",
+   "front": "CDQ: which pairs are counted in the crossing step, and why is one condition free?",
+   "back": "i in the left half, j in the right half. Left is earlier than right, so the time condition always holds."
+  },
+  {
+   "id": "p34-07",
+   "type": "cloze",
+   "front": "Rollback DSU, inside `unite`:\n```cpp\nif (a == b) { ____; return; }\nif (sz[a] < sz[b]) swap(a, b);\nparent[b] = a; sz[a] += sz[b]; comps--;\nhist.push_back(b);\n```",
+   "back": "`hist.push_back(-1)`\nOne note per unite, so one undo per unite always fits."
+  },
+  {
+   "id": "p34-08",
+   "type": "cloze",
+   "front": "Walk over the time tree:\n```cpp\nfor (auto [a, b] : node[x]) d.unite(a, b);\n// leaf: answer, else: both children\nfor (size_t i = 0; i < node[x].size(); i++)\n    ____;\n```",
+   "back": "`d.undo()`\nLeave the DSU exactly as you found it."
+  },
+  {
+   "id": "p34-09",
+   "type": "concept",
+   "front": "An edge is added by event s and removed by event t. Lifetime?",
+   "back": "Moments **s to t − 1** (moment i = after event i). If never removed: until the last moment."
+  },
+  {
+   "id": "p34-10",
+   "type": "complexity",
+   "front": "Offline dynamic connectivity with E lifetimes over T moments.",
+   "back": "O(E log T log n): each lifetime sits on O(log T) nodes, each unite without compression is O(log n)."
+  },
+  {
+   "id": "p34-11",
+   "type": "complexity",
+   "front": "CDQ with a Fenwick tree on n events.",
+   "back": "O(n log² n): log n levels, each with n Fenwick operations. Halves come back sorted, so merging is linear."
+  },
+  {
+   "id": "p34-12",
+   "type": "trap",
+   "front": "Parallel binary search: round 2 reuses the DSU from round 1.",
+   "back": "It already contains all the edges, so every query says yes. Start each round with a **fresh** structure."
+  },
+  {
+   "id": "p34-13",
+   "type": "trap",
+   "front": "CDQ: `fill` clears the Fenwick tree in every call.",
+   "back": "About 2n calls of size n: O(n²). Subtract the items you added instead."
+  },
+  {
+   "id": "p34-14",
+   "type": "concept",
+   "front": "Bipartite check over a time tree: a contradiction appears on entering a node. What now?",
+   "back": "The odd cycle lives during the whole range of the node, so all its moments are NO. No need to go deeper."
+  }
+ ]
+}

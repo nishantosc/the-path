@@ -1,0 +1,614 @@
+{
+ "items": [
+  {
+   "at": "1. Random labels: a fingerprint for a set",
+   "type": "viz",
+   "algo": "custom",
+   "title": "When labels cancel",
+   "say": "Value 1 has the label 0101, value 2 has 0011, and value 3 has 1110. We build prefix XORs and look for equal ones.",
+   "frames": [
+    {
+     "note": "The hash of an empty prefix is 0. The first value is 2, so XOR its label in.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "pre",
+       "cells": [
+        "0000",
+        "0011",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Then comes a 1. The hash is now 0110. It stands for: one 2 and one 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "pre",
+       "cells": [
+        "0000",
+        "0011",
+        "0110",
+        "-",
+        "-",
+        "-",
+        "-"
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Another 1. Its label cancels the first one, and we are back at 0011.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "pre",
+       "cells": [
+        "0000",
+        "0011",
+        "0110",
+        "0011",
+        "-",
+        "-",
+        "-"
+       ],
+       "st": {
+        "1": "win",
+        "3": "win"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "Two prefix hashes are equal now. What does it tell us?",
+      "opts": [
+       "The two 1s in between cancel: every value there appears an even number of times",
+       "The values in between are all different",
+       "Nothing, it is a collision"
+      ],
+      "a": 0,
+      "why": "The part in between has hash 0. With long random labels, that practically only happens if each label appears an even number of times."
+     }
+    },
+    {
+     "note": "Another 2, and the hash is 0. So in the first four elements everything appears an even number of times.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "pre",
+       "cells": [
+        "0000",
+        "0011",
+        "0110",
+        "0011",
+        "0000",
+        "-",
+        "-"
+       ],
+       "st": {
+        "0": "win",
+        "4": "win"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "The 3 and the last 1 bring in new labels. No earlier hash comes back.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "4": "cur",
+        "5": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "pre",
+       "cells": [
+        "0000",
+        "0011",
+        "0110",
+        "0011",
+        "0000",
+        "1110",
+        "1011"
+       ],
+       "st": {
+        "5": "cur",
+        "6": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "To ask about any range, compare two prefix hashes. For the range from the third to the sixth element, that is 0110 and 1011. They differ, so some value has an odd count.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        1,
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "win"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "pre",
+       "cells": [
+        "0000",
+        "0011",
+        "0110",
+        "0011",
+        "0000",
+        "1110",
+        "1011"
+       ],
+       "st": {
+        "2": "cur",
+        "6": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "1. Random labels: a fingerprint for a set",
+   "type": "predict",
+   "q": "You XOR the labels of the list [7, 7, 7, 2]. Which list gives the same hash?",
+   "opts": [
+    "[7, 2]",
+    "[2]",
+    "[7, 7, 2]"
+   ],
+   "a": 0,
+   "why": "Two of the three 7s cancel and one is left. In [7, 7, 2] both 7s cancel, so that one has the same hash as [2]."
+  },
+  {
+   "at": "2. Guess and check: when half of everything is good",
+   "type": "predict",
+   "q": "Your guess is right with a chance of 1/2, and you try 10 times per test. There are 200 tests. How likely is it that at least one test fails?",
+   "opts": [
+    "About 0.1%",
+    "About 18%",
+    "Practically 0"
+   ],
+   "a": 1,
+   "why": "One test fails with 1/1024, about 0.1%. But 200 tests give you 200 chances to fail, which adds up to about 18%. With 30 tries it would be 2 in 10 million."
+  },
+  {
+   "at": "2. Guess and check: when half of everything is good",
+   "type": "order",
+   "title": "Find the majority value",
+   "prompt": "More than half of `a` is the same value. Return it, or −1 if 40 random tries find nothing.",
+   "lines": [
+    "for (int round = 0; round < 40; round++) {",
+    "    int v = a[rng() % n];",
+    "    int c = count(a.begin(), a.end(), v);",
+    "    if (2 * c > n) return v;",
+    "}",
+    "return -1;"
+   ],
+   "extra": [
+    "    else return -1;"
+   ],
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nmt19937 rng(1);\nint majority(const vector<int>& a) { int n = a.size();\n",
+   "post": "}\nint main() { cout << majority({3, 3, 1}); }",
+   "hint": "When are you allowed to give up?",
+   "why": "One bad guess proves nothing. Only after 40 bad guesses in a row is it practically certain that there is no majority."
+  },
+  {
+   "at": "4. The bitset: 64 answers per step",
+   "type": "viz",
+   "algo": "custom",
+   "title": "All sums move at once",
+   "say": "We have the numbers 3, 4 and 1. Cell number s is 1 if we can make the sum s. The cells go from sum 0 on the left to sum 8 on the right.",
+   "frames": [
+    {
+     "note": "Without any numbers we can only make 0.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "can",
+       "cells": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Take the 3. Shift the row by 3 places. The 1 from sum 0 lands on sum 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "can",
+       "cells": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "can << 3",
+       "cells": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "OR both rows. Now we can make 0 and 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "can",
+       "cells": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "0": "ok",
+        "3": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Next is the 4. The whole row moves by 4 places in one go.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "can",
+       "cells": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "0": "ok",
+        "3": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "Which sums does the shifted row contain?",
+      "opts": [
+       "Only 4",
+       "4 and 7",
+       "4, 7 and 8"
+      ],
+      "a": 1,
+      "why": "Every old sum moves up by 4: 0 becomes 4, and 3 becomes 7. 8 would need the 4 twice, and that cannot happen, because we shift the old row."
+     }
+    },
+    {
+     "note": "Join them: 0, 3, 4 and 7.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "can << 4",
+       "cells": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+       ],
+       "st": {
+        "4": "cur",
+        "7": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "can",
+       "cells": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+       ],
+       "st": {
+        "0": "ok",
+        "3": "ok",
+        "4": "ok",
+        "7": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Last is the 1. Shifted, we get 1, 4, 5 and 8.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "can",
+       "cells": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+       ],
+       "st": {
+        "0": "ok",
+        "3": "ok",
+        "4": "ok",
+        "7": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "can << 1",
+       "cells": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+       ],
+       "st": {
+        "1": "cur",
+        "4": "cur",
+        "5": "cur",
+        "8": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "The result: every sum except 2 and 6. The real bitset handles 64 of these cells in one step.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "can",
+       "cells": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "no",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "no",
+        "7": "ok",
+        "8": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "4. The bitset: 64 answers per step",
+   "type": "predict",
+   "q": "What does this print? (A bitset prints its highest position first.)",
+   "code": "#include <bitset>\n#include <iostream>\nusing namespace std;\nint main() {\n    bitset<8> can;\n    can[0] = 1;\n    can |= can << 2;\n    can |= can << 3;\n    cout << can;\n}",
+   "opts": [
+    "10110100",
+    "00101101",
+    "00001101"
+   ],
+   "a": 1,
+   "why": "The sums are 0, 2, 3 and 5. Position 0 is printed last, so read it from the right: 1 at 0, 0 at 1, 1 at 2, 1 at 3, 0 at 4, 1 at 5.",
+   "run": {}
+  },
+  {
+   "at": "5. Three things to do with a bitset",
+   "type": "type",
+   "title": "Union and intersection",
+   "prompt": "First: `v` reaches everything its successor `w` reaches. Second: count the vertices that are neighbours of both `i` and `j`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<bitset<64>> reach(4), adj(4); int v = 0, w = 1, i = 2, j = 3;",
+   "code": "reach[v] |= [[reach[w]]];\nint common = ([[adj[i] & adj[j]||adj[j] & adj[i]]]).[[count()]];",
+   "post": "cout << common; }",
+   "hint": "Which operator keeps only the bits that both rows have?",
+   "why": "OR joins sets, AND keeps what both have, and `count()` counts the ones. All three work on 64 vertices per step."
+  },
+  {
+   "at": "5. Three things to do with a bitset",
+   "type": "predict",
+   "q": "You want one `bitset<100000>` for each of 100,000 vertices. How much memory is that?",
+   "opts": [
+    "About 12 MB",
+    "About 125 MB",
+    "About 1.25 GB"
+   ],
+   "a": 2,
+   "why": "10⁵ · 10⁵ = 10¹⁰ bits, divided by 8 is 1.25·10⁹ bytes. That is too much for almost every judge, so use batches of 64 targets."
+  },
+  {
+   "at": "Worked example",
+   "type": "recall",
+   "q": "A subarray of length m has the same XOR hash as {1, …, m}. Why does this mean that it is a permutation, although XOR only sees odd and even?",
+   "answer": "The hash says that the values with an odd count are exactly 1 to m. So each of these m values is there at least once. The subarray has only m places, so each appears exactly once and nothing else fits in."
+  }
+ ]
+}

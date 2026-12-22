@@ -1,0 +1,15 @@
+{
+  "id": "i23",
+  "title": "Dynamic programming III: the interview patterns",
+  "phase": "2",
+  "hours": 4.5,
+  "needs": ["i16", "x11"],
+  "problems": [
+    {"id": "i23-p1", "name": "House Robber II", "judge": "LeetCode", "url": "https://leetcode.com/problems/house-robber-ii/", "level": "core"},
+    {"id": "i23-p2", "name": "Decode Ways", "judge": "LeetCode", "url": "https://leetcode.com/problems/decode-ways/", "level": "core"},
+    {"id": "i23-p3", "name": "Best Time to Buy and Sell Stock with Transaction Fee", "judge": "LeetCode", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/", "level": "core"},
+    {"id": "i23-p4", "name": "Longest Palindromic Subsequence", "judge": "LeetCode", "url": "https://leetcode.com/problems/longest-palindromic-subsequence/", "level": "core"},
+    {"id": "i23-p5", "name": "Partition Array for Maximum Sum", "judge": "LeetCode", "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/", "level": "stretch"},
+    {"id": "i23-p6", "name": "Regular Expression Matching", "judge": "LeetCode", "url": "https://leetcode.com/problems/regular-expression-matching/", "level": "stretch"}
+  ]
+}

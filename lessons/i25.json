@@ -1,0 +1,15 @@
+{
+  "id": "i25",
+  "title": "Trees III: building, serialising and comparing trees",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i09", "i10"],
+  "problems": [
+    {"id": "i25-p1", "name": "Symmetric Tree", "judge": "LeetCode", "url": "https://leetcode.com/problems/symmetric-tree/", "level": "core"},
+    {"id": "i25-p2", "name": "Subtree of Another Tree", "judge": "LeetCode", "url": "https://leetcode.com/problems/subtree-of-another-tree/", "level": "core"},
+    {"id": "i25-p3", "name": "Construct Binary Tree from Inorder and Postorder Traversal", "judge": "LeetCode", "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/", "level": "core"},
+    {"id": "i25-p4", "name": "Serialize and Deserialize Binary Tree", "judge": "LeetCode", "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/", "level": "core"},
+    {"id": "i25-p5", "name": "Binary Search Tree Iterator", "judge": "LeetCode", "url": "https://leetcode.com/problems/binary-search-tree-iterator/", "level": "stretch"},
+    {"id": "i25-p6", "name": "Flatten Binary Tree to Linked List", "judge": "LeetCode", "url": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/", "level": "stretch"}
+  ]
+}

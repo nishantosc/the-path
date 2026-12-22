@@ -1,0 +1,477 @@
+{
+ "items": [
+  {
+   "at": "Compiling and linking are two steps",
+   "type": "viz",
+   "algo": "custom",
+   "title": "From three files to one program",
+   "say": "Watch which file knows about which. The two source files never see each other.",
+   "frames": [
+    {
+     "note": "The header is pasted into both source files. It says what exists.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "h",
+         "label": "standings.h",
+         "x": 50,
+         "y": 8,
+         "st": "cur"
+        },
+        {
+         "id": "m",
+         "label": "main.cpp",
+         "x": 18,
+         "y": 22,
+         "st": "win"
+        },
+        {
+         "id": "s",
+         "label": "standings.cpp",
+         "x": 82,
+         "y": 22,
+         "st": "win"
+        },
+        {
+         "id": "mo",
+         "label": "main.o",
+         "x": 18,
+         "y": 40,
+         "st": "dim"
+        },
+        {
+         "id": "so",
+         "label": "standings.o",
+         "x": 82,
+         "y": 40,
+         "st": "dim"
+        },
+        {
+         "id": "x",
+         "label": "program",
+         "x": 50,
+         "y": 55,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "h",
+         "b": "m",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "h",
+         "b": "s",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "m",
+         "b": "mo",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "s",
+         "b": "so",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "mo",
+         "b": "x",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "so",
+         "b": "x",
+         "dir": true,
+         "st": "dim"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "main.cpp is compiled alone. It calls standings, finds only the declaration, and leaves a blank for the address.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "h",
+         "label": "standings.h",
+         "x": 50,
+         "y": 8,
+         "st": "dim"
+        },
+        {
+         "id": "m",
+         "label": "main.cpp",
+         "x": 18,
+         "y": 22,
+         "st": "win"
+        },
+        {
+         "id": "s",
+         "label": "standings.cpp",
+         "x": 82,
+         "y": 22,
+         "st": "dim"
+        },
+        {
+         "id": "mo",
+         "label": "main.o",
+         "x": 18,
+         "y": 40,
+         "st": "cur"
+        },
+        {
+         "id": "so",
+         "label": "standings.o",
+         "x": 82,
+         "y": 40,
+         "st": "dim"
+        },
+        {
+         "id": "x",
+         "label": "program",
+         "x": 50,
+         "y": 55,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "h",
+         "b": "m",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "h",
+         "b": "s",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "m",
+         "b": "mo",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "s",
+         "b": "so",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "mo",
+         "b": "x",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "so",
+         "b": "x",
+         "dir": true,
+         "st": "dim"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Is it an error that main.cpp has no body for standings?",
+      "opts": [
+       "Yes, the compiler stops here",
+       "No, that's sorted out later"
+      ],
+      "a": 1,
+      "why": "The declaration is a promise that a body exists somewhere. The compiler believes it and goes on."
+     }
+    },
+    {
+     "note": "standings.cpp is compiled alone, too. Its object file contains the body.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "h",
+         "label": "standings.h",
+         "x": 50,
+         "y": 8,
+         "st": "dim"
+        },
+        {
+         "id": "m",
+         "label": "main.cpp",
+         "x": 18,
+         "y": 22,
+         "st": "dim"
+        },
+        {
+         "id": "s",
+         "label": "standings.cpp",
+         "x": 82,
+         "y": 22,
+         "st": "win"
+        },
+        {
+         "id": "mo",
+         "label": "main.o",
+         "x": 18,
+         "y": 40,
+         "st": "ok"
+        },
+        {
+         "id": "so",
+         "label": "standings.o",
+         "x": 82,
+         "y": 40,
+         "st": "cur"
+        },
+        {
+         "id": "x",
+         "label": "program",
+         "x": 50,
+         "y": 55,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "h",
+         "b": "m",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "h",
+         "b": "s",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "m",
+         "b": "mo",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "s",
+         "b": "so",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "mo",
+         "b": "x",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "so",
+         "b": "x",
+         "dir": true,
+         "st": "dim"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The linker puts the object files together and fills in the blank. If no object file brings the body, this is the step that fails.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "h",
+         "label": "standings.h",
+         "x": 50,
+         "y": 8,
+         "st": "dim"
+        },
+        {
+         "id": "m",
+         "label": "main.cpp",
+         "x": 18,
+         "y": 22,
+         "st": "dim"
+        },
+        {
+         "id": "s",
+         "label": "standings.cpp",
+         "x": 82,
+         "y": 22,
+         "st": "dim"
+        },
+        {
+         "id": "mo",
+         "label": "main.o",
+         "x": 18,
+         "y": 40,
+         "st": "ok"
+        },
+        {
+         "id": "so",
+         "label": "standings.o",
+         "x": 82,
+         "y": 40,
+         "st": "ok"
+        },
+        {
+         "id": "x",
+         "label": "program",
+         "x": 50,
+         "y": 55,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "h",
+         "b": "m",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "h",
+         "b": "s",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "m",
+         "b": "mo",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "s",
+         "b": "so",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "mo",
+         "b": "x",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "so",
+         "b": "x",
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Three errors you'll meet in your first week",
+   "type": "predict",
+   "q": "The header says `int best(const vector<int>& v);` and the source file has `int best(vector<int>& v) { ... }`. Another file calls `best(v)`. What do you see?",
+   "opts": [
+    "A compiler error in the source file: the two lines don't match",
+    "A linker error: undefined reference to best(const vector<int>&)",
+    "No error, the difference is only a const"
+   ],
+   "a": 1,
+   "why": "C++ allows several functions with the same name and different parameters, so to the compiler these are two functions, both fine. The one that was promised in the header never gets a body, and only the linker notices."
+  },
+  {
+   "at": "CMake: a recipe instead of a long command",
+   "type": "predict",
+   "q": "Everything is built. You add a field to `struct Row` in `standings.h` and run `cmake --build build`. Which files are compiled again?",
+   "opts": [
+    "None, headers aren't compiled",
+    "Only standings.cpp, it belongs to the header",
+    "All three .cpp files"
+   ],
+   "a": 2,
+   "why": "A header is pasted into every file that includes it, and all three do. If one kept its old idea of a Row, two parts of the program would disagree about its size. CMake keeps track of that for you."
+  },
+  {
+   "at": "Tests: small programs that check your program",
+   "type": "predict",
+   "q": "This is what Release mode does to your tests. What does the program print?",
+   "code": "#define NDEBUG            // Release mode adds this\n#include <cassert>\n#include <iostream>\n\nint main() {\n    int penalty = 50;\n    assert(penalty == 30);\n    std::cout << \"all tests passed\";\n}",
+   "opts": [
+    "nothing, it stops with Assertion failed",
+    "all tests passed",
+    "30"
+   ],
+   "a": 1,
+   "why": "NDEBUG removes every assert before the code is compiled. The check is gone, and the last line runs. A test that can't fail is worse than none, because you trust it.",
+   "run": {}
+  },
+  {
+   "at": "Finding your way in code you didn't write",
+   "type": "predict",
+   "q": "A shop program prints \"Coupon expired\" for a coupon that is still valid. You've never seen the code. What's your first move, once it builds?",
+   "opts": [
+    "Read main from top to bottom",
+    "Search the code for the text \"Coupon expired\"",
+    "Look at the newest commits",
+    "Start to draw a map of all classes"
+   ],
+   "a": 1,
+   "why": "The message exists somewhere in the code, and the condition right above it is where the wrong decision becomes visible. From there you follow the calls backwards. The others aren't wrong, but they're much longer roads."
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "From report to merge",
+   "prompt": "Put the steps of a bug fix in order.",
+   "words": true,
+   "lines": [
+    "Make the bug happen on your machine",
+    "Remove input lines until only the needed ones are left",
+    "Find the wrong line and check it by watching the values",
+    "Write a test and see it fail",
+    "Change the few lines that are wrong",
+    "Run all the tests and commit",
+    "Open a pull request that says what, why and how tested"
+   ],
+   "extra": [
+    "Adjust the expected value until the test is green"
+   ],
+   "hint": "The test comes before the fix. Why?",
+   "why": "Each step rests on the one before it. Without a reproduced bug you can't check a guess, and without a failing test you can't show that the fix did it."
+  },
+  {
+   "at": "Step 8: the pull request",
+   "type": "predict",
+   "q": "A reviewer writes: \"This makes the function harder to read. Why not two passes?\" You thought about it, and your version avoids a second loop over a very long list. What's the best answer?",
+   "opts": [
+    "\"OK\", and rewrite it",
+    "\"It works and the tests pass.\"",
+    "\"The list can have millions of rows, so I kept one pass. Shall I add a comment that says so?\"",
+    "Wait a few days and hope somebody else approves"
+   ],
+   "a": 2,
+   "why": "The reviewer has asked for a reason, and you have one. If the reason wasn't visible in the code, the next reader will wonder too, so the comment helps everybody. Giving in at once throws away a good decision."
+  },
+  {
+   "at": "Step 5: write the failing test first",
+   "type": "recall",
+   "q": "You write a test for a bug, and it passes right away, although you haven't fixed anything. Name two possible reasons, and say what you'd do.",
+   "answer": "The test may not be called at all, or its input doesn't trigger the bug, or the program under test wasn't rebuilt. Go back to the smallest input that shows the bug, use exactly that in the test, and don't touch the code until the test is red."
+  }
+ ]
+}

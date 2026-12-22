@@ -1,0 +1,83 @@
+{
+ "lesson": "L14",
+ "cards": [
+  {
+   "id": "L14-01",
+   "type": "concept",
+   "front": "What exactly is a data race?",
+   "back": "Two threads access the same variable at the same time, at least one writes, and nothing coordinates them. In C++ that is **undefined behaviour**."
+  },
+  {
+   "id": "L14-02",
+   "type": "trap",
+   "front": "A program with a race printed the right answer five times. Is it OK?",
+   "back": "No. Races depend on timing and optimisation. Reason about who shares what, and run ThreadSanitizer: `-fsanitize=thread`."
+  },
+  {
+   "id": "L14-03",
+   "type": "concept",
+   "front": "What happens if a running `thread` is destroyed without `join()`?",
+   "back": "The program is killed (`std::terminate`). Join every thread you start."
+  },
+  {
+   "id": "L14-04",
+   "type": "cloze",
+   "front": "```cpp\nvoid add() {\n  ____ hold(m);\n  counter++;\n}   // unlocks here\n```",
+   "back": "`lock_guard<mutex>`\nLocks in the constructor, unlocks in the destructor, on every way out."
+  },
+  {
+   "id": "L14-05",
+   "type": "trap",
+   "front": "```cpp\natomic<int> bal = 100;\n// two threads:\nif (bal >= 100) bal -= 100;\n```",
+   "back": "**Check-then-act.** Each step is atomic, the pair is not: both can pass the check. Put check and change under one mutex."
+  },
+  {
+   "id": "L14-06",
+   "type": "trigger",
+   "front": "One shared counter or flag, a single operation at a time.",
+   "back": "`atomic<T>`. No mutex needed. For a rule about several steps or variables, use a mutex."
+  },
+  {
+   "id": "L14-07",
+   "type": "trigger",
+   "front": "You need two mutexes at the same time.",
+   "back": "`scoped_lock hold(a, b);` takes both without deadlock. Or always lock in one global order."
+  },
+  {
+   "id": "L14-08",
+   "type": "trigger",
+   "front": "A thread must sleep until another thread has produced something.",
+   "back": "**Condition variable:** `cv.wait(lock, condition)`. The other side changes the state under the mutex, then notifies."
+  },
+  {
+   "id": "L14-09",
+   "type": "concept",
+   "front": "Why does `cv.wait` need a condition?",
+   "back": "A wake-up is only a hint: it can be spurious, another thread may have been faster, or the notify came before the wait."
+  },
+  {
+   "id": "L14-10",
+   "type": "concept",
+   "front": "Why `unique_lock` and not `lock_guard` for `cv.wait`?",
+   "back": "`wait` must release the lock while sleeping and take it again. `lock_guard` can only unlock in its destructor."
+  },
+  {
+   "id": "L14-11",
+   "type": "trap",
+   "front": "A queue is closed with `notify_one()` while three consumers sleep.",
+   "back": "One wakes up and leaves, the others sleep forever. Everybody must learn about it: `notify_all()`."
+  },
+  {
+   "id": "L14-12",
+   "type": "concept",
+   "front": "Bounded queue: who waits for what?",
+   "back": "Producers wait for \"not full\", consumers for \"not empty **or closed**\". One mutex, two condition variables."
+  },
+  {
+   "id": "L14-13",
+   "type": "concept",
+   "front": "What is the fastest safe way to share a sum between threads?",
+   "back": "Not to share it: a **local** sum per thread, combined once after the joins."
+  }
+ ]
+}

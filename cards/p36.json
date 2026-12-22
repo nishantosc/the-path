@@ -1,0 +1,83 @@
+{
+ "lesson": "p36",
+ "cards": [
+  {
+   "id": "p36-01",
+   "type": "trigger",
+   "front": "C(n, k) modulo a small prime like 3, with n much larger than 3.",
+   "back": "**Lucas**: write n and k in base p and multiply C(digit of n, digit of k). A digit of k that is larger gives 0."
+  },
+  {
+   "id": "p36-02",
+   "type": "trigger",
+   "front": "Two objects count as the same if you can rotate one into the other.",
+   "back": "**Burnside**: for each rotation count the objects it leaves unchanged, then take the average over all rotations."
+  },
+  {
+   "id": "p36-03",
+   "type": "trigger",
+   "front": "Count the spanning trees of a given graph with n ≤ 500.",
+   "back": "**Kirchhoff**: degrees on the diagonal, minus the number of edges elsewhere. Delete one row and its column, take the determinant. O(n³)."
+  },
+  {
+   "id": "p36-04",
+   "type": "trigger",
+   "front": "A sum over x of C(N, x) · x^k with N = 10⁹ and k ≤ 5000.",
+   "back": "Write x^k = Σ S(k, j) · x(x−1)…(x−j+1). Then the sum over x is N(N−1)…(N−j+1) · 2^(N−j)."
+  },
+  {
+   "id": "p36-05",
+   "type": "concept",
+   "front": "What does the Stirling number S(n, k) of the second kind count?",
+   "back": "Ways to split n different items into k nonempty groups **without names**. With names: k! · S(n, k)."
+  },
+  {
+   "id": "p36-06",
+   "type": "cloze",
+   "front": "Second kind, last item alone or in a group:\n```cpp\nS[n][k] = S[n-1][k-1]\n        + ____ * S[n-1][k];\n```",
+   "back": "`k`\n\nThe last item can join any of the k groups. For cycles (first kind) it is `n - 1`: right after any other item."
+  },
+  {
+   "id": "p36-07",
+   "type": "concept",
+   "front": "T_i = Σ over groups of i events of the arrangements where they all happen. How many arrangements have **exactly** j events?",
+   "back": "Σ over i ≥ j of (−1)^(i−j) · C(i, j) · T_i. For j = 0 this is the usual inclusion-exclusion."
+  },
+  {
+   "id": "p36-08",
+   "type": "concept",
+   "front": "How many colourings with m colours does \"turn a necklace of n beads by r\" leave unchanged?",
+   "back": "m^gcd(r, n), because the beads fall into gcd(r, n) cycles and each cycle needs one colour."
+  },
+  {
+   "id": "p36-09",
+   "type": "concept",
+   "front": "How many labelled trees on n vertices are there, and how often does a vertex appear in its Prüfer code?",
+   "back": "n^(n−2). A vertex appears (degree − 1) times."
+  },
+  {
+   "id": "p36-10",
+   "type": "concept",
+   "front": "c components with sizes s₁…s_c, n vertices in total. In how many ways can you connect them with c − 1 edges?",
+   "back": "n^(c−2) · s₁ · s₂ ⋯ s_c for c ≥ 2, and 1 for c = 1."
+  },
+  {
+   "id": "p36-11",
+   "type": "concept",
+   "front": "How do you count the partitions of n (sums, order ignored)?",
+   "back": "Coin change with coins 1..n: `part` in the **outer** loop, `p[s] += p[s - part]`. O(n²)."
+  },
+  {
+   "id": "p36-12",
+   "type": "trap",
+   "front": "16 colourings of a 4-bead necklace and 4 rotations, so 16 / 4 = 4 necklaces?",
+   "back": "No, it is 6. AAAA looks the same after every turn, so it is there once, not 4 times. Average the unchanged colourings: (16 + 2 + 4 + 2) / 4."
+  },
+  {
+   "id": "p36-13",
+   "type": "trap",
+   "front": "You compute C(n, k) mod 7 with factorial tables and n = 1000.",
+   "back": "n! contains a 7, so it is 0 and has no inverse. The tables only work for n < p. Use Lucas."
+  }
+ ]
+}

@@ -1,0 +1,937 @@
+{
+ "items": [
+  {
+   "at": "1. Every pipe gets a price",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Getting your money back",
+   "say": "Each pipe carries one unit, and the numbers are prices. Watch what the middle pipe costs the second time.",
+   "frames": [
+    {
+     "note": "We want to send two units from s to t as cheaply as possible.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "s",
+         "label": "s",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "a",
+         "label": "a",
+         "x": 48,
+         "y": 8
+        },
+        {
+         "id": "b",
+         "label": "b",
+         "x": 48,
+         "y": 48
+        },
+        {
+         "id": "t",
+         "label": "t",
+         "x": 90,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "s",
+         "b": "a",
+         "dir": true,
+         "w": 1
+        },
+        {
+         "a": "s",
+         "b": "b",
+         "dir": true,
+         "w": 4
+        },
+        {
+         "a": "a",
+         "b": "b",
+         "dir": true,
+         "w": 1
+        },
+        {
+         "a": "a",
+         "b": "t",
+         "dir": true,
+         "w": 5
+        },
+        {
+         "a": "b",
+         "b": "t",
+         "dir": true,
+         "w": 1
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "units": 0,
+      "paid": 0
+     }
+    },
+    {
+     "note": "The cheapest path goes over s, a, b, t and costs 1 plus 1 plus 1. We take it.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "s",
+         "label": "s",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "a",
+         "label": "a",
+         "x": 48,
+         "y": 8
+        },
+        {
+         "id": "b",
+         "label": "b",
+         "x": 48,
+         "y": 48
+        },
+        {
+         "id": "t",
+         "label": "t",
+         "x": 90,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "s",
+         "b": "a",
+         "dir": true,
+         "w": 1,
+         "st": "ok"
+        },
+        {
+         "a": "s",
+         "b": "b",
+         "dir": true,
+         "w": 4
+        },
+        {
+         "a": "a",
+         "b": "b",
+         "dir": true,
+         "w": 1,
+         "st": "ok"
+        },
+        {
+         "a": "a",
+         "b": "t",
+         "dir": true,
+         "w": 5
+        },
+        {
+         "a": "b",
+         "b": "t",
+         "dir": true,
+         "w": 1,
+         "st": "ok"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "units": 1,
+      "paid": 3
+     }
+    },
+    {
+     "note": "Those three pipes are full now. But the middle one can be used backwards, to cancel the unit we sent.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "s",
+         "label": "s",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "a",
+         "label": "a",
+         "x": 48,
+         "y": 8
+        },
+        {
+         "id": "b",
+         "label": "b",
+         "x": 48,
+         "y": 48
+        },
+        {
+         "id": "t",
+         "label": "t",
+         "x": 90,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "s",
+         "b": "a",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "s",
+         "b": "b",
+         "dir": true,
+         "w": 4
+        },
+        {
+         "a": "b",
+         "b": "a",
+         "dir": true,
+         "w": "?",
+         "st": "cur"
+        },
+        {
+         "a": "a",
+         "b": "t",
+         "dir": true,
+         "w": 5
+        },
+        {
+         "a": "b",
+         "b": "t",
+         "dir": true,
+         "st": "dim"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "units": 1,
+      "paid": 3
+     },
+     "ask": {
+      "q": "What should it cost to go from b back to a?",
+      "opts": [
+       "1, like the original pipe",
+       "0, cancelling is free",
+       "-1, we get the price back"
+      ],
+      "a": 2,
+      "why": "Cancelling means the unit never uses that pipe, so the 1 we paid for it comes back. That is a cost of minus 1."
+     }
+    },
+    {
+     "note": "So the second path is s, b, a, t. It costs 4, minus 1, plus 5. That is 8.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "s",
+         "label": "s",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "a",
+         "label": "a",
+         "x": 48,
+         "y": 8
+        },
+        {
+         "id": "b",
+         "label": "b",
+         "x": 48,
+         "y": 48
+        },
+        {
+         "id": "t",
+         "label": "t",
+         "x": 90,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "s",
+         "b": "a",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "s",
+         "b": "b",
+         "dir": true,
+         "w": 4,
+         "st": "ok"
+        },
+        {
+         "a": "b",
+         "b": "a",
+         "dir": true,
+         "w": -1,
+         "st": "ok"
+        },
+        {
+         "a": "a",
+         "b": "t",
+         "dir": true,
+         "w": 5,
+         "st": "ok"
+        },
+        {
+         "a": "b",
+         "b": "t",
+         "dir": true,
+         "st": "dim"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "units": 2,
+      "paid": 11
+     }
+    },
+    {
+     "note": "What really flows: one unit over a and one over b. The middle pipe is empty, and 6 plus 5 is the same 11.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "s",
+         "label": "s",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "a",
+         "label": "a",
+         "x": 48,
+         "y": 8
+        },
+        {
+         "id": "b",
+         "label": "b",
+         "x": 48,
+         "y": 48
+        },
+        {
+         "id": "t",
+         "label": "t",
+         "x": 90,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "s",
+         "b": "a",
+         "dir": true,
+         "w": 1,
+         "st": "ok"
+        },
+        {
+         "a": "s",
+         "b": "b",
+         "dir": true,
+         "w": 4,
+         "st": "ok"
+        },
+        {
+         "a": "a",
+         "b": "b",
+         "dir": true,
+         "w": 1,
+         "st": "dim"
+        },
+        {
+         "a": "a",
+         "b": "t",
+         "dir": true,
+         "w": 5,
+         "st": "ok"
+        },
+        {
+         "a": "b",
+         "b": "t",
+         "dir": true,
+         "w": 1,
+         "st": "ok"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "units": 2,
+      "paid": 11
+     }
+    }
+   ]
+  },
+  {
+   "at": "Why the cheapest path is always the right choice",
+   "type": "predict",
+   "q": "Every parcel that arrives earns you 6. The cheapest paths, one parcel each, turn out to cost 3, then 5, then 8. How many parcels do you send?",
+   "opts": [
+    "One, since the first path has the best profit",
+    "Two",
+    "Three, since 18 earned is more than 16 paid"
+   ],
+   "a": 1,
+   "why": "The first two earn 3 and 1. The third would lose 2, so stop before it. And because path prices never go down, no later path can rescue it."
+  },
+  {
+   "at": "3. The fewest lines that cover everything: Kőnig",
+   "type": "viz",
+   "algo": "custom",
+   "title": "From a matching to a cover",
+   "say": "Rows are on the left, columns on the right, and every line is a coin. We already have a maximum matching. Watch which vertices the walk reaches.",
+   "frames": [
+    {
+     "note": "The green lines are a maximum matching: two pairs. Row B has no partner.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 20,
+         "y": 8
+        },
+        {
+         "id": "B",
+         "label": "B",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": "C",
+         "label": "C",
+         "x": 20,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 78,
+         "y": 8
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 30
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 78,
+         "y": 52
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "1",
+         "st": "ok"
+        },
+        {
+         "a": "B",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "C",
+         "b": "3"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "matching": 2
+     }
+    },
+    {
+     "note": "The walk starts at the row without a partner, B.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 20,
+         "y": 8
+        },
+        {
+         "id": "B",
+         "label": "B",
+         "x": 20,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": "C",
+         "label": "C",
+         "x": 20,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 78,
+         "y": 8
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 30
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 78,
+         "y": 52
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "1",
+         "st": "ok"
+        },
+        {
+         "a": "B",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "C",
+         "b": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "From a row, we may follow any coin. B leads to column 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 20,
+         "y": 8
+        },
+        {
+         "id": "B",
+         "label": "B",
+         "x": 20,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": "C",
+         "label": "C",
+         "x": 20,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 78,
+         "y": 8,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 30
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 78,
+         "y": 52
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "1",
+         "st": "ok"
+        },
+        {
+         "a": "B",
+         "b": "1",
+         "st": "cur"
+        },
+        {
+         "a": "C",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "C",
+         "b": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "From a column, we go back along its matching line only. Column 1 leads to row A.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 20,
+         "y": 8,
+         "st": "cur"
+        },
+        {
+         "id": "B",
+         "label": "B",
+         "x": 20,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": "C",
+         "label": "C",
+         "x": 20,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 78,
+         "y": 8,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 30
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 78,
+         "y": 52
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "1",
+         "st": "cur"
+        },
+        {
+         "a": "B",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "C",
+         "b": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "A has no other coins, so the walk ends. We reached rows A and B, and column 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 20,
+         "y": 8,
+         "st": "win"
+        },
+        {
+         "id": "B",
+         "label": "B",
+         "x": 20,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": "C",
+         "label": "C",
+         "x": 20,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 78,
+         "y": 8,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 30
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 78,
+         "y": 52
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "1",
+         "st": "ok"
+        },
+        {
+         "a": "B",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "1"
+        },
+        {
+         "a": "C",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "C",
+         "b": "3"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Which lines do we clear?",
+      "opts": [
+       "Rows A and B, and column 1",
+       "Row C and column 1",
+       "Rows A and B"
+      ],
+      "a": 1,
+      "why": "The cover is the rows we did not reach, plus the columns we did reach. That is C and 1, two lines, exactly the size of the matching."
+     }
+    },
+    {
+     "note": "Row C and column 1 touch every coin. Two moves, and with two separate coins in the matching, one move could never be enough.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 20,
+         "y": 8
+        },
+        {
+         "id": "B",
+         "label": "B",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": "C",
+         "label": "C",
+         "x": 20,
+         "y": 52,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 78,
+         "y": 8,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 30
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 78,
+         "y": 52
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "1",
+         "st": "ok"
+        },
+        {
+         "a": "B",
+         "b": "1",
+         "st": "ok"
+        },
+        {
+         "a": "C",
+         "b": "1",
+         "st": "ok"
+        },
+        {
+         "a": "C",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "C",
+         "b": "3",
+         "st": "ok"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "moves": 2
+     }
+    }
+   ]
+  },
+  {
+   "at": "4. When is a full matching impossible? Hall's condition",
+   "type": "predict",
+   "q": "Four people want one topic each. Ana likes topics 1 and 2, Ben 1 and 2, Cem only 2, Dan 3, 4 and 5. There are five topics for four people. Does everybody get one?",
+   "opts": [
+    "Yes, there are more topics than people",
+    "No, and Ana, Ben and Cem are the reason",
+    "No, and Dan is the reason"
+   ],
+   "a": 1,
+   "why": "Those three like only topics 1 and 2 between them: three people, two topics. The spare topics are no use, because only Dan wants them. Hall looks at every group, not only at the totals."
+  },
+  {
+   "at": "5. Covering a DAG with the fewest paths",
+   "type": "predict",
+   "q": "A DAG has the edges 1 to 2, 1 to 3, 2 to 4 and 3 to 4. Every vertex must be on exactly one path. How many paths do you need?",
+   "opts": [
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 1,
+   "why": "A largest matching has two links, for example 1 to 2 and 2 to 4. A third link would need 1 to have two next vertices, or 4 to have two previous ones. So 4 minus 2 is 2: the path 1, 2, 4, and 3 on its own."
+  },
+  {
+   "at": "6. Choosing projects: a cut that decides",
+   "type": "predict",
+   "q": "Contract A pays 10 and needs machines M and N. Contract B pays 4 and needs only N. M costs 5 and N costs 6. What is the best profit?",
+   "opts": [
+    "0, since each contract alone loses money",
+    "3",
+    "14"
+   ],
+   "a": 1,
+   "why": "A alone gives 10 minus 11, and B alone 4 minus 6. But together they share N: 14 minus 11 is 3. Shared machines are why judging the contracts one by one fails, and why we need a cut."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Push along the cheapest path",
+   "prompt": "`from[v]` is the edge we arrived by. Find the bottleneck, push it, and write down what it costs.",
+   "lines": [
+    "long long f = want - flow;",
+    "for (int v = t; v != s; v = e[from[v] ^ 1].to)",
+    "    f = min(f, e[from[v]].cap);",
+    "for (int v = t; v != s; v = e[from[v] ^ 1].to) {",
+    "    e[from[v]].cap -= f; e[from[v] ^ 1].cap += f;",
+    "}",
+    "flow += f; cost += f * dist[t];"
+   ],
+   "extra": [
+    "flow += f; cost += dist[t];"
+   ],
+   "hint": "You can only push when you know how much fits.",
+   "why": "`dist[t]` is the price of one unit, so f units cost f times as much. The undo edges in it have already been counted as refunds.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct E{int to;long long cap,cost;};\nint main(){ vector<E> e={{1,1,2},{0,0,-2}}; vector<int> from={-1,0}; vector<long long> dist={0,2}; int s=0,t=1; long long want=1,flow=0,cost=0;",
+   "post": "cout<<flow<<cost; }"
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "The undo edge",
+   "prompt": "Add an edge from `a` to `b`, and its undo edge. How much room does the undo edge start with, and what does it cost?",
+   "code": "g[a].push_back(e.size());\ne.push_back({b, cap, cost});\ng[b].push_back(e.size());\ne.push_back({a, [[0]], [[-cost]]});",
+   "hint": "Nothing has been sent yet, so there is nothing to cancel. And cancelling is a refund.",
+   "why": "Copying this from Dinic and forgetting the minus is the classic mistake. The first path is still right, and everything after it is wrong.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct E{int to;long long cap,cost;};\nint main(){ vector<E> e; vector<vector<int>> g(2); int a=0,b=1; long long cap=1,cost=2;",
+   "post": "cout<<e.size(); }"
+  }
+ ]
+}

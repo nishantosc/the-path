@@ -1,0 +1,83 @@
+{
+  "lesson": "p35",
+  "cards": [
+    {
+      "id": "p35-01",
+      "type": "trigger",
+      "front": "Operations on a sequence: cut a segment and paste it elsewhere, insert in the middle, online.",
+      "back": "**Implicit treap**: `split` and `merge`, O(log n) expected each. A segment tree can't change positions."
+    },
+    {
+      "id": "p35-02",
+      "type": "trigger",
+      "front": "Reverse segments of an array and ask for range sums.",
+      "back": "**Implicit treap** with a sum per node and a lazy `rev` note. Cut the range out, work at its root, glue it back."
+    },
+    {
+      "id": "p35-03",
+      "type": "concept",
+      "front": "What are the two rules of a treap?",
+      "back": "Search tree by **key** (or position), heap by **random priority**. The priorities alone decide the shape."
+    },
+    {
+      "id": "p35-04",
+      "type": "concept",
+      "front": "Why does sorted input not make a treap deep?",
+      "back": "The shape is that of a BST with keys inserted in priority order, and that's a random order. Expected depth is about 2·ln n."
+    },
+    {
+      "id": "p35-05",
+      "type": "concept",
+      "front": "What is the \"key\" in an implicit treap?",
+      "back": "The position. It isn't stored. It's computed on the way down from the subtree sizes."
+    },
+    {
+      "id": "p35-06",
+      "type": "cloze",
+      "front": "Split off the first k elements:\n```cpp\nint left = t[t[x].l].cnt;\nif (left < k) {\n    split(t[x].r, ____, t[x].r, b);\n    a = x;\n}\n```",
+      "back": "`k - left - 1`\nx and its left subtree already are `left + 1` of the k elements."
+    },
+    {
+      "id": "p35-07",
+      "type": "cloze",
+      "front": "```cpp\nint merge(int a, int b) {\n  if (!a || !b) return a + b;\n  if (t[a].pri > t[b].pri) {\n    ____ = merge(t[a].r, b);\n    update(a); return a;\n  }\n  t[b].l = merge(a, t[b].l);\n  update(b); return b;\n}\n```",
+      "back": "`t[a].r`\nEverything in b comes after a's root, so it goes to the right side."
+    },
+    {
+      "id": "p35-08",
+      "type": "concept",
+      "front": "How do you get positions a..b (from 1) as one tree?",
+      "back": "`split(root, b, L, R); split(L, a - 1, L, M);` M is the range. Later: `root = merge(merge(L, M), R);`"
+    },
+    {
+      "id": "p35-09",
+      "type": "concept",
+      "front": "How do you reverse a piece in O(1)?",
+      "back": "Swap the children of its root and flip a lazy note. `push` passes the note on before anyone looks at the children."
+    },
+    {
+      "id": "p35-10",
+      "type": "trap",
+      "front": "```cpp\nvoid flip(int x) {\n    swap(t[x].l, t[x].r);\n    t[x].rev = true;\n}\n```",
+      "back": "Two reversals must cancel: use `t[x].rev = !t[x].rev;`. And return at once for x = 0, the empty tree."
+    },
+    {
+      "id": "p35-11",
+      "type": "trap",
+      "front": "Where must `push(x)` be called in a treap with lazy notes?",
+      "back": "Before looking at the children: at the start of `split`, in `merge` for the node that stays on top, and in every walk such as `print`."
+    },
+    {
+      "id": "p35-12",
+      "type": "complexity",
+      "front": "Split and merge on a treap with n nodes?",
+      "back": "O(log n) **expected**: they follow one or two paths from the root. With 200 000 nodes the depth is about 22 on average."
+    },
+    {
+      "id": "p35-13",
+      "type": "trigger",
+      "front": "Strange array operations, 2·10⁵ of them, but only 100 cells of the final array are asked.",
+      "back": "Go **backwards**: follow each asked position through the operations in reverse. O(m·q), no treap needed."
+    }
+  ]
+}

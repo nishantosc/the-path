@@ -1,0 +1,83 @@
+{
+ "lesson": "i24",
+ "cards": [
+  {
+   "id": "i24-01",
+   "type": "trigger",
+   "front": "Design a set with insert, remove **and** `getRandom`, all O(1) on average.",
+   "back": "**Vector + hash map** (value → index). The vector gives random access, the map finds values, and swap and pop removes."
+  },
+  {
+   "id": "i24-02",
+   "type": "cloze",
+   "front": "Remove index `i` from a vector in O(1) when the order doesn't matter:\n```cpp\na[i] = ____;\na.pop_back();\n```",
+   "back": "`a.back()`\nThe last element fills the gap. If a map stores positions, update the moved element's index too."
+  },
+  {
+   "id": "i24-03",
+   "type": "trap",
+   "front": "`RandomizedSet::remove`: you call `pos.erase(val)` first and then write `pos[last] = i`.",
+   "back": "If `val` **is** the last element, the write brings it back into the map. Write the new address first, erase at the end."
+  },
+  {
+   "id": "i24-04",
+   "type": "concept",
+   "front": "How do you support `setAll(x)` on an array in O(1)?",
+   "back": "**Stamps**: store when each cell was written, and one value plus time for `setAll`. `get` returns whichever is newer. Nobody touches n cells."
+  },
+  {
+   "id": "i24-05",
+   "type": "cloze",
+   "front": "Fisher-Yates shuffle:\n```cpp\nfor (int i = n - 1; i > 0; i--)\n    swap(a[i], a[____]);\n```",
+   "back": "`rng() % (i + 1)`\nThe range shrinks, and `i` itself is allowed, since an element may stay where it is."
+  },
+  {
+   "id": "i24-06",
+   "type": "trap",
+   "front": "Shuffling with `swap(a[i], a[rng() % n])` for every i.",
+   "back": "There are n^n equally likely ways, which can't be shared equally among n! orders for n ≥ 3. For n = 3: 27 ways, 6 orders. Biased."
+  },
+  {
+   "id": "i24-07",
+   "type": "concept",
+   "front": "Why is Fisher-Yates fair?",
+   "back": "The draws have n, n-1, ..., 2 possibilities: n! equally likely ways, and each leads to a different order. So every order gets exactly one."
+  },
+  {
+   "id": "i24-08",
+   "type": "trigger",
+   "front": "Pick one element fairly from a stream or list of **unknown length**, with O(1) memory.",
+   "back": "**Reservoir sampling**: the i-th element replaces the current choice with probability 1/i."
+  },
+  {
+   "id": "i24-09",
+   "type": "concept",
+   "front": "Reservoir sampling: why do the older elements still have a fair chance after step i?",
+   "back": "Each had 1/(i-1) and survives with (i-1)/i. The product is 1/i, the same as the newcomer's."
+  },
+  {
+   "id": "i24-10",
+   "type": "trigger",
+   "front": "Pick an index with probability proportional to its weight, many times.",
+   "back": "**Prefix sums + binary search**: draw r in 1..total, take the first prefix sum ≥ r (`lower_bound`). O(log n) per pick."
+  },
+  {
+   "id": "i24-11",
+   "type": "concept",
+   "front": "What's rejection sampling?",
+   "back": "Draw from a range that's easy, and draw again if the result is outside the part you can share fairly. For `rand10` from 49 cells: use 1 to 40, retry on 41 to 49."
+  },
+  {
+   "id": "i24-12",
+   "type": "trap",
+   "front": "Using `rand() % n` for large n with g++ on Windows.",
+   "back": "`rand()` stops at 32,767 there, so bigger indices never come up, and `%` gets visibly unfair. Use `mt19937`."
+  },
+  {
+   "id": "i24-13",
+   "type": "concept",
+   "front": "What does a random pivot change about quicksort's guarantee?",
+   "back": "The expected time is O(n log n) for **every** input. Bad luck depends on your own dice, so nobody can prepare a bad input."
+  }
+ ]
+}

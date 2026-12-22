@@ -1,0 +1,860 @@
+{
+ "items": [
+  {
+   "at": "1. What makes an expression hard",
+   "type": "predict",
+   "q": "You've read `9 - 4` so far. After which next token is it **not** safe to subtract yet?",
+   "opts": [
+    "`+`",
+    "`-`",
+    "`/`",
+    "the end of the input"
+   ],
+   "a": 2,
+   "why": "A division would grab the 4 for itself: `9 - 4 / 2` is 9 minus 2. With a plus, a minus or the end, the 4 can only belong to our minus."
+  },
+  {
+   "at": "3. A notation without brackets",
+   "type": "predict",
+   "q": "What's the value of the postfix expression `9 4 2 - -`?",
+   "opts": [
+    "3",
+    "7",
+    "-7"
+   ],
+   "a": 1,
+   "why": "The first minus takes the two newest numbers: 4 - 2 = 2. The second one computes 9 - 2 = 7. You'd get 3 if the 9 and the 4 went first, but that's written `9 4 - 2 -`."
+  },
+  {
+   "at": "4. From infix to postfix: the waiting room",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The waiting room for operators",
+   "say": "This is 2 times, open bracket, 3 plus 4, close bracket, minus 5. Before each step, decide who has to leave the waiting room.",
+   "frames": [
+    {
+     "note": "The 2 is a number, so it goes straight to the output.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [],
+       "st": {}
+      },
+      {
+       "k": "text",
+       "t": "output: 2"
+      }
+     ]
+    },
+    {
+     "note": "The times has nobody to send away. It waits until its right side is complete.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [
+        "*"
+       ],
+       "st": {
+        "0": "cur"
+       }
+      },
+      {
+       "k": "text",
+       "t": "output: 2"
+      }
+     ]
+    },
+    {
+     "note": "The opening bracket is a floor. Until it closes, nobody looks below it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [
+        "*",
+        "("
+       ],
+       "st": {
+        "1": "cur"
+       }
+      },
+      {
+       "k": "text",
+       "t": "output: 2"
+      }
+     ]
+    },
+    {
+     "note": "The 3 goes to the output. Next comes a plus.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [
+        "*",
+        "("
+       ],
+       "st": {
+        "1": "cur"
+       }
+      },
+      {
+       "k": "text",
+       "t": "output: 2 3"
+      }
+     ],
+     "ask": {
+      "q": "The times binds tighter than the plus. Does the plus send it away now?",
+      "opts": [
+       "Yes, tighter operators always leave first",
+       "No, the bracket is in between"
+      ],
+      "a": 1,
+      "why": "The top of the stack is the bracket, and that stops the search. The times is waiting for the whole bracket, which isn't finished."
+     }
+    },
+    {
+     "note": "The plus waits on top of the bracket.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [
+        "*",
+        "(",
+        "+"
+       ],
+       "st": {
+        "2": "cur"
+       }
+      },
+      {
+       "k": "text",
+       "t": "output: 2 3"
+      }
+     ]
+    },
+    {
+     "note": "The 4 goes to the output.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [
+        "*",
+        "(",
+        "+"
+       ],
+       "st": {
+        "2": "cur"
+       }
+      },
+      {
+       "k": "text",
+       "t": "output: 2 3 4"
+      }
+     ],
+     "ask": {
+      "q": "Now the bracket closes. Who leaves the stack for the output?",
+      "opts": [
+       "Only the plus",
+       "The plus and then the times",
+       "Nobody"
+      ],
+      "a": 0,
+      "why": "A closing bracket empties the stack down to its own opening bracket. The times below it has only just got its right side."
+     }
+    },
+    {
+     "note": "The plus leaves, and the bracket itself is thrown away.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim",
+        "6": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [
+        "*"
+       ],
+       "st": {
+        "0": "cur"
+       }
+      },
+      {
+       "k": "text",
+       "t": "output: 2 3 4 +"
+      }
+     ],
+     "ask": {
+      "q": "Next is the minus. What does it do with the waiting times?",
+      "opts": [
+       "It waits on top of it",
+       "It sends it to the output first"
+      ],
+      "a": 1,
+      "why": "The times binds tighter and its right side, the bracket, is complete. So it's done waiting."
+     }
+    },
+    {
+     "note": "The times leaves, and the minus waits.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim",
+        "7": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [
+        "-"
+       ],
+       "st": {
+        "0": "cur"
+       }
+      },
+      {
+       "k": "text",
+       "t": "output: 2 3 4 + *"
+      }
+     ]
+    },
+    {
+     "note": "The 5 goes out, and at the end of the input the minus follows. The result needs no brackets.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "*",
+        "(",
+        "3",
+        "+",
+        "4",
+        ")",
+        "-",
+        "5"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim",
+        "7": "dim",
+        "8": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "waiting operators",
+       "cells": [],
+       "st": {}
+      },
+      {
+       "k": "text",
+       "t": "output: 2 3 4 + * 5 -"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "6. When is a minus not a minus?",
+   "type": "predict",
+   "q": "Which minus signs in `4 * -2 - -(1)` are signs, and not subtractions?",
+   "opts": [
+    "Only the first",
+    "The first and the third",
+    "The second and the third",
+    "All three"
+   ],
+   "a": 1,
+   "why": "The first stands after `*` and the third after another minus: in both places a value is still expected. The second comes right after the number 2, so it's a real subtraction."
+  },
+  {
+   "at": "7. The other way: let recursion do the waiting",
+   "type": "order",
+   "title": "The rule for a term",
+   "prompt": "Read factors joined by `*` or `/`, from left to right, and return the value. The tighter work must happen in here.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstring s; size_t i = 0;\nlong long expression() { return 0; }\nlong long factor() { return 0; }",
+   "lines": [
+    "long long term() {",
+    "    long long v = factor();",
+    "    while (i < s.size() && (s[i] == '*' || s[i] == '/')) {",
+    "        char op = s[i++];",
+    "        long long r = factor();",
+    "        v = (op == '*') ? v * r : v / r;",
+    "    }",
+    "    return v;",
+    "}"
+   ],
+   "extra": [
+    "        long long r = expression();"
+   ],
+   "post": "int main() {}",
+   "hint": "Remember the operator before you read what's behind it.",
+   "why": "If the right side came from `expression`, then `2*3+4` would become 2 times 7. Each function only asks the next tighter one."
+  },
+  {
+   "at": "8. Nested text: the same trick without numbers",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Pause, start fresh, glue",
+   "say": "This is 2, bracket, b, 3, bracket, a. Watch what gets saved when a bracket opens and what comes back when it closes.",
+   "frames": [
+    {
+     "note": "We read the count 2 and wait for its bracket.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "[",
+        "b",
+        "3",
+        "[",
+        "a",
+        "]",
+        "]"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "paused: text before, count",
+       "cells": [],
+       "st": {}
+      },
+      {
+       "k": "text",
+       "t": "current text: (empty)"
+      }
+     ]
+    },
+    {
+     "note": "The bracket opens. We pause the empty text together with the 2, and start fresh.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "[",
+        "b",
+        "3",
+        "[",
+        "a",
+        "]",
+        "]"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "paused: text before, count",
+       "cells": [
+        "empty, 2"
+       ],
+       "st": {
+        "0": "win"
+       }
+      },
+      {
+       "k": "text",
+       "t": "current text: (empty)"
+      }
+     ]
+    },
+    {
+     "note": "The b joins the current text.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "[",
+        "b",
+        "3",
+        "[",
+        "a",
+        "]",
+        "]"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "paused: text before, count",
+       "cells": [
+        "empty, 2"
+       ],
+       "st": {
+        "0": "win"
+       }
+      },
+      {
+       "k": "text",
+       "t": "current text: b"
+      }
+     ]
+    },
+    {
+     "note": "The count 3. Another bracket follows.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "[",
+        "b",
+        "3",
+        "[",
+        "a",
+        "]",
+        "]"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "paused: text before, count",
+       "cells": [
+        "empty, 2"
+       ],
+       "st": {
+        "0": "win"
+       }
+      },
+      {
+       "k": "text",
+       "t": "current text: b"
+      }
+     ],
+     "ask": {
+      "q": "What gets pushed at the next bracket?",
+      "opts": [
+       "b and 3",
+       "b and 2",
+       "empty and 3"
+      ],
+      "a": 0,
+      "why": "We save the text so far, which is b, and the count that belongs to the new bracket, which is 3. The 2 is already saved below."
+     }
+    },
+    {
+     "note": "The b is safely stored, and the current text is empty again.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "[",
+        "b",
+        "3",
+        "[",
+        "a",
+        "]",
+        "]"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "paused: text before, count",
+       "cells": [
+        "empty, 2",
+        "b, 3"
+       ],
+       "st": {
+        "1": "win"
+       }
+      },
+      {
+       "k": "text",
+       "t": "current text: (empty)"
+      }
+     ]
+    },
+    {
+     "note": "The a joins the current text.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "[",
+        "b",
+        "3",
+        "[",
+        "a",
+        "]",
+        "]"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "paused: text before, count",
+       "cells": [
+        "empty, 2",
+        "b, 3"
+       ],
+       "st": {
+        "1": "win"
+       }
+      },
+      {
+       "k": "text",
+       "t": "current text: a"
+      }
+     ],
+     "ask": {
+      "q": "The inner bracket closes. What's the current text now?",
+      "opts": [
+       "aaa",
+       "baaa",
+       "bababa"
+      ],
+      "a": 1,
+      "why": "Take the paused b and add three copies of the finished inner text. Only the inner text is repeated, not the b."
+     }
+    },
+    {
+     "note": "The paused b came back, with three a's glued behind it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "[",
+        "b",
+        "3",
+        "[",
+        "a",
+        "]",
+        "]"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim",
+        "6": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "paused: text before, count",
+       "cells": [
+        "empty, 2"
+       ],
+       "st": {
+        "0": "win"
+       }
+      },
+      {
+       "k": "text",
+       "t": "current text: baaa"
+      }
+     ]
+    },
+    {
+     "note": "The outer bracket closes: two copies of everything inside.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "[",
+        "b",
+        "3",
+        "[",
+        "a",
+        "]",
+        "]"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim",
+        "7": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "stack",
+       "label": "paused: text before, count",
+       "cells": [],
+       "st": {}
+      },
+      {
+       "k": "text",
+       "t": "current text: baaabaaa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "An operator arrives",
+   "prompt": "A binary operator `c` arrives. First apply every waiting operator that binds at least as tightly, then let `c` wait. Use `prec`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint prec(char op) { return op == '*' ? 2 : op == '+' ? 1 : 0; }\nvoid applyTop(vector<long long>& val, vector<char>& ops) { ops.pop_back(); }\nvoid arrive(vector<long long>& val, vector<char>& ops, char c) {",
+   "code": "while (!ops.empty() && [[prec(ops.back()) >= prec(c)||prec(c) <= prec(ops.back())]])\n    applyTop(val, ops);\nops.[[push_back(c)||emplace_back(c)]];",
+   "post": "}\nint main() {}",
+   "hint": "What should happen on a tie, as in 8 - 3 - 2?",
+   "why": "The equals sign is what makes ties go from left to right. And the opening bracket has precedence 0, so the loop stops there without a special case."
+  },
+  {
+   "at": "Worked example",
+   "type": "recall",
+   "q": "At which three moments does the calculator apply waiting operators, and what do these moments have in common?",
+   "answer": "When a binary operator arrives that doesn't bind tighter, when a closing bracket arrives, and at the end of the input. In all three, we now know that the **right operand is complete**: nothing that follows can still grab it."
+  }
+ ]
+}

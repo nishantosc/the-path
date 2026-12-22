@@ -1,0 +1,54 @@
+{
+ "id": "i24",
+ "title": "Randomness and constant-time design",
+ "phase": "2",
+ "hours": 3.5,
+ "needs": [
+  "i01",
+  "i19"
+ ],
+ "problems": [
+  {
+   "id": "i24-p1",
+   "name": "Insert Delete GetRandom O(1)",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+   "level": "core"
+  },
+  {
+   "id": "i24-p2",
+   "name": "Shuffle an Array",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/shuffle-an-array/",
+   "level": "core"
+  },
+  {
+   "id": "i24-p3",
+   "name": "Random Pick with Weight",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/random-pick-with-weight/",
+   "level": "core"
+  },
+  {
+   "id": "i24-p4",
+   "name": "Linked List Random Node",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/linked-list-random-node/",
+   "level": "core"
+  },
+  {
+   "id": "i24-p5",
+   "name": "Implement Rand10() Using Rand7()",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/implement-rand10-using-rand7/",
+   "level": "stretch"
+  },
+  {
+   "id": "i24-p6",
+   "name": "Insert Delete GetRandom O(1) - Duplicates allowed",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/",
+   "level": "stretch"
+  }
+ ]
+}

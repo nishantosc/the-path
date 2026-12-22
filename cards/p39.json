@@ -1,0 +1,83 @@
+{
+ "lesson": "p39",
+ "cards": [
+  {
+   "id": "p39-01",
+   "type": "trigger",
+   "front": "Many queries: does every value in a[l..r] appear an even number of times?",
+   "back": "Random 64-bit label per value and prefix XORs: yes exactly when `pre[r] == pre[l-1]` (up to a 1 in 2⁶⁴ chance)."
+  },
+  {
+   "id": "p39-02",
+   "type": "trigger",
+   "front": "More than half of the elements share a hidden property, and you can check a guess in O(n).",
+   "back": "Pick random elements and check. Each try fails with a chance below 1/2, so 30 tries leave about 10⁻⁹."
+  },
+  {
+   "id": "p39-03",
+   "type": "trigger",
+   "front": "A yes/no DP or graph task with about 10¹⁰ steps.",
+   "back": "**bitset**: 64 cells per step, so about 1.6·10⁸ word operations."
+  },
+  {
+   "id": "p39-04",
+   "type": "trigger",
+   "front": "For each vertex of a DAG with 5·10⁴ vertices: how many vertices can it reach?",
+   "back": "A bitset per vertex, in reverse topological order: `reach[v] |= reach[w]` for each edge. Counts can't be added, because sets overlap."
+  },
+  {
+   "id": "p39-05",
+   "type": "concept",
+   "front": "XOR of random labels, sum of random labels: what does each one describe?",
+   "back": "XOR: which values appear an odd number of times. Sum (unsigned, wraps around): how often each value appears."
+  },
+  {
+   "id": "p39-06",
+   "type": "concept",
+   "front": "Why do two different sets collide with a chance of only 1 in 2⁶⁴?",
+   "back": "Take one element in which they differ and fix all other labels. Its label would have to equal one particular 64-bit number."
+  },
+  {
+   "id": "p39-07",
+   "type": "concept",
+   "front": "A guess is good with chance f. How many rounds are safe?",
+   "back": "About 20 / f: failure is roughly e⁻²⁰ ≈ 2·10⁻⁹. For a random pair from a majority, f is about 1/4."
+  },
+  {
+   "id": "p39-08",
+   "type": "cloze",
+   "front": "Subset sums with a bitset:\n```cpp\nbitset<100001> can;\ncan[0] = 1;\nfor (int x : w) can |= ____;\n```",
+   "back": "`can << x`\n\nEvery reachable sum moves up by x, 64 at a time."
+  },
+  {
+   "id": "p39-09",
+   "type": "concept",
+   "front": "How do you count the common neighbours of i and j with bitsets?",
+   "back": "`(adj[i] & adj[j]).count()`, about n/64 steps."
+  },
+  {
+   "id": "p39-10",
+   "type": "complexity",
+   "front": "Memory of n bitsets with n bits each, for n = 5·10⁴?",
+   "back": "2.5·10⁹ bits / 8 ≈ 312 MB. If that is too much, handle 64 targets at a time with one 64-bit number per vertex."
+  },
+  {
+   "id": "p39-11",
+   "type": "trap",
+   "front": "```cpp\nmt19937 rng(12345);\n```\nused for hash labels on Codeforces. What's wrong?",
+   "back": "A fixed seed is predictable, so you can be hacked, and 32 bits are too few. Use `mt19937_64` seeded from the clock."
+  },
+  {
+   "id": "p39-12",
+   "type": "trap",
+   "front": "You hash the **set** of a prefix by XORing the label of every element.",
+   "back": "A value that appears twice cancels itself. Add a label only the first time the value appears."
+  },
+  {
+   "id": "p39-13",
+   "type": "concept",
+   "front": "Many groups of the same size s in a subset-sum problem. How do you shrink them?",
+   "back": "Keep 1 or 2 of them and glue the rest into pairs of size 2s. If the sizes add up to n, only O(√n) items are left."
+  }
+ ]
+}

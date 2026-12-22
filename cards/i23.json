@@ -1,0 +1,89 @@
+{
+ "lesson": "i23",
+ "cards": [
+  {
+   "id": "i23-01",
+   "type": "trigger",
+   "front": "A line DP works, but now the items stand in a **circle** and the first and last are neighbours.",
+   "back": "Cut the circle: run the line DP once per case of what happens where the ends meet, and take the best."
+  },
+  {
+   "id": "i23-02",
+   "type": "concept",
+   "front": "House Robber II: which two lines do you solve, and why is that enough?",
+   "back": "The line without the last house and the line without the first. A legal plan never uses both ends, so it lives in at least one of the two."
+  },
+  {
+   "id": "i23-03",
+   "type": "trigger",
+   "front": "Prices day by day, and a rule limits your next action (cooldown, fee, at most k trades).",
+   "back": "State machine DP: one value per situation, updated from its incoming arrows."
+  },
+  {
+   "id": "i23-04",
+   "type": "cloze",
+   "front": "Stock with cooldown:\n```cpp\nnhold = max(hold, ____);\nnsold = hold + p;\nnrest = max(rest, sold);\n```",
+   "back": "`rest - p`. You may buy only from `rest`. The missing arrow from `sold` to `hold` is the cooldown."
+  },
+  {
+   "id": "i23-05",
+   "type": "trap",
+   "front": "Cooldown DP: you write `sold = hold + p;` and then `rest = max(rest, sold);`",
+   "back": "`rest` now contains today's sale, so you can buy tomorrow and the cooldown is gone. Compute all new values from yesterday's, then assign."
+  },
+  {
+   "id": "i23-06",
+   "type": "trap",
+   "front": "A stock DP starts with `hold = 0` before the first day.",
+   "back": "That gives you a free share to sell. An impossible state must start at minus infinity, like `-1e9`."
+  },
+  {
+   "id": "i23-07",
+   "type": "cloze",
+   "front": "Decode Ways, last piece of two digits:\n```cpp\nif (two >= ____ && two <= 26)\n    dp[i] += dp[i-2];\n```",
+   "back": "`10`. A code can't start with 0, so `06` is not a letter."
+  },
+  {
+   "id": "i23-08",
+   "type": "trigger",
+   "front": "Cut an array, in its order, into contiguous groups. Each group has a score.",
+   "back": "Prefix DP: ask where the **last group starts**. `dp[i] = best(dp[j-1] + score(j..i))`."
+  },
+  {
+   "id": "i23-09",
+   "type": "concept",
+   "front": "Cutting DP: why let j run from i downwards?",
+   "back": "The last group grows by one item at a time, so its maximum (or sum) is updated in O(1) instead of being recomputed."
+  },
+  {
+   "id": "i23-10",
+   "type": "trigger",
+   "front": "\"Palindrome\" together with \"subsequence\", \"delete\" or \"insert\".",
+   "back": "Range DP `dp[l][r]`, looking at both ends. Fewest deletions = n minus the longest palindromic subsequence."
+  },
+  {
+   "id": "i23-11",
+   "type": "cloze",
+   "front": "Longest palindromic subsequence, equal ends:\n```cpp\nif (s[l] == s[r])\n    dp[l][r] = ____;\n```",
+   "back": "`dp[l+1][r-1] + 2`. Row l reads row l+1, so l runs downwards."
+  },
+  {
+   "id": "i23-12",
+   "type": "concept",
+   "front": "Wildcard matching: `*` matches any run of letters. Which two cells does it read?",
+   "back": "`ok[i][j-1]` (it eats nothing) or `ok[i-1][j]` (it eats one letter and stays). No loop over lengths needed."
+  },
+  {
+   "id": "i23-13",
+   "type": "concept",
+   "front": "Regular expressions: `a*` means zero or more a's. Which cells does the star read?",
+   "back": "`ok[i][j-2]` for zero copies, or `ok[i-1][j]` for one more copy, if the last text letter fits the character before the star."
+  },
+  {
+   "id": "i23-14",
+   "type": "complexity",
+   "front": "Time for: longest palindromic subsequence, and cutting n items into groups of at most k?",
+   "back": "O(n²), one cell per range. O(n · k), at most k starts for each prefix."
+  }
+ ]
+}

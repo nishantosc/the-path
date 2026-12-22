@@ -1,0 +1,83 @@
+{
+ "lesson": "x13",
+ "cards": [
+  {
+   "id": "x13-01",
+   "type": "trigger",
+   "front": "\"You may swap **any two** elements. Fewest swaps to sort this permutation?\"",
+   "back": "n minus the number of cycles. Draw an arrow from each position to where its item belongs."
+  },
+  {
+   "id": "x13-02",
+   "type": "trigger",
+   "front": "\"You may swap **adjacent** elements. Fewest swaps to reach a target order?\"",
+   "back": "Label each item with its target position and count inversions."
+  },
+  {
+   "id": "x13-03",
+   "type": "concept",
+   "front": "What does one swap of any two items do to the cycles?",
+   "back": "It splits one cycle into two (same cycle) or joins two into one. The number of cycles changes by exactly 1."
+  },
+  {
+   "id": "x13-04",
+   "type": "trap",
+   "front": "You use n − cycles on an array with **repeated** values, like `2 1 1`.",
+   "back": "It can be too large: fixed places give 2 swaps, but 1 is enough. The formula needs distinct values."
+  },
+  {
+   "id": "x13-05",
+   "type": "concept",
+   "front": "Turning a string into its reverse with neighbour swaps: which copy of an equal letter goes where?",
+   "back": "The k-th copy goes to the k-th place of that letter. Crossing equal letters wastes a move."
+  },
+  {
+   "id": "x13-06",
+   "type": "trigger",
+   "front": "One meeting point on a line, smallest **total distance** to all people.",
+   "back": "The median. With an even count, every point between the two middle ones is equally good."
+  },
+  {
+   "id": "x13-07",
+   "type": "concept",
+   "front": "Best meeting point for Manhattan distance in a grid?",
+   "back": "Median of the x values and median of the y values. The two directions are independent."
+  },
+  {
+   "id": "x13-08",
+   "type": "cloze",
+   "front": "Sum of |a − b| over all pairs, `v` sorted:\n```cpp\ntotal += ____ - before;\nbefore += v[i];\n```",
+   "back": "`v[i] * i`. At sorted position i it's the larger number in exactly i pairs."
+  },
+  {
+   "id": "x13-09",
+   "type": "trigger",
+   "front": "**Largest** Manhattan distance among n points.",
+   "back": "u = x + y, v = x − y. The answer is max(maxU − minU, maxV − minV), in O(n)."
+  },
+  {
+   "id": "x13-10",
+   "type": "trap",
+   "front": "Largest Manhattan distance = (max x − min x) + (max y − min y)?",
+   "back": "Wrong. The two differences can come from different pairs. Use u = x + y and v = x − y."
+  },
+  {
+   "id": "x13-11",
+   "type": "concept",
+   "front": "How large can the MEX of n numbers be?",
+   "back": "At most n: MEX m needs all of 0 to m − 1. So values above n can be ignored."
+  },
+  {
+   "id": "x13-12",
+   "type": "trigger",
+   "front": "Numbers are only **added**, and you need the MEX after each one.",
+   "back": "A pointer that only walks forward: `while (present[mex]) mex++;`. O(n) in total."
+  },
+  {
+   "id": "x13-13",
+   "type": "trap",
+   "front": "Sum of all pairwise Manhattan distances, n = 2·10⁵, coordinates up to 10⁹ in size, stored in `long long`.",
+   "back": "About 10¹⁰ pairs times 4·10⁹ is 4·10¹⁹, beyond 9.2·10¹⁸. Use `__int128`."
+  }
+ ]
+}

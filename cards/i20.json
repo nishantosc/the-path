@@ -1,0 +1,89 @@
+{
+  "lesson": "i20",
+  "cards": [
+    {
+      "id": "i20-01",
+      "type": "trigger",
+      "front": "Keys are added and removed all the time, and you need them in sorted order (next bigger, smallest).",
+      "back": "A **balanced search tree**: `set` / `map`. O(log n) for insert, erase and search, whatever the order of the keys."
+    },
+    {
+      "id": "i20-02",
+      "type": "trigger",
+      "front": "All keys are known at the start and never change. You need a balanced BST.",
+      "back": "No rotations. Sort, take the **middle** as the root, build both halves the same way. O(n) after sorting."
+    },
+    {
+      "id": "i20-03",
+      "type": "concept",
+      "front": "What is the AVL rule?",
+      "back": "At **every** node, the heights of the left and right subtree differ by at most 1."
+    },
+    {
+      "id": "i20-04",
+      "type": "concept",
+      "front": "What does a rotation change, and what does it keep?",
+      "back": "It changes the **shape** (heights). It keeps the **in-order sequence**, so the tree is still a BST. Cost: O(1)."
+    },
+    {
+      "id": "i20-05",
+      "type": "concept",
+      "front": "Node at +2. Its left child is at −1. Which case, which repair?",
+      "back": "Left-right, a **zigzag**: rotate left at the child, then right at the node. The middle key ends on top."
+    },
+    {
+      "id": "i20-06",
+      "type": "concept",
+      "front": "Node at −2. Its right child is at −1. Which case, which repair?",
+      "back": "Right-right, a **straight line**: one rotation to the left at the node."
+    },
+    {
+      "id": "i20-07",
+      "type": "complexity",
+      "front": "What's the height of an AVL tree with n keys, and why?",
+      "back": "O(log n), at most about 1.44·log₂ n. The smallest tree of height h has N(h) = 1 + N(h−1) + N(h−2) nodes, which doubles every two levels."
+    },
+    {
+      "id": "i20-08",
+      "type": "cloze",
+      "front": "```cpp\nNode* rotateRight(Node* y) {\n    Node* x = y->left;\n    y->left = ____;\n    x->right = y;\n    update(y); update(x);\n    return x;\n}\n```",
+      "back": "`x->right`\nThe middle subtree lies between x and y, so it moves to y's left side."
+    },
+    {
+      "id": "i20-09",
+      "type": "trap",
+      "front": "After a right rotation:\n```cpp\nupdate(x);   // x is the new top\nupdate(y);\n```",
+      "back": "Wrong order. y is now below x, so x's height would use y's **old** height. Update the lower node first."
+    },
+    {
+      "id": "i20-10",
+      "type": "trap",
+      "front": "```cpp\nif (key < t->key) insert(t->left, key);\n```\nin an AVL insert",
+      "back": "The returned top is thrown away. After a rotation the parent points to the old node. Write `t->left = insert(t->left, key);`."
+    },
+    {
+      "id": "i20-11",
+      "type": "concept",
+      "front": "Delete a BST node that has two children: how?",
+      "back": "Copy the **successor** (right once, then left to the end) into the node, then delete the successor from the right subtree. It has no left child."
+    },
+    {
+      "id": "i20-12",
+      "type": "concept",
+      "front": "How many repairs can an AVL insertion need? And a deletion?",
+      "back": "Insertion: at most **one** (one rotation or one pair). Deletion: up to **O(log n)**, because a repair can make the subtree shorter."
+    },
+    {
+      "id": "i20-13",
+      "type": "concept",
+      "front": "AVL or red-black: what's the difference in one line?",
+      "back": "AVL is stricter and a bit flatter. Red-black (used by the common `set` and `map`) is looser and needs fewer rotations. Both O(log n)."
+    },
+    {
+      "id": "i20-14",
+      "type": "trigger",
+      "front": "\"k-th smallest key\" in a set that changes. What do you add to the tree?",
+      "back": "The **subtree size** in each node, kept in `update`. Go left if k ≤ left size, else subtract and go right. In contests: the pbds ordered set."
+    }
+  ]
+}

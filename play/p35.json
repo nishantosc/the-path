@@ -1,0 +1,593 @@
+{
+ "items": [
+  {
+   "at": "1. Balance by luck",
+   "type": "predict",
+   "q": "The keys 1, 2, 3, 4, 5 are inserted into a treap in sorted order. Their priorities are 20, 70, 10, 90, 40. Which key is the root in the end?",
+   "opts": [
+    "1, it came first",
+    "3, it's the middle key",
+    "4"
+   ],
+   "a": 2,
+   "why": "The highest priority is on top, and 90 belongs to key 4. The order of insertion doesn't matter, and nobody looks for the middle."
+  },
+  {
+   "at": "2. From keys to positions",
+   "type": "predict",
+   "q": "You're at the root of an implicit treap. Its left subtree has 6 nodes. You look for the element at position 9, counting from 1. What next?",
+   "opts": [
+    "Go right and look for position 9",
+    "Go right and look for position 2",
+    "Go right and look for position 3"
+   ],
+   "a": 1,
+   "why": "The 6 nodes on the left and the root itself come first. That's 7 elements, so position 9 is number 9 − 7 = 2 in the right subtree. If you said 3, you forgot to count the root."
+  },
+  {
+   "at": "3. Split",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Cut TREAPS after two letters",
+   "say": "The small numbers are the priorities. At each node, decide first: does this node belong to the first two letters?",
+   "frames": [
+    {
+     "note": "The text is T R E A P S. We want the first two letters in one tree and the other four in another one.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 44,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 56,
+         "y": 6,
+         "sub": 9
+        },
+        {
+         "id": "R",
+         "label": "R",
+         "x": 28,
+         "y": 19,
+         "sub": 7
+        },
+        {
+         "id": "P",
+         "label": "P",
+         "x": 82,
+         "y": 19,
+         "sub": 5
+        },
+        {
+         "id": "T",
+         "label": "T",
+         "x": 14,
+         "y": 32,
+         "sub": 4
+        },
+        {
+         "id": "E",
+         "label": "E",
+         "x": 42,
+         "y": 32,
+         "sub": 2
+        },
+        {
+         "id": "S",
+         "label": "S",
+         "x": 94,
+         "y": 32,
+         "sub": 1
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "R"
+        },
+        {
+         "a": "A",
+         "b": "P"
+        },
+        {
+         "a": "R",
+         "b": "T"
+        },
+        {
+         "a": "R",
+         "b": "E"
+        },
+        {
+         "a": "P",
+         "b": "S"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "text",
+       "cells": [
+        "T",
+        "R",
+        "E",
+        "A",
+        "P",
+        "S"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "We start at A. Three letters stand to the left of A.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 44,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 56,
+         "y": 6,
+         "st": "cur",
+         "sub": 9
+        },
+        {
+         "id": "R",
+         "label": "R",
+         "x": 28,
+         "y": 19,
+         "sub": 7
+        },
+        {
+         "id": "P",
+         "label": "P",
+         "x": 82,
+         "y": 19,
+         "sub": 5
+        },
+        {
+         "id": "T",
+         "label": "T",
+         "x": 14,
+         "y": 32,
+         "sub": 4
+        },
+        {
+         "id": "E",
+         "label": "E",
+         "x": 42,
+         "y": 32,
+         "sub": 2
+        },
+        {
+         "id": "S",
+         "label": "S",
+         "x": 94,
+         "y": 32,
+         "sub": 1
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "R"
+        },
+        {
+         "a": "A",
+         "b": "P"
+        },
+        {
+         "a": "R",
+         "b": "T"
+        },
+        {
+         "a": "R",
+         "b": "E"
+        },
+        {
+         "a": "P",
+         "b": "S"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "text",
+       "cells": [
+        "T",
+        "R",
+        "E",
+        "A",
+        "P",
+        "S"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "To which side does A go?",
+      "opts": [
+       "To the first two letters",
+       "To the rest"
+      ],
+      "a": 1,
+      "why": "A is the fourth letter. It goes to the rest, and it takes its whole right side along."
+     }
+    },
+    {
+     "note": "A and everything to its right are decided. The cut goes on in A's left subtree, at R.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 44,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 56,
+         "y": 6,
+         "st": "ok",
+         "sub": 9
+        },
+        {
+         "id": "R",
+         "label": "R",
+         "x": 28,
+         "y": 19,
+         "st": "cur",
+         "sub": 7
+        },
+        {
+         "id": "P",
+         "label": "P",
+         "x": 82,
+         "y": 19,
+         "st": "ok",
+         "sub": 5
+        },
+        {
+         "id": "T",
+         "label": "T",
+         "x": 14,
+         "y": 32,
+         "sub": 4
+        },
+        {
+         "id": "E",
+         "label": "E",
+         "x": 42,
+         "y": 32,
+         "sub": 2
+        },
+        {
+         "id": "S",
+         "label": "S",
+         "x": 94,
+         "y": 32,
+         "st": "ok",
+         "sub": 1
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "R"
+        },
+        {
+         "a": "A",
+         "b": "P"
+        },
+        {
+         "a": "R",
+         "b": "T"
+        },
+        {
+         "a": "R",
+         "b": "E"
+        },
+        {
+         "a": "P",
+         "b": "S"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "text",
+       "cells": [
+        "T",
+        "R",
+        "E",
+        "A",
+        "P",
+        "S"
+       ],
+       "st": {
+        "1": "cur",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "One letter stands to the left of R, and we still need two. Where does R go?",
+      "opts": [
+       "To the first two letters",
+       "To the rest"
+      ],
+      "a": 0,
+      "why": "R is the second letter, so it's in. It keeps T on its left. Then we still need zero letters from its right subtree."
+     }
+    },
+    {
+     "note": "E is left. We need no more letters, so E goes to the rest. It takes the empty place under A.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 44,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 56,
+         "y": 6,
+         "st": "ok",
+         "sub": 9
+        },
+        {
+         "id": "R",
+         "label": "R",
+         "x": 16,
+         "y": 19,
+         "st": "win",
+         "sub": 7
+        },
+        {
+         "id": "P",
+         "label": "P",
+         "x": 82,
+         "y": 19,
+         "st": "ok",
+         "sub": 5
+        },
+        {
+         "id": "T",
+         "label": "T",
+         "x": 6,
+         "y": 32,
+         "st": "win",
+         "sub": 4
+        },
+        {
+         "id": "E",
+         "label": "E",
+         "x": 42,
+         "y": 19,
+         "st": "cur",
+         "sub": 2
+        },
+        {
+         "id": "S",
+         "label": "S",
+         "x": 94,
+         "y": 32,
+         "st": "ok",
+         "sub": 1
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "E"
+        },
+        {
+         "a": "A",
+         "b": "P"
+        },
+        {
+         "a": "R",
+         "b": "T"
+        },
+        {
+         "a": "P",
+         "b": "S"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Two trees: T R and E A P S. We visited only A, R and E. In both trees the bigger priorities are still on top.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 44,
+       "nodes": [
+        {
+         "id": "A",
+         "label": "A",
+         "x": 56,
+         "y": 6,
+         "st": "ok",
+         "sub": 9
+        },
+        {
+         "id": "R",
+         "label": "R",
+         "x": 16,
+         "y": 19,
+         "st": "win",
+         "sub": 7
+        },
+        {
+         "id": "P",
+         "label": "P",
+         "x": 82,
+         "y": 19,
+         "st": "ok",
+         "sub": 5
+        },
+        {
+         "id": "T",
+         "label": "T",
+         "x": 6,
+         "y": 32,
+         "st": "win",
+         "sub": 4
+        },
+        {
+         "id": "E",
+         "label": "E",
+         "x": 42,
+         "y": 19,
+         "st": "ok",
+         "sub": 2
+        },
+        {
+         "id": "S",
+         "label": "S",
+         "x": 94,
+         "y": 32,
+         "st": "ok",
+         "sub": 1
+        }
+       ],
+       "edges": [
+        {
+         "a": "A",
+         "b": "E"
+        },
+        {
+         "a": "A",
+         "b": "P"
+        },
+        {
+         "a": "R",
+         "b": "T"
+        },
+        {
+         "a": "P",
+         "b": "S"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "first tree",
+       "cells": [
+        "T",
+        "R"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "second tree",
+       "cells": [
+        "E",
+        "A",
+        "P",
+        "S"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. Split",
+   "type": "type",
+   "title": "The two cases of split",
+   "prompt": "`a` gets the first k elements and `b` gets the rest. Fill in the size that goes down, and the place where the leftover part is stored.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nstruct Node { char c; unsigned pri; int cnt, l, r; };\nvector<Node> t(1, {0, 0, 0, 0, 0});                 // t[0]: the empty treap\n\nint newNode(char c) { t.push_back({c, (unsigned)rng(), 1, 0, 0}); return t.size() - 1; }\nvoid update(int x) { t[x].cnt = t[t[x].l].cnt + 1 + t[t[x].r].cnt; }\n\nvoid split(int x, int k, int& a, int& b) {\n    if (!x) { a = b = 0; return; }\n    int left = t[t[x].l].cnt;",
+   "code": "if (left < k) {\n    split(t[x].r, [[k - left - 1||k - 1 - left||k - (left + 1)]], t[x].r, b);\n    a = x;\n} else {\n    split(t[x].l, k, a, [[t[x].l]]);\n    b = x;\n}\n[[update(x)]];",
+   "post": "}\nint main(){}",
+   "hint": "In the first case, x and its left side already count as elements of `a`.",
+   "why": "x keeps the part of the cut subtree that lies on its own side. That's why the call writes straight into x's child."
+  },
+  {
+   "at": "4. Merge",
+   "type": "order",
+   "title": "Merge two treaps",
+   "prompt": "Everything in `a` comes before everything in `b`. Return the root of the combined treap.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nmt19937 rng(chrono::steady_clock::now().time_since_epoch().count());\nstruct Node { char c; unsigned pri; int cnt, l, r; };\nvector<Node> t(1, {0, 0, 0, 0, 0});                 // t[0]: the empty treap\n\nint newNode(char c) { t.push_back({c, (unsigned)rng(), 1, 0, 0}); return t.size() - 1; }\nvoid update(int x) { t[x].cnt = t[t[x].l].cnt + 1 + t[t[x].r].cnt; }\n\n",
+   "lines": [
+    "int merge(int a, int b) {",
+    "    if (!a || !b) return a + b;",
+    "    if (t[a].pri > t[b].pri) {",
+    "        t[a].r = merge(t[a].r, b);",
+    "        update(a); return a;",
+    "    }",
+    "    t[b].l = merge(a, t[b].l);",
+    "    update(b); return b;",
+    "}"
+   ],
+   "extra": [
+    "        t[a].l = merge(t[a].l, b);"
+   ],
+   "post": "int main(){ return merge(0, 0); }",
+   "hint": "If a's root stays on top, on which side of it does b belong?",
+   "why": "All of b comes after a's root, so b can only go into the right subtree. If b's root wins, all of a goes into its left subtree."
+  },
+  {
+   "at": "5. Everything else is cut and glue",
+   "type": "predict",
+   "q": "You want the last k elements of a sequence with n elements to come first, in the same order. What do you write?",
+   "opts": [
+    "`split(root, k, a, b); root = merge(b, a);`",
+    "`split(root, n - k, a, b); root = merge(b, a);`",
+    "`split(root, n - k, a, b); root = merge(a, b);`"
+   ],
+   "a": 1,
+   "why": "`b` has to hold the last k elements, so the cut comes after n − k. The third option glues everything back as it was."
+  },
+  {
+   "at": "6. Reversing a range",
+   "type": "predict",
+   "q": "The root of a piece has a note `rev = true` that wasn't passed on yet. Now the same piece is reversed again with `flip`. What's true afterwards?",
+   "opts": [
+    "The note is gone, and the root's children are swapped back",
+    "The note is still there, because it was true already",
+    "The children below have to be reversed twice"
+   ],
+   "a": 0,
+   "why": "`flip` swaps the two children and turns the note around, from true to false. Two reversals cancel each other, and nobody further down ever hears about them."
+  },
+  {
+   "at": "7. When is a treap the right tool?",
+   "type": "recall",
+   "q": "Your team reads a problem with range additions, range sums and \"move the segment l..r to the end\". Which part of this decides the data structure, and why?",
+   "answer": "The move. Additions and sums alone are a job for a lazy segment tree. But moving a segment changes the **positions** of many elements, and a segment tree is built on fixed positions. An implicit treap cuts and glues, and it can carry sums and lazy additions in its nodes as well."
+  }
+ ]
+}

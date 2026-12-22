@@ -1,0 +1,441 @@
+{
+ "items": [
+  {
+   "at": "1. A set that can pick a random element",
+   "type": "predict",
+   "q": "The vector is `[5, 8, 3, 6]`. You remove the 8 with swap and pop. What's left?",
+   "opts": [
+    "`[5, 3, 6]`",
+    "`[5, 6, 3]`",
+    "`[6, 5, 3]`"
+   ],
+   "a": 1,
+   "why": "The last element, 6, moves into the gap at index 1, and then the end is dropped. `[5, 3, 6]` is what `erase` gives: it keeps the order, but it has to shift everything behind the gap."
+  },
+  {
+   "at": "2. Another O(1) trick: don't clear, get a new stamp",
+   "type": "predict",
+   "q": "You call `set(0, 5)`, then `setAll(2)`, then `set(1, 9)`. What do `get(0)`, `get(1)` and `get(2)` return?",
+   "opts": [
+    "5, 9, 2",
+    "2, 9, 2",
+    "2, 2, 2"
+   ],
+   "a": 1,
+   "why": "The 5 is still stored at position 0, but it's older than the `setAll`, so the 2 counts. The 9 was written later, so it's newer and wins."
+  },
+  {
+   "at": "4. Shuffling, and a shuffle that lies",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Drawing slips from a hat",
+   "say": "The front of the array is the hat, and the back holds what's been drawn. Watch the hat get smaller.",
+   "frames": [
+    {
+     "note": "Four songs. The whole array is the hat, and nothing has been drawn yet.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "songs",
+       "cells": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "For the last place we draw one of four, and we get index 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "songs",
+       "cells": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "st": {
+        "1": "cur",
+        "3": "win"
+       },
+       "ptr": {
+        "1": "drawn",
+        "3": "i"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "They swap. The B is drawn and stays at the end for good.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "songs",
+       "cells": [
+        "A",
+        "D",
+        "C",
+        "B"
+       ],
+       "st": {
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "From which places may we draw for index 2?",
+      "opts": [
+       "0 to 3",
+       "0 to 2",
+       "0 to 1"
+      ],
+      "a": 1,
+      "why": "The B is out of the hat, so index 3 is closed. The C at index 2 is still in the hat, and it may be drawn and stay where it is."
+     }
+    },
+    {
+     "note": "We draw index 2, so the C stays in its place. That's allowed.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "songs",
+       "cells": [
+        "A",
+        "D",
+        "C",
+        "B"
+       ],
+       "st": {
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {
+        "2": "drawn"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "For index 1 we draw from two, and we get index 0.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "songs",
+       "cells": [
+        "A",
+        "D",
+        "C",
+        "B"
+       ],
+       "st": {
+        "0": "cur",
+        "1": "win",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {
+        "0": "drawn",
+        "1": "i"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "They swap, and the last slip has no choice. We drew from four, three and two: 24 ways for 24 orders.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "songs",
+       "cells": [
+        "D",
+        "A",
+        "C",
+        "B"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "4. Shuffling, and a shuffle that lies",
+   "type": "type",
+   "title": "Fisher-Yates",
+   "prompt": "Fill the places from the back. For place `i`, draw fairly among everything that's still in the hat, and use `rng()` with `%`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nmt19937 rng(1);\nvoid mix(vector<int>& a) {\n    int n = a.size();",
+   "code": "for (int i = n - 1; i > 0; i--)\n    swap(a[i], a[ [[rng() % (i + 1)||rng() % (1 + i)]] ]);",
+   "post": "}\nint main() {}",
+   "hint": "How many slips are in the hat, counting the one at `i`?",
+   "why": "With `% n` you'd draw slips that are already placed. With `% i`, no element could ever keep its place. Both are unfair."
+  },
+  {
+   "at": "5. Reservoir sampling: choosing from a stream",
+   "type": "predict",
+   "q": "Four elements have passed, and you hold one of them. The fifth arrives. With what chance does your current choice **stay**?",
+   "opts": [
+    "1/5",
+    "1/2",
+    "4/5"
+   ],
+   "a": 2,
+   "why": "The newcomer deserves 1/5, so the old choice stays with 4/5. A coin flip each time would favour late elements: the newest one would always have 1/2."
+  },
+  {
+   "at": "6. Picking with weights",
+   "type": "predict",
+   "q": "The weights are `{1, 4, 2}` and you draw r = 5 from 1 to 7. Which index do you return?",
+   "opts": [
+    "0",
+    "1",
+    "2"
+   ],
+   "a": 1,
+   "why": "The prefix sums are 1, 5, 7. The first one that's **at least** 5 is at index 1. Its block is 2, 3, 4, 5: four numbers for weight 4."
+  },
+  {
+   "at": "8. Why a random choice can make an algorithm safer",
+   "type": "recall",
+   "q": "A random pivot can still be a bad one. So why is it safer than always taking the last element?",
+   "answer": "With a fixed rule, some inputs are **always** terrible, and one of them is simply a sorted array. With a random pivot, no input is bad by itself. You'd need bad luck many times in a row, and nobody can cause that by choosing the input."
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Remove without a gap",
+   "say": "Two structures must agree after every step. Keep an eye on the element that moves.",
+   "frames": [
+    {
+     "note": "Three elements are stored, and the map knows where each one stands.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "vector a",
+       "cells": [
+        4,
+        7,
+        9
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "pos: value to index",
+       "pairs": [
+        [
+         4,
+         0
+        ],
+        [
+         7,
+         1
+        ],
+        [
+         9,
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "note": "We remove the 4. The map says it's at index 0, so that's where the gap will be.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "vector a",
+       "cells": [
+        4,
+        7,
+        9
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "pos: value to index",
+       "pairs": [
+        [
+         4,
+         0
+        ],
+        [
+         7,
+         1
+        ],
+        [
+         9,
+         2
+        ]
+       ],
+       "hot": 4
+      }
+     ],
+     "ask": {
+      "q": "Which element should fill the gap?",
+      "opts": [
+       "The 7, it's the neighbour",
+       "The 9, it's the last one"
+      ],
+      "a": 1,
+      "why": "If the 7 moved, there'd be a new gap at index 1. Only the last element can leave its place without a hole."
+     }
+    },
+    {
+     "note": "The 9 is copied to index 0, and the map gets its new address.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "vector a",
+       "cells": [
+        9,
+        7,
+        9
+       ],
+       "st": {
+        "0": "win",
+        "2": "dim"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "pos: value to index",
+       "pairs": [
+        [
+         4,
+         0
+        ],
+        [
+         7,
+         1
+        ],
+        [
+         9,
+         0
+        ]
+       ],
+       "hot": 9
+      }
+     ]
+    },
+    {
+     "note": "Then we pop the end and erase the 4 from the map.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "vector a",
+       "cells": [
+        9,
+        7
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "pos: value to index",
+       "pairs": [
+        [
+         7,
+         1
+        ],
+        [
+         9,
+         0
+        ]
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Now we remove the 7, the last element. What if we erased it from the map before writing its new address?",
+      "opts": [
+       "Nothing, the order doesn't matter",
+       "The write would bring the 7 back into the map"
+      ],
+      "a": 1,
+      "why": "The last element is the 7 itself, so writing the address of the last element creates an entry for 7 again. The map would claim it's still stored."
+     }
+    },
+    {
+     "note": "We write first and erase afterwards. The 7 is gone from both.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "vector a",
+       "cells": [
+        9
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "pos: value to index",
+       "pairs": [
+        [
+         9,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "remove, in O(1)",
+   "prompt": "Find the value, fill its gap with the last element, and clean up. It must also work when the value is the last element itself.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> a;\nunordered_map<int, int> pos;",
+   "lines": [
+    "bool removeValue(int val) {",
+    "    auto it = pos.find(val);",
+    "    if (it == pos.end()) return false;",
+    "    int i = it->second, last = a.back();",
+    "    a[i] = last; pos[last] = i;",
+    "    a.pop_back(); pos.erase(val);",
+    "    return true;",
+    "}"
+   ],
+   "extra": [
+    "    a.erase(a.begin() + i);"
+   ],
+   "post": "int main() {}",
+   "hint": "Write the new address before anything is erased.",
+   "why": "`a.erase` would shift all the elements behind the gap, and every shifted element would need a new address in the map. Moving only the last one costs two writes."
+  }
+ ]
+}

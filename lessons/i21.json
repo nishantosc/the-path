@@ -1,0 +1,54 @@
+{
+ "id": "i21",
+ "title": "Expression parsing and calculators",
+ "phase": "2",
+ "hours": 4,
+ "needs": [
+  "i06",
+  "d12"
+ ],
+ "problems": [
+  {
+   "id": "i21-p1",
+   "name": "Evaluate Reverse Polish Notation",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+   "level": "core"
+  },
+  {
+   "id": "i21-p2",
+   "name": "Basic Calculator II",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/basic-calculator-ii/",
+   "level": "core"
+  },
+  {
+   "id": "i21-p3",
+   "name": "Basic Calculator",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/basic-calculator/",
+   "level": "core"
+  },
+  {
+   "id": "i21-p4",
+   "name": "Decode String",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/decode-string/",
+   "level": "core"
+  },
+  {
+   "id": "i21-p5",
+   "name": "Parsing A Boolean Expression",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/parsing-a-boolean-expression/",
+   "level": "stretch"
+  },
+  {
+   "id": "i21-p6",
+   "name": "Number of Atoms",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/number-of-atoms/",
+   "level": "stretch"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "p31",
+ "title": "Gaussian elimination and the XOR basis",
+ "phase": "3",
+ "hours": 5,
+ "needs": [
+  "p13",
+  "i17"
+ ],
+ "problems": [
+  {
+   "id": "p31-p1",
+   "name": "System of Linear Equations",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/3154",
+   "level": "core"
+  },
+  {
+   "id": "p31-p2",
+   "name": "Square Subsets",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/895/C",
+   "level": "core"
+  },
+  {
+   "id": "p31-p3",
+   "name": "(Zero XOR Subset)-less",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/1101/G",
+   "level": "core"
+  },
+  {
+   "id": "p31-p4",
+   "name": "Xor Sum 3",
+   "judge": "AtCoder",
+   "url": "https://atcoder.jp/contests/abc141/tasks/abc141_f",
+   "level": "core"
+  },
+  {
+   "id": "p31-p5",
+   "name": "Partial Xor Enumeration",
+   "judge": "AtCoder",
+   "url": "https://atcoder.jp/contests/abc283/tasks/abc283_g",
+   "level": "stretch"
+  },
+  {
+   "id": "p31-p6",
+   "name": "Shortest Path Problem?",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/845/G",
+   "level": "stretch"
+  }
+ ]
+}

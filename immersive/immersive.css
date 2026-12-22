@@ -222,3 +222,6 @@ body.im-on { overflow: hidden; }
   .p-predict:has(> :first-child > pre) pre { margin: 0; max-height: 62dvh; } .p-predict:has(> :first-child > pre) .im-opts { margin-top: 0; }
 }
 .plan-n { margin: 2px 0 4px; }
+/* Keep the note and the Play controls in view under a tall drawing. With an open question, everything scrolls normally. */
+@media (min-height: 560px) { .im-stage .vz-dock:not(:has(.im-opt)) { position: sticky; bottom: -34px; z-index: 2; margin: 0 -6px; padding: 1px 6px 0; background: linear-gradient(transparent, var(--bg) 10px); } }
+@media (min-height: 560px) and (max-width: 640px) { .im-stage .vz-dock:not(:has(.im-opt)) { bottom: -26px; } }

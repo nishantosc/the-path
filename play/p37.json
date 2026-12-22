@@ -1,0 +1,1593 @@
+{
+ "items": [
+  {
+   "at": "1. Difference constraints: inequalities are edges",
+   "type": "predict",
+   "q": "Three rules: y is at most 3 more than x. z is at most 2 more than y. x is at most z minus 6. Is there a solution?",
+   "opts": [
+    "Yes, start with x = 0 and go on",
+    "No, the rules contradict each other",
+    "That depends on the numbers you start with"
+   ],
+   "a": 1,
+   "why": "Go around once: x to y costs 3, y to z costs 2, z to x costs minus 6. Together minus 1, a negative cycle. In words: z is at most 5 more than x, but also at least 6 more."
+  },
+  {
+   "at": "2. The bridge tree: islands connected by bridges",
+   "type": "viz",
+   "algo": "custom",
+   "title": "From a graph to a tree of islands",
+   "say": "First we look for the critical roads, then we squash what lies between them.",
+   "frames": [
+    {
+     "note": "Eight cities. Which roads could you lose without cutting the network in two?",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 64,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 6,
+         "y": 8
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 8
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 24,
+         "y": 44
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 6,
+         "y": 44
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 44,
+         "y": 44
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 64,
+         "y": 44
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 82,
+         "y": 8
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 82,
+         "y": 56
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "2",
+         "b": "3"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "1"
+        },
+        {
+         "a": "3",
+         "b": "5"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "7"
+        },
+        {
+         "a": "7",
+         "b": "8"
+        },
+        {
+         "a": "8",
+         "b": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Every road on a cycle can be replaced by going the other way around. The square and the triangle are safe.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 64,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 6,
+         "y": 8
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 8
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 24,
+         "y": 44
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 6,
+         "y": 44
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 44,
+         "y": 44
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 64,
+         "y": 44
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 82,
+         "y": 8
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 82,
+         "y": 56
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "st": "ok"
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "st": "ok"
+        },
+        {
+         "a": "4",
+         "b": "1",
+         "st": "ok"
+        },
+        {
+         "a": "3",
+         "b": "5"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "7",
+         "st": "win"
+        },
+        {
+         "a": "7",
+         "b": "8",
+         "st": "win"
+        },
+        {
+         "a": "8",
+         "b": "6",
+         "st": "win"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Two roads are on no cycle: 3 to 5, and 5 to 6. Those are the bridges.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 64,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 6,
+         "y": 8
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 8
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 24,
+         "y": 44
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 6,
+         "y": 44
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 44,
+         "y": 44
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 64,
+         "y": 44
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 82,
+         "y": 8
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 82,
+         "y": 56
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "2",
+         "b": "3"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "1"
+        },
+        {
+         "a": "3",
+         "b": "5",
+         "st": "no"
+        },
+        {
+         "a": "5",
+         "b": "6",
+         "st": "no"
+        },
+        {
+         "a": "6",
+         "b": "7"
+        },
+        {
+         "a": "7",
+         "b": "8"
+        },
+        {
+         "a": "8",
+         "b": "6"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Take both bridges away. How many islands remain?",
+      "opts": [
+       "2",
+       "3",
+       "4"
+      ],
+      "a": 1,
+      "why": "The square, the triangle, and city 5 on its own. A single city is an island too. Two bridges, so three islands."
+     }
+    },
+    {
+     "note": "Three islands: the square, city 5 alone, and the triangle.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 64,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 6,
+         "y": 8,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 8,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 24,
+         "y": 44,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 6,
+         "y": 44,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 44,
+         "y": 44,
+         "st": "cur"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 64,
+         "y": 44,
+         "st": "win"
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 82,
+         "y": 8,
+         "st": "win"
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 82,
+         "y": 56,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "2",
+         "b": "3"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "1"
+        },
+        {
+         "a": "3",
+         "b": "5",
+         "st": "no"
+        },
+        {
+         "a": "5",
+         "b": "6",
+         "st": "no"
+        },
+        {
+         "a": "6",
+         "b": "7"
+        },
+        {
+         "a": "7",
+         "b": "8"
+        },
+        {
+         "a": "8",
+         "b": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Squash each island into one vertex. What is left is always a tree. From the square to the triangle, both bridges are forced.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 44,
+       "nodes": [
+        {
+         "id": "1234",
+         "label": "1234",
+         "x": 14,
+         "y": 20,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 50,
+         "y": 20,
+         "st": "cur"
+        },
+        {
+         "id": "678",
+         "label": "678",
+         "x": 86,
+         "y": 20,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1234",
+         "b": "5",
+         "st": "no"
+        },
+        {
+         "a": "5",
+         "b": "678",
+         "st": "no"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "forced roads": 2
+     }
+    }
+   ]
+  },
+  {
+   "at": "3. The block-cut tree: the same idea for cities",
+   "type": "predict",
+   "q": "The DFS returns from child u to v, and `low[u]` is exactly `tin[v]`. What do you know?",
+   "opts": [
+    "v-u is a bridge, and a block ends here",
+    "A block ends here, but v-u is not a bridge",
+    "Neither: the block goes on above v"
+   ],
+   "a": 1,
+   "why": "The side of u can climb to v itself but no higher. So v is the only way out, which closes a block. But the climb used another road into v, so v-u is on a cycle and not a bridge. That is the difference between >= and >."
+  },
+  {
+   "at": "5. The Kruskal reconstruction tree: a diary of the merges",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Writing the diary",
+   "say": "Every merge becomes a new vertex on top. Watch the days on the way up.",
+   "frames": [
+    {
+     "note": "Six cities, no roads. Each city is its own group.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 60
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 60
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 56,
+         "y": 60
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 74,
+         "y": 60
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 92,
+         "y": 60
+        }
+       ],
+       "edges": []
+      }
+     ]
+    },
+    {
+     "note": "Day 1 joins cities 1 and 2. We write a new vertex, 7, on top of them.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 60
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 60
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 56,
+         "y": 60
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 74,
+         "y": 60
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 92,
+         "y": 60
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 16,
+         "y": 36,
+         "st": "cur",
+         "sub": "day 1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "7",
+         "b": "1"
+        },
+        {
+         "a": "7",
+         "b": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Day 2 joins 3 and 4, under the new vertex 8.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 60
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 60
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 56,
+         "y": 60
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 74,
+         "y": 60
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 92,
+         "y": 60
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 16,
+         "y": 36,
+         "sub": "day 1"
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 48,
+         "y": 36,
+         "st": "cur",
+         "sub": "day 2"
+        }
+       ],
+       "edges": [
+        {
+         "a": "7",
+         "b": "1"
+        },
+        {
+         "a": "7",
+         "b": "2"
+        },
+        {
+         "a": "8",
+         "b": "3"
+        },
+        {
+         "a": "8",
+         "b": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Day 3 builds the road 2 to 3. It joins two whole groups, so vertex 9 goes on top of 7 and 8, not on top of 2 and 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 60
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 60
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 56,
+         "y": 60
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 74,
+         "y": 60
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 92,
+         "y": 60
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 16,
+         "y": 36,
+         "st": "win",
+         "sub": "day 1"
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 48,
+         "y": 36,
+         "st": "win",
+         "sub": "day 2"
+        },
+        {
+         "id": "9",
+         "label": "9",
+         "x": 32,
+         "y": 10,
+         "st": "cur",
+         "sub": "day 3"
+        }
+       ],
+       "edges": [
+        {
+         "a": "7",
+         "b": "1"
+        },
+        {
+         "a": "7",
+         "b": "2"
+        },
+        {
+         "a": "8",
+         "b": "3"
+        },
+        {
+         "a": "8",
+         "b": "4"
+        },
+        {
+         "a": "9",
+         "b": "7"
+        },
+        {
+         "a": "9",
+         "b": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Day 4 builds the road 1 to 4.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 60,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 60
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 56,
+         "y": 60,
+         "st": "cur"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 74,
+         "y": 60
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 92,
+         "y": 60
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 16,
+         "y": 36,
+         "sub": "day 1"
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 48,
+         "y": 36,
+         "sub": "day 2"
+        },
+        {
+         "id": "9",
+         "label": "9",
+         "x": 32,
+         "y": 10,
+         "sub": "day 3"
+        }
+       ],
+       "edges": [
+        {
+         "a": "7",
+         "b": "1"
+        },
+        {
+         "a": "7",
+         "b": "2"
+        },
+        {
+         "a": "8",
+         "b": "3"
+        },
+        {
+         "a": "8",
+         "b": "4"
+        },
+        {
+         "a": "9",
+         "b": "7"
+        },
+        {
+         "a": "9",
+         "b": "8"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What do we add to the diary?",
+      "opts": [
+       "A new vertex on top of 1 and 4",
+       "A new vertex on top of 9",
+       "Nothing"
+      ],
+      "a": 2,
+      "why": "1 and 4 are already in the same group, under 9. No groups merge, so there is nothing to write down."
+     }
+    },
+    {
+     "note": "Day 5 joins 5 and 6. The diary is complete, and it has two separate trees.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 60
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 60
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 56,
+         "y": 60
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 74,
+         "y": 60
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 92,
+         "y": 60
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 16,
+         "y": 36,
+         "sub": "day 1"
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 48,
+         "y": 36,
+         "sub": "day 2"
+        },
+        {
+         "id": "9",
+         "label": "9",
+         "x": 32,
+         "y": 10,
+         "sub": "day 3"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 83,
+         "y": 36,
+         "st": "cur",
+         "sub": "day 5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "7",
+         "b": "1"
+        },
+        {
+         "a": "7",
+         "b": "2"
+        },
+        {
+         "a": "8",
+         "b": "3"
+        },
+        {
+         "a": "8",
+         "b": "4"
+        },
+        {
+         "a": "9",
+         "b": "7"
+        },
+        {
+         "a": "9",
+         "b": "8"
+        },
+        {
+         "a": "10",
+         "b": "5"
+        },
+        {
+         "a": "10",
+         "b": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "When did 1 and 4 get connected? Look for the lowest vertex above both. It is 9, so day 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 60,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 24,
+         "y": 60
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 56,
+         "y": 60,
+         "st": "cur"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 74,
+         "y": 60
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 92,
+         "y": 60
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 16,
+         "y": 36,
+         "st": "win",
+         "sub": "day 1"
+        },
+        {
+         "id": "8",
+         "label": "8",
+         "x": 48,
+         "y": 36,
+         "st": "win",
+         "sub": "day 2"
+        },
+        {
+         "id": "9",
+         "label": "9",
+         "x": 32,
+         "y": 10,
+         "st": "ok",
+         "sub": "day 3"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 83,
+         "y": 36,
+         "sub": "day 5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "7",
+         "b": "1"
+        },
+        {
+         "a": "7",
+         "b": "2"
+        },
+        {
+         "a": "8",
+         "b": "3"
+        },
+        {
+         "a": "8",
+         "b": "4"
+        },
+        {
+         "a": "9",
+         "b": "7"
+        },
+        {
+         "a": "9",
+         "b": "8"
+        },
+        {
+         "a": "10",
+         "b": "5"
+        },
+        {
+         "a": "10",
+         "b": "6"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "answer": "day 3"
+     }
+    }
+   ]
+  },
+  {
+   "at": "5. The Kruskal reconstruction tree: a diary of the merges",
+   "type": "predict",
+   "q": "In the diary with cities 1 to 6, which cities can city 1 reach if it only uses roads from day 1 and day 2?",
+   "opts": [
+    "1 and 2",
+    "1, 2, 3 and 4",
+    "Only 1"
+   ],
+   "a": 0,
+   "why": "Climb from 1 while the label is at most 2. Vertex 7 has day 1, fine. Its parent 9 has day 3, too late. So stop at 7, and the leaves below it are 1 and 2. The day 2 road exists, but it is on the other side."
+  },
+  {
+   "at": "Finding the LCA without a table",
+   "type": "type",
+   "title": "Hop until the lines meet",
+   "prompt": "While `a` and `b` are on different express lines, the one with the lower head moves above its line. On the same line, the higher vertex is the LCA. Bigger numbers are higher up.",
+   "code": "while (head[a] != head[b]) {\n    if (head[a] > head[b]) swap(a, b);\n    a = [[par[head[a]]]];\n}\nreturn [[max(a, b)||max(b, a)]];",
+   "hint": "Leave the line at its top, and step to the parent of that vertex.",
+   "why": "Moving the lower head is the safe choice: the line of the other one might contain the LCA, and jumping over it would lose it.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> head={0,1,2},par={0,0,1};\nint lca(int a,int b){",
+   "post": "}\nint main(){ cout<<lca(1,2); }"
+  },
+  {
+   "at": "6. Virtual trees: keep only what the query mentions",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Five vertices instead of seven",
+   "say": "The keys are 4, 5 and 7. Watch which other vertices we need.",
+   "frames": [
+    {
+     "note": "A tree, and a query that names 4, 5 and 7. In DFS order they come as 4, 5, 7.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 26,
+         "y": 26
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 74,
+         "y": 26
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 48,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 38,
+         "y": 48,
+         "st": "win"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 80,
+         "y": 46
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 88,
+         "y": 64,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "First neighbours: 4 and 5. Their paths meet in 2, so we keep 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 26,
+         "y": 26,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 74,
+         "y": 26
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 38,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 80,
+         "y": 46
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 88,
+         "y": 64,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Next neighbours: 5 and 7. Their paths meet in 1, so we keep 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 26,
+         "y": 26,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 74,
+         "y": 26
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 48,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 38,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 80,
+         "y": 46
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 88,
+         "y": 64,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "We never compared 4 and 7. Could we miss a vertex because of that?",
+      "opts": [
+       "Yes, so we should compare all pairs",
+       "No, their meeting point is already in the list"
+      ],
+      "a": 1,
+      "why": "Between 4 and 7 in DFS order, somewhere we cross from one side of their meeting point to the other. That happened between 5 and 7, and it gave us 1."
+     }
+    },
+    {
+     "note": "3 and 6 have nothing to say: no key, and no branching. They drop out.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 70,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 26,
+         "y": 26,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 74,
+         "y": 26,
+         "st": "dim"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 48,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 38,
+         "y": 48,
+         "st": "win"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 80,
+         "y": 46,
+         "st": "dim"
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 88,
+         "y": 64,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The virtual tree has five vertices. Any tree DP runs on it, however large the original tree is.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 8,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 28,
+         "st": "ok"
+        },
+        {
+         "id": "7",
+         "label": "7",
+         "x": 74,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 52,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 52,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "7"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Write one merge into the diary",
+   "prompt": "A road of weight `w` arrives between `a` and `b`. Merge their groups under a new vertex, unless they are together already.",
+   "lines": [
+    "a = find(a); b = find(b);",
+    "if (a == b) return false;",
+    "val[++cnt] = w;",
+    "boss[a] = boss[b] = par[a] = par[b] = cnt;",
+    "return true;"
+   ],
+   "extra": [
+    "val[cnt] = w;"
+   ],
+   "hint": "The new vertex needs its number before anything can point to it.",
+   "why": "The parents are set for the leaders `a` and `b`, so the new vertex sits on top of whole groups. Without the first line you would hang it on two cities in the middle of the tree.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> boss={0,1,2,3,4},par(5,0); vector<long long> val(5,0); int cnt=2;\nint find(int x){return boss[x]==x?x:boss[x]=find(boss[x]);}\nbool unite(int a,int b,long long w){",
+   "post": "}\nint main(){ cout<<unite(1,2,7); }"
+  }
+ ]
+}

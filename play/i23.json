@@ -1,0 +1,601 @@
+{
+ "items": [
+  {
+   "at": "1. Circles: cut the circle into two lines",
+   "type": "predict",
+   "q": "Four houses in a ring hold 5, 1, 1, 5. What's the best total?",
+   "opts": [
+    "10",
+    "6",
+    "5"
+   ],
+   "a": 1,
+   "why": "The two 5s are neighbours in the ring, so you can take only one of them. Add the 1 that doesn't touch it: 5 + 1 = 6. The line answer would be 10, and that's the plan the ring forbids."
+  },
+  {
+   "at": "2. Decoding: how long was the last piece?",
+   "type": "predict",
+   "q": "How many ways are there to decode `1020`?",
+   "opts": [
+    "1",
+    "2",
+    "0"
+   ],
+   "a": 0,
+   "why": "Each 0 must join the digit before it. So the pieces are 10 and 20, and nothing is left to choose. If you counted 1 as a letter on its own, the 0 after it would be stranded."
+  },
+  {
+   "at": "3. State machines: which situation am I in?",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Walk around the machine",
+   "say": "This is the stock problem with a rest day after each sale. The number under each circle is the best profit so far. Follow the arrows and check each new number yourself.",
+   "frames": [
+    {
+     "note": "Before the first day we own nothing. The other two situations are impossible.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 46,
+       "nodes": [
+        {
+         "id": "R",
+         "label": "REST",
+         "x": 12,
+         "y": 12,
+         "sub": "0",
+         "st": "cur"
+        },
+        {
+         "id": "H",
+         "label": "HOLD",
+         "x": 88,
+         "y": 12,
+         "sub": "-inf"
+        },
+        {
+         "id": "S",
+         "label": "SOLD",
+         "x": 50,
+         "y": 38,
+         "sub": "-inf"
+        }
+       ],
+       "edges": [
+        {
+         "a": "R",
+         "b": "H",
+         "w": "buy",
+         "dir": true
+        },
+        {
+         "a": "H",
+         "b": "S",
+         "w": "sell",
+         "dir": true
+        },
+        {
+         "a": "S",
+         "b": "R",
+         "w": "wait",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The price is 2. We could buy, so hold becomes 0 minus 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 46,
+       "nodes": [
+        {
+         "id": "R",
+         "label": "REST",
+         "x": 12,
+         "y": 12,
+         "sub": "0"
+        },
+        {
+         "id": "H",
+         "label": "HOLD",
+         "x": 88,
+         "y": 12,
+         "sub": "-2",
+         "st": "cur"
+        },
+        {
+         "id": "S",
+         "label": "SOLD",
+         "x": 50,
+         "y": 38,
+         "sub": "-inf"
+        }
+       ],
+       "edges": [
+        {
+         "a": "R",
+         "b": "H",
+         "w": "buy",
+         "dir": true
+        },
+        {
+         "a": "H",
+         "b": "S",
+         "w": "sell",
+         "dir": true
+        },
+        {
+         "a": "S",
+         "b": "R",
+         "w": "wait",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Tomorrow the price is 5. Which number appears under SOLD?",
+      "opts": [
+       "5",
+       "3",
+       "0"
+      ],
+      "a": 1,
+      "why": "The only arrow into SOLD comes from HOLD. It carries minus 2, and selling adds 5."
+     }
+    },
+    {
+     "note": "The price is 5. Selling gives 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 46,
+       "nodes": [
+        {
+         "id": "R",
+         "label": "REST",
+         "x": 12,
+         "y": 12,
+         "sub": "0"
+        },
+        {
+         "id": "H",
+         "label": "HOLD",
+         "x": 88,
+         "y": 12,
+         "sub": "-2"
+        },
+        {
+         "id": "S",
+         "label": "SOLD",
+         "x": 50,
+         "y": 38,
+         "sub": "3",
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "R",
+         "b": "H",
+         "w": "buy",
+         "dir": true
+        },
+        {
+         "a": "H",
+         "b": "S",
+         "w": "sell",
+         "dir": true
+        },
+        {
+         "a": "S",
+         "b": "R",
+         "w": "wait",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "The next price is 1, a very cheap day. What does HOLD become?",
+      "opts": [
+       "2, we buy with the 3 we just made",
+       "-1, we buy with the 0 from REST"
+      ],
+      "a": 1,
+      "why": "There is no arrow from SOLD to HOLD. The 3 has to spend a day going to REST. Only the 0 can buy today."
+     }
+    },
+    {
+     "note": "The price is 1. HOLD becomes minus 1, and the 3 arrives at REST.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 46,
+       "nodes": [
+        {
+         "id": "R",
+         "label": "REST",
+         "x": 12,
+         "y": 12,
+         "sub": "3",
+         "st": "cur"
+        },
+        {
+         "id": "H",
+         "label": "HOLD",
+         "x": 88,
+         "y": 12,
+         "sub": "-1",
+         "st": "cur"
+        },
+        {
+         "id": "S",
+         "label": "SOLD",
+         "x": 50,
+         "y": 38,
+         "sub": "-1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "R",
+         "b": "H",
+         "w": "buy",
+         "dir": true
+        },
+        {
+         "a": "H",
+         "b": "S",
+         "w": "sell",
+         "dir": true
+        },
+        {
+         "a": "S",
+         "b": "R",
+         "w": "wait",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The price is 3. We can buy with the 3 we made earlier, so HOLD is 0.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 46,
+       "nodes": [
+        {
+         "id": "R",
+         "label": "REST",
+         "x": 12,
+         "y": 12,
+         "sub": "3"
+        },
+        {
+         "id": "H",
+         "label": "HOLD",
+         "x": 88,
+         "y": 12,
+         "sub": "0",
+         "st": "cur"
+        },
+        {
+         "id": "S",
+         "label": "SOLD",
+         "x": 50,
+         "y": 38,
+         "sub": "2"
+        }
+       ],
+       "edges": [
+        {
+         "a": "R",
+         "b": "H",
+         "w": "buy",
+         "dir": true
+        },
+        {
+         "a": "H",
+         "b": "S",
+         "w": "sell",
+         "dir": true
+        },
+        {
+         "a": "S",
+         "b": "R",
+         "w": "wait",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The price is 8. Selling gives 8, and that is the best profit.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 46,
+       "nodes": [
+        {
+         "id": "R",
+         "label": "REST",
+         "x": 12,
+         "y": 12,
+         "sub": "3"
+        },
+        {
+         "id": "H",
+         "label": "HOLD",
+         "x": 88,
+         "y": 12,
+         "sub": "0"
+        },
+        {
+         "id": "S",
+         "label": "SOLD",
+         "x": 50,
+         "y": 38,
+         "sub": "8",
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "R",
+         "b": "H",
+         "w": "buy",
+         "dir": true
+        },
+        {
+         "a": "H",
+         "b": "S",
+         "w": "sell",
+         "dir": true
+        },
+        {
+         "a": "S",
+         "b": "R",
+         "w": "wait",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "4. Cutting a line into pieces: where does the last piece start?",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Where does the last shelf start?",
+   "say": "The books have heights 1, 4, 4, 1, and a shelf holds at most two. Watch how each answer uses an earlier one.",
+   "frames": [
+    {
+     "note": "Nothing on the shelves costs 0. One book of height 1 costs 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "books",
+       "cells": [
+        1,
+        4,
+        4,
+        1
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "dp, first i books",
+       "cells": [
+        0,
+        1,
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Two books. Alone, book two costs 1 plus 4. Sharing a shelf costs only 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "books",
+       "cells": [
+        1,
+        4,
+        4,
+        1
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "dp, first i books",
+       "cells": [
+        0,
+        1,
+        4,
+        "",
+        ""
+       ],
+       "st": {
+        "0": "win",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Now three books. The last shelf holds the two tall ones. What is the total?",
+      "opts": [
+       "8",
+       "5",
+       "4"
+      ],
+      "a": 1,
+      "why": "The shelf costs 4, because it is as tall as its tallest book. The first book stands alone and costs 1."
+     }
+    },
+    {
+     "note": "Three books cost 5. The two tall books share a shelf.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "books",
+       "cells": [
+        1,
+        4,
+        4,
+        1
+       ],
+       "st": {
+        "1": "win",
+        "2": "win"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "dp, first i books",
+       "cells": [
+        0,
+        1,
+        4,
+        5,
+        ""
+       ],
+       "st": {
+        "1": "win",
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Four books. Should the last small book share a shelf with a tall one?",
+      "opts": [
+       "Yes, then it costs nothing extra",
+       "No, a shelf of its own is cheaper"
+      ],
+      "a": 1,
+      "why": "Sharing would break up the two tall books: 4 plus 4 is 8. On its own it costs 5 plus 1, which is 6."
+     }
+    },
+    {
+     "note": "The best total is 6, with the shelves 1, then 4 and 4, then 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "books",
+       "cells": [
+        1,
+        4,
+        4,
+        1
+       ],
+       "st": {
+        "3": "win"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "dp, first i books",
+       "cells": [
+        0,
+        1,
+        4,
+        5,
+        6
+       ],
+       "st": {
+        "3": "win",
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "5. Palindromes: look at both ends",
+   "type": "type",
+   "title": "Equal ends, different ends",
+   "prompt": "Fill in the two cases for the longest palindromic subsequence inside `s[l..r]`.",
+   "code": "if (s[l] == s[r])\n    dp[l][r] = [[dp[l+1][r-1] + 2||2 + dp[l+1][r-1]]];\nelse\n    dp[l][r] = max(dp[l+1][r], [[dp[l][r-1]]]);",
+   "hint": "Equal ends form an outer pair around the inside. Different ends: drop one of them.",
+   "why": "The inside is one shorter on both sides. When the ends differ, one of them is useless, and we try dropping each.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nstring s = \"agbdba\"; int n = 6; vector<vector<int>> dp(n, vector<int>(n));\nfor (int l = n - 1; l >= 0; l--) { dp[l][l] = 1; for (int r = l + 1; r < n; r++) {\n",
+   "post": "\n}}\ncout << dp[0][n-1];\n}"
+  },
+  {
+   "at": "6. Pattern matching: what does the star do?",
+   "type": "predict",
+   "q": "The pattern is `a*b`, where `*` stands for any run of letters. Which text does it **not** match?",
+   "opts": [
+    "`ab`",
+    "`abcb`",
+    "`abc`"
+   ],
+   "a": 2,
+   "why": "The pattern must match the whole text, so the text has to end in b. In `ab` the star eats nothing, and in `abcb` it eats `bc`."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "One day of the cooldown machine",
+   "prompt": "Put the lines in order. All new values must come from yesterday's values. One line doesn't belong.",
+   "lines": [
+    "for (int p : prices) {",
+    "    int nhold = max(hold, rest - p), nsold = hold + p, nrest = max(rest, sold);",
+    "    hold = nhold, sold = nsold, rest = nrest;",
+    "}",
+    "return max(sold, rest);"
+   ],
+   "extra": [
+    "    int nhold = max(hold, sold - p), nsold = hold + p, nrest = max(rest, sold);"
+   ],
+   "hint": "Which situation are you allowed to buy from?",
+   "why": "Buying straight from `sold` would skip the rest day. That's the missing arrow in the picture.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint f(vector<int> prices) {\nint hold = -1e9, sold = -1e9, rest = 0;\n",
+   "post": "\n}\nint main() { cout << f({2, 5, 1, 3, 8}); }"
+  },
+  {
+   "at": "The template",
+   "type": "recall",
+   "q": "You see a new DP problem with one array. How do you decide between a prefix state and a range state?",
+   "answer": "I look at the last choice and at what remains after it. If I can remove the last piece and what's left is always the **first i items**, a prefix is enough. If the choice depends on both ends of a part, as with palindromes, then what remains is a middle part, and I need `dp[l][r]`."
+  }
+ ]
+}

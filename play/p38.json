@@ -1,0 +1,456 @@
+{
+ "items": [
+  {
+   "at": "1. Broken profile: one cell at a time",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A 2 by 2 grid, cell by cell",
+   "say": "We go down the first column, then down the second. A mask bit says: the next undecided cell of this row is already covered. A dot is a decided cell, X is the one we just decided.",
+   "frames": [
+    {
+     "note": "At the start nothing is covered, and there is one way to be there.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "grid",
+       "cells": [
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ]
+       ],
+       "st": {}
+      },
+      {
+       "k": "map",
+       "label": "ways per mask (row1 row0)",
+       "pairs": [
+        [
+         "00",
+         1
+        ]
+       ]
+      }
+     ],
+     "ask": {
+      "q": "We decide the top left cell. Which masks can we reach?",
+      "opts": [
+       "01 and 10",
+       "Only 01",
+       "11"
+      ],
+      "a": 0,
+      "why": "A sideways domino covers the next cell of row 0, so that bit goes on. An upright one covers the cell below, so the bit of row 1 goes on."
+     }
+    },
+    {
+     "note": "Sideways gives 01, and upright gives 10.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "grid",
+       "cells": [
+        [
+         "X",
+         ""
+        ],
+        [
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "0,0": "cur"
+       }
+      },
+      {
+       "k": "map",
+       "label": "ways per mask (row1 row0)",
+       "pairs": [
+        [
+         "01",
+         1
+        ],
+        [
+         "10",
+         1
+        ]
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Next is the cell below. What happens to mask 10?",
+      "opts": [
+       "It becomes 00",
+       "It becomes 11"
+      ],
+      "a": 0,
+      "why": "Bit 1 was on, so this cell is covered already. We place nothing. The bit now talks about the next cell of the row, which is free."
+     }
+    },
+    {
+     "note": "From 01 we must go sideways again, which gives 11. From 10 we get 00.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "grid",
+       "cells": [
+        [
+         ".",
+         ""
+        ],
+        [
+         "X",
+         ""
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "1,0": "cur"
+       }
+      },
+      {
+       "k": "map",
+       "label": "ways per mask (row1 row0)",
+       "pairs": [
+        [
+         "11",
+         1
+        ],
+        [
+         "00",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The top right cell. Mask 10 is reached twice: covered from 11, and upright from 00.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "grid",
+       "cells": [
+        [
+         ".",
+         "X"
+        ],
+        [
+         ".",
+         ""
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "1,0": "dim",
+        "0,1": "cur"
+       }
+      },
+      {
+       "k": "map",
+       "label": "ways per mask (row1 row0)",
+       "pairs": [
+        [
+         "10",
+         2
+        ],
+        [
+         "01",
+         1
+        ]
+       ]
+      }
+     ],
+     "ask": {
+      "q": "After the last cell, which mask do we read as the answer?",
+      "opts": [
+       "The sum of all masks",
+       "Only mask 00"
+      ],
+      "a": 1,
+      "why": "A bit that is still on means a domino pokes out of the grid. Only 00 describes a finished tiling."
+     }
+    },
+    {
+     "note": "Mask 00 has two ways. The other entry pokes out, so we ignore it.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "grid",
+       "cells": [
+        [
+         ".",
+         "."
+        ],
+        [
+         ".",
+         "X"
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "1,0": "dim",
+        "0,1": "dim",
+        "1,1": "cur"
+       }
+      },
+      {
+       "k": "map",
+       "label": "ways per mask (row1 row0)",
+       "pairs": [
+        [
+         "00",
+         2
+        ],
+        [
+         "11",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "1. Broken profile: one cell at a time",
+   "type": "type",
+   "title": "Two ways to cover a cell",
+   "prompt": "The current cell (row `r`) is free. Add the ways for a sideways domino, then for an upright one that also covers row `r + 1`.",
+   "code": "add(nd[ [[mask | 1 << r||mask | (1 << r)||mask + (1 << r)||mask ^ (1 << r)]] ], v);\nif (r + 1 < n && !(mask >> (r + 1) & 1))\n    add(nd[ [[mask | 1 << (r + 1)||mask | (1 << (r + 1))||mask + (1 << (r + 1))||mask ^ (1 << (r + 1))]] ], v);",
+   "hint": "Sideways covers the next cell of the same row. Upright covers the cell below.",
+   "why": "A bit is switched on for every cell that got covered ahead of time.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n = 3, r = 0, mask = 0, v = 1; vector<int> nd(8); auto add = [&](int& x, int w) { x += w; };\n",
+   "post": "\ncout << nd[1] << nd[2];\n}"
+  },
+  {
+   "at": "2. Slope trick: keep the function, not the table",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The array 4 7 3 5 in one heap",
+   "say": "For each number we push it twice, then take out the largest corner and pay the difference. Guess the payment before you look.",
+   "frames": [
+    {
+     "note": "The 4 goes in twice, one 4 comes out. We pay nothing.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        4,
+        7,
+        3,
+        5
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "corners in L",
+       "cells": [
+        4
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "low": 0
+     }
+    },
+    {
+     "note": "The 7 goes in twice, one 7 comes out. A larger number is always free.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        4,
+        7,
+        3,
+        5
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "corners in L",
+       "cells": [
+        4,
+        7
+       ],
+       "st": {
+        "1": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "low": 0
+     },
+     "ask": {
+      "q": "Now comes the 3. What do we pay?",
+      "opts": [
+       "1, since 4 minus 3 is 1",
+       "4, since 7 minus 3 is 4",
+       "0"
+      ],
+      "a": 1,
+      "why": "The largest corner is the 7. The 3 and the 7 are in the wrong order, and bringing them together costs 4 moves in total."
+     }
+    },
+    {
+     "note": "We push 3 twice, pop the 7 and pay 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        4,
+        7,
+        3,
+        5
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "corners in L",
+       "cells": [
+        3,
+        3,
+        4
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "low": 4
+     },
+     "ask": {
+      "q": "And for the 5?",
+      "opts": [
+       "1, since 5 minus 4 is 1",
+       "0"
+      ],
+      "a": 1,
+      "why": "The 5 is larger than every corner. The last element can stay at 5 for free."
+     }
+    },
+    {
+     "note": "The answer is 4. For example 4, 4, 4, 5 costs 3 plus 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        4,
+        7,
+        3,
+        5
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "corners in L",
+       "cells": [
+        3,
+        3,
+        4,
+        5
+       ],
+       "st": {
+        "3": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "low": 4
+     }
+    }
+   ]
+  },
+  {
+   "at": "2. Slope trick: keep the function, not the table",
+   "type": "predict",
+   "q": "L holds 2 and 5, R holds 8 and 9, and `low` is 0. We add only the left ramp max(0, 10 − x). What does `low` become?",
+   "opts": [
+    "0",
+    "1",
+    "2"
+   ],
+   "a": 2,
+   "why": "The new left corner 10 crosses the smallest right corner, 8. Exchange them and pay 10 − 8 = 2. Then 8 is in L, and 10 is in R."
+  },
+  {
+   "at": "3. The Aliens trick: replace \"at most k\" with a fee",
+   "type": "predict",
+   "q": "The gains are 9, 6, 6, 2 and we want k = 2 pieces. With fee 6, the DP reports 1 piece and the value 9 − 6 = 3. What's the answer?",
+   "opts": [
+    "3 + 6 · 1 = 9",
+    "3 + 6 · 2 = 15",
+    "No fee gives exactly 2 pieces, so there's no answer"
+   ],
+   "a": 1,
+   "why": "With fee 6, the plans with 1, 2 and 3 pieces are tied. So a plan with 2 pieces also has the value 3, after paying two fees. Give both back: 15 = 9 + 6."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Search for the fee",
+   "prompt": "`solve(fee)` returns the best value and the fewest pieces. Find the smallest fee with at most k pieces, then print the answer. One line doesn't belong.",
+   "lines": [
+    "while (lo < hi) {",
+    "    long long mid = (lo + hi) / 2;",
+    "    if (solve(mid).second <= k) hi = mid;",
+    "    else lo = mid + 1;",
+    "}",
+    "cout << solve(lo).first + lo * k;"
+   ],
+   "extra": [
+    "cout << solve(lo).first + lo * solve(lo).second;"
+   ],
+   "hint": "What if several plans with different numbers of pieces are tied?",
+   "why": "On a tie, the reported count can be smaller than k. The plan with k pieces has the same value and paid k fees.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\npair<long long, long long> solve(long long f) { long long v = 0, c = 0; for (long long g : {10, 4, 4, 4, 1}) if (g > f) v += g - f, c++; return {v, c}; }\nint main() { long long lo = 0, hi = 20, k = 3;\n",
+   "post": "\n}"
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "Someone hands you a DP with a \"number of pieces\" dimension that's too slow. What do you check before you use the Aliens trick, and how?",
+   "answer": "I check that the gains from one more piece never go up, so that the best value is **concave** in the number of pieces. I write the slow DP, run it on many small random inputs, and look at the differences F(j) − F(j−1). If they ever increase (when maximising), the trick is off the table."
+  }
+ ]
+}

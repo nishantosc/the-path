@@ -1,0 +1,18 @@
+{
+ "lesson": "t10",
+ "cards": [
+  {"id": "t10-01", "type": "trigger", "front": "The invitation to a coding round says nothing about AI. May you use an assistant?", "back": "No. Without a clear yes for **that round**, assume it's not allowed. If unsure, ask the recruiter."},
+  {"id": "t10-02", "type": "concept", "front": "A company says \"AI is allowed in this round\". Which tool does that usually mean?", "back": "Only the assistant built into the page they give you. Your own chat window is still an outside tool."},
+  {"id": "t10-03", "type": "concept", "front": "If a tool can type the code, what's left to judge?", "back": "Framing the problem, reading existing code, checking answers, explaining every kept line, and making the decisions."},
+  {"id": "t10-04", "type": "concept", "front": "The five steps for working with an assistant?", "back": "Read, plan in your own words, ask for one small thing, check, own it."},
+  {"id": "t10-05", "type": "trigger", "front": "You open an unknown project with failing tests. What do you read first?", "back": "The tests: they show how the code is used. Then the README, then the class the failing test calls."},
+  {"id": "t10-06", "type": "concept", "front": "What belongs in a good request for one function?", "back": "Input, output, the exact boundary, the method, the limits, and what must not change."},
+  {"id": "t10-07", "type": "concept", "front": "Four questions before you keep a generated answer?", "back": "Does it answer **my** question? What about the smallest input? What does it really cost? What does it assume?"},
+  {"id": "t10-08", "type": "cloze", "front": "Most events in `w` seconds in a row:\n```cpp\nwhile (t[r] - t[l] ____ w) l++;\nbest = max(best, r - l + 1);\n```", "back": "`>=`. Two events exactly `w` apart don't share a window: seconds `s` to `s + w - 1`."},
+  {"id": "t10-09", "type": "trap", "front": "\"`multiset` counts a range in O(log n):\n`distance(lower_bound(a), upper_bound(b))`.\" What's wrong?", "back": "`distance` walks step by step on a `multiset`, so it's O(n) for a wide range. On a sorted vector you can subtract the positions."},
+  {"id": "t10-10", "type": "trap", "front": "```cpp\nfor (int i = 0; i < a.size(); i++)\n  if (a[i] == 0) a.erase(a.begin() + i);\n```\nSmallest input that breaks it?", "back": "`{0, 0}`. After `erase` the next element slides into place `i`, and `i++` skips it. Use erase-remove."},
+  {"id": "t10-11", "type": "trigger", "front": "An assessment unlocks its parts one by one. How do you set up part 1?", "back": "Keep reading input, the rules (a class) and printing apart. Each new part then adds one method. Don't build features you're only guessing at."},
+  {"id": "t10-12", "type": "concept", "front": "Part 2 passes. What do you do before opening part 3?", "back": "Run **all** the old samples again and submit. The points are safe, and you know part 3 caused whatever breaks next."},
+  {"id": "t10-13", "type": "trap", "front": "`return n & (n - 1) == 0;` as a power-of-two test. What happens?", "back": "`==` is done before `&`, so it's true only for 1. Write `n > 0 && (n & (n - 1)) == 0`."}
+ ]
+}

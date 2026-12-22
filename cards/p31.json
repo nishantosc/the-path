@@ -1,0 +1,89 @@
+{
+ "lesson": "p31",
+ "cards": [
+  {
+   "id": "p31-01",
+   "type": "trigger",
+   "front": "Pick any subset of 10⁵ numbers so that its XOR is as large as possible.",
+   "back": "**XOR basis**: insert all numbers, then from the top slot down `x = max(x, x ^ b[i])`. O(60 · n)."
+  },
+  {
+   "id": "p31-02",
+   "type": "trigger",
+   "front": "Switches flip sets of lamps. Which switches turn every lamp on?",
+   "back": "A linear system **modulo 2**: one equation per lamp, one 0/1 unknown per switch. Eliminate with bitset rows, O(n³ / 64)."
+  },
+  {
+   "id": "p31-03",
+   "type": "trigger",
+   "front": "Count subsets whose product is a perfect square.",
+   "back": "Only the parity of each prime exponent matters: number → bitmask. Count subsets with XOR 0: 2^(n − rank), minus 1 for the empty one."
+  },
+  {
+   "id": "p31-04",
+   "type": "concept",
+   "front": "What is the rank of a linear system, and how many free variables are there?",
+   "back": "Rank = number of pivots = number of equations that really say something new. Free variables = unknowns − rank."
+  },
+  {
+   "id": "p31-05",
+   "type": "concept",
+   "front": "How do you see at the end of elimination that a system has no solution?",
+   "back": "Some row has only zeros on the left and a nonzero right side: it says 0 = nonzero. A column without a pivot is no problem, only a free variable."
+  },
+  {
+   "id": "p31-06",
+   "type": "concept",
+   "front": "A system modulo a prime p is solvable and has f free variables. How many solutions?",
+   "back": "p^f, because each free variable can take p values and the rest follows. With XOR: 2^f."
+  },
+  {
+   "id": "p31-07",
+   "type": "cloze",
+   "front": "XOR basis insert, from the top bit down:\n```cpp\nif (!(x >> i & 1)) continue;\nif (!b[i]) {\n    b[i] = x; sz++;\n    return true;\n}\n____;\n```",
+   "back": "`x ^= b[i]`\n\nIt clears bit i of x, and we go on with the lower bits. If x ends at 0, it was nothing new."
+  },
+  {
+   "id": "p31-08",
+   "type": "concept",
+   "front": "A basis built from n numbers has sz filled slots. How many different XORs exist, and how many subsets make each one?",
+   "back": "2^sz different values (0 included), and each is made by exactly 2^(n − sz) subsets."
+  },
+  {
+   "id": "p31-09",
+   "type": "concept",
+   "front": "How do you get the k-th smallest subset XOR (k from 0)?",
+   "back": "Walk down the filled slots. Force bit i of x to equal the matching bit of k: if it differs, `x ^= b[i]`."
+  },
+  {
+   "id": "p31-10",
+   "type": "concept",
+   "front": "What do the row operations do to a determinant?",
+   "back": "Adding a multiple of a row: nothing. A swap: flips the sign. Scaling a row by k: multiplies it by k. At the end, multiply the diagonal."
+  },
+  {
+   "id": "p31-11",
+   "type": "trap",
+   "front": "```cpp\nfor (int j = c; j <= m; j++)\n    a[i][j] -= a[i][c] * a[r][j];\n```\nWhat goes wrong?",
+   "back": "The first step (j = c) sets `a[i][c]` to 0, so the rest of the row never changes. Copy it first: `f = a[i][c]`."
+  },
+  {
+   "id": "p31-12",
+   "type": "trap",
+   "front": "Elimination with `double`, and you take the first pivot that is `!= 0`.",
+   "back": "You may pick a 1e−17 that should be 0. Take the largest absolute value in the column, and treat `fabs(x) < EPS` as 0."
+  },
+  {
+   "id": "p31-13",
+   "type": "complexity",
+   "front": "Gaussian elimination on n equations with n unknowns, and the same modulo 2 with bitsets?",
+   "back": "O(n³): n pivots, each touching the whole table. With bitset rows O(n³ / 64), so n = 2000 is fine."
+  },
+  {
+   "id": "p31-14",
+   "type": "trigger",
+   "front": "Shortest walk in a graph where the length is the XOR of the edges.",
+   "back": "XOR along any path, plus any set of cycles. Put the cycle of each non-tree edge into an XOR basis, then minimise d[n]."
+  }
+ ]
+}

@@ -1,0 +1,1358 @@
+{
+ "items": [
+  {
+   "at": "1. Parallel binary search: share the expensive walk",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Three searches, three walks",
+   "say": "A, B and C each search for their first good day. In every round we walk through the days once, and everybody looks at their own middle.",
+   "frames": [
+    {
+     "note": "Round 1. Nobody knows anything yet, so all three want to look at day 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "cur",
+        "3": "win",
+        "4": "win",
+        "5": "win"
+       },
+       "ptr": {
+        "2": "look"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "cur",
+        "3": "win",
+        "4": "win",
+        "5": "win"
+       },
+       "ptr": {
+        "2": "look"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "C",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "cur",
+        "3": "win",
+        "4": "win",
+        "5": "win"
+       },
+       "ptr": {
+        "2": "look"
+       }
+      }
+     ],
+     "vars": {
+      "walks": 0
+     }
+    },
+    {
+     "note": "On that walk, day 3 is good for A and B, and too early for C.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "C",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "win",
+        "4": "win",
+        "5": "win"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "walks": 1
+     }
+    },
+    {
+     "note": "Round 2. A and B want to see day 2, and C wants day 5.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "win",
+        "1": "cur",
+        "2": "win",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "1": "look"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "win",
+        "1": "cur",
+        "2": "win",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "1": "look"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "C",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "win",
+        "4": "cur",
+        "5": "win"
+       },
+       "ptr": {
+        "4": "look"
+       }
+      }
+     ],
+     "vars": {
+      "walks": 1
+     },
+     "ask": {
+      "q": "How many walks through the days does this round need?",
+      "opts": [
+       "One",
+       "Two, for two different days",
+       "Three, one per query"
+      ],
+      "a": 0,
+      "why": "We pass day 2 on the way to day 5. Stop at 2 to let A and B look, walk on, and stop at 5 for C."
+     }
+    },
+    {
+     "note": "Day 2 is good for A, not for B. Day 5 is good for C. B is finished: day 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "ok",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "C",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "win",
+        "4": "win",
+        "5": "dim"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "walks": 2
+     }
+    },
+    {
+     "note": "Round 3. A looks at day 1, C at day 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "cur",
+        "1": "win",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "0": "look"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "ok",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "C",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "cur",
+        "4": "win",
+        "5": "dim"
+       },
+       "ptr": {
+        "3": "look"
+       }
+      }
+     ],
+     "vars": {
+      "walks": 2
+     }
+    },
+    {
+     "note": "Day 1 is good for A, day 4 is too early for C. Everybody has an answer after three walks.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "ok",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "C",
+       "cells": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "ok",
+        "5": "dim"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "walks": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "1. Parallel binary search: share the expensive walk",
+   "type": "predict",
+   "q": "There are 1000 queries and about a million days. Roughly how many walks through all the days does parallel binary search need?",
+   "opts": [
+    "About 20",
+    "About 1000",
+    "About 20000"
+   ],
+   "a": 0,
+   "why": "Every walk halves the range of every query. A million halves down to 1 in about 20 steps. More queries make each walk a bit busier, but they add no walks. 20000 is what you pay when each query searches alone."
+  },
+  {
+   "at": "2. A DSU that can undo",
+   "type": "predict",
+   "q": "Four vertices, and `unite` writes one note into the history each time, even when nothing merges. How many components are there at the end? What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> p = {0, 1, 2, 3, 4}, sz(5, 1), hist;\nint comps = 4;\nint find(int x) { while (p[x] != x) x = p[x]; return x; }\nvoid unite(int a, int b) {\n    a = find(a); b = find(b);\n    if (a == b) { hist.push_back(-1); return; }\n    if (sz[a] < sz[b]) swap(a, b);\n    p[b] = a; sz[a] += sz[b]; comps--;\n    hist.push_back(b);\n}\nvoid undo() {\n    int b = hist.back(); hist.pop_back();\n    if (b == -1) return;\n    sz[p[b]] -= sz[b]; p[b] = b; comps++;\n}\nint main() {\n    unite(1, 2); unite(2, 1); unite(3, 4);\n    undo(); undo();\n    cout << comps;\n}",
+   "run": {},
+   "opts": [
+    "2",
+    "3",
+    "4"
+   ],
+   "a": 1,
+   "why": "After the three calls there are 2 components. The first undo takes back 3-4, so 3. The second takes back the call that did nothing, so still 3. If a useless unite left no note, the second undo would tear 1 and 2 apart."
+  },
+  {
+   "at": "3. The segment tree over time",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Walking through time",
+   "say": "Next to each tree node you see the edge stored there. Watch the stack: we only ever add and remove at the top.",
+   "frames": [
+    {
+     "note": "Four vertices, four moments. We enter the root and add the edge 2-3, which is alive the whole time.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "[0-3]",
+         "label": "[0-3]",
+         "x": 50,
+         "y": 6,
+         "st": "cur",
+         "sub": "+ 2-3"
+        },
+        {
+         "id": "[0-1]",
+         "label": "[0-1]",
+         "x": 26,
+         "y": 28,
+         "sub": "+ 1-2"
+        },
+        {
+         "id": "[2-3]",
+         "label": "[2-3]",
+         "x": 74,
+         "y": 28,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "0",
+         "label": "0",
+         "x": 14,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 38,
+         "y": 52,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 62,
+         "y": 52
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 86,
+         "y": 52,
+         "sub": "+ 1-4"
+        }
+       ],
+       "edges": [
+        {
+         "a": "[0-3]",
+         "b": "[0-1]"
+        },
+        {
+         "a": "[0-3]",
+         "b": "[2-3]"
+        },
+        {
+         "a": "[0-1]",
+         "b": "0"
+        },
+        {
+         "a": "[0-1]",
+         "b": "1"
+        },
+        {
+         "a": "[2-3]",
+         "b": "2"
+        },
+        {
+         "a": "[2-3]",
+         "b": "3"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "edges in the DSU",
+       "cells": [
+        "2-3"
+       ],
+       "st": {}
+      }
+     ],
+     "vars": {
+      "components": 3
+     }
+    },
+    {
+     "note": "Down to the left half. The edge 1-2 is alive in moments 0 and 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "[0-3]",
+         "label": "[0-3]",
+         "x": 50,
+         "y": 6,
+         "st": "win",
+         "sub": "+ 2-3"
+        },
+        {
+         "id": "[0-1]",
+         "label": "[0-1]",
+         "x": 26,
+         "y": 28,
+         "st": "cur",
+         "sub": "+ 1-2"
+        },
+        {
+         "id": "[2-3]",
+         "label": "[2-3]",
+         "x": 74,
+         "y": 28,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "0",
+         "label": "0",
+         "x": 14,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 38,
+         "y": 52,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 62,
+         "y": 52
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 86,
+         "y": 52,
+         "sub": "+ 1-4"
+        }
+       ],
+       "edges": [
+        {
+         "a": "[0-3]",
+         "b": "[0-1]"
+        },
+        {
+         "a": "[0-3]",
+         "b": "[2-3]"
+        },
+        {
+         "a": "[0-1]",
+         "b": "0"
+        },
+        {
+         "a": "[0-1]",
+         "b": "1"
+        },
+        {
+         "a": "[2-3]",
+         "b": "2"
+        },
+        {
+         "a": "[2-3]",
+         "b": "3"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "edges in the DSU",
+       "cells": [
+        "2-3",
+        "1-2"
+       ],
+       "st": {}
+      }
+     ],
+     "vars": {
+      "components": 2
+     }
+    },
+    {
+     "note": "Leaf 0 has no edges of its own. The answer for moment 0 is 2 components.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "[0-3]",
+         "label": "[0-3]",
+         "x": 50,
+         "y": 6,
+         "st": "win",
+         "sub": "+ 2-3"
+        },
+        {
+         "id": "[0-1]",
+         "label": "[0-1]",
+         "x": 26,
+         "y": 28,
+         "st": "win",
+         "sub": "+ 1-2"
+        },
+        {
+         "id": "[2-3]",
+         "label": "[2-3]",
+         "x": 74,
+         "y": 28,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "0",
+         "label": "0",
+         "x": 14,
+         "y": 52,
+         "st": "cur"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 38,
+         "y": 52,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 62,
+         "y": 52
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 86,
+         "y": 52,
+         "sub": "+ 1-4"
+        }
+       ],
+       "edges": [
+        {
+         "a": "[0-3]",
+         "b": "[0-1]"
+        },
+        {
+         "a": "[0-3]",
+         "b": "[2-3]"
+        },
+        {
+         "a": "[0-1]",
+         "b": "0"
+        },
+        {
+         "a": "[0-1]",
+         "b": "1"
+        },
+        {
+         "a": "[2-3]",
+         "b": "2"
+        },
+        {
+         "a": "[2-3]",
+         "b": "3"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "edges in the DSU",
+       "cells": [
+        "2-3",
+        "1-2"
+       ],
+       "st": {}
+      }
+     ],
+     "vars": {
+      "components": 2,
+      "moment 0": 2
+     }
+    },
+    {
+     "note": "Leaf 1 adds 3-4. Now everything is connected.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "[0-3]",
+         "label": "[0-3]",
+         "x": 50,
+         "y": 6,
+         "st": "win",
+         "sub": "+ 2-3"
+        },
+        {
+         "id": "[0-1]",
+         "label": "[0-1]",
+         "x": 26,
+         "y": 28,
+         "st": "win",
+         "sub": "+ 1-2"
+        },
+        {
+         "id": "[2-3]",
+         "label": "[2-3]",
+         "x": 74,
+         "y": 28,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "0",
+         "label": "0",
+         "x": 14,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 38,
+         "y": 52,
+         "st": "cur",
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 62,
+         "y": 52
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 86,
+         "y": 52,
+         "sub": "+ 1-4"
+        }
+       ],
+       "edges": [
+        {
+         "a": "[0-3]",
+         "b": "[0-1]"
+        },
+        {
+         "a": "[0-3]",
+         "b": "[2-3]"
+        },
+        {
+         "a": "[0-1]",
+         "b": "0"
+        },
+        {
+         "a": "[0-1]",
+         "b": "1"
+        },
+        {
+         "a": "[2-3]",
+         "b": "2"
+        },
+        {
+         "a": "[2-3]",
+         "b": "3"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "edges in the DSU",
+       "cells": [
+        "2-3",
+        "1-2",
+        "3-4"
+       ],
+       "st": {}
+      }
+     ],
+     "vars": {
+      "components": 1,
+      "moment 1": 1
+     }
+    },
+    {
+     "note": "We want to go to the right half now.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "[0-3]",
+         "label": "[0-3]",
+         "x": 50,
+         "y": 6,
+         "st": "win",
+         "sub": "+ 2-3"
+        },
+        {
+         "id": "[0-1]",
+         "label": "[0-1]",
+         "x": 26,
+         "y": 28,
+         "st": "win",
+         "sub": "+ 1-2"
+        },
+        {
+         "id": "[2-3]",
+         "label": "[2-3]",
+         "x": 74,
+         "y": 28,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "0",
+         "label": "0",
+         "x": 14,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 38,
+         "y": 52,
+         "st": "cur",
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 62,
+         "y": 52
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 86,
+         "y": 52,
+         "sub": "+ 1-4"
+        }
+       ],
+       "edges": [
+        {
+         "a": "[0-3]",
+         "b": "[0-1]"
+        },
+        {
+         "a": "[0-3]",
+         "b": "[2-3]"
+        },
+        {
+         "a": "[0-1]",
+         "b": "0"
+        },
+        {
+         "a": "[0-1]",
+         "b": "1"
+        },
+        {
+         "a": "[2-3]",
+         "b": "2"
+        },
+        {
+         "a": "[2-3]",
+         "b": "3"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "edges in the DSU",
+       "cells": [
+        "2-3",
+        "1-2",
+        "3-4"
+       ],
+       "st": {}
+      }
+     ],
+     "ask": {
+      "q": "Which edges must leave the DSU first?",
+      "opts": [
+       "Only 1-2, since 3-4 is needed again on the right",
+       "3-4, then 1-2",
+       "All three"
+      ],
+      "a": 1,
+      "why": "We undo everything we added since the root: 3-4 when we leave the leaf, 1-2 when we leave the left half. 3-4 comes back on the right, but skipping it would break the stack order, since it lies on top of 1-2."
+     }
+    },
+    {
+     "note": "Back at the root only 2-3 is left. Then we enter the right half and add 3-4 again.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "[0-3]",
+         "label": "[0-3]",
+         "x": 50,
+         "y": 6,
+         "st": "win",
+         "sub": "+ 2-3"
+        },
+        {
+         "id": "[0-1]",
+         "label": "[0-1]",
+         "x": 26,
+         "y": 28,
+         "sub": "+ 1-2"
+        },
+        {
+         "id": "[2-3]",
+         "label": "[2-3]",
+         "x": 74,
+         "y": 28,
+         "st": "cur",
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "0",
+         "label": "0",
+         "x": 14,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 38,
+         "y": 52,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 62,
+         "y": 52
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 86,
+         "y": 52,
+         "sub": "+ 1-4"
+        }
+       ],
+       "edges": [
+        {
+         "a": "[0-3]",
+         "b": "[0-1]"
+        },
+        {
+         "a": "[0-3]",
+         "b": "[2-3]"
+        },
+        {
+         "a": "[0-1]",
+         "b": "0"
+        },
+        {
+         "a": "[0-1]",
+         "b": "1"
+        },
+        {
+         "a": "[2-3]",
+         "b": "2"
+        },
+        {
+         "a": "[2-3]",
+         "b": "3"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "edges in the DSU",
+       "cells": [
+        "2-3",
+        "3-4"
+       ],
+       "st": {}
+      }
+     ],
+     "vars": {
+      "components": 2
+     }
+    },
+    {
+     "note": "Leaf 2: vertex 1 is alone, so 2 components.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "[0-3]",
+         "label": "[0-3]",
+         "x": 50,
+         "y": 6,
+         "st": "win",
+         "sub": "+ 2-3"
+        },
+        {
+         "id": "[0-1]",
+         "label": "[0-1]",
+         "x": 26,
+         "y": 28,
+         "sub": "+ 1-2"
+        },
+        {
+         "id": "[2-3]",
+         "label": "[2-3]",
+         "x": 74,
+         "y": 28,
+         "st": "win",
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "0",
+         "label": "0",
+         "x": 14,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 38,
+         "y": 52,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 62,
+         "y": 52,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 86,
+         "y": 52,
+         "sub": "+ 1-4"
+        }
+       ],
+       "edges": [
+        {
+         "a": "[0-3]",
+         "b": "[0-1]"
+        },
+        {
+         "a": "[0-3]",
+         "b": "[2-3]"
+        },
+        {
+         "a": "[0-1]",
+         "b": "0"
+        },
+        {
+         "a": "[0-1]",
+         "b": "1"
+        },
+        {
+         "a": "[2-3]",
+         "b": "2"
+        },
+        {
+         "a": "[2-3]",
+         "b": "3"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "edges in the DSU",
+       "cells": [
+        "2-3",
+        "3-4"
+       ],
+       "st": {}
+      }
+     ],
+     "vars": {
+      "components": 2,
+      "moment 2": 2
+     }
+    },
+    {
+     "note": "Leaf 3 adds 1-4, and everything is connected again. We never had to delete from the middle.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "[0-3]",
+         "label": "[0-3]",
+         "x": 50,
+         "y": 6,
+         "st": "win",
+         "sub": "+ 2-3"
+        },
+        {
+         "id": "[0-1]",
+         "label": "[0-1]",
+         "x": 26,
+         "y": 28,
+         "sub": "+ 1-2"
+        },
+        {
+         "id": "[2-3]",
+         "label": "[2-3]",
+         "x": 74,
+         "y": 28,
+         "st": "win",
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "0",
+         "label": "0",
+         "x": 14,
+         "y": 52
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 38,
+         "y": 52,
+         "sub": "+ 3-4"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 62,
+         "y": 52
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 86,
+         "y": 52,
+         "st": "cur",
+         "sub": "+ 1-4"
+        }
+       ],
+       "edges": [
+        {
+         "a": "[0-3]",
+         "b": "[0-1]"
+        },
+        {
+         "a": "[0-3]",
+         "b": "[2-3]"
+        },
+        {
+         "a": "[0-1]",
+         "b": "0"
+        },
+        {
+         "a": "[0-1]",
+         "b": "1"
+        },
+        {
+         "a": "[2-3]",
+         "b": "2"
+        },
+        {
+         "a": "[2-3]",
+         "b": "3"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "edges in the DSU",
+       "cells": [
+        "2-3",
+        "3-4",
+        "1-4"
+       ],
+       "st": {}
+      }
+     ],
+     "vars": {
+      "components": 1,
+      "moment 3": 1
+     }
+    }
+   ]
+  },
+  {
+   "at": "3. The segment tree over time",
+   "type": "predict",
+   "q": "The moments are 0 to 7, and an edge is alive from moment 1 to moment 6. In how many nodes of the time tree is it stored?",
+   "opts": [
+    "1",
+    "4",
+    "6"
+   ],
+   "a": 1,
+   "why": "The root and its halves stick out at the ends, so they are not allowed. The largest nodes that fit are [1], [2..3], [4..5] and [6]. In general it is at most about 2 log T nodes, far fewer than the number of moments."
+  },
+  {
+   "at": "4. CDQ divide and conquer: let one half speak to the other",
+   "type": "type",
+   "title": "The crossing step",
+   "prompt": "Both halves are sorted by x. For each `j` on the right, put in all left items with a smaller x, then count those with a **strictly** smaller y. `sum(y)` counts the y values up to and including `y`.",
+   "code": "int i = l;\nfor (int j = m; j < r; j++) {\n    while (i < m && [[a[i].x < a[j].x||a[j].x > a[i].x]])\n        add(a[i++].y, 1);\n    res += [[sum(a[j].y - 1)]];\n}",
+   "hint": "The time condition is already true for every such pair. x is handled by the loop, y by the Fenwick tree.",
+   "why": "`i` never moves back, because the right half is sorted by x too. That is why this step is fast.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Item{int x,y;}; vector<Item> a={{1,1},{2,2}}; vector<int> bit(5,0);\nvoid add(int y,int d){for(;y<(int)bit.size();y+=y&-y)bit[y]+=d;}\nint sum(int y){int s=0;for(;y>0;y-=y&-y)s+=bit[y];return s;}\nint main(){ int l=0,m=1,r=2; long long res=0;",
+   "post": "cout<<res; }"
+  },
+  {
+   "at": "Updates and queries on the same timeline",
+   "type": "predict",
+   "q": "The timeline: 1. add point P. 2. query. 3. remove P. 4. query. Both queries contain P. The first split puts 1 and 2 on the left, 3 and 4 on the right. How does query 4 end up with 0?",
+   "opts": [
+    "It never hears about P, because P is gone by then",
+    "It gets +1 in the crossing step and -1 in the right half",
+    "The removal deletes P from the left half first"
+   ],
+   "a": 1,
+   "why": "Events never cancel each other directly. The add speaks to query 4 across the first split, the removal speaks to it inside the right half, and the sum is 0. Every earlier update reaches every later query exactly once."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Visit a node of the time tree",
+   "prompt": "Node `x` covers the moments `l` to `r`, and `m` is the middle. Add its edges, answer or go deeper, and leave the DSU as you found it.",
+   "lines": [
+    "for (auto [a, b] : node[x]) d.unite(a, b);",
+    "if (l == r) cout << d.comps << \" \";",
+    "else {",
+    "    walk(2 * x, l, m, d);",
+    "    walk(2 * x + 1, m + 1, r, d);",
+    "}",
+    "for (size_t i = 0; i < node[x].size(); i++) d.undo();"
+   ],
+   "extra": [
+    "if (l == r) return;"
+   ],
+   "hint": "The last line must run for leaves as well.",
+   "why": "A `return` at the leaf is the tempting mistake: it skips the undo, and the edges of that moment stay in the DSU forever.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct D{int comps=1;void unite(int,int){} void undo(){}};\nvector<vector<pair<int,int>>> node(8);\nvoid walk(int x,int l,int r,D& d){ int m=(l+r)/2;",
+   "post": "}\nint main(){ D d; walk(1,0,1,d); }"
+  }
+ ]
+}

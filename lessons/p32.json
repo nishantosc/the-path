@@ -1,0 +1,53 @@
+{
+ "id": "p32",
+ "title": "Min-cost flow and matching theory",
+ "phase": "3",
+ "hours": 5,
+ "needs": [
+  "p20"
+ ],
+ "problems": [
+  {
+   "id": "p32-p1",
+   "name": "Task Assignment",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2129",
+   "level": "core"
+  },
+  {
+   "id": "p32-p2",
+   "name": "Parcel Delivery",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2121",
+   "level": "core"
+  },
+  {
+   "id": "p32-p3",
+   "name": "Coin Grid",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/1709",
+   "level": "core"
+  },
+  {
+   "id": "p32-p4",
+   "name": "Petya and Graph",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/1082/G",
+   "level": "core"
+  },
+  {
+   "id": "p32-p5",
+   "name": "Fewest vans",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "p32-p6",
+   "name": "Distinct Routes II",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2130",
+   "level": "stretch"
+  }
+ ]
+}

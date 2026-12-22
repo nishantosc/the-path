@@ -1,0 +1,19 @@
+{
+ "lesson": "t13",
+ "cards": [
+  {"id": "t13-01", "type": "concept", "front": "Where does every small system design start?", "back": "One app server and one database. Add a box only if you can say what goes wrong without it."},
+  {"id": "t13-02", "type": "concept", "front": "10 million requests a day: how many per second? And at busy times?", "back": "A day has about 100,000 seconds, so about 100. Busy times: about 5 times that, 500."},
+  {"id": "t13-03", "type": "concept", "front": "Rough times: memory, SSD, nearby machine and back, other continent and back?", "back": "100 ns, 100 µs, 0.5 ms, 150 ms. Memory is far ahead, and every network trip costs."},
+  {"id": "t13-04", "type": "trigger", "front": "One database query is slow. First thing to try?", "back": "Measure, then check whether an **index** can help. It's one line of SQL and no new machine."},
+  {"id": "t13-05", "type": "trigger", "front": "The database gets the same few questions all day long.", "back": "A **cache** in memory. On a miss, ask the database and store the answer."},
+  {"id": "t13-06", "type": "trap", "front": "\"I'd add a cache.\" Which sentence must follow?", "back": "What can be out of date, for how long, and whether it matters. Fixes: delete the entry on change, or let it expire."},
+  {"id": "t13-07", "type": "concept", "front": "Replication or sharding: what does each help with?", "back": "Replicas are full copies: reads and failures. Shards are pieces: size and writes."},
+  {"id": "t13-08", "type": "trap", "front": "Logins are kept in a variable of the app server. What breaks with a second server?", "back": "The next click may land on the other server, which doesn't know the user. App servers must be **stateless**: keep logins in a shared store."},
+  {"id": "t13-09", "type": "trap", "front": "Shard = `key % machines`. You go from 4 to 5 machines. How many keys move?", "back": "About 80%. Consistent hashing moves only about a fifth."},
+  {"id": "t13-10", "type": "trigger", "front": "A user waits ten seconds because the server makes thumbnails and sends emails.", "back": "Save, answer at once, and put the rest on a **queue** for workers."},
+  {"id": "t13-11", "type": "concept", "front": "What does idempotent mean, and why do queue jobs need it?", "back": "Doing it twice does no harm. A worker can crash after the work but before reporting, and then the job runs again."},
+  {"id": "t13-12", "type": "cloze", "front": "Write a number in base 62:\n```cpp\nfor (; id > 0; id /= 62)\n    s += ____;\nreverse(s.begin(), s.end());\n```", "back": "`DIGITS[id % 62]`. The last digit comes out first, so reverse at the end."},
+  {"id": "t13-13", "type": "trap", "front": "Token bucket: after a refill you set `last = t`. What goes wrong?", "back": "The unfinished part of the wait is lost, and someone who asks often never gets a token. Use `last += fresh * every`."},
+  {"id": "t13-14", "type": "concept", "front": "Counting numbers as short codes: one advantage, one drawback?", "back": "Never a double. But codes can be guessed, so for private things use long random codes."}
+ ]
+}

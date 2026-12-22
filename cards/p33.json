@@ -1,0 +1,83 @@
+{
+ "lesson": "p33",
+ "cards": [
+  {
+   "id": "p33-01",
+   "type": "trigger",
+   "front": "You need points in the order you meet them while turning around a centre.",
+   "back": "**Angular sort.** Subtract the centre, upper half first, then `cross(a, b) > 0`. Exact in integers."
+  },
+  {
+   "id": "p33-02",
+   "type": "trigger",
+   "front": "Smallest distance between any two of 2·10⁵ points.",
+   "back": "**Sweep by x** with a `set` ordered by y. Keep points less than d behind, look only at y within d. O(n log n)."
+  },
+  {
+   "id": "p33-03",
+   "type": "trigger",
+   "front": "10⁵ query points against one **convex** polygon.",
+   "back": "**Binary search in the fan** from h[0]: find the wedge by the sign of cross, then test its outer edge. O(log n) each."
+  },
+  {
+   "id": "p33-04",
+   "type": "trigger",
+   "front": "Largest distance between any two points.",
+   "back": "**Convex hull + rotating calipers.** The farthest pair is always on the hull. O(n log n)."
+  },
+  {
+   "id": "p33-05",
+   "type": "trap",
+   "front": "```cpp\nsort(v.begin(), v.end(),\n  [](P a, P b) {\n    return cross(a, b) > 0; });\n```\nPoints lie all around the origin.",
+   "back": "Directions form a ring, so the comparator contradicts itself: undefined behaviour. Compare the **half** first, then the cross product."
+  },
+  {
+   "id": "p33-06",
+   "type": "cloze",
+   "front": "Upper half = angles from 0° up to, not including, 180°:\n```cpp\nint half(P p) {\n  return ____ ? 0 : 1;\n}\n```",
+   "back": "`p.y > 0 || (p.y == 0 && p.x > 0)`\nEast belongs to half 0, west starts half 1."
+  },
+  {
+   "id": "p33-07",
+   "type": "concept",
+   "front": "Closest pair: why are there at most 8 candidates in the d × 2d rectangle?",
+   "back": "Cut it into 8 squares of side d/2. The diagonal is about 0.71·d, and kept points are at least d apart, so each square holds at most one."
+  },
+  {
+   "id": "p33-08",
+   "type": "concept",
+   "front": "How do you compare two *angles* between vectors exactly?",
+   "back": "Turn each into the arrow `(dot(a,b), |cross(a,b)|)`. It points at exactly that angle, so compare the arrows with the half and cross test."
+  },
+  {
+   "id": "p33-09",
+   "type": "concept",
+   "front": "Line and circle: how do you find the common points?",
+   "back": "Foot of the centre on the line, at distance m. Then step h = √(r² − m²) along the line, both ways."
+  },
+  {
+   "id": "p33-10",
+   "type": "concept",
+   "front": "Two circles, centres D apart. When do they meet in exactly 2 points?",
+   "back": "(r1 − r2)² < D² < (r1 + r2)². Equality on either side means they touch in 1 point. Decide it in integers."
+  },
+  {
+   "id": "p33-11",
+   "type": "cloze",
+   "front": "Two circles, centres D apart: distance from centre 1 to the foot point:\n```\nx = (D² + ____) / (2D)\n```",
+   "back": "`r1² − r2²`\nFrom x² + h² = r1² and (D − x)² + h² = r2², subtracted."
+  },
+  {
+   "id": "p33-12",
+   "type": "trap",
+   "front": "You compute a tiny angle with `acos(c)`, c very close to 1.",
+   "back": "Near 1, `acos` loses about half the digits, and c slightly over 1 gives `nan`. Use `atan2(sine part, cosine part)`."
+  },
+  {
+   "id": "p33-13",
+   "type": "complexity",
+   "front": "Rotating calipers on a hull with h vertices?",
+   "back": "O(h). The edge pointer goes around once, and the opposite vertex only moves forward."
+  }
+ ]
+}

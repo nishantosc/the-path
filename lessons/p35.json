@@ -1,0 +1,14 @@
+{
+  "id": "p35",
+  "title": "Treaps: cutting and gluing sequences",
+  "phase": "3",
+  "hours": 4,
+  "needs": ["p22", "i20"],
+  "problems": [
+    {"id": "p35-p1", "name": "Cut and Paste", "judge": "CSES", "url": "https://cses.fi/problemset/task/2072", "level": "core"},
+    {"id": "p35-p2", "name": "Substring Reversals", "judge": "CSES", "url": "https://cses.fi/problemset/task/2073", "level": "core"},
+    {"id": "p35-p3", "name": "Reversals and Sums", "judge": "CSES", "url": "https://cses.fi/problemset/task/2074", "level": "core"},
+    {"id": "p35-p4", "name": "Yet Another Array Queries Problem", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/863/D", "level": "stretch"},
+    {"id": "p35-p5", "name": "Dynamic Sequence Range Affine Range Sum", "judge": "Library Checker", "url": "https://judge.yosupo.jp/problem/dynamic_sequence_range_affine_range_sum", "level": "stretch"}
+  ]
+}

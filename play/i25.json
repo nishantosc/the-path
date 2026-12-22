@@ -1,0 +1,1217 @@
+{
+ "items": [
+  {
+   "at": "2. Two traversals: find the root, split, repeat",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Two lines become one tree",
+   "say": "The top line tells us the root. The bottom line tells us the sides. Try to say the next root before you move on.",
+   "frames": [
+    {
+     "note": "We only have two lines of numbers. The tree is still unknown.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "pre-order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        6
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        6
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "The first pre-order value is the root: 1. In the in-order line, 1 cuts the rest into a left part and a right part.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "pre-order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        6
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        6
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "cur",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "cur"
+        }
+       ],
+       "edges": []
+      }
+     ]
+    },
+    {
+     "note": "The left part has three values, so it owns the next three places in the pre-order line.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "pre-order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        6
+       ],
+       "st": {
+        "0": "dim",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        6
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "dim",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6
+        }
+       ],
+       "edges": []
+      }
+     ],
+     "ask": {
+      "q": "Which value is the root of the left subtree?",
+      "opts": [
+       "4",
+       "2",
+       "5"
+      ],
+      "a": 1,
+      "why": "The left part's piece of the pre-order line is 2, 4, 5. Its first value is its root. The 4 is only the leftmost value."
+     }
+    },
+    {
+     "note": "2 is the root of the left part. In the in-order line, 4 is before it and 5 is after it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "pre-order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        6
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur",
+        "2": "win",
+        "3": "win"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        6
+       ],
+       "st": {
+        "0": "win",
+        "1": "cur",
+        "2": "win",
+        "3": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "4 and 5 stand alone, so they become leaves. The left subtree is finished.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "pre-order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        6
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        6
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "ok",
+        "3": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The next unused value is 3. It's the root of the right part. In the in-order line, 6 comes after 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "pre-order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        6
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        6
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "cur",
+        "5": "win"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 72,
+         "y": 20,
+         "st": "cur"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Where does 6 go?",
+      "opts": [
+       "To the left of 3",
+       "To the right of 3"
+      ],
+      "a": 1,
+      "why": "In-order visits left, node, right. 6 comes after 3, so it's on the right. The pre-order line alone couldn't tell you that."
+     }
+    },
+    {
+     "note": "Done. At no step did we have a choice, so this is the only tree that fits both lines.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "pre-order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        6
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        6
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 72,
+         "y": 20
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 86,
+         "y": 34,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. Which pairs work?",
+   "type": "predict",
+   "q": "You only get the pre-order `6 2 1 4 9` and one more fact: the tree is a **binary search tree**. Can you rebuild it?",
+   "opts": [
+    "No, one traversal is never enough",
+    "Yes, there is only one tree that fits",
+    "Only if you also get the post-order"
+   ],
+   "a": 1,
+   "why": "In a BST the in-order line is the sorted line, here `1 2 4 6 9`. So you do have both lines. One of them comes for free."
+  },
+  {
+   "at": "4. Another way: write down the holes too",
+   "type": "predict",
+   "q": "Which tree does the line `1 2 # 3 # # #` describe?",
+   "opts": [
+    "1 has children 2 and 3",
+    "1 has left child 2, and 2 has left child 3",
+    "1 has left child 2, and 2 has right child 3"
+   ],
+   "a": 2,
+   "why": "After 2 comes a `#`, so 2 has no left child. The next value, 3, must be its right child. Then `# #` closes 3, and the last `#` says that 1 has no right child."
+  },
+  {
+   "at": "5. Reading it back",
+   "type": "order",
+   "title": "Read one subtree",
+   "prompt": "Read exactly one subtree from a pre-order line with `#` for holes, and return its root.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode { int val; TreeNode *left = nullptr, *right = nullptr; TreeNode(int x) : val(x) {} };\n",
+   "lines": [
+    "TreeNode* read(istringstream& in) {",
+    "    string tok; in >> tok;",
+    "    if (tok == \"#\") return nullptr;",
+    "    TreeNode* node = new TreeNode(stoi(tok));",
+    "    node->left = read(in);",
+    "    node->right = read(in);",
+    "    return node;",
+    "}"
+   ],
+   "extra": [
+    "    if (in.eof()) return nullptr;"
+   ],
+   "post": "int main(){ istringstream in(\"1 # #\"); return read(in)->val - 1; }",
+   "hint": "The line was written as value, left, right.",
+   "why": "The reader follows the writer step by step. It never asks where a subtree ends, because the `#` symbols say it."
+  },
+  {
+   "at": "6. Comparing two trees",
+   "type": "predict",
+   "q": "You test for symmetry with `match(a, b)`. Both nodes have the value 2. Which two calls come next?",
+   "opts": [
+    "`match(a->left, b->left)` and `match(a->right, b->right)`",
+    "`match(a->left, a->right)` and `match(b->left, b->right)`",
+    "`match(a->left, b->right)` and `match(a->right, b->left)`"
+   ],
+   "a": 2,
+   "why": "In a mirror, the outer child on one side faces the outer child on the other side. The first option tests for equal trees. The second one asks whether each half is symmetric by itself, which is a different question."
+  },
+  {
+   "at": "7. Walking without recursion",
+   "type": "viz",
+   "algo": "custom",
+   "title": "In-order with your own stack",
+   "say": "The stack holds the nodes that are still waiting for their left side. Say which node comes out next.",
+   "frames": [
+    {
+     "note": "We dive to the left from 1 and remember every node on the way.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 72,
+         "y": 20
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 86,
+         "y": 34
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [
+        1,
+        2,
+        4
+       ],
+       "st": {}
+      },
+      {
+       "k": "arr",
+       "label": "output",
+       "cells": [
+        " "
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "There's nothing to the left of 4. Pop it and visit it.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 72,
+         "y": 20
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34,
+         "st": "cur"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 86,
+         "y": 34
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [
+        1,
+        2
+       ],
+       "st": {}
+      },
+      {
+       "k": "arr",
+       "label": "output",
+       "cells": [
+        4
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "4 has no right child. What happens now?",
+      "opts": [
+       "We start again from the root",
+       "We pop 2 and visit it",
+       "We go to 5"
+      ],
+      "a": 1,
+      "why": "The left side of 2 is finished, and 2 is on top. It must come before its right child 5."
+     }
+    },
+    {
+     "note": "Pop 2 and visit it. Then turn to its right subtree.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 72,
+         "y": 20
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 86,
+         "y": 34
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [
+        1
+       ],
+       "st": {}
+      },
+      {
+       "k": "arr",
+       "label": "output",
+       "cells": [
+        4,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Dive left from 5. There's only 5 itself. Push it, pop it, visit it.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 72,
+         "y": 20
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34,
+         "st": "cur"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 86,
+         "y": 34
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [
+        1
+       ],
+       "st": {}
+      },
+      {
+       "k": "arr",
+       "label": "output",
+       "cells": [
+        4,
+        2,
+        5
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "The whole left side of 1 is done. 1 is on top of the stack, so we visit it.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 72,
+         "y": 20
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34,
+         "st": "ok"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 86,
+         "y": 34
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [],
+       "st": {}
+      },
+      {
+       "k": "arr",
+       "label": "output",
+       "cells": [
+        4,
+        2,
+        5,
+        1
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "The stack is empty now. Why don't we stop?",
+      "opts": [
+       "We should stop here",
+       "The loop always runs n times",
+       "We still have to go to the right child of 1"
+      ],
+      "a": 2,
+      "why": "The loop goes on while there's a current node or the stack isn't empty. The current node is 3 now."
+     }
+    },
+    {
+     "note": "The right side works the same way: first 3, then 6.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 28,
+         "y": 20,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 72,
+         "y": 20,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 14,
+         "y": 34,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 42,
+         "y": 34,
+         "st": "ok"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 86,
+         "y": 34,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [],
+       "st": {}
+      },
+      {
+       "k": "arr",
+       "label": "output",
+       "cells": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        6
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "7. Walking without recursion",
+   "type": "type",
+   "title": "The in-order loop",
+   "prompt": "Dive left and push each node, then pop one, visit it, and turn to its right subtree.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode { int val; TreeNode *left = nullptr, *right = nullptr; TreeNode(int x) : val(x) {} };\nint main(){ TreeNode* cur = new TreeNode(1); stack<TreeNode*> st; vector<int> out;",
+   "code": "while (cur || [[!st.empty()||st.size()||st.size() > 0]]) {\n    while (cur) { st.push(cur); cur = [[cur->left]]; }\n    cur = st.top(); st.pop();\n    out.push_back(cur->val);\n    cur = [[cur->right]];\n}",
+   "post": "}",
+   "hint": "After the root of the whole tree is visited, the stack is empty for a moment.",
+   "why": "With only one of the two conditions the loop stops too early: at the start the stack is empty, and after a leaf there's no current node."
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "Someone builds the **right** subtree first, still with `pre[nxt++]`. The input is pre-order `1 2 3`, in-order `2 1 3`. What does the call for the right part do?",
+   "opts": [
+    "It takes 3, so nothing changes",
+    "It takes 2, a value that belongs to the left part",
+    "It takes nothing, because the range is empty"
+   ],
+   "a": 1,
+   "why": "The counter doesn't know which side is calling. It gives out the next value, and after the root that's 2, the root of the left part. The order of the two calls has to match the order of the line."
+  }
+ ]
+}

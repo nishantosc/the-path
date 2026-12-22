@@ -1,0 +1,15 @@
+{
+  "id": "x13",
+  "title": "Contest staples: permutations, medians and distances",
+  "phase": "2",
+  "hours": 4.5,
+  "needs": ["x07", "i18"],
+  "problems": [
+    {"id": "x13-p1", "name": "Eastern Exhibition", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1486/B", "level": "core"},
+    {"id": "x13-p2", "name": "MEX maximizing", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1294/D", "level": "core"},
+    {"id": "x13-p3", "name": "String Reversal", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1430/E", "level": "core"},
+    {"id": "x13-p4", "name": "All Manhattan Distances", "judge": "CSES", "url": "https://cses.fi/problemset/task/3411", "level": "core"},
+    {"id": "x13-p5", "name": "Maximum Manhattan Distances", "judge": "CSES", "url": "https://cses.fi/problemset/task/3410", "level": "stretch"},
+    {"id": "x13-p6", "name": "Lucky Permutation", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/1768/D", "level": "stretch"}
+  ]
+}

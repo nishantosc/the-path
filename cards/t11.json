@@ -1,0 +1,19 @@
+{
+ "lesson": "t11",
+ "cards": [
+  {"id": "t11-01", "type": "trap", "front": "A price goes up 20%, then down 20%. Same price again?", "back": "No, 4% less. Use multipliers: 1.2 × 0.8 = 0.96."},
+  {"id": "t11-02", "type": "trigger", "front": "\"Petrol gets 25% more expensive. By how much must you cut your use to spend the same?\"", "back": "Go back with 1/1.25 = 0.8, so 20% less."},
+  {"id": "t11-03", "type": "trigger", "front": "\"The average of 5 tests is 18. A sixth lifts it to 20.\" What do you write down?", "back": "Totals: 5 × 18 = 90, 6 × 20 = 120. The sixth test was 30."},
+  {"id": "t11-04", "type": "trigger", "front": "\"A needs 12 days, B needs 6. How long together?\"", "back": "Take 12 units of work. A does 1 a day, B does 2, together 3: 4 days."},
+  {"id": "t11-05", "type": "trap", "front": "There at 40 km/h, back at 60. Average speed?", "back": "48, not 50. Take 120 km: 240 km in 3 + 2 hours. More time goes into the slow part."},
+  {"id": "t11-06", "type": "concept", "front": "How far does a train move to cross a platform completely? And from km/h to m/s?", "back": "Platform length **plus its own length**. km/h × 5/18 = m/s."},
+  {"id": "t11-07", "type": "concept", "front": "Arrangements of the letters of LEVEL?", "back": "5! / (2! × 2!) = 30. Divide by the orders of each repeated letter."},
+  {"id": "t11-08", "type": "trigger", "front": "A counting or probability question says \"at least one\".", "back": "Count everything and subtract the cases with **none**. Two dice, at least one six: 1 - 25/36 = 11/36."},
+  {"id": "t11-09", "type": "concept", "front": "Two dice: probability of a sum of 9?", "back": "(3,6), (4,5), (5,4), (6,3): 4/36 = 1/9."},
+  {"id": "t11-10", "type": "concept", "front": "Four options, a wrong answer costs 1/4. When do you guess?", "back": "Even a blind guess is worth +1/16 on average, and more after ruling options out. At 1/3 it's exactly 0 when blind; at 1/2, rule out two first."},
+  {"id": "t11-11", "type": "trap", "front": "```\nfunction p(n)\n    if n > 0\n        p(n div 2)\n        print n\n```\nWhat does `p(10)` print?", "back": "`1 2 5 10`. The print comes after the call, so the deepest call prints first."},
+  {"id": "t11-12", "type": "complexity", "front": "`for (i = n; i > 0; i /= 2)` with an inner loop of `i` rounds?", "back": "O(n): n + n/2 + n/4 + ... stays below 2n. Not n log n."},
+  {"id": "t11-13", "type": "output", "front": "C++: what's in `x`?\n```cpp\ndouble x = 7 / 2 * 2.0;\n```", "back": "6. `7 / 2` is whole-number division, so 3, and then × 2.0."},
+  {"id": "t11-14", "type": "trigger", "front": "A seating puzzle with five clues. In which order do you use them?", "back": "Fixed seat first, then pairs that sit together, then \"not next to\", and \"somewhere to the right\" last."}
+ ]
+}

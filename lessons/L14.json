@@ -1,0 +1,54 @@
+{
+ "id": "L14",
+ "title": "Threads, mutexes and safe sharing in C++",
+ "phase": "L",
+ "hours": 4,
+ "needs": [
+  "L03",
+  "t04"
+ ],
+ "problems": [
+  {
+   "id": "L14-p1",
+   "name": "Race or no race?",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "L14-p2",
+   "name": "Print in Order",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/print-in-order/",
+   "level": "core"
+  },
+  {
+   "id": "L14-p3",
+   "name": "Print FooBar Alternately",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/print-foobar-alternately/",
+   "level": "core"
+  },
+  {
+   "id": "L14-p4",
+   "name": "A bank that never loses money",
+   "judge": "none",
+   "url": "",
+   "level": "core"
+  },
+  {
+   "id": "L14-p5",
+   "name": "The Dining Philosophers",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/the-dining-philosophers/",
+   "level": "stretch"
+  },
+  {
+   "id": "L14-p6",
+   "name": "Fizz Buzz Multithreaded",
+   "judge": "LeetCode",
+   "url": "https://leetcode.com/problems/fizz-buzz-multithreaded/",
+   "level": "stretch"
+  }
+ ]
+}

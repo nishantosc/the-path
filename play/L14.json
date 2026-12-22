@@ -1,0 +1,500 @@
+{
+ "items": [
+  {
+   "at": "Your first two threads",
+   "type": "predict",
+   "q": "You start a thread that sums ten numbers into `a`, and print `a` on the next line of `main`, before the join. What can happen?",
+   "opts": [
+    "It prints the finished sum, a thread is that fast",
+    "It may print 0, or the sum, or anything: the thread and main run at the same time",
+    "It doesn't compile without a join before it"
+   ],
+   "a": 1,
+   "why": "`main` doesn't wait unless you tell it to. Reading `a` while the thread may be writing it is a data race. Only `join()` guarantees that the work is done and that you can see it."
+  },
+  {
+   "at": "A race you can see",
+   "type": "viz",
+   "algo": "custom",
+   "title": "How an increment gets lost",
+   "say": "Two threads both run counter++ once. Watch what each one holds in its own hands.",
+   "frames": [
+    {
+     "note": "The counter is 5. Each thread wants to add one.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "thread 1 holds",
+         "value": "-"
+        },
+        {
+         "label": "thread 2 holds",
+         "value": "-"
+        },
+        {
+         "label": "counter",
+         "value": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Thread 1 reads the 5. It hasn't written anything yet.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "thread 1 holds",
+         "value": 5,
+         "st": "cur"
+        },
+        {
+         "label": "thread 2 holds",
+         "value": "-"
+        },
+        {
+         "label": "counter",
+         "value": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Now thread 2 gets its turn, and reads as well.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "thread 1 holds",
+         "value": 5
+        },
+        {
+         "label": "thread 2 holds",
+         "value": 5,
+         "st": "cur"
+        },
+        {
+         "label": "counter",
+         "value": 5
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What will the counter be after both have added one and written?",
+      "opts": [
+       "7",
+       "6",
+       "5"
+      ],
+      "a": 1,
+      "why": "Both add one to the same old 5. Thread 2 never sees the work of thread 1."
+     }
+    },
+    {
+     "note": "Thread 1 adds one and writes 6.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "thread 1 holds",
+         "value": 6
+        },
+        {
+         "label": "thread 2 holds",
+         "value": 5
+        },
+        {
+         "label": "counter",
+         "value": 6,
+         "st": "win"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Thread 2 adds one to its own 5, and writes 6 over the 6. One increment is gone.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "thread 1 holds",
+         "value": 6
+        },
+        {
+         "label": "thread 2 holds",
+         "value": 6
+        },
+        {
+         "label": "counter",
+         "value": 6,
+         "st": "win"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The mutex: one at a time",
+   "type": "type",
+   "title": "Guard the counter",
+   "prompt": "Take the mutex m for the rest of the block, so that it is given back automatically.",
+   "code": "void add() {\n    [[lock_guard<mutex> hold(m)||lock_guard hold(m)||scoped_lock hold(m)||unique_lock<mutex> hold(m)||lock_guard<mutex> hold{m}]];\n    counter++;\n}",
+   "hint": "It's the class from L03 that locks in its constructor. Give the object the name hold.",
+   "why": "The name matters. Without one, the guard dies at the end of its own line and protects nothing.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint counter = 0;\nmutex m;",
+   "post": "int main() { add(); return counter - 1; }"
+  },
+  {
+   "at": "Atomics: for one simple number",
+   "type": "predict",
+   "q": "`seats` is an `atomic<int>` with value 1. Two threads run `if (seats > 0) { seats--; sell(); }`. What's true?",
+   "opts": [
+    "Safe: seats is atomic",
+    "A data race, so undefined behaviour",
+    "No data race, but the last seat can be sold twice"
+   ],
+   "a": 2,
+   "why": "Each access is atomic, so there's no data race. But both threads can pass the check before either one subtracts. The check and the change must be one step, and that takes a mutex."
+  },
+  {
+   "at": "Deadlock, and the two ways out",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A ring of waiting",
+   "say": "An arrow from a lock to a thread means the thread holds it. An arrow from a thread to a lock means it is waiting.",
+   "frames": [
+    {
+     "note": "Two threads, two locks. Thread 1 moves money from x to y, thread 2 from y to x.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "T1",
+         "label": "thread 1",
+         "x": 12,
+         "y": 12
+        },
+        {
+         "id": "T2",
+         "label": "thread 2",
+         "x": 88,
+         "y": 44
+        },
+        {
+         "id": "X",
+         "label": "lock x",
+         "x": 88,
+         "y": 12
+        },
+        {
+         "id": "Y",
+         "label": "lock y",
+         "x": 12,
+         "y": 44
+        }
+       ],
+       "edges": []
+      }
+     ]
+    },
+    {
+     "note": "Thread 1 takes lock x.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "T1",
+         "label": "thread 1",
+         "x": 12,
+         "y": 12
+        },
+        {
+         "id": "T2",
+         "label": "thread 2",
+         "x": 88,
+         "y": 44
+        },
+        {
+         "id": "X",
+         "label": "lock x",
+         "x": 88,
+         "y": 12,
+         "st": "no"
+        },
+        {
+         "id": "Y",
+         "label": "lock y",
+         "x": 12,
+         "y": 44
+        }
+       ],
+       "edges": [
+        {
+         "a": "X",
+         "b": "T1",
+         "w": "held",
+         "dir": true,
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "At the same moment, thread 2 takes lock y.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "T1",
+         "label": "thread 1",
+         "x": 12,
+         "y": 12
+        },
+        {
+         "id": "T2",
+         "label": "thread 2",
+         "x": 88,
+         "y": 44
+        },
+        {
+         "id": "X",
+         "label": "lock x",
+         "x": 88,
+         "y": 12,
+         "st": "no"
+        },
+        {
+         "id": "Y",
+         "label": "lock y",
+         "x": 12,
+         "y": 44,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "X",
+         "b": "T1",
+         "w": "held",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "Y",
+         "b": "T2",
+         "w": "held",
+         "dir": true,
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Thread 1 now wants lock y, and has to wait.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "T1",
+         "label": "thread 1",
+         "x": 12,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "T2",
+         "label": "thread 2",
+         "x": 88,
+         "y": 44
+        },
+        {
+         "id": "X",
+         "label": "lock x",
+         "x": 88,
+         "y": 12,
+         "st": "no"
+        },
+        {
+         "id": "Y",
+         "label": "lock y",
+         "x": 12,
+         "y": 44,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "X",
+         "b": "T1",
+         "w": "held",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "Y",
+         "b": "T2",
+         "w": "held",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "T1",
+         "b": "Y",
+         "w": "waits",
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Thread 2 wants lock x next. What happens?",
+      "opts": [
+       "It gets it after a moment",
+       "Nobody ever moves again",
+       "The program crashes"
+      ],
+      "a": 1,
+      "why": "Lock x is held by thread 1, which is waiting for thread 2. Nobody will let go first, and there's no error message."
+     }
+    },
+    {
+     "note": "Follow the arrows: they form a ring. If both threads took lock x first, this ring could never close.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "T1",
+         "label": "thread 1",
+         "x": 12,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "T2",
+         "label": "thread 2",
+         "x": 88,
+         "y": 44,
+         "st": "dim"
+        },
+        {
+         "id": "X",
+         "label": "lock x",
+         "x": 88,
+         "y": 12,
+         "st": "no"
+        },
+        {
+         "id": "Y",
+         "label": "lock y",
+         "x": 12,
+         "y": 44,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "X",
+         "b": "T1",
+         "w": "held",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "Y",
+         "b": "T2",
+         "w": "held",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "T1",
+         "b": "Y",
+         "w": "waits",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "T2",
+         "b": "X",
+         "w": "waits",
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Condition variables: waiting for something to become true",
+   "type": "order",
+   "title": "Take one item, safely",
+   "prompt": "Wait until the queue has an item, take it out, then tell a waiting producer that there's a free place.",
+   "lines": [
+    "unique_lock<mutex> lock(m);",
+    "notEmpty.wait(lock, [&] { return !q.empty(); });",
+    "int x = q.front();",
+    "q.pop();",
+    "notFull.notify_one();",
+    "return x;"
+   ],
+   "extra": [
+    "lock_guard<mutex> lock(m);",
+    "notEmpty.wait(lock, [&] { return q.empty(); });"
+   ],
+   "hint": "The condition says what must be true to go on, not what makes you wait.",
+   "why": "wait has to unlock and relock, so it needs a unique_lock. After it, two things are certain: we hold the lock, and there's an item.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nmutex m;\ncondition_variable notEmpty, notFull;\nqueue<int> q;\nint popOne() {",
+   "post": "}\nint main() { q.push(3); return popOne() - 3; }"
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "Three consumers sleep in `pop()` on an empty queue. The producer calls a version of `close()` that uses `notify_one()`. What happens?",
+   "opts": [
+    "All three stop, since closed is true for everyone",
+    "One consumer stops, the other two sleep forever",
+    "Nobody wakes up, because the queue is empty"
+   ],
+   "a": 1,
+   "why": "closed is true for everyone, but a sleeping thread doesn't look. Only the one that is woken checks the condition and leaves. The joins at the end of main then wait forever."
+  },
+  {
+   "at": "The template",
+   "type": "recall",
+   "q": "Someone says: \"My class is thread-safe, because every method locks the mutex.\" Which question would you ask, and why?",
+   "answer": "Do callers need two calls that belong together, such as \"check, then take\"? Each call is safe on its own, but another thread can slip in between them. Then the class needs one method that does both under a single lock."
+  }
+ ]
+}

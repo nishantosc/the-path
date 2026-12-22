@@ -1,0 +1,1140 @@
+{
+ "items": [
+  {
+   "at": "1. Lucas: binomials modulo a small prime",
+   "type": "predict",
+   "q": "8 is `22` in base 3, and 3 is `10`. What is C(8, 3) modulo 3?",
+   "opts": [
+    "0",
+    "1",
+    "2"
+   ],
+   "a": 2,
+   "why": "Digit by digit: C(2, 1) · C(2, 0) = 2 · 1 = 2. Check: C(8, 3) = 56 = 3 · 18 + 2. You only get 0 if a digit of the lower number is larger than the one above it."
+  },
+  {
+   "at": "2. Stirling numbers: groups without names",
+   "type": "predict",
+   "q": "You pack 4 different gifts into 3 **identical** bags, and no bag stays empty. How many ways?",
+   "opts": [
+    "4",
+    "6",
+    "36",
+    "81"
+   ],
+   "a": 1,
+   "why": "Two gifts share a bag and the others are alone, so choose the pair: C(4, 2) = 6 = S(4, 3). 36 is right if the bags have names (times 3!), and 81 = 3⁴ allows empty bags as well."
+  },
+  {
+   "at": "2. Stirling numbers: groups without names",
+   "type": "type",
+   "title": "Two tables, one difference",
+   "prompt": "Fill in the second part of each formula: the last item joins a group (S), or it goes into a cycle (c).",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ const int N = 6; long long S[N][N] = {}, c[N][N] = {}; S[0][0] = c[0][0] = 1;\nfor (int n = 1; n < N; n++) for (int k = 1; k <= n; k++) {",
+   "code": "S[n][k] = S[n-1][k-1] + [[k * S[n-1][k]||S[n-1][k] * k]];\nc[n][k] = c[n-1][k-1] + [[(n-1) * c[n-1][k]||c[n-1][k] * (n-1)]];",
+   "post": "} cout << S[4][2] << c[4][2]; }",
+   "hint": "How many places are there for the last item in each case?",
+   "why": "A group has no order inside, so only the choice of the group counts: k. In a cycle it matters who comes before you, and there are n − 1 others."
+  },
+  {
+   "at": "3. Partitions: identical items, boxes without names",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int p[6] = {1};\n    for (int s = 1; s <= 5; s++)\n        for (int part = 1; part <= s; part++)\n            p[s] += p[s - part];\n    cout << p[5];\n}",
+   "opts": [
+    "5",
+    "7",
+    "16"
+   ],
+   "a": 2,
+   "why": "Here the sum is in the outer loop, so every order counts on its own: 2+3 and 3+2 are two ways. That gives 2⁴ = 16. For partitions, `part` has to be in the outer loop, and you get 7.",
+   "run": {}
+  },
+  {
+   "at": "4. Inclusion-exclusion again: exactly j of them",
+   "type": "predict",
+   "q": "4 people, 4 chairs. T₂ = 12, T₃ = 4 and T₄ = 1. How many arrangements have **exactly** 2 people in their own chair?",
+   "opts": [
+    "12",
+    "6",
+    "9",
+    "8"
+   ],
+   "a": 1,
+   "why": "12 − C(3, 2) · 4 + C(4, 2) · 1 = 12 − 12 + 6 = 6. Another way: choose the two people (6 ways), and the other two have to swap (1 way)."
+  },
+  {
+   "at": "5. Burnside: when turning doesn't make it new",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Which beads must match?",
+   "say": "Six beads on a ring. We turn the ring and ask which beads must have equal colours, so that it looks the same afterwards. Count the groups.",
+   "frames": [
+    {
+     "note": "The beads are numbered 0 to 5. With m colours there are m to the 6 colourings.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "win"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 72,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 72,
+         "y": 38,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 49,
+         "st": "win"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 28,
+         "y": 38,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 28,
+         "y": 18,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1"
+        },
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "2",
+         "b": "3"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5"
+        },
+        {
+         "a": "5",
+         "b": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Turn by 1. Bead 0 has to match bead 1, bead 1 has to match bead 2, and so on. It is one single cycle, so all beads have the same colour.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "cur"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 72,
+         "y": 18,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 72,
+         "y": 38,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 49,
+         "st": "cur"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 28,
+         "y": 38,
+         "st": "cur"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 28,
+         "y": 18,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "0",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "turn": 1,
+      "cycles": 1
+     }
+    },
+    {
+     "note": "Turn by 2. Bead 0 goes to 2, then 4, then back to 0. The other three beads form their own cycle.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "cur"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 72,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 72,
+         "y": 38,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 49,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 28,
+         "y": 38,
+         "st": "cur"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 28,
+         "y": 18,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "5",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "0",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "1",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "turn": 2
+     },
+     "ask": {
+      "q": "With m colours, how many colourings look the same after this turn?",
+      "opts": [
+       "m",
+       "m²",
+       "m³"
+      ],
+      "a": 1,
+      "why": "There are two cycles, and each may have any colour. The length of a cycle does not matter, only the number of cycles."
+     }
+    },
+    {
+     "note": "Turn by 3. Opposite beads pair up, and that makes three cycles.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "cur"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 72,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 72,
+         "y": 38,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 49,
+         "st": "cur"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 28,
+         "y": 38,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 28,
+         "y": 18,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "turn": 3,
+      "cycles": 3
+     }
+    },
+    {
+     "note": "The number of cycles was 1, 2 and 3. That is the gcd of the turn and 6. A turn by 4 gives 2 again, and a turn by 5 gives 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "turn",
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "cycles",
+       "cells": [
+        6,
+        1,
+        2,
+        3,
+        2,
+        1
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "For 2 colours we add 64, 2, 4, 8, 4 and 2. That is 84. Divided by 6 turns it makes 14 necklaces.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "turn",
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "unchanged",
+       "cells": [
+        64,
+        2,
+        4,
+        8,
+        4,
+        2
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "sum": 84,
+      "necklaces": 14
+     }
+    }
+   ]
+  },
+  {
+   "at": "6. Counting trees: Cayley, Prüfer and Kirchhoff",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Write a tree as a list",
+   "say": "Again and again we remove the leaf with the smallest number and write down its neighbour. Watch how often vertex 5 gets written.",
+   "frames": [
+    {
+     "note": "A tree with 6 vertices. The leaves are 1, 3 and 4.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 15,
+         "y": 12
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 32,
+         "y": 12
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 50,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 32,
+         "y": 46
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 68,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 86,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "5"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "4"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "code",
+       "cells": [
+        "-",
+        "-",
+        "-",
+        "-"
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "The smallest leaf is 1. Its neighbour is 2, so write 2 and remove 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 15,
+         "y": 12,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 32,
+         "y": 12,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 50,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 32,
+         "y": 46
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 68,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 86,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "5"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "4"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "code",
+       "cells": [
+        2,
+        "-",
+        "-",
+        "-"
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Vertex 1 is gone, and now 2 is a leaf.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 15,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 32,
+         "y": 12
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 50,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 32,
+         "y": 46
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 68,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 86,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "dim"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "5"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "4"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "code",
+       "cells": [
+        2,
+        "-",
+        "-",
+        "-"
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "Which leaf is removed next, and what do we write?",
+      "opts": [
+       "Remove 3, write 5",
+       "Remove 2, write 5",
+       "Remove 2, write 2"
+      ],
+      "a": 1,
+      "why": "2 has become a leaf and is smaller than 3. We always write the neighbour, not the leaf itself."
+     }
+    },
+    {
+     "note": "Remove 2 and write 5.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 15,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 32,
+         "y": 12,
+         "st": "cur"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 50,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 32,
+         "y": 46
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 68,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 86,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "dim"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "5"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "4"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "code",
+       "cells": [
+        2,
+        5,
+        "-",
+        "-"
+       ],
+       "st": {
+        "1": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Next is 3. Its neighbour is 5 again.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 15,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 32,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 50,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 32,
+         "y": 46,
+         "st": "cur"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 68,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 86,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "dim"
+        },
+        {
+         "a": "2",
+         "b": "5",
+         "st": "dim"
+        },
+        {
+         "a": "3",
+         "b": "5"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "4"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "code",
+       "cells": [
+        2,
+        5,
+        5,
+        "-"
+       ],
+       "st": {
+        "2": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Now 5 has only one neighbour left, but 4 is a smaller leaf. Write 6.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 15,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 32,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 50,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 32,
+         "y": 46,
+         "st": "dim"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 68,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 86,
+         "y": 28,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "dim"
+        },
+        {
+         "a": "2",
+         "b": "5",
+         "st": "dim"
+        },
+        {
+         "a": "3",
+         "b": "5",
+         "st": "dim"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "4"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "code",
+       "cells": [
+        2,
+        5,
+        5,
+        6
+       ],
+       "st": {
+        "3": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Two vertices are left, so we stop. The code is 2, 5, 5, 6. Vertex 5 had three neighbours and appears twice. That is always the degree minus 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 15,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 32,
+         "y": 12,
+         "st": "dim"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 50,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 32,
+         "y": 46,
+         "st": "dim"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 68,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 86,
+         "y": 28,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "dim"
+        },
+        {
+         "a": "2",
+         "b": "5",
+         "st": "dim"
+        },
+        {
+         "a": "3",
+         "b": "5",
+         "st": "dim"
+        },
+        {
+         "a": "5",
+         "b": "6"
+        },
+        {
+         "a": "6",
+         "b": "4",
+         "st": "dim"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "code",
+       "cells": [
+        2,
+        5,
+        5,
+        6
+       ],
+       "st": {
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "6. Counting trees: Cayley, Prüfer and Kirchhoff",
+   "type": "predict",
+   "q": "Six islands. Bridges already connect them into groups of 3, 2 and 1. In how many ways can you add **two** bridges so that everything is connected?",
+   "opts": [
+    "6",
+    "36",
+    "216",
+    "1296"
+   ],
+   "a": 1,
+   "why": "n^(c−2) · 3 · 2 · 1 = 6¹ · 6 = 36. If you got 6, you multiplied the sizes but left out n^(c−2). 1296 = 6⁴ would be all trees, starting without any bridge."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "Why can't you simply divide the number of colourings by the number of rotations? And why does the average of the unchanged ones work?",
+   "answer": "Symmetric colourings have fewer than n different versions, so they would get less than their share. If s rotations leave a colouring unchanged, it has n/s versions, and together they collect n/s · s = n ticks. So each necklace owns exactly n ticks, and ticks / n counts the necklaces."
+  }
+ ]
+}

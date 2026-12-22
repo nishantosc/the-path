@@ -1,0 +1,89 @@
+{
+ "lesson": "i21",
+ "cards": [
+  {
+   "id": "i21-01",
+   "type": "trigger",
+   "front": "A string formula with operators of different strength, maybe with brackets. Compute its value.",
+   "back": "**Two stacks**: values, and waiting operators. An operator acts once its right operand is complete."
+  },
+  {
+   "id": "i21-02",
+   "type": "trigger",
+   "front": "Nested text where the inside must be worked out before the outside, like `3[a2[c]]`.",
+   "back": "A **stack of paused states**. An opening symbol saves the current state and starts fresh. A closing one restores it and merges."
+  },
+  {
+   "id": "i21-03",
+   "type": "concept",
+   "front": "What's a **token**, and which token needs care when you cut up a formula?",
+   "back": "The smallest meaningful piece: a number, an operator or a bracket. Numbers need care: several digits form one token, with `x = x * 10 + digit`."
+  },
+  {
+   "id": "i21-04",
+   "type": "concept",
+   "front": "Write `(2 + 3) * 4` in postfix. Why does postfix need no brackets?",
+   "back": "`2 3 + 4 *`. The order of the operators **is** the order of the work, so there's nothing left to clarify."
+  },
+  {
+   "id": "i21-05",
+   "type": "concept",
+   "front": "A new binary operator arrives. Which waiting operators get applied first?",
+   "back": "Everyone on top with the **same or higher** precedence, stopping at a `(`. Their right operand is complete. Then the new one waits."
+  },
+  {
+   "id": "i21-06",
+   "type": "cloze",
+   "front": "A left-associative operator `c` arrives:\n```cpp\nwhile (!ops.empty() && ____)\n    applyTop(val, ops);\nops.push_back(c);\n```",
+   "back": "`prec(ops.back()) >= prec(c)`\nEqual strength counts too: in `8-3-2` the first minus must act first."
+  },
+  {
+   "id": "i21-07",
+   "type": "trap",
+   "front": "Your calculator says `8-3-2 = 7`.",
+   "back": "You wrote `>` instead of `>=` when comparing precedence, so the second minus acted first: 8 - (3 - 2). Ties go to the operator on the left."
+  },
+  {
+   "id": "i21-08",
+   "type": "trap",
+   "front": "Evaluating postfix: `a = pop(); b = pop(); push(a - b);`",
+   "back": "The operands are swapped. The first value popped is the **right** operand, since it was pushed last. `+` and `*` hide the bug."
+  },
+  {
+   "id": "i21-09",
+   "type": "concept",
+   "front": "How do you tell a sign (`-3`) from a subtraction (`5-3`)?",
+   "back": "Look at what came before. At the start, after `(` or after an operator, a value is expected: it's a **sign**. After a number or `)`, it's a **subtraction**."
+  },
+  {
+   "id": "i21-10",
+   "type": "trap",
+   "front": "You treat every sign as `0 - ...`. What happens with `2*-3`?",
+   "back": "It becomes `2*0-3 = -3` instead of -6. The zero trick is only safe at the start or after `(`. Otherwise use a separate, tighter operator."
+  },
+  {
+   "id": "i21-11",
+   "type": "concept",
+   "front": "Recursive descent has no precedence table. Where is the precedence?",
+   "back": "In who calls whom. `expression` asks `term` for its pieces, and `term` finishes every `*` and `/` before it returns."
+  },
+  {
+   "id": "i21-12",
+   "type": "complexity",
+   "front": "The two-stack calculator on a string of length n.",
+   "back": "O(n) time: each operator is pushed once and applied once. O(n) space for the stacks."
+  },
+  {
+   "id": "i21-13",
+   "type": "trap",
+   "front": "Parsing `&(f,t)` with `res = res && parse();`",
+   "back": "Short-circuiting: if `res` is false, `parse()` is never called and the position doesn't move. Call `parse()` first, store the result, then combine."
+  },
+  {
+   "id": "i21-14",
+   "type": "trigger",
+   "front": "A formula with only `+ - * /` and no brackets (Basic Calculator II), in O(1) extra space.",
+   "back": "Keep a finished `sum` and the `last` term. `*` and `/` change `last`. `+` and `-` add it to the sum and start a new term."
+  }
+ ]
+}

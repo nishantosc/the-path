@@ -1,0 +1,77 @@
+{
+ "lesson": "t12",
+ "cards": [
+  {
+   "id": "t12-01",
+   "type": "concept",
+   "front": "What goes into a header, what into a source file?",
+   "back": "Header: what exists (types, declarations). Source: how it works (function bodies, the definitions)."
+  },
+  {
+   "id": "t12-02",
+   "type": "trigger",
+   "front": "`undefined reference to f(int)`",
+   "back": "**Linker: a body is missing.** A file is not linked, or the definition has a slightly different signature."
+  },
+  {
+   "id": "t12-03",
+   "type": "trigger",
+   "front": "`multiple definition of f(int)`",
+   "back": "**Linker: too many bodies.** A function body or global variable sits in a header. Move it to a `.cpp`, or mark it `inline`."
+  },
+  {
+   "id": "t12-04",
+   "type": "concept",
+   "front": "What does `#pragma once` protect against, and what not?",
+   "back": "Against the same header twice in **one** source file. Not against the same body in **two** source files."
+  },
+  {
+   "id": "t12-05",
+   "type": "concept",
+   "front": "What does `g++ -c a.cpp` do?",
+   "back": "Compiles only: it makes the object file `a.o`. Linking object files into a program is a separate step."
+  },
+  {
+   "id": "t12-06",
+   "type": "cloze",
+   "front": "Configure, build and test with CMake:\n```\ncmake -S . -B build\ncmake ____ build\nctest --test-dir build\n```",
+   "back": "`--build`\nConfigure once, then repeat build and test."
+  },
+  {
+   "id": "t12-07",
+   "type": "trap",
+   "front": "Your tests use `assert`, built in CMake Release mode.",
+   "back": "Release adds `-DNDEBUG`, which removes every `assert`. The tests check nothing and \"pass\"."
+  },
+  {
+   "id": "t12-08",
+   "type": "concept",
+   "front": "Order of work for a bug in a codebase?",
+   "back": "Reproduce, shrink, locate, ask the history, write a failing test, make the smallest fix, run all tests, commit."
+  },
+  {
+   "id": "t12-09",
+   "type": "concept",
+   "front": "Why must the new test fail before the fix?",
+   "back": "It proves that the test really catches this bug. A test that has never failed may check nothing."
+  },
+  {
+   "id": "t12-10",
+   "type": "trigger",
+   "front": "It worked 200 commits ago and you have no idea what broke it.",
+   "back": "`git bisect`: a binary search over commits, about 8 tests."
+  },
+  {
+   "id": "t12-11",
+   "type": "concept",
+   "front": "Which three questions does a good PR description answer?",
+   "back": "What changed, why, and how it was tested."
+  },
+  {
+   "id": "t12-12",
+   "type": "trap",
+   "front": "While fixing a bug you also reformat the file.",
+   "back": "The reviewer cannot see the fix, and undoing it undoes everything. Clean-ups get their own PR."
+  }
+ ]
+}

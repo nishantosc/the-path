@@ -1,0 +1,54 @@
+{
+ "id": "p39",
+ "title": "Randomisation and bitset tricks",
+ "phase": "3",
+ "hours": 5,
+ "needs": [
+  "p10",
+  "p17"
+ ],
+ "problems": [
+  {
+   "id": "p39-p1",
+   "name": "Prefix Equality",
+   "judge": "AtCoder",
+   "url": "https://atcoder.jp/contests/abc250/tasks/abc250_e",
+   "level": "core"
+  },
+  {
+   "id": "p39-p2",
+   "name": "Triangle",
+   "judge": "AtCoder",
+   "url": "https://atcoder.jp/contests/abc258/tasks/abc258_g",
+   "level": "core"
+  },
+  {
+   "id": "p39-p3",
+   "name": "School Excursion",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/1706",
+   "level": "core"
+  },
+  {
+   "id": "p39-p4",
+   "name": "Reachable Nodes",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2138",
+   "level": "core"
+  },
+  {
+   "id": "p39-p5",
+   "name": "Robin Hood Archery",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/2014/H",
+   "level": "stretch"
+  },
+  {
+   "id": "p39-p6",
+   "name": "Yet Another mod M",
+   "judge": "AtCoder",
+   "url": "https://atcoder.jp/contests/abc272/tasks/abc272_g",
+   "level": "stretch"
+  }
+ ]
+}

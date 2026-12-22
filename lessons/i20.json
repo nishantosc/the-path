@@ -1,0 +1,15 @@
+{
+  "id": "i20",
+  "title": "Balanced search trees: rotations and AVL",
+  "phase": "2",
+  "hours": 4,
+  "needs": ["i10"],
+  "problems": [
+    {"id": "i20-p1", "name": "Convert Sorted Array to Binary Search Tree", "judge": "LeetCode", "url": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/", "level": "core"},
+    {"id": "i20-p2", "name": "Delete Node in a BST", "judge": "LeetCode", "url": "https://leetcode.com/problems/delete-node-in-a-bst/", "level": "core"},
+    {"id": "i20-p3", "name": "Balance a Binary Search Tree", "judge": "LeetCode", "url": "https://leetcode.com/problems/balance-a-binary-search-tree/", "level": "core"},
+    {"id": "i20-p4", "name": "Tennis Championship", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/735/C", "level": "stretch"},
+    {"id": "i20-p5", "name": "Tree Construction", "judge": "Codeforces", "url": "https://codeforces.com/problemset/problem/675/D", "level": "stretch"},
+    {"id": "i20-p6", "name": "Ordered Set", "judge": "Library Checker", "url": "https://judge.yosupo.jp/problem/ordered_set", "level": "stretch"}
+  ]
+}

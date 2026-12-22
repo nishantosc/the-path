@@ -1,0 +1,89 @@
+{
+ "lesson": "p37",
+ "cards": [
+  {
+   "id": "p37-01",
+   "type": "trigger",
+   "front": "\"x is at most c more than y\", for many pairs. Is there a solution?",
+   "back": "**Difference constraints:** edge y → x with cost c, then Bellman-Ford. A negative cycle means impossible."
+  },
+  {
+   "id": "p37-02",
+   "type": "trigger",
+   "front": "\"Which roads must every route from a to b use?\"",
+   "back": "**Bridge tree:** squash everything between bridges. The forced roads are the bridges on the tree path."
+  },
+  {
+   "id": "p37-03",
+   "type": "trigger",
+   "front": "\"Is there a route from a to b that avoids city c?\", many queries.",
+   "back": "**Block-cut tree:** NO exactly when c is on the tree path from a to b."
+  },
+  {
+   "id": "p37-04",
+   "type": "trigger",
+   "front": "\"From which weight on are a and b connected?\", many queries.",
+   "back": "**Kruskal reconstruction tree:** the label of LCA(a, b)."
+  },
+  {
+   "id": "p37-05",
+   "type": "trigger",
+   "front": "\"The sum of all k is at most 10^5\", each query names k vertices of one big tree.",
+   "back": "**Virtual tree:** the keys plus the LCAs of neighbours in DFS order. At most 2k − 1 vertices."
+  },
+  {
+   "id": "p37-06",
+   "type": "concept",
+   "front": "Largest and smallest possible x_b − x_a in a system of difference constraints?",
+   "back": "Largest: dist(a, b). Smallest: −dist(b, a)."
+  },
+  {
+   "id": "p37-07",
+   "type": "concept",
+   "front": "Turn \"x_b − x_a ≥ c\" into an edge.",
+   "back": "x_a − x_b ≤ −c, so an edge **b → a** with cost **−c**."
+  },
+  {
+   "id": "p37-08",
+   "type": "concept",
+   "front": "When does the DFS close a block, and which cities get popped?",
+   "back": "After child u of v, if `low[u] >= tin[v]`. Pop down to u, add v, but **leave v** on the stack."
+  },
+  {
+   "id": "p37-09",
+   "type": "concept",
+   "front": "Bridge tree or block-cut tree: what may a vertex belong to?",
+   "back": "Exactly one island (bridge tree). Possibly several blocks: cut vertices are shared, so blocks get their own tree vertex."
+  },
+  {
+   "id": "p37-10",
+   "type": "concept",
+   "front": "Cheapest spanning tree that contains the edge (u, v, w)?",
+   "back": "MST + w − (heaviest edge on the MST path from u to v)."
+  },
+  {
+   "id": "p37-11",
+   "type": "cloze",
+   "front": "KRT, when an edge of weight w joins two groups with leaders a and b:\n```cpp\nval[____] = w;\nboss[a] = boss[b] = cnt;\npar[a] = par[b] = cnt;\n```",
+   "back": "`++cnt`\nEvery merge is a new vertex on top of both groups, labelled with the weight."
+  },
+  {
+   "id": "p37-12",
+   "type": "concept",
+   "front": "In a KRT, who can a reach using only edges ≤ w?",
+   "back": "Climb from a while the parent has label ≤ w. All leaves below that vertex, a contiguous range in DFS order."
+  },
+  {
+   "id": "p37-13",
+   "type": "trap",
+   "front": "Virtual tree: after every query you reset arrays of size n.",
+   "back": "That is O(n · q) again. Reset only the vertices in the list."
+  },
+  {
+   "id": "p37-14",
+   "type": "complexity",
+   "front": "Virtual tree for k keys, with binary lifting LCA.",
+   "back": "O(k log n): two sorts and about 2k LCAs. The whole tree is never touched."
+  }
+ ]
+}

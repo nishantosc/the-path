@@ -1,0 +1,577 @@
+{
+ "items": [
+  {
+   "at": "1. A permutation is a set of loops",
+   "type": "predict",
+   "q": "The items at positions 0, 1, 2, 3 belong at 1, 0, 3, 2. How many cycles are there?",
+   "opts": [
+    "1",
+    "2",
+    "4"
+   ],
+   "a": 1,
+   "why": "0 goes to 1 and 1 goes back to 0: one loop. 2 goes to 3 and 3 goes back to 2: another one."
+  },
+  {
+   "at": "2. Fewest swaps, when you may swap any two items",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Send each item home",
+   "say": "The arrows show where each item belongs. Count the loops after every swap. A green position is finished.",
+   "frames": [
+    {
+     "note": "Two loops: one through 0, 3 and 1, and one through 2 and 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        40,
+        10,
+        50,
+        20,
+        30
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 12,
+         "y": 12
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 12
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 88,
+         "y": 14
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 30,
+         "y": 38
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 40
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "0",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "2",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "We send 40 home by swapping positions 0 and 3. What happens to the loops?",
+      "opts": [
+       "The big loop splits, so there are three",
+       "Two loops join, so there is one"
+      ],
+      "a": 0,
+      "why": "Both positions are on the same loop, so it splits. Position 3 becomes a loop of its own."
+     }
+    },
+    {
+     "note": "Now 40 is home, and there are three loops.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        20,
+        10,
+        50,
+        40,
+        30
+       ],
+       "st": {
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 12,
+         "y": 12
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 12
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 88,
+         "y": 14
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 30,
+         "y": 38,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 40
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "0",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "2",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Swapping 0 and 1 finishes two positions at once. Four loops.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        10,
+        20,
+        50,
+        40,
+        30
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 12,
+         "y": 12,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 12,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 88,
+         "y": 14
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 30,
+         "y": 38,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 40
+        }
+       ],
+       "edges": [
+        {
+         "a": "2",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "2",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "How many swaps are left?",
+      "opts": [
+       "1",
+       "2"
+      ],
+      "a": 0,
+      "why": "There are 5 positions and 4 loops, and 5 minus 4 is 1."
+     }
+    },
+    {
+     "note": "Five loops of length one. That took three swaps: five positions minus the two loops we started with.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "array",
+       "cells": [
+        10,
+        20,
+        30,
+        40,
+        50
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 12,
+         "y": 12,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 12,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 88,
+         "y": 14,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 30,
+         "y": 38,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 40,
+         "st": "ok"
+        }
+       ],
+       "edges": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. Fewest swaps, when only neighbours may swap",
+   "type": "predict",
+   "q": "How many neighbour swaps turn `abc` into `cba`?",
+   "opts": [
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 2,
+   "why": "Every pair of letters has to change its order, and there are 3 pairs. One swap of the a and the c would do it, but they aren't neighbours."
+  },
+  {
+   "at": "4. The median, in one dimension and in two",
+   "type": "predict",
+   "q": "Friends live at 0, 1, 2 and 50 on a street. Where should they meet so that the total distance is smallest?",
+   "opts": [
+    "At 13, near the average",
+    "Anywhere from 1 to 2",
+    "Exactly halfway, at 25"
+   ],
+   "a": 1,
+   "why": "With two friends on each side, moving a step changes nothing. That's true everywhere between the two middle ones. The far friend counts as one person on the right, however far away they live."
+  },
+  {
+   "at": "5. A sum over all pairs: sort, then count each number once",
+   "type": "type",
+   "title": "All pairs in one pass",
+   "prompt": "`v` is sorted. Add up the differences over all pairs: each number minus every number before it.",
+   "code": "sort(v.begin(), v.end());\nlong long total = 0, before = 0;\nfor (int i = 0; i < n; i++) {\n    total += [[v[i] * i||i * v[i]]] - before;\n    before += [[v[i]]];\n}",
+   "hint": "How many numbers stand before position i? And what does before hold?",
+   "why": "The number at position i is the larger one in exactly i pairs. The smaller ones add up to `before`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nvector<long long> v = {4, 1, 8, 3}; int n = 4;\n",
+   "post": "\ncout << total;\n}"
+  },
+  {
+   "at": "6. The largest Manhattan distance: turn the picture",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Four numbers instead of all pairs",
+   "say": "The points arrive one at a time. For each one we compute u, which is x plus y, and v, which is x minus y. Watch the smallest and the largest of each.",
+   "frames": [
+    {
+     "note": "The first point is 1, 1. So u is 2 and v is 0.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "u = x + y",
+       "cells": [
+        2
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "v = x - y",
+       "cells": [
+        0
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "u range": 0,
+      "v range": 0
+     }
+    },
+    {
+     "note": "The point 2, 4 gives u equal to 6 and v equal to minus 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "u = x + y",
+       "cells": [
+        2,
+        6
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "v = x - y",
+       "cells": [
+        0,
+        -2
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "u range": 4,
+      "v range": 2
+     },
+     "ask": {
+      "q": "What is the distance between the two points?",
+      "opts": [
+       "4",
+       "6",
+       "2"
+      ],
+      "a": 0,
+      "why": "The u values differ by 4 and the v values by 2. The distance is the larger one. Check it: 1 step in x and 3 in y make 4."
+     }
+    },
+    {
+     "note": "The point 5, 1 gives u equal to 6 and v equal to 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "u = x + y",
+       "cells": [
+        2,
+        6,
+        6
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "v = x - y",
+       "cells": [
+        0,
+        -2,
+        4
+       ],
+       "st": {
+        "1": "win",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "u range": 4,
+      "v range": 6
+     },
+     "ask": {
+      "q": "What is the largest distance now?",
+      "opts": [
+       "4",
+       "6",
+       "10"
+      ],
+      "a": 1,
+      "why": "The v values now reach from minus 2 to 4, a range of 6. It belongs to the points 2, 4 and 5, 1: 3 steps in x and 3 in y."
+     }
+    },
+    {
+     "note": "The answer is always the larger of the two ranges, and we never compared the pairs.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "u = x + y",
+       "cells": [
+        2,
+        6,
+        6
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "v = x - y",
+       "cells": [
+        0,
+        -2,
+        4
+       ],
+       "st": {
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "u range": 4,
+      "v range": 6,
+      "largest distance": 6
+     }
+    }
+   ]
+  },
+  {
+   "at": "7. MEX: the smallest number that's missing",
+   "type": "predict",
+   "q": "What does this program print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<char> present(8, 0);\n    int mex = 0;\n    for (int y : {1, 0, 3, 2}) {\n        present[y] = 1;\n        while (present[mex]) mex++;\n        cout << mex << ' ';\n    }\n}",
+   "run": {},
+   "opts": [
+    "0 2 2 4",
+    "0 1 2 3",
+    "1 2 3 4"
+   ],
+   "a": 0,
+   "why": "After the 1, the 0 is still missing. The 0 closes the gap, so the pointer runs past 0 and 1 to 2. The 3 doesn't help yet. The 2 does, and the pointer runs on to 4."
+  },
+  {
+   "at": "Worked example",
+   "type": "recall",
+   "q": "Why can't you sort a permutation with fewer than n minus (number of cycles) swaps?",
+   "answer": "The sorted order has n cycles, each of length 1. One swap changes the number of cycles by exactly **one**: it splits a cycle or joins two. So starting from c cycles, we need at least n − c swaps to get up to n."
+  }
+ ]
+}

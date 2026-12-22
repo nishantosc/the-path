@@ -1,0 +1,781 @@
+{
+ "items": [
+  {
+   "at": "1. What do we want from the tree?",
+   "type": "predict",
+   "q": "A plain BST gets the keys 1 to 1000 in sorted order. How many nodes does a search for 1000 visit?",
+   "opts": [
+    "About 10",
+    "About 500",
+    "1000"
+   ],
+   "a": 2,
+   "why": "Each key went to the right of the one before, so the tree is a chain. A flat tree with the same keys would need only 10 steps."
+  },
+  {
+   "at": "3. Is that rule strict enough?",
+   "type": "predict",
+   "q": "The smallest AVL trees of height 3 and height 4 have 4 and 7 nodes. How many nodes does the smallest one of height 5 have?",
+   "opts": [
+    "11",
+    "12",
+    "14",
+    "31"
+   ],
+   "a": 1,
+   "why": "One root, a smallest tree of height 4 and a smallest tree of height 3: 1 + 7 + 4 = 12. If you got 11, you forgot the root. 31 is the full tree, which is the biggest one."
+  },
+  {
+   "at": "4. The rotation",
+   "type": "viz",
+   "algo": "custom",
+   "title": "One rotation to the right",
+   "say": "Watch the key 25. It gets a new parent, and still it stands between the same two neighbours in sorted order.",
+   "frames": [
+    {
+     "note": "Node 30 is too heavy on the left. Its left side has height 3, its right side has height 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 55,
+       "nodes": [
+        {
+         "id": "30",
+         "label": "30",
+         "x": 50,
+         "y": 6,
+         "st": "no",
+         "sub": "+2"
+        },
+        {
+         "id": "20",
+         "label": "20",
+         "x": 26,
+         "y": 19,
+         "st": "cur",
+         "sub": "+1"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 14.0,
+         "y": 32
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 8.0,
+         "y": 45
+        },
+        {
+         "id": "25",
+         "label": "25",
+         "x": 38.0,
+         "y": 32
+        },
+        {
+         "id": "40",
+         "label": "40",
+         "x": 74,
+         "y": 19
+        }
+       ],
+       "edges": [
+        {
+         "a": "30",
+         "b": "20"
+        },
+        {
+         "a": "20",
+         "b": "10"
+        },
+        {
+         "a": "10",
+         "b": "5"
+        },
+        {
+         "a": "20",
+         "b": "25"
+        },
+        {
+         "a": "30",
+         "b": "40"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        5,
+        10,
+        20,
+        25,
+        30,
+        40
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "We want 20 on top. But 20 already has a right child, 25, and we need that place for 30.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 55,
+       "nodes": [
+        {
+         "id": "30",
+         "label": "30",
+         "x": 50,
+         "y": 6,
+         "st": "cur"
+        },
+        {
+         "id": "20",
+         "label": "20",
+         "x": 26,
+         "y": 19,
+         "st": "cur"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 14.0,
+         "y": 32
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 8.0,
+         "y": 45
+        },
+        {
+         "id": "25",
+         "label": "25",
+         "x": 38.0,
+         "y": 32,
+         "st": "win"
+        },
+        {
+         "id": "40",
+         "label": "40",
+         "x": 74,
+         "y": 19
+        }
+       ],
+       "edges": [
+        {
+         "a": "30",
+         "b": "20"
+        },
+        {
+         "a": "20",
+         "b": "10"
+        },
+        {
+         "a": "10",
+         "b": "5"
+        },
+        {
+         "a": "20",
+         "b": "25"
+        },
+        {
+         "a": "30",
+         "b": "40"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Where can 25 go?",
+      "opts": [
+       "To the left of 30",
+       "To the right of 30",
+       "To the left of 10"
+      ],
+      "a": 0,
+      "why": "25 is bigger than 20 and smaller than 30. Node 30 loses its left child 20, so exactly this place becomes free."
+     }
+    },
+    {
+     "note": "20 moves up, 30 moves down, and 25 now hangs on the left of 30.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "20",
+         "label": "20",
+         "x": 50,
+         "y": 6,
+         "st": "cur",
+         "sub": "0"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 26,
+         "y": 19
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 14.0,
+         "y": 32
+        },
+        {
+         "id": "30",
+         "label": "30",
+         "x": 74,
+         "y": 19,
+         "st": "cur",
+         "sub": "0"
+        },
+        {
+         "id": "25",
+         "label": "25",
+         "x": 62.0,
+         "y": 32,
+         "st": "win"
+        },
+        {
+         "id": "40",
+         "label": "40",
+         "x": 86.0,
+         "y": 32
+        }
+       ],
+       "edges": [
+        {
+         "a": "20",
+         "b": "10"
+        },
+        {
+         "a": "10",
+         "b": "5"
+        },
+        {
+         "a": "20",
+         "b": "30"
+        },
+        {
+         "a": "30",
+         "b": "25"
+        },
+        {
+         "a": "30",
+         "b": "40"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        5,
+        10,
+        20,
+        25,
+        30,
+        40
+       ],
+       "st": {
+        "3": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "The in-order line didn't change at all. The tree got flatter, from four levels to three.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "20",
+         "label": "20",
+         "x": 50,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 26,
+         "y": 19,
+         "st": "ok"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 14.0,
+         "y": 32,
+         "st": "ok"
+        },
+        {
+         "id": "30",
+         "label": "30",
+         "x": 74,
+         "y": 19,
+         "st": "ok"
+        },
+        {
+         "id": "25",
+         "label": "25",
+         "x": 62.0,
+         "y": 32,
+         "st": "ok"
+        },
+        {
+         "id": "40",
+         "label": "40",
+         "x": 86.0,
+         "y": 32,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "20",
+         "b": "10"
+        },
+        {
+         "a": "10",
+         "b": "5"
+        },
+        {
+         "a": "20",
+         "b": "30"
+        },
+        {
+         "a": "30",
+         "b": "25"
+        },
+        {
+         "a": "30",
+         "b": "40"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        5,
+        10,
+        20,
+        25,
+        30,
+        40
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "4. The rotation",
+   "type": "order",
+   "title": "Rotate right",
+   "prompt": "Lift the left child x above y, and return the new top. Update the heights in the right order.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int key, h = 1; Node *left = nullptr, *right = nullptr; Node(int k) : key(k) {} };\nint height(Node* t) { return t ? t->h : 0; }\nint balance(Node* t) { return height(t->left) - height(t->right); }\nvoid update(Node* t) { t->h = 1 + max(height(t->left), height(t->right)); }\n",
+   "lines": [
+    "Node* rotateRight(Node* y) {",
+    "    Node* x = y->left;",
+    "    y->left = x->right;",
+    "    x->right = y;",
+    "    update(y);",
+    "    update(x);",
+    "    return x;",
+    "}"
+   ],
+   "extra": [
+    "    y->right = x;"
+   ],
+   "post": "int main(){ Node* a = new Node(2); a->left = new Node(1); update(a); return rotateRight(a)->key - 1; }",
+   "hint": "Save the middle subtree before you overwrite x's right pointer. The lower node gets its height first.",
+   "why": "If `x->right = y` came first, the middle subtree would be lost. And x's height depends on y's height, so y has to be updated before x."
+  },
+  {
+   "at": "5. The four cases",
+   "type": "predict",
+   "q": "Node 50 has balance −2. Its right child 80 has balance +1. What do you do?",
+   "opts": [
+    "Rotate left at 50",
+    "Rotate right at 80, then left at 50",
+    "Rotate left at 80, then left at 50",
+    "Rotate right at 50"
+   ],
+   "a": 1,
+   "why": "50 leans to the right and 80 leans to the left: a zigzag. First straighten it at the child, then do the normal rotation. One rotation at 50 alone would only move the zigzag to the other side."
+  },
+  {
+   "at": "6. Insert: down like a BST, up with repairs",
+   "type": "type",
+   "title": "Down and back up",
+   "prompt": "Insert into the correct side, store the new top of that side, and repair this node on the way back.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int key, h = 1; Node *left = nullptr, *right = nullptr; Node(int k) : key(k) {} };\nint height(Node* t) { return t ? t->h : 0; }\nint balance(Node* t) { return height(t->left) - height(t->right); }\nvoid update(Node* t) { t->h = 1 + max(height(t->left), height(t->right)); }\nNode* fix(Node* t) { update(t); return t; }\nNode* insert(Node* t, int key) {",
+   "code": "if (!t) return new Node(key);\nif (key < t->key) t->left = [[insert(t->left, key)]];\nelse if (key > t->key) [[t->right]] = insert(t->right, key);\nelse return t;\nreturn [[fix(t)]];",
+   "post": "}\nint main(){ return insert(nullptr, 3)->key - 3; }",
+   "hint": "Any call may return a different top node than before.",
+   "why": "A rotation inside the subtree changes its top. If the parent doesn't store the returned node, it keeps pointing at the old one."
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The zigzag: insert 25",
+   "say": "The tree has the keys 10, 20, 30, 40 and 50. Now 25 arrives. Decide what to rotate before you see it.",
+   "frames": [
+    {
+     "note": "25 goes to the left of 30. On the way back up, the root 20 finds out that its right side is two taller.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 55,
+       "nodes": [
+        {
+         "id": "20",
+         "label": "20",
+         "x": 50,
+         "y": 6,
+         "st": "no",
+         "sub": "-2"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 26,
+         "y": 19
+        },
+        {
+         "id": "40",
+         "label": "40",
+         "x": 74,
+         "y": 19,
+         "sub": "+1"
+        },
+        {
+         "id": "30",
+         "label": "30",
+         "x": 62.0,
+         "y": 32,
+         "sub": "+1"
+        },
+        {
+         "id": "25",
+         "label": "25",
+         "x": 56.0,
+         "y": 45,
+         "st": "win"
+        },
+        {
+         "id": "50",
+         "label": "50",
+         "x": 86.0,
+         "y": 32
+        }
+       ],
+       "edges": [
+        {
+         "a": "20",
+         "b": "10"
+        },
+        {
+         "a": "20",
+         "b": "40"
+        },
+        {
+         "a": "40",
+         "b": "30"
+        },
+        {
+         "a": "30",
+         "b": "25"
+        },
+        {
+         "a": "40",
+         "b": "50"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Straight line or zigzag?",
+      "opts": [
+       "Straight line",
+       "Zigzag"
+      ],
+      "a": 1,
+      "why": "20 leans to the right, but its child 40 leans to the left. The signs differ, so it's a zigzag."
+     }
+    },
+    {
+     "note": "First rotation: right at 40. Now 30 is above 40, and the path is straight.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 55,
+       "nodes": [
+        {
+         "id": "20",
+         "label": "20",
+         "x": 50,
+         "y": 6,
+         "st": "no"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 26,
+         "y": 19
+        },
+        {
+         "id": "30",
+         "label": "30",
+         "x": 74,
+         "y": 19,
+         "st": "cur"
+        },
+        {
+         "id": "25",
+         "label": "25",
+         "x": 62.0,
+         "y": 32
+        },
+        {
+         "id": "40",
+         "label": "40",
+         "x": 86.0,
+         "y": 32,
+         "st": "cur"
+        },
+        {
+         "id": "50",
+         "label": "50",
+         "x": 92.0,
+         "y": 45
+        }
+       ],
+       "edges": [
+        {
+         "a": "20",
+         "b": "10"
+        },
+        {
+         "a": "20",
+         "b": "30"
+        },
+        {
+         "a": "30",
+         "b": "25"
+        },
+        {
+         "a": "30",
+         "b": "40"
+        },
+        {
+         "a": "40",
+         "b": "50"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What comes next?",
+      "opts": [
+       "Rotate left at 30",
+       "Rotate right at 20",
+       "Rotate left at 20"
+      ],
+      "a": 2,
+      "why": "The broken node is still 20, and it leans to the right. So it has to go down to the left."
+     }
+    },
+    {
+     "note": "Second rotation: left at 20. The middle key 30 is on top. 25 moved from 30 to 20.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "30",
+         "label": "30",
+         "x": 50,
+         "y": 6,
+         "st": "cur",
+         "sub": "0"
+        },
+        {
+         "id": "20",
+         "label": "20",
+         "x": 26,
+         "y": 19,
+         "st": "cur",
+         "sub": "0"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 14.0,
+         "y": 32
+        },
+        {
+         "id": "25",
+         "label": "25",
+         "x": 38.0,
+         "y": 32,
+         "st": "win"
+        },
+        {
+         "id": "40",
+         "label": "40",
+         "x": 74,
+         "y": 19,
+         "sub": "-1"
+        },
+        {
+         "id": "50",
+         "label": "50",
+         "x": 86.0,
+         "y": 32
+        }
+       ],
+       "edges": [
+        {
+         "a": "30",
+         "b": "20"
+        },
+        {
+         "a": "20",
+         "b": "10"
+        },
+        {
+         "a": "20",
+         "b": "25"
+        },
+        {
+         "a": "30",
+         "b": "40"
+        },
+        {
+         "a": "40",
+         "b": "50"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Every node is fine again, and the height is 3, the same as before 25 arrived.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 42,
+       "nodes": [
+        {
+         "id": "30",
+         "label": "30",
+         "x": 50,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": "20",
+         "label": "20",
+         "x": 26,
+         "y": 19,
+         "st": "ok"
+        },
+        {
+         "id": "10",
+         "label": "10",
+         "x": 14.0,
+         "y": 32,
+         "st": "ok"
+        },
+        {
+         "id": "25",
+         "label": "25",
+         "x": 38.0,
+         "y": 32,
+         "st": "ok"
+        },
+        {
+         "id": "40",
+         "label": "40",
+         "x": 74,
+         "y": 19,
+         "st": "ok"
+        },
+        {
+         "id": "50",
+         "label": "50",
+         "x": 86.0,
+         "y": 32,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "30",
+         "b": "20"
+        },
+        {
+         "a": "20",
+         "b": "10"
+        },
+        {
+         "a": "20",
+         "b": "25"
+        },
+        {
+         "a": "30",
+         "b": "40"
+        },
+        {
+         "a": "40",
+         "b": "50"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "in-order",
+       "cells": [
+        10,
+        20,
+        25,
+        30,
+        40,
+        50
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The template",
+   "type": "recall",
+   "q": "A friend wants to write an AVL tree for their program. What would make you say \"take `set`\", and what would make you say \"yes, you need your own nodes\"?",
+   "answer": "If they only need sorted keys, neighbours, insert and erase, `set` does all of it in O(log n) and it's tested. They need their own nodes (or a ready-made ordered set) when each node has to store something extra, like the **subtree size** for \"which key is the k-th?\"."
+  }
+ ]
+}

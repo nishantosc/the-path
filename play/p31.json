@@ -1,0 +1,646 @@
+{
+ "items": [
+  {
+   "at": "1. Elimination by hand",
+   "type": "viz",
+   "algo": "custom",
+   "title": "When the pivot is missing",
+   "say": "A new system, and this time the pivot place holds a 0. Watch how we get around it.",
+   "frames": [
+    {
+     "note": "Three equations, only the numbers. We start with column x and take row 1 as the pivot row.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "equations",
+       "cells": [
+        [
+         1,
+         2,
+         1,
+         8
+        ],
+        [
+         2,
+         4,
+         1,
+         13
+        ],
+        [
+         1,
+         3,
+         2,
+         13
+        ]
+       ],
+       "st": {
+        "0,0": "cur"
+       },
+       "rows": [
+        "R1",
+        "R2",
+        "R3"
+       ],
+       "cols": [
+        "x",
+        "y",
+        "z",
+        "="
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Subtract row 1 twice from row 2, and once from row 3. Column x is clean.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "equations",
+       "cells": [
+        [
+         1,
+         2,
+         1,
+         8
+        ],
+        [
+         0,
+         0,
+         -1,
+         -3
+        ],
+        [
+         0,
+         1,
+         1,
+         5
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "1,0": "win",
+        "2,0": "win"
+       },
+       "rows": [
+        "R1",
+        "R2",
+        "R3"
+       ],
+       "cols": [
+        "x",
+        "y",
+        "z",
+        "="
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Next is column y. The next unused row is row 2, but it has a 0 there.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "equations",
+       "cells": [
+        [
+         1,
+         2,
+         1,
+         8
+        ],
+        [
+         0,
+         0,
+         -1,
+         -3
+        ],
+        [
+         0,
+         1,
+         1,
+         5
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "1,1": "no",
+        "2,1": "cur"
+       },
+       "rows": [
+        "R1",
+        "R2",
+        "R3"
+       ],
+       "cols": [
+        "x",
+        "y",
+        "z",
+        "="
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What now?",
+      "opts": [
+       "y is free, go to column z",
+       "Swap row 2 and row 3",
+       "Use row 1 again as the pivot row"
+      ],
+      "a": 1,
+      "why": "Row 3 is unused too and has a 1 in this column. y would only be free if no unused row had anything there. Row 1 is taken: using it again would bring x back into the other rows."
+     }
+    },
+    {
+     "note": "After the swap, row 2 has a pivot. Clear the 2 above it by subtracting row 2 twice from row 1.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "equations",
+       "cells": [
+        [
+         1,
+         0,
+         -1,
+         -2
+        ],
+        [
+         0,
+         1,
+         1,
+         5
+        ],
+        [
+         0,
+         0,
+         -1,
+         -3
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "1,1": "ok",
+        "0,1": "win"
+       },
+       "rows": [
+        "R1",
+        "R2",
+        "R3"
+       ],
+       "cols": [
+        "x",
+        "y",
+        "z",
+        "="
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Column z: the pivot is minus 1. Divide row 3 by it.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "equations",
+       "cells": [
+        [
+         1,
+         0,
+         -1,
+         -2
+        ],
+        [
+         0,
+         1,
+         1,
+         5
+        ],
+        [
+         0,
+         0,
+         1,
+         3
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "1,1": "ok",
+        "2,2": "cur"
+       },
+       "rows": [
+        "R1",
+        "R2",
+        "R3"
+       ],
+       "cols": [
+        "x",
+        "y",
+        "z",
+        "="
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Add row 3 to row 1 and subtract it from row 2. Now each row names one unknown: x is 1, y is 2, z is 3.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "equations",
+       "cells": [
+        [
+         1,
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         1,
+         0,
+         2
+        ],
+        [
+         0,
+         0,
+         1,
+         3
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "1,1": "ok",
+        "2,2": "ok",
+        "0,3": "ok",
+        "1,3": "ok",
+        "2,3": "ok"
+       },
+       "rows": [
+        "R1",
+        "R2",
+        "R3"
+       ],
+       "cols": [
+        "x",
+        "y",
+        "z",
+        "="
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2. No solution, one solution, many solutions",
+   "type": "predict",
+   "q": "You eliminate a system with 3 equations and 5 unknowns, modulo 2. One row becomes all zeros, on both sides. The other two rows have pivots. How many solutions are there?",
+   "opts": [
+    "None",
+    "4",
+    "8",
+    "32"
+   ],
+   "a": 2,
+   "why": "The rank is 2, so 5 − 2 = 3 unknowns are free, which gives 2³ = 8. A row of only zeros says 0 = 0. That is harmless: this equation was a combination of the others."
+  },
+  {
+   "at": "4. The determinant for free",
+   "type": "predict",
+   "q": "During elimination you swap two rows once, and the diagonal ends up as 2, 3, 4. You never scaled a row. What is the determinant?",
+   "opts": [
+    "24",
+    "−24",
+    "9",
+    "0"
+   ],
+   "a": 1,
+   "why": "Multiply the diagonal: 24. Then the swap flips the sign. Subtracting multiples of rows changed nothing."
+  },
+  {
+   "at": "5. When \"plus\" means XOR",
+   "type": "predict",
+   "q": "Lamp 2 is flipped by switches 1 and 4. It is **on** at the start and has to be **off** at the end. Which equation fits?",
+   "opts": [
+    "x1 ^ x4 = 0",
+    "x1 ^ x4 = 1",
+    "x1 + x4 = 2"
+   ],
+   "a": 1,
+   "why": "The right side says whether the lamp has to change, not whether it ends up on. On to off is a change, so it needs an odd number of flips."
+  },
+  {
+   "at": "6. The XOR basis: what can I make from these numbers?",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Filling the slots",
+   "say": "We insert 10, 3, 9 and 12. Each slot only accepts a number with that highest bit. Follow what happens to 9.",
+   "frames": [
+    {
+     "note": "10 is 1010. Its highest bit is bit 3, and that slot is empty. Store it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "x = 10",
+       "cells": [
+        1,
+        0,
+        1,
+        0
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "slots 3, 2, 1, 0",
+       "cells": [
+        "1010",
+        "-",
+        "-",
+        "-"
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "3 is 0011. Its highest bit is bit 1. Slot 1 is empty, so it goes there. Slot 2 stays empty for now.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "x = 3",
+       "cells": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "slots 3, 2, 1, 0",
+       "cells": [
+        "1010",
+        "-",
+        "0011",
+        "-"
+       ],
+       "st": {
+        "2": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "9 is 1001. Slot 3 is taken, so XOR it with 1010. That leaves 0011.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "x = 9, now 3",
+       "cells": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "slots 3, 2, 1, 0",
+       "cells": [
+        "1010",
+        "-",
+        "0011",
+        "-"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "What happens to the 0011 that is left?",
+      "opts": [
+       "It goes into slot 2, which is empty",
+       "It meets slot 1 and becomes 0",
+       "It replaces the number in slot 1"
+      ],
+      "a": 1,
+      "why": "Its highest bit is bit 1, so slot 2 is not for it. Slot 1 holds exactly 0011, and the XOR is 0. So 9 is 10 ^ 3 and adds nothing new."
+     }
+    },
+    {
+     "note": "12 is 1100. XOR with slot 3 gives 0110. Its highest bit is bit 2, and that slot is free.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "x = 12, now 6",
+       "cells": [
+        0,
+        1,
+        1,
+        0
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "slots 3, 2, 1, 0",
+       "cells": [
+        "1010",
+        "0110",
+        "0011",
+        "-"
+       ],
+       "st": {
+        "1": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Three slots are filled, so we can make 8 different values. Now build the largest one. Start with slot 3: x is 1010.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "x = 10",
+       "cells": [
+        1,
+        0,
+        1,
+        0
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "slots 3, 2, 1, 0",
+       "cells": [
+        "1010",
+        "0110",
+        "0011",
+        "-"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Bit 2 of x is 0, so take slot 2. That gives 1100. It costs us bit 1, but bit 2 is worth more.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "x = 12",
+       "cells": [
+        1,
+        1,
+        0,
+        0
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "slots 3, 2, 1, 0",
+       "cells": [
+        "1010",
+        "0110",
+        "0011",
+        "-"
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Bit 1 is 0 now, so take slot 1 as well. x is 1111, which is 15.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "x = 15",
+       "cells": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "slots 3, 2, 1, 0",
+       "cells": [
+        "1010",
+        "0110",
+        "0011",
+        "-"
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "6. The XOR basis: what can I make from these numbers?",
+   "type": "predict",
+   "q": "You insert 10 numbers into a basis, and 4 slots are filled at the end. How many of the 2¹⁰ subsets have XOR 0, counting the empty one?",
+   "opts": [
+    "1",
+    "16",
+    "64",
+    "1024"
+   ],
+   "a": 2,
+   "why": "The 1024 subsets are shared equally among 2⁴ = 16 reachable values. That is 1024 / 16 = 64 = 2^(10 − 4) for each value, and 0 is one of them."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "Insert into the basis",
+   "prompt": "Go from the top bit down. Store `x` in the first free slot it reaches, otherwise clear the bit and go on.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nlong long b[60];\nbool insert(long long x) {",
+   "code": "for (int i = 59; i >= 0; i--) {\n    if (!(x >> i & 1)) continue;\n    if (!b[i]) { [[b[i] = x]]; return true; }\n    [[x ^= b[i]||x = x ^ b[i]]];\n}\nreturn [[false||0]];",
+   "post": "}\nint main() { cout << insert(5); }",
+   "hint": "Which operation turns bit i of `x` off, if `b[i]` has that bit too?",
+   "why": "XOR with `b[i]` clears bit i and only changes lower bits. If every bit has been cleared, `x` was a combination of what we had."
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "One column of elimination modulo 2",
+   "prompt": "`row` holds bitsets and `r` is the next unused row. Handle column `c`: find a pivot, move it up, clear the column.",
+   "lines": [
+    "int p = r;",
+    "while (p < n && !row[p][c]) p++;",
+    "if (p == n) continue;",
+    "swap(row[p], row[r]);",
+    "for (int i = 0; i < n; i++)",
+    "    if (i != r && row[i][c]) row[i] ^= row[r];",
+    "r++;"
+   ],
+   "extra": [
+    "if (p == n) break;"
+   ],
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() { int n = 2, m = 2, r = 0; vector<bitset<8>> row(2); row[0][1] = 1; row[1][0] = 1;\nfor (int c = 0; c < m && r < n; c++) {",
+   "post": "} cout << r; }",
+   "hint": "A column without a pivot is a free variable. Should the other columns still get their turn?",
+   "why": "`continue` skips this column but keeps `r`, so the same row gets a chance in the next column. `break` would stop too early."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int a[2][3] = {{1, 1, 2}, {3, 4, 7}};\n    for (int j = 0; j < 3; j++)\n        a[1][j] -= a[1][0] * a[0][j];\n    cout << a[1][0] << \" \" << a[1][1] << \" \" << a[1][2];\n}",
+   "opts": [
+    "0 1 1",
+    "0 4 7",
+    "3 1 1"
+   ],
+   "a": 1,
+   "why": "In the first step `a[1][0]` becomes 0. From then on we subtract 0 times the pivot row, so 4 and 7 stay as they are. Copy the factor into a variable before the loop, and you get 0 1 1.",
+   "run": {}
+  }
+ ]
+}

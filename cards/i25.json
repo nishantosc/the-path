@@ -1,0 +1,83 @@
+{
+  "lesson": "i25",
+  "cards": [
+    {
+      "id": "i25-01",
+      "type": "trigger",
+      "front": "You get two traversals of a binary tree with unique values and must rebuild it.",
+      "back": "**Root from one line, split the other.** Pre-order (or post-order) gives the root. In-order gives the left and right part. A position map makes it O(n)."
+    },
+    {
+      "id": "i25-02",
+      "type": "trigger",
+      "front": "Save a tree as text and load it again. Values may repeat.",
+      "back": "**Pre-order with a symbol for each `nullptr`** and a separator between values. The reader mirrors the writer."
+    },
+    {
+      "id": "i25-03",
+      "type": "concept",
+      "front": "Why is pre-order + post-order not enough to rebuild a tree?",
+      "back": "Both tell you the root, neither tells you the side. Root 1 with single child 2 gives `1 2` and `2 1` for a left child and for a right child."
+    },
+    {
+      "id": "i25-04",
+      "type": "concept",
+      "front": "Why is the pre-order alone enough if the tree is a BST?",
+      "back": "The in-order of a BST is the sorted sequence. Sort the pre-order, and you have the second line."
+    },
+    {
+      "id": "i25-05",
+      "type": "cloze",
+      "front": "Build from pre-order and in-order:\n```cpp\nTreeNode* root = new TreeNode(pre[nxt++]);\nint k = pos[root->val];\nroot->left = build(l, ____);\nroot->right = build(k + 1, r);\n```",
+      "back": "`k - 1`\nEverything before the root in the in-order range is the left subtree."
+    },
+    {
+      "id": "i25-06",
+      "type": "trap",
+      "front": "Building from **post-order** read from the back:\n```cpp\nroot->left = build(l, k - 1);\nroot->right = build(k + 1, r);\n```",
+      "back": "Wrong order. Backwards, post-order is root, **right**, left. So build the right subtree first."
+    },
+    {
+      "id": "i25-07",
+      "type": "complexity",
+      "front": "A binary tree with n nodes: how many `nullptr` children does it have?",
+      "back": "**n + 1.** There are 2n child slots, and n − 1 are filled (every node except the root sits in one)."
+    },
+    {
+      "id": "i25-08",
+      "type": "trap",
+      "front": "Subtree test by string search. Tree `2` is written as `2##`, tree `12` as `12##`.",
+      "back": "`2##` is found inside `12##`: a false match. Put a separator **before** each value: `,2##` isn't inside `,12##`."
+    },
+    {
+      "id": "i25-09",
+      "type": "cloze",
+      "front": "Mirror check of two subtrees a and b:\n```cpp\nreturn a->val == b->val\n    && mirror(a->left, ____)\n    && mirror(a->right, b->left);\n```",
+      "back": "`b->right`\nThe outer child of one side faces the outer child of the other side."
+    },
+    {
+      "id": "i25-10",
+      "type": "concept",
+      "front": "In-order with your own stack: what is on the stack at any moment?",
+      "back": "The nodes you've passed on the way down but not visited yet: their left side is still in progress. At most h nodes."
+    },
+    {
+      "id": "i25-11",
+      "type": "cloze",
+      "front": "Pre-order with a stack:\n```cpp\nout.push_back(node->val);\nif (node->right) st.push(node->right);\nif (____) st.push(____);\n```",
+      "back": "`node->left` (both gaps)\nThe left child is pushed last, so it comes out first."
+    },
+    {
+      "id": "i25-12",
+      "type": "trigger",
+      "front": "Hand out a BST's values one by one in increasing order, O(h) memory, pausing between calls.",
+      "back": "**In-order with your own stack**, kept as a member. `next()` pops a node and dives left into its right subtree. O(1) on average."
+    },
+    {
+      "id": "i25-13",
+      "type": "complexity",
+      "front": "Morris traversal: time and extra memory? What's the price?",
+      "back": "O(n) time, O(1) extra memory. It uses empty `right` pointers as threads, so the tree is changed while the walk runs."
+    }
+  ]
+}

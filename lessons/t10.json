@@ -1,0 +1,13 @@
+{
+  "id": "t10",
+  "title": "AI-assisted interviews and modern online assessments",
+  "phase": "T",
+  "hours": 3,
+  "needs": ["t01", "t06"],
+  "problems": [
+    {"id": "t10-p1", "name": "Read before you prompt", "judge": "none", "url": "", "level": "core"},
+    {"id": "t10-p2", "name": "Review the assistant's answers", "judge": "none", "url": "", "level": "core"},
+    {"id": "t10-p3", "name": "The café tab, in four parts", "judge": "none", "url": "", "level": "core"},
+    {"id": "t10-p4", "name": "A round with an assistant and a witness", "judge": "none", "url": "", "level": "stretch"}
+  ]
+}

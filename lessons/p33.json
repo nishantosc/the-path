@@ -1,0 +1,53 @@
+{
+ "id": "p33",
+ "title": "Geometry II: circles, angles and closest pairs",
+ "phase": "3",
+ "hours": 5,
+ "needs": [
+  "p14"
+ ],
+ "problems": [
+  {
+   "id": "p33-p1",
+   "name": "Minimum Euclidean Distance",
+   "judge": "CSES",
+   "url": "https://cses.fi/problemset/task/2194",
+   "level": "core"
+  },
+  {
+   "id": "p33-p2",
+   "name": "Sort Points by Argument",
+   "judge": "Library Checker",
+   "url": "https://judge.yosupo.jp/problem/sort_points_by_argument",
+   "level": "core"
+  },
+  {
+   "id": "p33-p3",
+   "name": "View Angle",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/257/C",
+   "level": "core"
+  },
+  {
+   "id": "p33-p4",
+   "name": "Polygons",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/166/B",
+   "level": "core"
+  },
+  {
+   "id": "p33-p5",
+   "name": "Furthest Pair of Points",
+   "judge": "Library Checker",
+   "url": "https://judge.yosupo.jp/problem/furthest_pair",
+   "level": "stretch"
+  },
+  {
+   "id": "p33-p6",
+   "name": "Area of Two Circles' Intersection",
+   "judge": "Codeforces",
+   "url": "https://codeforces.com/problemset/problem/600/D",
+   "level": "stretch"
+  }
+ ]
+}

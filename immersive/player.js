@@ -88,7 +88,7 @@
         if (my !== run) return; if (open() || i === frames.length - 1) { playing = false; ui(); return; } to(i + 1, true);
       }
     }
-    bar.append(back, play, next, scrub, count); host.append(pic, note, quiz, bar);
+    bar.append(back, play, next, scrub, count); const dock = el("div", "vz-dock"); dock.append(note, quiz, bar); host.append(pic, dock);
     const names = Object.entries(V.fields);
     if (names.length) {
       const d = el("details", "vz-own"), form = el("form"); d.append(el("summary", "", "Try your own numbers"), form);
