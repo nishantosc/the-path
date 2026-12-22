@@ -86,7 +86,7 @@
     const P = X.S.m.phases, nx = X.nextUp(), ph = P.find((p) => p.id === pid) || (nx && phaseOf(nx)) || P[0], st = X.phaseStats(ph), hide = LS(HIDE, false), foc = X.focus() === ph.id, un = (p) => X.phaseStats(p);
     const rows = ph.lessons.map((id, i) => { const s = state(id); if (hide && s.done) return ""; const meta = [s.p ? `${s.p.pct}% through` : hoursText(s.l), s.n ? `${s.ok}/${s.n} problems` : ""].filter(Boolean).join(" · ");
       return `<li><a href="${href(id, s.p && s.p.how)}" data-resume="${id}" class="${s.done ? "done" : s.p ? "part" : ""}"${id === nx ? ' aria-describedby="nx"' : ""}><span class="ln" ${s.p ? `style="--p:${s.p.pct}%"` : ""}>${s.done ? IC.check : i + 1}</span><span class="lt">${X.esc(s.l.title)}${id === nx ? ' <b id="nx">Next</b>' : ""}</span><span class="lm">${s.done ? "Done · " : ""}${meta}</span></a></li>`; }).join("");
-    v.innerHTML = `<header class="pg-h"><h1>Lessons</h1></header><div class="course"><nav class="parts" aria-label="Parts of the course">${P.map((p) => { const s = un(p); return `<a href="#p-${p.id}" ${p === ph ? 'aria-current="page"' : ""}><span>${X.esc(p.title)}</span><em>${s.done}/${s.total}</em></a>`; }).join("")}</nav>
+    v.innerHTML = `<header class="pg-h sec-h"><h1>Lessons</h1><a class="alt to-notes" href="#notes">Your notes</a></header><div class="course"><nav class="parts" aria-label="Parts of the course">${P.map((p) => { const s = un(p); return `<a href="#p-${p.id}" ${p === ph ? 'aria-current="page"' : ""}><span>${X.esc(p.title)}</span><em>${s.done}/${s.total}</em></a>`; }).join("")}</nav>
       <label class="parts-s"><span class="sr">Part of the course</span><select>${P.map((p) => { const s = un(p); return `<option value="${p.id}" ${p === ph ? "selected" : ""}>${X.esc(p.title)} (${s.done}/${s.total})</option>`; }).join("")}</select></label>
       <section aria-labelledby="part-t"><div class="part-h"><div><h2 id="part-t">${X.esc(ph.title)}</h2><p class="mut">${X.esc(ph.when)}${st.core ? ` · ${st.coreSolved} of ${st.core} core problems solved` : ""}</p></div><button type="button" class="btn ghost" id="focus" aria-pressed="${foc}">${foc ? "Your focus" : "Focus on this"}</button></div>
         <label class="chk"><input type="checkbox" id="hide" ${hide ? "checked" : ""}> Hide finished lessons</label>${rows ? `<ol class="less">${rows}</ol>` : `<p class="mut">Everything in this part is finished.</p>`}</section></div>`;
@@ -124,7 +124,7 @@
 
   // ---------- Settings: backup ----------
   // Only learning data. API keys never go into the file.
-  const KEYS = ["the-path-v1", "the-path-immersive", "the-path-labs", "the-path-game", "the-path-ach-seen", "the-path-mode", "the-path-warm", "the-path-day", "the-path-focus", READ, TIME, HIDE];
+  const KEYS = ["the-path-v1", "the-path-immersive", "the-path-labs", "the-path-game", "the-path-ach-seen", "the-path-mode", "the-path-warm", "the-path-day", "the-path-focus", "the-path-notes", READ, TIME, HIDE];
   function backup() {
     const data = {}; KEYS.forEach((k) => { const s = localStorage.getItem(k); if (s != null) data[k] = s; }); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "the-path", v: 1, date: X.todayStr(), data }, null, 1)], { type: "application/json" })); a.download = `the-path-backup-${X.todayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }

@@ -361,6 +361,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
   @keyframes xm-twinkle { from { filter: brightness(.85); } to { filter: brightness(1.25); } } }
 </style>
 <link rel="stylesheet" href="pages/pages.css">
+<link rel="stylesheet" href="notes/notes.css">
 
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="gridl"></div></div>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -384,6 +385,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
       <a href="#lessons" data-nav="lessons" title="Lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500C7 4 10 4.500 12 6c2-1.500 5-2 8-.5V19c-3-1.500-6-1-8 .5-2-1.500-5-2-8-.5zM12 6v13.500"/></svg><span>Lessons</span></a>
       <a href="#labs" data-nav="labs" title="Practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 4h5M10.500 4v5.500L5 18.500A1 1 0 006 20h12a1 1 0 001-1.500L13.500 9.500V4M8 14.500h8"/></svg><span>Practice</span></a>
       <a href="#review" data-nav="review" title="Review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="13" height="11.500" rx="2"/><path d="M8 4.500h10.500a2 2 0 012 2V16"/></svg><span>Review</span><b class="badge zero" data-due hidden>0</b></a>
+      <a href="#notes" data-nav="notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18z"/><path d="M13 20h7"/></svg><span>Notes</span></a>
       <a href="#progress" data-nav="progress" title="Progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 20V11M12 20V4.500M19.500 20v-6"/></svg><span>Progress</span></a>
     </nav>
     <nav class="rail-l" id="rail" aria-label="Lessons in this part"></nav>
@@ -402,7 +404,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
 </nav>
 <dialog id="finder" aria-label="Search">
   <div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
-    <input type="search" id="search" placeholder="Lesson, problem, lab or any word" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list"
+    <input type="search" id="search" placeholder="Lesson, problem, note or any word" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list"
       aria-label="Search lessons, sections, problems and labs" aria-controls="search-res" aria-expanded="false">
     <button type="button" class="alt" data-close>Close</button></div>
   <div class="search-status" id="search-status" aria-live="polite"></div>
@@ -457,6 +459,8 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
 <script src="immersive/labs-2.js"></script>
 <script src="immersive/scenes.js"></script>
 <script src="immersive/practice.js"></script>
+<script src="notes/draw.js"></script>
+<script src="notes/notes.js"></script>
 <script src="immersive/immersive.js"></script>
 <script src="pages/pages.js"></script>
 <script>
@@ -592,6 +596,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
       const info = problemIndex[pid]; if (!info) return;
       out.push({ id: "ap:" + pid, type: "approach", lesson: info.lesson, pid });
     });
+    out.push(...PathNotes.cards());
     return out;
   }
   function newToday() { const m = S.cards.meta; return m.d === today() ? m.n || 0 : 0; }
@@ -653,7 +658,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     const orderPos = (id) => { const i = S.allOrder.indexOf(id); return i < 0 ? 9999 : i; };
     cards.forEach((c) => { const st = S.cards.s[c.id]; if (st) { if (st[0] <= t) due.push(c); } else fresh.push(c); });
     due.sort((a, b) => S.cards.s[a.id][0] - S.cards.s[b.id][0]);
-    fresh.sort((a, b) => orderPos(a.lesson) - orderPos(b.lesson));
+    fresh.sort((a, b) => !!b.mine - !!a.mine || orderPos(a.lesson) - orderPos(b.lesson)); // your own questions first
     const room = Math.max(0, NEW_PER_DAY - newToday());
     session = { queue: due.concat(fresh.slice(0, room)), shown: false, done: 0, newLeft: Math.min(room, fresh.length), totalNew: fresh.length };
   }
@@ -680,12 +685,12 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
       const ab = await approachBack(card);
       back = md(ab);
       session.speakFront = "What's the key idea? " + info.name; session.speakBack = ab;
-    } else { front = md(card.front); back = md(card.back); session.speakFront = card.front; session.speakBack = card.back; }
+    } else { front = card.mine ? PathNotes.html(card.front) : md(card.front); back = card.mine ? PathNotes.html(card.back) : md(card.back); session.speakFront = card.front; session.speakBack = card.back; }
     const st = S.cards.s[card.id];
     const preview = [0, 1, 2, 3].map((g) => fmtIvl(schedule(st, g)[1]));
     v.innerHTML = `<div class="review-wrap">${top}
       <article class="card" aria-live="polite">
-        <div class="tag"><span>${esc(card.type === "approach" ? "key idea" : card.type)}</span><span>${audioOn() ? `<button type="button" class="speak-btn" id="speak-card" aria-label="Read this side aloud">🔊 Read</button> ` : ""}<button class="x" data-go="${esc(card.lesson)}">${esc(l.title)}</button></span></div>
+        <div class="tag"><span>${esc(card.type === "approach" ? "key idea" : card.type)}</span><span>${audioOn() ? `<button type="button" class="speak-btn" id="speak-card" aria-label="Read this side aloud">🔊 Read</button> ` : ""}${l ? `<button class="x" data-go="${esc(card.lesson)}">${esc(l.title)}</button>` : ""}</span></div>
         <div class="face">${front}</div>
         <div class="face answer" id="answer" ${session.shown ? "" : "hidden"}>${back}</div>
       </article>
@@ -820,14 +825,14 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
       h.insertAdjacentElement("afterend", box);
     });
     prepareLesson(art, id);
-    railSections();
+    railSections(); const atNote = PathNotes.attach(art, id);
     art.addEventListener("click", (e) => {
       const b = e.target.closest(".verdict button"); if (!b) return;
       setVerdict(b.dataset.pid, b.dataset.v);
       b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       renderRail(id);
     });
-    if (pendingJump) applyPendingJump(art); else restoreScroll();
+    if (pendingJump) applyPendingJump(art); else if (!atNote) restoreScroll();
   }
 
   // ---------- search ----------
@@ -868,7 +873,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     terms.forEach((t) => { const re = new RegExp("(" + esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"); h = h.replace(re, "\u0001$1\u0002"); });
     return h.replace(/\u0001/g, "<mark>").replace(/\u0002/g, "</mark>");
   }
-  const PAGES = [["Home", "home"], ["Lessons", "lessons"], ["Practice", "labs"], ["Mixed practice", "i-mix"], ["Review cards", "review"], ["Progress and study log", "progress"]];
+  const PAGES = [["Home", "home"], ["Lessons", "lessons"], ["Practice", "labs"], ["Mixed practice", "i-mix"], ["Review cards", "review"], ["Your notes", "notes"], ["Progress and study log", "progress"]];
   function quick() { return [...PathPages.recent().slice(0, 5).map((x) => ({ kind: "Lesson", lid: x.id, label: lessonOf(x.id).title, resume: true, where: isDone(x.id) ? "Done" : x.pct ? x.pct + "% through" : "Open recently" })), ...PAGES.map(([label, h]) => ({ kind: "Page", href: h, label }))].map((r) => ({ ...r, terms: [] })); }
   function runSearch(q) {
     const terms = q.toLowerCase().split(/\s+/).filter((t) => t.length > 0);
@@ -883,6 +888,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     }
     Object.entries(PathLabs).forEach(([k, l]) => { if (has(l.title + " " + l.group) || has(k)) res.push({ kind: "Lab", href: "i-lab-" + k, label: l.title, where: l.group, score: has(l.title) ? 90 : 45 }); });
     Object.entries(PathScenes).forEach(([k, l]) => { if (has(l.title)) res.push({ kind: "Picture", href: "i-see-" + k, label: l.title, score: 60 }); });
+    PathNotes.all().forEach((n) => { const t = stripMd(n.text + " " + n.back); if (has(t)) res.push({ kind: "Note", note: n.id, href: "notes", label: t.length > 70 ? snippet(t, terms) : t, where: PathNotes.title(n.l), score: 85 }); });
     PAGES.forEach(([label, h]) => { if (has(label)) res.push({ kind: "Page", href: h, label, score: 95 }); });
     if (SR.sections) {
       const textHits = {};
@@ -921,6 +927,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
   function openResult(i) {
     const r = SR.results[i]; if (!r) return;
     $("#finder").close();
+    if (r.note) r.href = PathNotes.go(r.note);
     if (r.href) { if (location.hash === "#" + r.href) render(); else location.hash = r.href; return; }
     if (r.resume) { resume(r.lid); return; }
     pendingJump = r.kind === "Lesson" ? null : { heading: r.heading, pnum: r.pnum || null, terms: r.kind === "Text" ? r.terms : null };
@@ -1527,7 +1534,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
   }
   // The background keeps clear of text: nothing is drawn over a section of the page, and nothing at all inside a lesson.
   let quiet = [], quietN = 0; const calm = () => routeOf().view === "lesson" || document.body.classList.contains("im-on");
-  function findQuiet() { quiet = [...document.querySelectorAll("#view header, #view section, #view nav, #view dl, #view .review-wrap, #view .chk")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.bottom > 0 && r.top < innerHeight).map((r) => [r.left - 14, r.top - 10, r.width + 28, r.height + 20]); }
+  function findQuiet() { quiet = [...document.querySelectorAll("#view header, #view section, #view nav, #view dl, #view .review-wrap, #view .chk, #nt-l > *, #nt-ed, .nt-bar")].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.bottom > 0 && r.top < innerHeight).map((r) => [r.left - 14, r.top - 10, r.width + 28, r.height + 20]); }
   const hushed = (s) => quiet.some(([x, y, w, h]) => s.x > x && s.x < x + w && s.y > y && s.y < y + h);
   function drawStars() { if (quietN++ % 20 === 0) findQuiet(); paintStars(); quiet.forEach(([x, y, w, h]) => sx.clearRect(x, y, w, h)); }
   function paintStars() {
@@ -1572,7 +1579,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
   // ---------- routing ----------
   function routeOf() {
     const h = location.hash.replace(/^#/, "");
-    if (["review", "labs", "lessons", "progress"].includes(h)) return { view: h };
+    if (["review", "labs", "lessons", "progress", "notes"].includes(h)) return { view: h };
     if (h.startsWith("p-") && S.m && S.m.phases.some((p) => p.id === h.slice(2))) return { view: "lessons", part: h.slice(2) };
     if (h.startsWith("i-") && PathPractice.knows(h.slice(2))) return { view: "immersive", id: h.slice(2), virtual: true };
     if (h.startsWith("i-") && S.m && S.m.lessons[h.slice(2)]) return { view: "immersive", id: h.slice(2) };
@@ -1606,8 +1613,8 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
   }
   function render() {
     if (!S.m) return;
-    markPlace(); const r = routeOf(), first = !entry; enterEntry(); if (r.view !== "immersive") onLesson = r.view === "lesson" ? r.id : ""; document.querySelectorAll("dialog[open]").forEach((d) => d.close());
-    document.title = (r.id && lessonOf(r.id) ? lessonOf(r.id).title : { lessons: "Lessons", labs: "Practice", review: "Review", progress: "Progress", immersive: "Practice" }[r.view] || "Home") + " · The Path";
+    PathNotes.flush(); markPlace(); const r = routeOf(), first = !entry; enterEntry(); if (r.view !== "immersive") onLesson = r.view === "lesson" ? r.id : ""; document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+    document.title = (r.id && lessonOf(r.id) ? lessonOf(r.id).title : { lessons: "Lessons", labs: "Practice", review: "Review", progress: "Progress", notes: "Notes", immersive: "Practice" }[r.view] || "Home") + " · The Path";
     if (r.view === "immersive") { stopReading(true); PathImmersive.open(r.id); renderRail(null); return; }
     PathImmersive.close(); if (r.view !== "review") lastPage = { h: location.hash, k: entry };
     if (r.view !== "lesson" || r.id !== A.lessonId) { stopReading(true); A.lessonId = null; }
@@ -1620,6 +1627,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     else if (r.view === "labs") PathPractice.page($("#view"), { esc, lessonOf });
     else if (r.view === "lessons") PathPages.lessons($("#view"), r.part);
     else if (r.view === "progress") PathPages.progress($("#view"));
+    else if (r.view === "notes") PathNotes.page($("#view"));
     else PathPages.home($("#view"));
     if (r.view !== "lesson") restoreScroll(); if (!first) $("#main").focus({ preventScroll: true });
     const v = $("#view"); v.dataset.view = r.view; v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
@@ -1692,6 +1700,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     PathImmersive.init({ doneIds: () => Object.keys(S.progress.lessons).filter((id) => isDone(id) && lessonOf(id)), esc, md, fixDetails, highlight, lessonOf, fetchLesson, sfx, toast, toggleDone, isDone, setMode, links: linkLessons, verdict: verdictBox,
       go: (id) => { location.hash = "i-" + id; }, solved: (pid) => ["ac", "hint"].includes(S.progress.problems[pid]),
       decorate: decorateLesson, nextOf: (id) => S.allOrder[S.allOrder.indexOf(id) + 1] || null });
+    PathNotes.init({ lessonOf, highlight, toast, sfx, todayStr, order: () => S.allOrder, changed: (gone) => { if (gone && S.cards.s[gone]) { delete S.cards.s[gone]; persist("cards"); } if (routeOf().view !== "review") session = null; updateBadges(); }, cardState: (id, st) => { if (st) { S.cards.s[id] = st; persist("cards"); updateBadges(); } return S.cards.s[id]; } });
     PathPages.init({ touched: (id) => (lessonOf(id).problems || []).some((p) => S.progress.problems[p.id]), S, esc, lessonOf, isDone, phaseStats, nextUp, verdictCounts, streak, resolveDue, problemIndex, countDue, restOn: () => G.prefs.rest !== false, lvlInfo, quests, day, XP, ACH, achCtx, today, todayStr, dayStr, persist, xpTotal, reward, sfx, toast, getMode, renderHeat, redid, focus });
     window.PathShell = { last: () => { const l = lastPage; if (l && l.k) POS.pending = POS[l.k] || 0; return l ? l.h || "#home" : ""; } };
     render();
