@@ -215,7 +215,8 @@
    "hours": 0.5,
    "file": "lessons/s00.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "c00a": {
    "title": "C++ basics recap, part 1",
@@ -265,7 +266,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "c00b": {
    "title": "C++ basics recap, part 2",
@@ -322,7 +324,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "c01": {
    "title": "Your contest setup",
@@ -365,7 +368,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "c02": {
    "title": "Numbers that don't lie",
@@ -408,7 +412,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "c03": {
    "title": "vector and string, properly",
@@ -458,7 +463,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "c04": {
    "title": "Sorting and the algorithm toolbox",
@@ -501,7 +507,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "c05": {
    "title": "map, set and unordered_map",
@@ -544,7 +551,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "s01": {
    "title": "How to think when you're stuck",
@@ -594,14 +602,16 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "u00": {
    "title": "Your uni DSA course, mapped",
    "hours": 0.3,
    "file": "lessons/u00.md",
    "problems": [],
-   "cards": false
+   "cards": false,
+   "play": false
   },
   "d01": {
    "title": "Counting work: Big O",
@@ -644,7 +654,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d02": {
    "title": "Constraints, TLE and memory",
@@ -687,7 +698,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d03": {
    "title": "Dynamic arrays and 2D traversals",
@@ -737,7 +749,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d04": {
    "title": "Prefix sums",
@@ -780,7 +793,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d05": {
    "title": "Subarrays and carry forward",
@@ -823,7 +837,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d06": {
    "title": "Contribution technique and sliding window",
@@ -866,7 +881,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d07": {
    "title": "Modular arithmetic",
@@ -916,7 +932,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d08": {
    "title": "Classic array problems I: first missing positive and Kadane",
@@ -966,7 +983,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d09": {
    "title": "Classic array problems II: stocks, rain water, matrices, intervals",
@@ -1016,7 +1034,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d18": {
    "title": "Prime numbers and the sieve",
@@ -1066,7 +1085,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d19": {
    "title": "Project: CLI image editor",
@@ -1116,7 +1136,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d10": {
    "title": "Strings: immutability, words and windows",
@@ -1159,7 +1180,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d11": {
    "title": "Palindromes and runs",
@@ -1209,7 +1231,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d12": {
    "title": "Recursion I: thinking recursively",
@@ -1252,7 +1275,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d13": {
    "title": "Recursion II: power and patterns",
@@ -1302,7 +1326,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d16": {
    "title": "Math for DSA: sums, logs and recurrences",
@@ -1352,7 +1377,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d14": {
    "title": "Data structures from scratch",
@@ -1395,7 +1421,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d15": {
    "title": "Elementary sorts and searching, traced",
@@ -1445,7 +1472,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "d17": {
    "title": "Hashing internals: how hash tables really work",
@@ -1495,7 +1523,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i01": {
    "title": "Hashing patterns",
@@ -1545,7 +1574,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x01": {
    "title": "Hashing and sorting, contest depth",
@@ -1595,7 +1625,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i18": {
    "title": "Sorting algorithms and quickselect",
@@ -1645,7 +1676,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i02": {
    "title": "Two pointers",
@@ -1695,7 +1727,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i03": {
    "title": "Variable sliding window",
@@ -1745,7 +1778,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x02": {
    "title": "Two pointers and windows, contest depth",
@@ -1795,7 +1829,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i04": {
    "title": "Binary search",
@@ -1845,7 +1880,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i05": {
    "title": "Binary search on the answer",
@@ -1888,7 +1924,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x03": {
    "title": "Binary search, contest depth",
@@ -1938,7 +1975,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i06": {
    "title": "Stacks and monotonic stacks",
@@ -1981,7 +2019,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x04": {
    "title": "Monotonic structures, contest depth",
@@ -2031,7 +2070,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i07": {
    "title": "Linked lists",
@@ -2074,7 +2114,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i08": {
    "title": "Backtracking",
@@ -2124,7 +2165,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x05": {
    "title": "Search and brute force, contest depth",
@@ -2174,7 +2216,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i09": {
    "title": "Trees I: DFS thinking",
@@ -2224,7 +2267,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i10": {
    "title": "Trees II: BFS and BSTs",
@@ -2274,7 +2318,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x06": {
    "title": "Trees, contest depth",
@@ -2331,7 +2376,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i19": {
    "title": "Tries and design problems",
@@ -2388,7 +2434,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i11": {
    "title": "Heaps and top-K",
@@ -2431,7 +2478,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i14": {
    "title": "Greedy and intervals",
@@ -2474,7 +2522,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x07": {
    "title": "Greedy and heaps, contest depth",
@@ -2524,7 +2573,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i12": {
    "title": "Graphs I: BFS and DFS",
@@ -2574,7 +2624,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x08": {
    "title": "Graph traversal, contest depth",
@@ -2617,7 +2668,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i13": {
    "title": "Graphs II: ordering and connectivity",
@@ -2660,7 +2712,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x09": {
    "title": "Shortest paths and MST",
@@ -2710,7 +2763,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x10": {
    "title": "DSU, contest depth",
@@ -2760,7 +2814,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i15": {
    "title": "Dynamic programming I",
@@ -2810,7 +2865,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i16": {
    "title": "Dynamic programming II",
@@ -2853,7 +2909,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x11": {
    "title": "DP, contest depth",
@@ -2903,7 +2960,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "i17": {
    "title": "Bit manipulation essentials",
@@ -2953,7 +3011,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "x12": {
    "title": "Bits, contest depth",
@@ -3003,7 +3062,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L12": {
    "title": "CP setup and speed tooling",
@@ -3046,7 +3106,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L01": {
    "title": "Memory, pointers and references",
@@ -3096,7 +3157,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L02": {
    "title": "const, scope and lifetime",
@@ -3146,7 +3208,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L03": {
    "title": "Classes and RAII",
@@ -3189,7 +3252,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L04": {
    "title": "OOP in C++",
@@ -3232,7 +3296,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L05": {
    "title": "Operator overloading and comparators",
@@ -3275,7 +3340,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L06": {
    "title": "Templates",
@@ -3318,7 +3384,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L07": {
    "title": "STL internals",
@@ -3361,7 +3428,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L08": {
    "title": "Iterators, algorithms and lambdas",
@@ -3404,7 +3472,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L09": {
    "title": "Move semantics and modern C++",
@@ -3447,7 +3516,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L10": {
    "title": "Undefined behavior, debugging and C++ interview questions",
@@ -3483,7 +3553,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L11": {
    "title": "Git, GitHub and the terminal",
@@ -3526,7 +3597,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "L13": {
    "title": "Modern C++ deeper: C++17 and C++20 features worth knowing",
@@ -3569,7 +3641,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "t01": {
    "title": "How to solve in an interview",
@@ -3612,7 +3685,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "t02": {
    "title": "Landing a 1st-year internship",
@@ -3655,7 +3729,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "t03": {
    "title": "Practice routine and mock interviews",
@@ -3698,7 +3773,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "t04": {
    "title": "CS basics interns get asked",
@@ -3734,7 +3810,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "t05": {
    "title": "Behavioral interviews and telling your story",
@@ -3784,7 +3861,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "t06": {
    "title": "The final two weeks and interview day",
@@ -3834,7 +3912,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "t07": {
    "title": "OOP design interviews (low-level design) for interns",
@@ -3877,7 +3956,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "t08": {
    "title": "SQL and DBMS for online assessments",
@@ -3927,14 +4007,16 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "t09": {
    "title": "Master practice list: the problems to finish before interviews and contests",
    "hours": 2,
    "file": "lessons/t09.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "p01": {
    "title": "Number theory I: primes, divisors and inverses",
@@ -3984,7 +4066,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p02": {
    "title": "Combinatorics: counting mod p",
@@ -4034,7 +4117,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p03": {
    "title": "2D prefix sums and the sweep line",
@@ -4084,7 +4168,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p30": {
    "title": "Implementation and simulation: turning long statements into correct code",
@@ -4134,7 +4219,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p04": {
    "title": "Fenwick tree (BIT)",
@@ -4184,7 +4270,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p05": {
    "title": "Segment tree and lazy propagation",
@@ -4227,7 +4314,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p06": {
    "title": "Sparse table and O(1) range minimum",
@@ -4277,7 +4365,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p07": {
    "title": "Bitmask DP",
@@ -4327,7 +4416,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p08": {
    "title": "Tree DP and rerooting",
@@ -4384,7 +4474,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p09": {
    "title": "Digit DP and interval DP",
@@ -4434,7 +4525,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p10": {
    "title": "String hashing",
@@ -4484,7 +4576,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p11": {
    "title": "KMP, Z-function and tries",
@@ -4534,7 +4627,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p12": {
    "title": "Advanced graphs: SCC, bridges, DAG DP",
@@ -4584,7 +4678,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p20": {
    "title": "Max flow and bipartite matching",
@@ -4634,7 +4729,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p21": {
    "title": "Graph techniques II: functional graphs, Euler paths, 2-SAT",
@@ -4691,7 +4787,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p22": {
    "title": "Ordered set and advanced segment trees",
@@ -4734,7 +4831,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p23": {
    "title": "DP optimizations: convex hull trick and divide and conquer",
@@ -4784,7 +4882,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p13": {
    "title": "Number theory II and matrices",
@@ -4827,7 +4926,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p29": {
    "title": "Number theory III: Möbius, linear sieve and 64-bit factoring",
@@ -4877,7 +4977,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p14": {
    "title": "Geometry basics",
@@ -4920,7 +5021,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p15": {
    "title": "Game theory",
@@ -4970,7 +5072,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p16": {
    "title": "Probability and expected value",
@@ -5020,7 +5123,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p17": {
    "title": "Sqrt decomposition and offline tricks",
@@ -5063,7 +5167,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p18": {
    "title": "Constructive and interactive problems",
@@ -5113,7 +5218,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p24": {
    "title": "Suffix array and LCP",
@@ -5163,7 +5269,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p28": {
    "title": "Strings III: Manacher, automata and string DP",
@@ -5220,7 +5327,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p25": {
    "title": "Heavy-light and centroid decomposition",
@@ -5263,7 +5371,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p26": {
    "title": "FFT and NTT: fast polynomial multiplication",
@@ -5306,7 +5415,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p27": {
    "title": "Contest-day and team playbook",
@@ -5356,7 +5466,8 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "p19": {
    "title": "ICPC training system",
@@ -5406,91 +5517,104 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "j01": {
    "title": "Java 01 · Basic Output",
    "hours": 1.5,
    "file": "java/01-basic-output.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j02": {
    "title": "Java 02 · Data Types, Input & Operators",
    "hours": 1.5,
    "file": "java/02-data-types-input-operators.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j03": {
    "title": "Java 03 · if-else and switch",
    "hours": 1.5,
    "file": "java/03-if-else-and-switch.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j04": {
    "title": "Java 04 · Loops and Pattern Printing",
    "hours": 2,
    "file": "java/04-loops-and-patterns.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j05": {
    "title": "Java 05 · Functions and Recursion",
    "hours": 2,
    "file": "java/05-functions-and-recursion.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j06": {
    "title": "Java 06 · Strings and StringBuilder",
    "hours": 2,
    "file": "java/06-strings-and-stringbuilder.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j07": {
    "title": "Java 07 · 1D Arrays",
    "hours": 1.5,
    "file": "java/07-1d-arrays.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j08": {
    "title": "Java 08 · 2D Arrays",
    "hours": 1.5,
    "file": "java/08-2d-arrays.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j09": {
    "title": "Java 09 · ArrayList and 2D ArrayList",
    "hours": 2,
    "file": "java/09-arraylist.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j10": {
    "title": "Java 10 · Java for DSA",
    "hours": 2,
    "file": "java/10-java-for-dsa.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j11": {
    "title": "Java 11 · OOP Essentials",
    "hours": 2,
    "file": "java/11-oop-essentials.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j12": {
    "title": "Java 12 · Java vs C++ Cheatsheet",
    "hours": 0.5,
    "file": "java/12-java-vs-cpp-cheatsheet.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "j13": {
    "title": "Java 13 · Re-solve the syllabus in Java",
@@ -5771,14 +5895,16 @@
      "level": "core"
     }
    ],
-   "cards": false
+   "cards": false,
+   "play": false
   },
   "j14": {
    "title": "Java 14 · Java Collections for DSA",
    "hours": 3,
    "file": "java/14-collections-for-dsa.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "e01": {
    "title": "Uni DSA exam revision sprint (Java)",
@@ -5835,21 +5961,24 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "r03": {
    "title": "ICPC roadmap I: core (months 3-7)",
    "hours": 1,
    "file": "lessons/r03.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "r04": {
    "title": "ICPC roadmap II: advanced (months 7-12)",
    "hours": 1,
    "file": "lessons/r04.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "k01": {
    "title": "Pattern finder: from problem statement to technique",
@@ -5913,14 +6042,16 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "k02": {
    "title": "Glossary: every term in plain words",
    "hours": 1,
    "file": "lessons/k02.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": false
   },
   "k03": {
    "title": "Debugging playbook: when your code fails and you don't know why",
@@ -5970,14 +6101,16 @@
      "level": "stretch"
     }
    ],
-   "cards": true
+   "cards": true,
+   "play": true
   },
   "k04": {
    "title": "Complexity and STL cheat sheet",
    "hours": 1,
    "file": "lessons/k04.md",
    "problems": [],
-   "cards": true
+   "cards": true,
+   "play": false
   }
  },
  "order": [

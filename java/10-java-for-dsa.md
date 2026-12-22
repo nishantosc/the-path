@@ -308,7 +308,7 @@ The `(x, y) -> ...` syntax is a **lambda**: a function written inline, with para
 
 You'll see `x[0] - y[0]` used as a comparator all over the internet, and for small values it works. But think about what happens with `x[0] = 2,000,000,000` and `y[0] = -2,000,000,000`. The true difference is 4 × 10⁹, which overflows `int` and wraps to a negative number, so the comparator claims `x` should come first when it should come last, and the sort is wrong. `Integer.compare` never subtracts, so it can't overflow. Make it your default.
 
-Two more facts about sorting complete the picture. Comparators work only on arrays of **objects** (`int[][]`, whose rows are objects, or `Integer[]`), never on a primitive `int[]`. So to get an `int[]` in descending order, sort it ascending and read it backwards. And, for later (Codeforces, not your exam): `Arrays.sort` on a primitive array uses a quicksort variant. It's O(n log n) on normal data, but specially built tests can push it to O(n²). Sorting objects (`Integer[]`, `Collections.sort`) uses merge sort and is always O(n log n).
+Two more facts about sorting complete the picture. Comparators work only on arrays of **objects** (`int[][]`, whose rows are objects, or `Integer[]`), never on a primitive `int[]`. So to get an `int[]` in descending order, sort it ascending and read it backwards. And, for later (Codeforces, not your exam): `Arrays.sort` on a primitive array uses a quicksort variant. It's O(n log n) on normal data, but on older versions (Java 8 and 11) specially built tests can push it to O(n²). Newer versions, from Java 14 on, protect against that. Sorting objects (`Integer[]`, `Collections.sort`) uses merge sort and is always O(n log n).
 
 ## 7. Fast input and output
 

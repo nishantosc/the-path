@@ -6,6 +6,7 @@
 <title>The Path</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="immersive/immersive.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: training-log app. Lesson rail on the left (a slide-out drawer on phones), one working column.
@@ -505,6 +506,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     <div class="garland" aria-hidden="true"></div>
     <div class="xpbox" id="xpbox"></div>
     <div class="tools"><button type="button" id="sfx-btn" aria-pressed="true">🔔 Sounds on</button><button type="button" id="fx-btn" aria-pressed="true">✨ Effects on</button><button type="button" id="xmas-btn" aria-pressed="false">🎄 Christmas off</button><button type="button" id="xmusic-btn" aria-pressed="false" hidden>🎶 Music off</button></div>
+    <div class="mode" role="group" aria-label="How lessons open"><button type="button" data-mode="read">Document</button><button type="button" data-mode="immersive">Immersive</button></div>
     <div class="quicknav">
       <button type="button" data-route="home" id="qn-home">Home</button>
       <button type="button" data-route="review" id="qn-review">Review cards <span class="badge zero" id="rail-due">0</span></button>
@@ -542,6 +544,12 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="immersive/viz-arrays.js"></script>
+<script src="immersive/viz-structures.js"></script>
+<script src="immersive/steps.js"></script>
+<script src="immersive/voice.js"></script>
+<script src="immersive/player.js"></script>
+<script src="immersive/immersive.js"></script>
 <script>
 (() => {
   const VERDICTS = [
@@ -974,10 +982,12 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     const ph = S.m.phases.find((p) => p.lessons.includes(id));
     $("#view").innerHTML = `
       <div class="lesson-top"><div><p class="eyebrow">${esc(ph.title)}</p><span class="meta">About ${esc(l.hours)} h${(l.problems || []).length ? " · " + l.problems.length + " problems" : ""}${l.cards ? " · has flashcards" : ""}</span></div>
+        <button class="btn im-open" id="im-open">Immersive</button>
         <button class="btn ghost done-btn" id="done-top" aria-pressed="${isDone(id)}">${isDone(id) ? "Lesson done ✓" : "Mark lesson done"}</button></div>
       <article class="md" id="md"><p class="loading">Loading lesson…</p></article>
       <div class="pager">${prev ? `<button class="btn ghost" data-go="${esc(prev)}">← ${esc(lessonOf(prev).title)}</button>` : "<span></span>"}${next ? `<button class="btn ghost" data-go="${esc(next)}">${esc(lessonOf(next).title)} →</button>` : "<span></span>"}</div>`;
     $("#done-top").addEventListener("click", () => toggleDone(id));
+    $("#im-open").addEventListener("click", () => { setMode("immersive"); location.hash = "i-" + id; });
     let text;
     try { text = await fetchLesson(l.file); }
     catch (e) { $("#md").innerHTML = `<p class="loading">This lesson's file couldn't be loaded (${esc(l.file)}). Reload the page to try again.</p>`; return; }
@@ -986,13 +996,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     art.innerHTML = md(text);
     highlight(art);
     decorateLesson(art);
-    art.querySelectorAll("a[href]").forEach((a) => {
-      const href = a.getAttribute("href");
-      if (/^https?:/i.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
-      const base = href.split("#")[0].split("/").pop();
-      const target = Object.keys(S.m.lessons).find((k) => S.m.lessons[k].file.split("/").pop() === base);
-      if (target) a.addEventListener("click", (e) => { e.preventDefault(); go(target); });
-    });
+    linkLessons(art);
     const probs = l.problems || [];
     art.querySelectorAll("h3").forEach((h) => {
       const mt = h.textContent.match(/^\s*P(\d+)\s*[·.:-]/); if (!mt) return;
@@ -1107,7 +1111,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     pendingJump = r.kind === "Lesson" ? null : { heading: r.heading, pnum: r.pnum || null, terms: r.kind === "Text" ? r.terms : null };
     $("#search").blur(); $("#search-res").hidden = true;
     if (location.hash === "#l-" + r.lid && $("#md")) { openDrawer(false); applyPendingJump($("#md")); }
-    else go(r.lid);
+    else location.hash = "l-" + r.lid; // search lands on an exact spot, so it always opens the document
   }
   function applyPendingJump(art) {
     const j = pendingJump; pendingJump = null; if (!j || !art) return;
@@ -1150,6 +1154,15 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     inp.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== inp) ul.hidden = true; }, 150));
   })();
   // Style labelled blockquotes as callouts and add an "On this page" list of sections.
+  function linkLessons(art) {
+    art.querySelectorAll("a[href]").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (/^https?:/i.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
+      const base = href.split("#")[0].split("/").pop();
+      const target = Object.keys(S.m.lessons).find((k) => S.m.lessons[k].file.split("/").pop() === base);
+      if (target) a.addEventListener("click", (e) => { e.preventDefault(); go(target); });
+    });
+  }
   function decorateLesson(art) {
     const kinds = [
       [/^(time|uni module|needs|optional)\b/i, "co-meta"],
@@ -1737,13 +1750,32 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   function routeOf() {
     const h = location.hash.replace(/^#/, "");
     if (h === "review") return { view: "review" };
+    if (h.startsWith("i-") && S.m && S.m.lessons[h.slice(2)]) return { view: "immersive", id: h.slice(2) };
     if (h.startsWith("l-") && S.m && S.m.lessons[h.slice(2)]) return { view: "lesson", id: h.slice(2) };
     return { view: "home" };
   }
-  function go(id) { location.hash = "l-" + id; }
+  // Lessons open as a document or in immersive mode, whichever was used last.
+  const MODE_KEY = "the-path-mode";
+  const getMode = () => { try { return localStorage.getItem(MODE_KEY) === "immersive" ? "immersive" : "read"; } catch (e) { return "read"; } };
+  function setMode(m) { try { localStorage.setItem(MODE_KEY, m); } catch (e) {} document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m))); }
+  function go(id) { location.hash = (getMode() === "immersive" ? "i-" : "l-") + id; }
+  function verdictBox(p, onSet) {
+    const box = document.createElement("div");
+    box.className = "verdict"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Status for " + p.name);
+    VERDICTS.forEach((vd) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.v = vd.v; b.textContent = vd.label;
+      b.setAttribute("aria-pressed", String((S.progress.problems[p.id] || "") === vd.v));
+      b.addEventListener("click", () => { setVerdict(p.id, vd.v); box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); if (onSet) onSet(vd.v); });
+      box.appendChild(b);
+    });
+    return box;
+  }
   function render() {
     if (!S.m) return;
     const r = routeOf(); openDrawer(false);
+    if (r.view === "immersive") { stopReading(true); setMode("immersive"); PathImmersive.open(r.id); if (!$("#rail").children.length) renderRail(r.id); return; }
+    PathImmersive.close();
     if (r.view !== "lesson" || r.id !== A.lessonId) { stopReading(true); A.lessonId = null; }
     renderRail(r.id || null);
     document.body.classList.toggle("reading", r.view === "lesson");
@@ -1762,6 +1794,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     checkAch(true);
   }
   document.addEventListener("click", (e) => {
+    const mo = e.target.closest("[data-mode]"); if (mo) { setMode(mo.dataset.mode); const r = routeOf(); if (mo.dataset.mode === "immersive" && r.view === "lesson") { openDrawer(false); location.hash = "i-" + r.id; } return; }
     const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.dataset.go); return; }
     const rt = e.target.closest("[data-route]"); if (rt) { e.preventDefault(); if (rt.dataset.route === "review") session = null; location.hash = rt.dataset.route; if (location.hash === "#" + rt.dataset.route) render(); }
   });
@@ -1791,7 +1824,10 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     S.order = Array.isArray(S.m.order) && S.m.order.length ? S.m.order.filter((id) => S.m.lessons[id]) : S.m.phases.flatMap((p) => p.lessons);
     S.allOrder = S.order.concat(S.m.phases.flatMap((p) => p.lessons).filter((id) => !S.order.includes(id)));
     Object.entries(S.m.lessons).forEach(([lid, l]) => (l.problems || []).forEach((p, index) => { problemIndex[p.id] = { ...p, lesson: lid, index }; }));
-    syncToggles(); sizeStars(); startStars();
+    syncToggles(); sizeStars(); startStars(); setMode(getMode());
+    PathImmersive.init({ esc, md, fixDetails, highlight, lessonOf, fetchLesson, sfx, toast, toggleDone, isDone, setMode, links: linkLessons, verdict: verdictBox,
+      go: (id) => { location.hash = "i-" + id; }, solved: (pid) => ["ac", "hint"].includes(S.progress.problems[pid]),
+      decorate: decorateLesson, nextOf: (id) => S.allOrder[S.allOrder.indexOf(id) + 1] || null });
     render();
     checkAch(true);
     connectRemote();

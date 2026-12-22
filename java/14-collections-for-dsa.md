@@ -780,7 +780,7 @@ PriorityQueue<Integer> pq = new PriorityQueue<>((a, b) -> b - a);
 `b - a` overflows when `a` and `b` are far apart. With `b = 2_000_000_000` and `a = -2_000_000_000`, the true difference 4·10⁹ wraps to a negative `int`, so the comparator says the opposite of the truth and the heap's order breaks. Since the comparator is the only thing a heap trusts, the wrong element ends up on top and nothing throws an error. Fix: `new PriorityQueue<>((a, b) -> Integer.compare(b, a))`, or `new PriorityQueue<>(Collections.reverseOrder())`.
 </details>
 
-**Q6 (write the code).** Given a `List<Integer>` and a value `x`, remove **every** occurrence of `x` in O(n), without `removeIf`, and without risking `ConcurrentModificationException`. Then explain why `list.remove(x)` alone is wrong twice over.
+**Q6 (write the code).** Given a `List<Integer>` and a value `x`, remove **every** occurrence of `x` in one pass, without `removeIf`, and without risking `ConcurrentModificationException`. Then explain why `list.remove(x)` alone is wrong twice over.
 
 <details><summary>Answer</summary>
 

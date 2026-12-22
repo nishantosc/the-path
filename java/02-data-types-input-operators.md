@@ -106,7 +106,7 @@ One last detail: a whole-number literal is an `int` unless you say otherwise. `l
 
 Sometimes you need to move a value from one type to another. Java splits this into two cases, and the rule behind them is simple: is information at risk?
 
-**Widening** goes from a smaller type to a bigger one: `byte → short → int → long → float → double`, and also `char → int`. Nothing can be lost, so Java does it automatically. `double d = 7;` quietly stores `7.0`.
+**Widening** goes from a smaller type to a bigger one: `byte → short → int → long → float → double`, and also `char → int`. The value always fits in the new type's range, so Java does it automatically. (One small catch: a very large `int` or `long` can get slightly rounded when it becomes a `float` or `double`, because those keep only a limited number of digits.) `double d = 7;` quietly stores `7.0`.
 
 **Narrowing** goes the other way, and it can lose information (the decimals of 9.99, or the high bits of a big `long`). Java makes you write an explicit cast, `(int) 9.99`, as a way of signing for the loss. C++ would often accept `int x = 9.99;` with at most a warning; Java won't compile it.
 
