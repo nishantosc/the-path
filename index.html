@@ -362,6 +362,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
 </style>
 <link rel="stylesheet" href="pages/pages.css">
 <link rel="stylesheet" href="notes/notes.css">
+<link rel="stylesheet" href="study/study.css">
 
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="gridl"></div></div>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -374,6 +375,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     <span class="lvl-chip" id="top-lvl"></span>
     <span class="sound-slot" id="sound-slot-top" hidden></span>
     <button type="button" data-open="finder" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
+    <button type="button" data-open="timer" data-tm="" aria-label="Focus timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4.300l2.600 1.700M9.500 3h5"/></svg><span></span></button>
     <button type="button" data-open="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
   </header>
   <div class="rail" id="rail-nav">
@@ -390,8 +392,9 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     </nav>
     <nav class="rail-l" id="rail" aria-label="Lessons in this part"></nav>
     <div class="rail-b"><a class="lv" href="#progress" id="xpbox"></a>
-      <button type="button" data-open="settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Settings</span></button>
-      <button type="button" id="slim" aria-pressed="false" title="Narrow sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M9.500 5v14"/></svg><span>Narrow sidebar</span></button></div>
+      <button type="button" data-open="timer" data-tm="Focus timer" title="Focus timer (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4.300l2.600 1.700M9.500 3h5"/></svg><span>Focus timer</span><em></em></button>
+      <div class="rail-2"><button type="button" data-open="settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Settings</span></button>
+      <button type="button" id="slim" aria-pressed="false" title="Narrow sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M9.500 5v14"/></svg><span>Narrow sidebar</span></button></div></div>
   </div>
   <main class="main" id="main" tabindex="-1"><div class="wrap" id="view"><p class="loading">Loading your path…</p></div></main>
 </div>
@@ -402,6 +405,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
       <a href="#review" data-nav="review" title="Review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="13" height="11.500" rx="2"/><path d="M8 4.500h10.500a2 2 0 012 2V16"/></svg><span>Review</span><b class="badge zero" data-due hidden>0</b></a>
       <a href="#progress" data-nav="progress" title="Progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 20V11M12 20V4.500M19.500 20v-6"/></svg><span>Progress</span></a>
 </nav>
+<dialog id="timer" aria-labelledby="tm-t"><div class="set-h"><h2 id="tm-t">Focus timer</h2><button type="button" class="alt" data-close>Close</button></div><div class="st-b"></div></dialog>
 <dialog id="finder" aria-label="Search">
   <div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
     <input type="search" id="search" placeholder="Lesson, problem, note or any word" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list"
@@ -459,6 +463,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
 <script src="immersive/labs-2.js"></script>
 <script src="immersive/scenes.js"></script>
 <script src="immersive/practice.js"></script>
+<script src="study/study.js"></script>
 <script src="notes/draw.js"></script>
 <script src="notes/notes.js"></script>
 <script src="immersive/immersive.js"></script>
@@ -500,6 +505,14 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     normalize();
   }
   function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify({ progress: S.progress, logs: S.logs, cards: S.cards })); } catch (e) {} }
+  // Another tab saved something: use the newest version instead of writing over it later.
+  addEventListener("storage", (e) => { if (e.key === LS_KEY && S.m) { loadLocal(); renderXP(); updateBadges(); } });
+  // Hours counted by the study log. Whatever was typed in by hand stays on top of them.
+  function autoHours(k, h) {
+    loadLocal(); const o = S.logs[k] || { h: 0, note: "" }, was = Number(o.h) || 0, had = Number(o.a) || 0, r2 = (x) => Math.round(x * 100) / 100; if ((!S.logs[k] && h * 60 < 5) || Math.abs(h - had) < 0.008) return;
+    const n = Math.min(24, Math.max(0, r2(was - had + h))); if (!n && !o.note) delete S.logs[k]; else S.logs[k] = { ...o, h: n, a: r2(h) }; persist("logs"); renderXP();
+    if (k === todayStr()) { const out = $("#hrs"); if (out) out.textContent = PathStudy.hm(n * 3600); if (was < PathStudy.goal() && n >= PathStudy.goal()) reward(xpTotal()); }
+  }
   function setSync(t) { const el = $("#sync"); if (el) el.textContent = t; }
   function makeWriter(ref) {
     let pending = null, busy = false, timer = null;
@@ -776,7 +789,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     for (let d = start; d <= end; d++) {
       const k = dayStr(d); const h = S.logs[k] ? Number(S.logs[k].h) || 0 : 0;
       const l = h <= 0 ? 0 : h < 2 ? 1 : h < 4 ? 2 : h < 8 ? 3 : 4;
-      cells.push(`<i data-l="${l}" class="${d === end ? "today" : ""}" title="${k}: ${h} h"></i>`);
+      cells.push(`<i data-l="${l}" class="${d === end ? "today" : ""}" title="${k}: ${h ? PathStudy.hm(h * 3600) : "nothing"}"></i>`);
     }
     el.innerHTML = cells.join("");
   }
@@ -873,7 +886,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     terms.forEach((t) => { const re = new RegExp("(" + esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"); h = h.replace(re, "\u0001$1\u0002"); });
     return h.replace(/\u0001/g, "<mark>").replace(/\u0002/g, "</mark>");
   }
-  const PAGES = [["Home", "home"], ["Lessons", "lessons"], ["Practice", "labs"], ["Mixed practice", "i-mix"], ["Review cards", "review"], ["Your notes", "notes"], ["Progress and study log", "progress"]];
+  const PAGES = [["Home", "home"], ["Lessons", "lessons"], ["Practice", "labs"], ["Mixed practice", "i-mix"], ["Review cards", "review"], ["Your notes", "notes"], ["Study time and log", "progress"], ["Progress and study log", "progress"]];
   function quick() { return [...PathPages.recent().slice(0, 5).map((x) => ({ kind: "Lesson", lid: x.id, label: lessonOf(x.id).title, resume: true, where: isDone(x.id) ? "Done" : x.pct ? x.pct + "% through" : "Open recently" })), ...PAGES.map(([label, h]) => ({ kind: "Page", href: h, label }))].map((r) => ({ ...r, terms: [] })); }
   function runSearch(q) {
     const terms = q.toLowerCase().split(/\s+/).filter((t) => t.length > 0);
@@ -1247,14 +1260,14 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     if (!d || d.d !== today()) d = { d: today(), solved: 0, reviews: 0, lessons: 0, cleared: false };
     return d;
   }
-  function bumpDay(k, n = 1) { const d = day(); d[k] = Math.max(0, (d[k] || 0) + n); try { localStorage.setItem(DAY_KEY, JSON.stringify(d)); } catch (e) {} return d; }
+  function bumpDay(k, n = 1) { PathStudy.count(k, n); const d = day(); d[k] = Math.max(0, (d[k] || 0) + n); try { localStorage.setItem(DAY_KEY, JSON.stringify(d)); } catch (e) {} return d; }
   function quests() {
     const d = day();
     return [
       { ic: "🃏", t: "Review 10 flashcards", have: d.reviews, need: 10 },
       { ic: "🧩", t: "Solve 2 problems", have: d.solved, need: 2 },
       { ic: "📘", t: "Finish a lesson", have: d.lessons, need: 1 },
-      { ic: "⏱️", t: "Log today's hours", have: S.logs[todayStr()] ? 1 : 0, need: 1 },
+      { ic: "⏱️", t: `Study ${PathStudy.goal()} hour${PathStudy.goal() === 1 ? "" : "s"}`, have: Math.floor(PathStudy.total(todayStr()) / 360) / 10, need: PathStudy.goal() },
     ];
   }
   function checkClear() {
@@ -1307,8 +1320,8 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
 
   // sound (synthesised, no files)
   let actx = null;
-  function sfx(kind) {
-    if (!G.prefs.sfx) return;
+  function sfx(kind, always) {
+    if (!G.prefs.sfx && !always) return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === "suspended") actx.resume();
@@ -1700,6 +1713,7 @@ body.reading .bg { opacity: .35; } body.reading .bg * { animation-play-state: pa
     PathImmersive.init({ doneIds: () => Object.keys(S.progress.lessons).filter((id) => isDone(id) && lessonOf(id)), esc, md, fixDetails, highlight, lessonOf, fetchLesson, sfx, toast, toggleDone, isDone, setMode, links: linkLessons, verdict: verdictBox,
       go: (id) => { location.hash = "i-" + id; }, solved: (pid) => ["ac", "hint"].includes(S.progress.problems[pid]),
       decorate: decorateLesson, nextOf: (id) => S.allOrder[S.allOrder.indexOf(id) + 1] || null });
+    PathStudy.init({ lessonOf, isDone, toast, sfx, today, dayStr, logs: () => S.logs, auto: autoHours, open: openDialog, redraw: () => { if (["home", "progress"].includes(routeOf().view)) softRender(); } });
     PathNotes.init({ lessonOf, highlight, toast, sfx, todayStr, order: () => S.allOrder, changed: (gone) => { if (gone && S.cards.s[gone]) { delete S.cards.s[gone]; persist("cards"); } if (routeOf().view !== "review") session = null; updateBadges(); }, cardState: (id, st) => { if (st) { S.cards.s[id] = st; persist("cards"); updateBadges(); } return S.cards.s[id]; } });
     PathPages.init({ touched: (id) => (lessonOf(id).problems || []).some((p) => S.progress.problems[p.id]), S, esc, lessonOf, isDone, phaseStats, nextUp, verdictCounts, streak, resolveDue, problemIndex, countDue, restOn: () => G.prefs.rest !== false, lvlInfo, quests, day, XP, ACH, achCtx, today, todayStr, dayStr, persist, xpTotal, reward, sfx, toast, getMode, renderHeat, redid, focus });
     window.PathShell = { last: () => { const l = lastPage; if (l && l.k) POS.pending = POS[l.k] || 0; return l ? l.h || "#home" : ""; } };
