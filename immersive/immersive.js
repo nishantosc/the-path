@@ -21,7 +21,7 @@
     const virt = window.PathPractice.session(id, C, ST), l = virt ? virt.l : C.lessonOf(id), root = el("div", "im"); root.style.setProperty("--fs", ST.size); root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Immersive lesson: " + l.title);
     root.innerHTML = `<div class="im-main"><header class="im-top"><button type="button" class="im-ic" data-a="close" aria-label="Close lesson" title="Close (Esc)">${IC.x}</button><button type="button" class="im-title" data-a="map" aria-expanded="false" title="Sections"><span></span>${IC.dn}</button><button type="button" class="im-ic" data-a="voice"></button><button type="button" class="im-ic" data-a="auto" title="Hands-free: moves on by itself when the voice finishes">${IC.auto}</button><button type="button" class="im-ic" data-a="read" aria-label="Open the full page beside this (R)" title="Reader (R)">${IC.book}</button><button type="button" class="im-ic" data-a="ask" aria-label="Ask about this step (A)" title="Ask (A)">${IC.ask}</button></header><div class="im-dash" aria-hidden="true"></div><nav class="im-map" hidden aria-label="Sections of this lesson"></nav><div class="im-stage" tabindex="-1"><div class="im-col"><p class="loading">Getting your lesson ready…</p></div></div><footer class="im-foot"><button type="button" class="im-btn" data-a="back">Back</button><span class="im-where"></span><button type="button" class="im-btn prime" data-a="next">Continue</button></footer></div><aside class="im-side" hidden aria-label="Reader and Ask"><div class="im-sh"><div role="tablist"><button type="button" role="tab" data-tab="read">Reader</button><button type="button" role="tab" data-tab="ask">Ask</button></div><button type="button" class="im-ic" data-a="side" aria-label="Close this pane">${IC.x}</button></div><div class="im-sb md" data-pane="read"></div><div class="im-sb" data-pane="ask" hidden></div></aside><div class="im-sr" aria-live="polite"></div>`;
     document.body.append(root); document.body.classList.add("im-on");
-    const me = (R = { id, l, root, i: -1, t0: Date.now(), focus: document.activeElement, w: null, side: "", chat: [], breakAt: Date.now() + 50 * 60000 }); q(".im-title span").textContent = l.title; root.addEventListener("click", onClick); paintTop();
+    const me = (R = { id, l, root, i: -1, t0: Date.now(), focus: document.activeElement, w: null, side: "", chat: [] }); q(".im-title span").textContent = l.title; root.addEventListener("click", onClick); paintTop();
     if (virt) { q('[data-a="read"]').hidden = true; q('[data-tab="read"]').hidden = true;  }
     try {
       const J = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -81,12 +81,12 @@
       col.append(body);
       if (s.kind === "problem") { const p = (r.l.problems || [])[s.p - 1]; if (p) { const b = C.verdict(p, () => {}); const go = p.url ? `<a class="im-btn prime" href="${C.esc(p.url)}" target="_blank" rel="noopener">Open on ${C.esc(p.judge || "the judge")}</a>` : ""; const bar = el("div", "im-ide", `<p>This one belongs in your own IDE. Try it properly before opening a hint.</p>${go}`); bar.append(b); col.append(bar); } }
     }
+    if (window.PathPages.rest(was >= 0 && i > was)) (from >= 0 ? col.lastChild : col).append(window.PathPages.restNote());
     const stage = q(".im-stage"); if (!same) { stage.replaceChildren(col); stage.scrollTop = 0; } if (from >= 0 && (same || i > from)) i === from ? stage.scrollTo({ top: 0 }) : bringUp(col.lastChild, same); if (s.kind === "play") col.style.marginTop = Math.max(4, Math.min(stage.clientHeight * 0.09, (stage.clientHeight - 60 - col.offsetHeight) / 2)) + "px";
     if (was >= 0) C.sfx("flip"); paintDash(); foot(); if (r.side === "read") follow(was < 0); askChips();
     q(".im-sr").textContent = `Step ${i + 1} of ${r.steps.length}. ${s.title}`;
     if (!r.root.contains(document.activeElement) || document.activeElement === document.body || stage.contains(document.activeElement)) stage.focus({ preventScroll: true });
     speak(); ahead();
-    if (Date.now() > r.breakAt && was >= 0 && r.steps[was].chap !== s.chap) { r.breakAt = Date.now() + 50 * 60000; C.toast("🌿", "50 minutes in", "Good moment for a five-minute break. Your place is saved."); }
   }
   // The opening screen leads with what you'll be able to do; time, needs and uni module sit quietly below it.
   function opening(body) {

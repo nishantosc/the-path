@@ -57,7 +57,7 @@
     const rest = R.filter((x) => x.id !== main).slice(0, 3), xp = X.XP;
     v.innerHTML = `<header class="pg-h"><h1>${hi}</h1><p>${st ? `${st}-day streak. ${log && log.h ? "Today counts already." : "Log some time today to keep it."}` : fresh ? "Everything you do is saved in this browser. You can take a backup in Settings." : "One lesson and a few problems make a good day."}</p></header>
       <div class="home"><div class="col">${now}
-        <section aria-labelledby="fit-t"><div class="sec-h"><h2 id="fit-t">How much time do you have?</h2><div class="seg" role="radiogroup" aria-labelledby="fit-t">${TIMES.map(([k, t]) => `<button type="button" role="radio" data-time="${k}" aria-checked="${k === time}" tabindex="${k === time ? 0 : -1}">${t}</button>`).join("")}</div></div><div id="plan">${plan(time, cur, nx)}</div></section></div>
+        <section aria-labelledby="fit-t"><div class="sec-h"><h2 id="fit-t">How much time do you have?</h2><div class="seg" role="radiogroup" aria-labelledby="fit-t">${TIMES.map(([k, t]) => `<button type="button" role="radio" data-time="${k}" aria-checked="${k === time}" tabindex="${k === time ? 0 : -1}">${t}</button>`).join("")}</div></div><div id="plan">${plan(time, cur, nx)}</div></section>${road()}</div>
       <aside class="col side"><section aria-labelledby="day-t"><h2 id="day-t">Today</h2>${week()}
           <div class="hours"><span id="hrs-l">Hours today</span><button type="button" data-h="-0.5" aria-label="Half an hour less">−</button><output id="hrs" aria-labelledby="hrs-l">${log ? hrs(log.h) : 0}</output><button type="button" data-h="0.5" aria-label="Half an hour more">+</button></div>
           <ul class="qs">${qs.map((q) => { const ok = q.have >= q.need; return `<li class="${ok ? "ok" : ""}"><i>${ok ? IC.check : ""}</i><span>${X.esc(q.t)}</span><em>${ok ? "done" : `${q.have} of ${q.need}`}</em></li>`; }).join("")}</ul><p class="mut sm">${X.day().cleared ? "All four done. See you tomorrow." : `All four give a bonus of ${xp.clear} XP.`}</p></section>
@@ -66,6 +66,20 @@
     seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(b); }); seg.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const B = [...seg.children], b = B[(B.indexOf(document.activeElement) + d + B.length) % B.length]; b.focus(); pick(b); });
     v.querySelector(".hours").addEventListener("click", (e) => { const b = e.target.closest("[data-h]"); if (!b) return; const k = X.todayStr(), o = X.S.logs[k] || { h: 0, note: "" }, h = Math.max(0, Math.min(24, (Number(o.h) || 0) + +b.dataset.h)), x0 = X.xpTotal(); if (h === 0 && !o.note) delete X.S.logs[k]; else X.S.logs[k] = { ...o, h }; X.persist("logs"); const d = b.dataset.h; home(v); v.querySelector(`[data-h="${d}"]`).focus(); X.sfx("tick"); if (+d > 0) X.reward(x0); });
   }
+
+  // ---------- the road ahead: four stops, where you are, and what's left to the next one ----------
+  const STOPS = [["Uni DSA", ["1A", "1B", "1C"], "you've covered your whole uni course"], ["Core DSA", ["2"], "you can solve most medium problems"], ["Interviews", ["L", "T"], "you're ready for interviews"], ["ICPC", ["3"], "you're ready for ICPC regionals"]];
+  function road() {
+    const st = STOPS.map(([n, ph, goal]) => { const ids = X.S.order.filter((id) => ph.includes(phaseOf(id).id)); let all = 0, left = 0, todo = null; ids.forEach((id) => { const l = X.lessonOf(id), h = Number(l.hours) || 0, p = X.isDone(id) ? null : place(id); all += h; if (X.isDone(id)) return; todo = todo || id; left += h * (1 - (p && p.real ? p.pct / 100 : 0)); }); return { n, goal, all, left, todo, ph: phaseOf(todo || ids[0]).id }; });
+    const k = st.findIndex((s) => s.todo); if (k < 0) return ""; const c = st[k], total = st.reduce((a, s) => a + s.left, 0), rnd = (h) => (h < 10 ? hrs(h) : Math.round(h));
+    return `<section class="road" aria-labelledby="road-t"><h2 id="road-t">Your road</h2><ol class="map">${st.map((s, i) => `<li class="${!s.todo ? "ok" : i === k ? "here" : ""}" style="--p:${s.all ? Math.round((1 - s.left / s.all) * 100) : 0}%"><a href="#p-${s.ph}"${i === k ? ' aria-current="step"' : ""}><i>${s.todo ? "" : IC.check}</i><b>${s.n}</b><small>${s.todo ? `${rnd(s.left)} h left` : "done"}</small></a></li>`).join("")}</ol><p class="mut">About ${rnd(c.left)} hours until ${c.goal}${k < 3 ? `, and ${rnd(total)} to finish everything` : ""}.</p></section>`;
+  }
+
+  // ---------- a quiet word after 50 minutes ----------
+  // Study time counts across lessons and both modes; 15 minutes away counts as a break. Says yes once, at a moment where a line can be shown.
+  const REST = "the-path-rest";
+  function rest(canShow) { const now = Date.now(), r = LS(REST, null) || {}; if (!r.s || now - r.l > 9e5) r.s = now; r.l = now; const due = canShow && X.restOn() && now - r.s >= 3e6; if (due) r.s = now; put(REST, r); return due; }
+  function restNote() { const p = document.createElement("p"); p.className = "rest"; p.textContent = "That's about 50 minutes of study. Five minutes away from the screen will help it stick. Your place is saved."; return p; }
 
   // ---------- Lessons ----------
   function lessons(v, pid) {
@@ -119,5 +133,5 @@
     const mine = Object.keys(X.S.progress.lessons).filter(X.isDone).length; if (!confirm(`Replace what's in this browser (${plural(mine, "finished lesson")}) with the backup from ${o.date} (${plural(o.n, "finished lesson")})?`)) { say("Nothing was changed."); return; }
     KEYS.forEach((k) => { if (o.data[k] != null) localStorage.setItem(k, o.data[k]); else localStorage.removeItem(k); }); location.reload();
   }
-  window.PathPages = { init: (x) => (X = x), home, lessons, progress, redo, noteReading, place, recent, backup, restore };
+  window.PathPages = { init: (x) => (X = x), rest, restNote, home, lessons, progress, redo, noteReading, place, recent, backup, restore };
 })();

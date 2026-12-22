@@ -144,7 +144,7 @@ body.im-on { overflow: hidden; }
 .im { font-variant-ligatures: no-contextual; }
 
 /* ---------- Comfort: text size ---------- */
-.im-body, .im-lead { font-size: calc(19px * var(--fs, 1)); } .im-goal { font-size: calc(21px * var(--fs, 1)); } .im-body pre, .im-play pre { font-size: calc(15px * var(--fs, 1)); } .im-opt, .im-why, .vz-note, .vz-q { font-size: calc(17.5px * var(--fs, 1)); }
+.im-body.md, .im-lead { font-size: calc(18.5px * var(--fs, 1)); } .im-goal { font-size: calc(21px * var(--fs, 1)); } .im-body.md pre, .im-play pre { font-size: calc(15px * var(--fs, 1)); } .im-opt, .im-why, .vz-note, .vz-q { font-size: calc(17.5px * var(--fs, 1)); }
 .im-size { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 12px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; } .im-size span { flex: 1; } .im-map .im-size button { width: 48px; justify-content: center; border: 1px solid var(--line); font-weight: 600; }
 
 /* ---------- Labs ---------- */
@@ -187,7 +187,7 @@ body.im-on { overflow: hidden; }
 /* ---------- Practice page ---------- */
 .pl-lead { max-width: 62ch; font-size: 17px; } .pl-small { margin-top: -4px; color: var(--muted); } .pl-g { margin-top: 30px; } .pl-g h2 { margin: 0 0 6px; font-size: 19px; } .pl-g ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); column-gap: 32px; }
 .pl-g a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 16px; } .pl-g a:hover { color: var(--accent); } .pl-g em { font-style: normal; font-size: 13px; color: var(--muted); } .pl-g em.ok { color: var(--ac); }
-@media (max-width: 640px) { .im-body, .im-lead { font-size: calc(18px * var(--fs, 1)); } .im-body pre, .im-play pre { font-size: calc(13.5px * var(--fs, 1)); } .lb-prog { margin-bottom: 14px; } .so-card { min-height: 110px; padding: 18px; } }
+@media (max-width: 640px) { .im-body.md, .im-lead { font-size: calc(17px * var(--fs, 1)); } .im-body.md pre, .im-play pre { font-size: calc(13.5px * var(--fs, 1)); } .lb-prog { margin-bottom: 14px; } .so-card { min-height: 110px; padding: 18px; } }
 
 /* Picture and controls: side by side when there's room, otherwise the controls stay pinned at the bottom, in thumb reach. */
 .im-stage { container-type: inline-size; }
