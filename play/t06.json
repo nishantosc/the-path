@@ -1,0 +1,259 @@
+{
+ "items": [
+  {
+   "at": "The re-solve queue, sped up",
+   "type": "predict",
+   "q": "Day 3. You re-solve Koko Eating Bananas in 17 minutes, but the first run fails: a wrong rounding, which you then fix. What happens to the problem?",
+   "opts": [
+    "Tick it, it was under 20 minutes",
+    "Back on the queue, for tomorrow",
+    "Back on the queue, for two days later"
+   ],
+   "a": 2,
+   "why": "Fast enough, but not clean: you only found the bug by running it, and in many live rounds you can't run anything. Tomorrow is for problems you couldn't solve at all. Two days give you time to forget a little, and that's what makes it a real test."
+  },
+  {
+   "at": "Online assessments (OAs)",
+   "type": "sort",
+   "title": "Live round, online test, or both?",
+   "say": "Two games with different rules. When does this move help you?",
+   "bins": [
+    "Live round",
+    "Online assessment",
+    "Both"
+   ],
+   "items": [
+    [
+     "Submit the slow version first, to bank its points",
+     1,
+     "Many platforms give points per hidden test. In a live round, you'd describe the slow version in two sentences."
+    ],
+    [
+     "Say \"give me thirty seconds to check this loop\"",
+     0,
+     "Somebody is wondering why you're quiet. A platform isn't."
+    ],
+    [
+     "Look at the limits on n before you choose an approach",
+     2,
+     "The limits tell you what's fast enough, no matter who's watching."
+    ],
+    [
+     "Read every problem before you code the first",
+     1,
+     "You see them all at once, and the easiest isn't always on top."
+    ],
+    [
+     "Try n = 1 and very large values",
+     2,
+     "Hidden tests check them, and so does an interviewer with a pen."
+    ],
+    [
+     "Ask whether the values can be negative",
+     0,
+     "Only a person can answer. In an online test, the statement has to tell you."
+    ],
+    [
+     "Search your code for leftover `cout` lines before you hand it in",
+     1,
+     "One debug line can fail every hidden test. In a live round, nobody compares the output byte by byte."
+    ],
+    [
+     "Say \"I'm running short, here's what's left to do\"",
+     0,
+     "A person gives credit for a clear explanation. A platform only counts what passes."
+    ]
+   ],
+   "why": "A person scores your thinking, a platform scores your output. Good habits like checking the limits and the edge cases count in both."
+  },
+  {
+   "at": "After the interview",
+   "type": "sort",
+   "title": "What really went wrong?",
+   "say": "These are lines from your notes after a hard week. Which skill needs the practice?",
+   "bins": [
+    "Recognition",
+    "Implementation",
+    "Communication",
+    "Testing"
+   ],
+   "items": [
+    [
+     "\"I only saw that it was a heap problem when they said so.\"",
+     0,
+     "The tool was there, but nothing told you to reach for it. Mixed practice helps."
+    ],
+    [
+     "\"I knew it was BFS, but my code turned into a tangle and I didn't finish.\"",
+     1,
+     "The idea was right. Re-solve it until your hands know it."
+    ],
+    [
+     "\"They asked twice what I was doing.\"",
+     2,
+     "Your thinking may have been fine. They couldn't hear it."
+    ],
+    [
+     "\"I said I was done, and they pointed out that n = 1 crashes.\"",
+     3,
+     "One minute with the smallest input would have found it."
+    ],
+    [
+     "\"Fifteen minutes on a sliding window. It needed prefix sums, because of the negative values.\"",
+     0,
+     "You wrote a lot of code, but the mistake came before the first line. The signal was the negative values."
+    ],
+    [
+     "\"I had the plan after five minutes and told them after twenty.\"",
+     2,
+     "The plan was good. For fifteen minutes, they had nothing to write down."
+    ],
+    [
+     "\"It was binary search, I said so at once. Then I fought with `lo` and `hi` until time was up.\"",
+     1,
+     "You recognised it right away. The template has to come out without a fight."
+    ],
+    [
+     "\"The sum didn't fit in an `int`. They had to tell me.\"",
+     3,
+     "Try the largest values as a test case, every time, before you say you're done."
+    ]
+   ],
+   "why": "\"It went badly\" gives you nothing to practise. Ask where it first went wrong: seeing it, writing it, saying it or checking it. Then you know what next week is for."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Find Koko's speed",
+   "say": "New piles: 30, 11, 23, 4, 20, and she has `h = 6` hours. Each round tests one speed, `mid`. For the hours, round every pile up on its own.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> piles = {30, 11, 23, 4, 20};\n    int h = 6;",
+   "code": "int lo = 1, hi = 30;\nwhile (lo < hi) {\n    int mid = lo + (hi - lo) / 2;\n    long long hours = 0;\n    for (int p : piles) hours += (p + mid - 1) / mid;\n    if (hours <= h) hi = mid;\n    else lo = mid + 1;\n}\ncout << lo;",
+   "post": "}",
+   "watch": {
+    "4": [
+     "lo",
+     "hi",
+     "mid"
+    ],
+    "6": [
+     "lo",
+     "hi",
+     "mid",
+     "hours"
+    ],
+    "9": [
+     "lo"
+    ]
+   },
+   "ask": [
+    "mid",
+    "hours",
+    "lo"
+   ],
+   "why": "At speed 22, the pile of 23 takes two hours because of a single banana. At 23 it takes one. That's why the answer is exactly the size of a pile here. Five tests were enough for thirty speeds.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "lo": "1",
+      "hi": "30",
+      "mid": "15"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "lo": "1",
+      "hi": "30",
+      "mid": "15",
+      "hours": "8"
+     },
+     "ask": "hours"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "16",
+      "hi": "30",
+      "mid": "23"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 6,
+     "v": {
+      "lo": "16",
+      "hi": "30",
+      "mid": "23",
+      "hours": "6"
+     },
+     "ask": "hours"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "16",
+      "hi": "23",
+      "mid": "19"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 6,
+     "v": {
+      "lo": "16",
+      "hi": "23",
+      "mid": "19",
+      "hours": "8"
+     },
+     "ask": "hours"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "20",
+      "hi": "23",
+      "mid": "21"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 6,
+     "v": {
+      "lo": "20",
+      "hi": "23",
+      "mid": "21",
+      "hours": "7"
+     },
+     "ask": "hours"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "22",
+      "hi": "23",
+      "mid": "22"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 6,
+     "v": {
+      "lo": "22",
+      "hi": "23",
+      "mid": "22",
+      "hours": "7"
+     }
+    },
+    {
+     "l": 9,
+     "v": {
+      "lo": "23"
+     },
+     "ask": "lo"
+    }
+   ],
+   "stamp": 429
+  }
+ ]
+}

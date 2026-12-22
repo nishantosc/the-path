@@ -1,9 +1,517 @@
-{ "items": [
-  {"at":"2. Constructors and `this`","type":"predict","q":"What happens here?","code":"class Box {\n    int size;\n    Box(int size) { this.size = size; }\n}\n\n// in main:\nBox b = new Box();\nSystem.out.println(b.size);","lang":"java","opts":["Prints `0`","Doesn't compile","Crashes with a `NullPointerException`"],"a":1,"why":"Java's free no-argument constructor exists only while you write none of your own. `Box(int)` made it disappear, so `new Box()` has nothing to call."},
-  {"at":"2. Constructors and `this`","type":"type","title":"Fill the fields","prompt":"Store both parameters in the fields that share their names.","code":"Student(String name, int marks) {\n    [[this.name = name]];\n    [[this.marks = marks]];\n}","hint":"Inside the constructor, a plain `name` means the parameter.","why":"`this.` picks the field. Without it you'd assign the parameter to itself, and Java wouldn't complain.","lang":"java","pre":"","post":""},
-  {"at":"4. `static` vs instance members","type":"predict","q":"What does this print?","code":"class Ticket {\n    static int sold = 0;\n    int number = 0;\n    Ticket() { sold++; number++; }\n}\n\n// in main:\nTicket a = new Ticket(), b = new Ticket(), c = new Ticket();\nSystem.out.println(c.number + \" \" + Ticket.sold);","lang":"java","opts":["`3 3`","`1 1`","`1 3`"],"a":2,"why":"Every ticket gets its own `number`, starting from 0 and bumped once. `sold` exists only once, and all three constructors bump that same variable."},
-  {"at":"6. Inheritance, overriding, polymorphism","type":"viz","algo":"custom","title":"Two questions, two moments","say":"The compiler looks at the variable. The running program looks at the object.","frames":[{"note":"The variable a is declared as an Animal, but the object it points to is a Dog.","rows":[{"k":"grid","label":"code","cells":[["Animal a = new Dog(\"Bo\");"],["a.speak();"],["a.fetch();"]],"st":{"0,0":"cur"}},{"k":"mem","label":"variable, declared type Animal","boxes":[{"label":"a","value":"arrow","to":"Dog object","st":"cur"}]},{"k":"mem","label":"heap","boxes":[{"label":"Dog object","value":"name = Bo"}]}]},{"note":"For a dot speak, the compiler asks: does Animal have a speak method? It does, so the call is allowed.","rows":[{"k":"grid","label":"code","cells":[["Animal a = new Dog(\"Bo\");"],["a.speak();"],["a.fetch();"]],"st":{"1,0":"cur"}},{"k":"map","label":"Animal has","pairs":[["speak()","yes"],["fetch()","no"]],"hot":"speak()"}],"ask":{"q":"Now the program runs. Whose `speak()` is used?","opts":["Animal's, because of the variable","Dog's, because of the object"],"a":1,"why":"At runtime Java follows the arrow to the real object and uses that object's version."}},{"note":"The object is a Dog, so we hear Woof.","rows":[{"k":"grid","label":"code","cells":[["Animal a = new Dog(\"Bo\");"],["a.speak();"],["a.fetch();"]],"st":{"1,0":"ok"}},{"k":"mem","label":"heap","boxes":[{"label":"Dog object","value":"name = Bo","st":"cur"}]},{"k":"text","t":"Prints: Bo says Woof"}]},{"note":"Now a dot fetch. The compiler asks the same question about fetch.","rows":[{"k":"grid","label":"code","cells":[["Animal a = new Dog(\"Bo\");"],["a.speak();"],["a.fetch();"]],"st":{"2,0":"cur"}},{"k":"map","label":"Animal has","pairs":[["speak()","yes"],["fetch()","no"]],"hot":"fetch()"}],"ask":{"q":"The object really is a Dog that can fetch. Does this line compile?","opts":["Yes","No"],"a":1,"why":"The compiler knows only the declared type, and an `Animal` in general can't fetch. Tomorrow `a` might hold a Cat."}},{"note":"So the line is refused before the program ever runs. The variable decides what you may call. The object decides what happens.","rows":[{"k":"grid","label":"code","cells":[["Animal a = new Dog(\"Bo\");"],["a.speak();"],["a.fetch();"]],"st":{"1,0":"ok","2,0":"no"}}]}]},
-  {"at":"6. Inheritance, overriding, polymorphism","type":"predict","q":"Look closely at `Dog`. What does this print?","code":"class Animal {\n    void speak() { System.out.println(\"...\"); }\n}\nclass Dog extends Animal {\n    void speak(int times) { System.out.println(\"Woof\"); }\n}\n\n// in main:\nAnimal a = new Dog();\na.speak();","lang":"java","opts":["`...`","`Woof`","Doesn't compile"],"a":0,"why":"`speak(int)` has different parameters, so it's a second method next to the old one, not a replacement. `@Override` above it would have turned this mistake into a compile error."},
-  {"at":"7. Abstract classes vs interfaces","type":"predict","q":"A `Duck` and a `Plane` should both be usable wherever something can fly. They share no code and no fields. What fits best?","opts":["An abstract class `FlyingThing` that both extend","An interface `Flyer` that both implement","Let `Plane` extend `Duck`"],"a":1,"why":"They share an ability, not a family. An interface also leaves each class free to extend something else, and a class gets only one parent."},
-  {"at":"9. Full mini example: BankAccount","type":"order","title":"A withdrawal with a guard","prompt":"Take money out only if the amount is positive and the balance covers it. Report whether it worked.","lines":["public boolean withdraw(double amt) {","    if (amt <= 0 || amt > balance) return false;","    balance -= amt;","    return true;","}"],"extra":["    if (amt > balance) balance = 0;"],"hint":"Check everything before you change anything.","why":"If the guard refuses, the object is left exactly as it was. The caller hears `false` and decides what to do.","lang":"java","pre":"","post":""}
-] }
+{
+ "items": [
+  {
+   "at": "2. Constructors and `this`",
+   "type": "predict",
+   "q": "What happens here?",
+   "code": "class Box {\n    int size;\n    Box(int size) { this.size = size; }\n}\n\n// in main:\nBox b = new Box();\nSystem.out.println(b.size);",
+   "lang": "java",
+   "opts": [
+    "Prints `0`",
+    "Doesn't compile",
+    "Crashes with a `NullPointerException`"
+   ],
+   "a": 1,
+   "why": "Java's free no-argument constructor exists only while you write none of your own. `Box(int)` made it disappear, so `new Box()` has nothing to call."
+  },
+  {
+   "at": "2. Constructors and `this`",
+   "type": "type",
+   "title": "Fill the fields",
+   "prompt": "Store both parameters in the fields that share their names.",
+   "code": "Student(String name, int marks) {\n    [[this.name = name]];\n    [[this.marks = marks]];\n}",
+   "hint": "Inside the constructor, a plain `name` means the parameter.",
+   "why": "`this.` picks the field. Without it you'd assign the parameter to itself, and Java wouldn't complain.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "4. `static` vs instance members",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "class Ticket {\n    static int sold = 0;\n    int number = 0;\n    Ticket() { sold++; number++; }\n}\n\n// in main:\nTicket a = new Ticket(), b = new Ticket(), c = new Ticket();\nSystem.out.println(c.number + \" \" + Ticket.sold);",
+   "lang": "java",
+   "opts": [
+    "`3 3`",
+    "`1 1`",
+    "`1 3`"
+   ],
+   "a": 2,
+   "why": "Every ticket gets its own `number`, starting from 0 and bumped once. `sold` exists only once, and all three constructors bump that same variable."
+  },
+  {
+   "type": "trace",
+   "lang": "java",
+   "pre": "struct Obj { int n = 0; };\nstruct { int total = 0; } Counter;\nstruct Ref { Obj* p = new Obj; int val() const { return p->n; } void inc() { p->n++; Counter.total++; } };\n#define value val()\nint main() {",
+   "post": "}",
+   "at": "4. `static` vs instance members",
+   "title": "Whose number is it?",
+   "say": "Two questions at every line: which object does the name point to, and does the number belong to the object or to the class?",
+   "code": "class Counter {\n    static int total = 0;\n    int value = 0;\n    void inc() { value++; total++; }\n}\n// in main:\nCounter a = new Counter(), b = new Counter();\na.inc(); a.inc();\nb.inc();\nb = a;\nb.inc();\nb = new Counter();\nb.inc();\nSystem.out.println(a.value + \" \" + b.value);\nSystem.out.println(Counter.total);",
+   "cpp": "\n\n\n\n\n\nRef a, b;\na.inc(); a.inc();\nb.inc();\nb = a;\nb.inc();\nb = Ref();\nb.inc();\ncout << a.value << \" \" << b.value;\ncout << Counter.total;",
+   "watch": {
+    "8": [
+     "a.value",
+     "b.value"
+    ],
+    "9": [
+     "a.value",
+     "b.value"
+    ],
+    "10": [
+     "a.value",
+     "b.value"
+    ],
+    "11": [
+     "a.value",
+     "b.value"
+    ],
+    "12": [
+     "a.value"
+    ],
+    "13": [
+     "a.value",
+     "b.value"
+    ],
+    "14": [
+     "a.value",
+     "b.value"
+    ],
+    "15": [
+     "Counter.total"
+    ]
+   },
+   "ask": [
+    "a.value",
+    "b.value",
+    "Counter.total"
+   ],
+   "why": "After `b = a` there was one object with two names, so `b.inc()` showed up in `a`. The second counter's 1 was left behind with nobody pointing to it. The class kept count of all five calls, whichever object they hit.",
+   "turns": [
+    {
+     "l": 8,
+     "v": {
+      "a.value": "0",
+      "b.value": "0"
+     }
+    },
+    {
+     "l": 9,
+     "v": {
+      "a.value": "2",
+      "b.value": "0"
+     },
+     "ask": "a.value"
+    },
+    {
+     "l": 10,
+     "v": {
+      "a.value": "2",
+      "b.value": "1"
+     },
+     "ask": "b.value"
+    },
+    {
+     "l": 11,
+     "v": {
+      "a.value": "2",
+      "b.value": "2"
+     },
+     "ask": "b.value"
+    },
+    {
+     "l": 12,
+     "v": {
+      "a.value": "3"
+     },
+     "ask": "a.value"
+    },
+    {
+     "l": 13,
+     "v": {
+      "a.value": "3",
+      "b.value": "0"
+     },
+     "ask": "b.value"
+    },
+    {
+     "l": 14,
+     "v": {
+      "a.value": "3",
+      "b.value": "1"
+     },
+     "ask": "b.value"
+    },
+    {
+     "l": 15,
+     "v": {
+      "Counter.total": "5"
+     },
+     "ask": "Counter.total"
+    }
+   ],
+   "stamp": 897
+  },
+  {
+   "at": "6. Inheritance, overriding, polymorphism",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Two questions, two moments",
+   "say": "The compiler looks at the variable. The running program looks at the object.",
+   "frames": [
+    {
+     "note": "The variable a is declared as an Animal, but the object it points to is a Dog.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "Animal a = new Dog(\"Bo\");"
+        ],
+        [
+         "a.speak();"
+        ],
+        [
+         "a.fetch();"
+        ]
+       ],
+       "st": {
+        "0,0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "variable, declared type Animal",
+       "boxes": [
+        {
+         "label": "a",
+         "value": "arrow",
+         "to": "Dog object",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "heap",
+       "boxes": [
+        {
+         "label": "Dog object",
+         "value": "name = Bo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "For a dot speak, the compiler asks: does Animal have a speak method? It does, so the call is allowed.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "Animal a = new Dog(\"Bo\");"
+        ],
+        [
+         "a.speak();"
+        ],
+        [
+         "a.fetch();"
+        ]
+       ],
+       "st": {
+        "1,0": "cur"
+       }
+      },
+      {
+       "k": "map",
+       "label": "Animal has",
+       "pairs": [
+        [
+         "speak()",
+         "yes"
+        ],
+        [
+         "fetch()",
+         "no"
+        ]
+       ],
+       "hot": "speak()"
+      }
+     ],
+     "ask": {
+      "q": "Now the program runs. Whose `speak()` is used?",
+      "opts": [
+       "Animal's, because of the variable",
+       "Dog's, because of the object"
+      ],
+      "a": 1,
+      "why": "At runtime Java follows the arrow to the real object and uses that object's version."
+     }
+    },
+    {
+     "note": "The object is a Dog, so we hear Woof.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "Animal a = new Dog(\"Bo\");"
+        ],
+        [
+         "a.speak();"
+        ],
+        [
+         "a.fetch();"
+        ]
+       ],
+       "st": {
+        "1,0": "ok"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "heap",
+       "boxes": [
+        {
+         "label": "Dog object",
+         "value": "name = Bo",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "Prints: Bo says Woof"
+      }
+     ]
+    },
+    {
+     "note": "Now a dot fetch. The compiler asks the same question about fetch.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "Animal a = new Dog(\"Bo\");"
+        ],
+        [
+         "a.speak();"
+        ],
+        [
+         "a.fetch();"
+        ]
+       ],
+       "st": {
+        "2,0": "cur"
+       }
+      },
+      {
+       "k": "map",
+       "label": "Animal has",
+       "pairs": [
+        [
+         "speak()",
+         "yes"
+        ],
+        [
+         "fetch()",
+         "no"
+        ]
+       ],
+       "hot": "fetch()"
+      }
+     ],
+     "ask": {
+      "q": "The object really is a Dog that can fetch. Does this line compile?",
+      "opts": [
+       "Yes",
+       "No"
+      ],
+      "a": 1,
+      "why": "The compiler knows only the declared type, and an `Animal` in general can't fetch. Tomorrow `a` might hold a Cat."
+     }
+    },
+    {
+     "note": "So the line is refused before the program ever runs. The variable decides what you may call. The object decides what happens.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "Animal a = new Dog(\"Bo\");"
+        ],
+        [
+         "a.speak();"
+        ],
+        [
+         "a.fetch();"
+        ]
+       ],
+       "st": {
+        "1,0": "ok",
+        "2,0": "no"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "6. Inheritance, overriding, polymorphism",
+   "type": "predict",
+   "q": "Look closely at `Dog`. What does this print?",
+   "code": "class Animal {\n    void speak() { System.out.println(\"...\"); }\n}\nclass Dog extends Animal {\n    void speak(int times) { System.out.println(\"Woof\"); }\n}\n\n// in main:\nAnimal a = new Dog();\na.speak();",
+   "lang": "java",
+   "opts": [
+    "`...`",
+    "`Woof`",
+    "Doesn't compile"
+   ],
+   "a": 0,
+   "why": "`speak(int)` has different parameters, so it's a second method next to the old one, not a replacement. `@Override` above it would have turned this mistake into a compile error."
+  },
+  {
+   "at": "7. Abstract classes vs interfaces",
+   "type": "predict",
+   "q": "A `Duck` and a `Plane` should both be usable wherever something can fly. They share no code and no fields. What fits best?",
+   "opts": [
+    "An abstract class `FlyingThing` that both extend",
+    "An interface `Flyer` that both implement",
+    "Let `Plane` extend `Duck`"
+   ],
+   "a": 1,
+   "why": "They share an ability, not a family. An interface also leaves each class free to extend something else, and a class gets only one parent."
+  },
+  {
+   "at": "7. Abstract classes vs interfaces",
+   "type": "sort",
+   "title": "Will the compiler take it?",
+   "say": "Use the classes from this lesson: `Animal` with subclass `Dog`, the abstract `Shape`, and `Invoice`, which implements `Payable`.",
+   "bins": [
+    "Compiles",
+    "Doesn't compile"
+   ],
+   "items": [
+    [
+     "`Animal a = new Dog(\"Bo\"); a.speak();`",
+     0,
+     "A Dog is an Animal, and every Animal has `speak()`."
+    ],
+    [
+     "`Animal a = new Dog(\"Bo\"); a.fetch();`",
+     1,
+     "The compiler only looks at the declared type, and `Animal` has no `fetch()`."
+    ],
+    [
+     "`Dog d = new Animal(\"Bo\");`",
+     1,
+     "The other way round doesn't hold. Not every Animal is a Dog."
+    ],
+    [
+     "`Shape s = new Shape();`",
+     1,
+     "An abstract class can't be created. Its `area()` has no body to run."
+    ],
+    [
+     "`Shape[] all = new Shape[3];`",
+     0,
+     "This creates no Shape at all, just three empty places for arrows to shapes."
+    ],
+    [
+     "`Payable p = new Invoice(20);`",
+     0,
+     "A variable can have an interface type. Any object that implements it fits."
+    ],
+    [
+     "`Dog d = new Dog();`",
+     1,
+     "`Dog` has only the constructor that takes a name, so the free one is gone."
+    ],
+    [
+     "`class Puppy extends Dog, Animal { }`",
+     1,
+     "A class gets exactly one parent. Several interfaces would be fine."
+    ]
+   ],
+   "why": "The declared type decides what you may call, and `new` needs a class that is complete. Nothing on these cards has to run before the compiler can judge it."
+  },
+  {
+   "at": "8. The four pillars (interview answers)",
+   "type": "sort",
+   "title": "Which pillar is this?",
+   "say": "Interviewers like examples more than definitions. Match each example to the idea it shows best.",
+   "bins": [
+    "Encapsulation",
+    "Abstraction",
+    "Inheritance",
+    "Polymorphism"
+   ],
+   "items": [
+    [
+     "`marks` is private, and `setMarks` turns 150 away",
+     0,
+     "The data sits behind one guarded door."
+    ],
+    [
+     "`BankAccount` has no `setBalance`, so money only moves through `deposit` and `withdraw`",
+     0,
+     "Nobody outside can put the object into a state that makes no sense."
+    ],
+    [
+     "Code that receives a `Payable` knows `amountDue()` and nothing about how it's worked out",
+     1,
+     "You see what it does. How it does it stays hidden behind a simple contract."
+    ],
+    [
+     "`Dog` has a `name`, although `name` is written only in `Animal`",
+     2,
+     "The child gets the parent's fields and methods for free."
+    ],
+    [
+     "`Manager extends Employee` and uses `getSalary()` without rewriting it",
+     2,
+     "Shared code is written once, in the parent, and simply reused."
+    ],
+    [
+     "The same line `x.speak()` says Woof for one object and Meow for the next",
+     3,
+     "One call, many behaviours, picked at runtime by the real object."
+    ],
+    [
+     "`add(2, 3)` and `add(2.5, 1.0)` run two different methods with one name",
+     3,
+     "That's the compile-time kind: overloading, chosen by the arguments."
+    ]
+   ],
+   "why": "Guarding data is encapsulation. Hiding the how is abstraction. Getting code from a parent is inheritance. One call that acts differently is polymorphism."
+  },
+  {
+   "at": "9. Full mini example: BankAccount",
+   "type": "order",
+   "title": "A withdrawal with a guard",
+   "prompt": "Take money out only if the amount is positive and the balance covers it. Report whether it worked.",
+   "lines": [
+    "public boolean withdraw(double amt) {",
+    "    if (amt <= 0 || amt > balance) return false;",
+    "    balance -= amt;",
+    "    return true;",
+    "}"
+   ],
+   "extra": [
+    "    if (amt > balance) balance = 0;"
+   ],
+   "hint": "Check everything before you change anything.",
+   "why": "If the guard refuses, the object is left exactly as it was. The caller hears `false` and decides what to do.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  }
+ ]
+}

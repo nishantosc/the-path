@@ -1,9 +1,993 @@
-{ "items": [
-  {"at":"A function with a type as a parameter","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\ntemplate <class T>\nT half(T x) { return x / 2; }\n\nint main() {\n    cout << half(7) << ' ' << half(7.0) << ' ' << half<double>(7);\n}","opts":["3.5 3.5 3.5","3 3.5 3","3 3.5 3.5","3 3 3.5"],"a":2,"why":"The first call builds an `int` version, so it uses whole-number division. The second builds a `double` version. The third names the type itself, so the 7 becomes 7.0 before the body runs.","run":{}},
-  {"at":"Deduction must agree","type":"type","title":"chmin, ready for your template","prompt":"If `b` is smaller than `a`, store it in `a` and say `true`. The caller's variable has to change.","pre":"#include <bits/stdc++.h>\nusing namespace std;","code":"template <class T>\nbool chmin([[T& a]], const T& b) {\n    if ([[b < a||a > b]]) { a = b; return true; }\n    return false;\n}","post":"int main() { int x = 5; chmin(x, 3); cout << x; }","hint":"The first parameter needs one symbol so it isn't a copy.","why":"Without the `&`, you'd improve a copy and the caller would never see it. The strict `<` makes `true` mean that something really got better."},
-  {"at":"Deduction must agree","type":"predict","q":"`best` is a `long long` and `v` is a `vector<int>`. Which call compiles?","opts":["`chmax(best, 5)`","`chmax(best, v.size())`","`chmax(best, v[0])`","`chmax<long long>(best, v[0])`"],"a":3,"why":"In the first three, the two arguments vote for different types, and deduction never converts to settle a vote. Once you name `T` yourself, nothing is left to vote on, and the `int` is converted as usual."},
-  {"at":"`auto` and `decltype`","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v = {1, 2, 3};\n    for (auto x : v) x *= 10;\n    for (auto& x : v) x += 1;\n    auto first = v[0];\n    first = 50;\n    cout << v[0] << ' ' << v[2];\n}","opts":["2 4","11 31","50 4","1 3"],"a":0,"why":"Only the loop with `auto&` reaches the real elements. The first loop multiplies copies, and `first` is a copy as well.","run":{}},
-  {"at":"The data structure","type":"viz","algo":"custom","title":"A range sum from two nodes","say":"The array is 5, 3, 8, 6. We want the sum of the first three. At each level, check whether l or r is odd.","frames":[{"note":"The bottom row holds the array. Every other node holds the sum of its two children.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"22","x":50,"y":7,"sub":"t[1]"},{"id":"2","label":"8","x":27,"y":26,"sub":"t[2]"},{"id":"3","label":"14","x":73,"y":26,"sub":"t[3]"},{"id":"4","label":"5","x":14,"y":46,"sub":"t[4]"},{"id":"5","label":"3","x":38,"y":46,"sub":"t[5]"},{"id":"6","label":"8","x":62,"y":46,"sub":"t[6]"},{"id":"7","label":"6","x":86,"y":46,"sub":"t[7]"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}]},{"note":"We ask for positions 0 up to but not including 3. At the bottom row, l starts at node 4 and r at node 7. Node 7 itself is outside.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"22","x":50,"y":7,"sub":"t[1]"},{"id":"2","label":"8","x":27,"y":26,"sub":"t[2]"},{"id":"3","label":"14","x":73,"y":26,"sub":"t[3]"},{"id":"4","label":"5","x":14,"y":46,"sub":"t[4]","st":"cur"},{"id":"5","label":"3","x":38,"y":46,"sub":"t[5]","st":"cur"},{"id":"6","label":"8","x":62,"y":46,"sub":"t[6]","st":"cur"},{"id":"7","label":"6","x":86,"y":46,"sub":"t[7]"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"l":4,"r":7,"sum":0}},{"note":"l is 4. That's even, so it's a left child, and its parent might cover it for us. We take nothing on this side.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"22","x":50,"y":7,"sub":"t[1]"},{"id":"2","label":"8","x":27,"y":26,"sub":"t[2]"},{"id":"3","label":"14","x":73,"y":26,"sub":"t[3]"},{"id":"4","label":"5","x":14,"y":46,"sub":"t[4]","st":"win"},{"id":"5","label":"3","x":38,"y":46,"sub":"t[5]","st":"win"},{"id":"6","label":"8","x":62,"y":46,"sub":"t[6]","st":"win"},{"id":"7","label":"6","x":86,"y":46,"sub":"t[7]"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"l":4,"r":7,"sum":0}},{"note":"r is 7, which is odd. So the last node in our range is node 6.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"22","x":50,"y":7,"sub":"t[1]"},{"id":"2","label":"8","x":27,"y":26,"sub":"t[2]"},{"id":"3","label":"14","x":73,"y":26,"sub":"t[3]"},{"id":"4","label":"5","x":14,"y":46,"sub":"t[4]"},{"id":"5","label":"3","x":38,"y":46,"sub":"t[5]"},{"id":"6","label":"8","x":62,"y":46,"sub":"t[6]","st":"cur"},{"id":"7","label":"6","x":86,"y":46,"sub":"t[7]","st":"no"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"l":4,"r":7,"sum":0},"ask":{"q":"Why not wait and use the parent of node 6?","opts":["Its parent also covers node 7, which is outside the range","Its parent was already used","Parents are only for updates"],"a":0,"why":"Node 3 is node 6 plus node 7. Using it would add the last element, and we don't want that one."}},{"note":"So we take node 6 on its own. The sum is 8, and r moves left to 6.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"22","x":50,"y":7,"sub":"t[1]"},{"id":"2","label":"8","x":27,"y":26,"sub":"t[2]"},{"id":"3","label":"14","x":73,"y":26,"sub":"t[3]"},{"id":"4","label":"5","x":14,"y":46,"sub":"t[4]"},{"id":"5","label":"3","x":38,"y":46,"sub":"t[5]"},{"id":"6","label":"8","x":62,"y":46,"sub":"t[6]","st":"ok"},{"id":"7","label":"6","x":86,"y":46,"sub":"t[7]"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"l":4,"r":6,"sum":8}},{"note":"Both go up one level by halving. l is 2 and r is 3.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"22","x":50,"y":7,"sub":"t[1]"},{"id":"2","label":"8","x":27,"y":26,"sub":"t[2]","st":"cur"},{"id":"3","label":"14","x":73,"y":26,"sub":"t[3]"},{"id":"4","label":"5","x":14,"y":46,"sub":"t[4]"},{"id":"5","label":"3","x":38,"y":46,"sub":"t[5]"},{"id":"6","label":"8","x":62,"y":46,"sub":"t[6]","st":"ok"},{"id":"7","label":"6","x":86,"y":46,"sub":"t[7]"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"l":2,"r":3,"sum":8}},{"note":"r is odd again, so we take node 2. That one node stands for the first two elements.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"22","x":50,"y":7,"sub":"t[1]"},{"id":"2","label":"8","x":27,"y":26,"sub":"t[2]","st":"ok"},{"id":"3","label":"14","x":73,"y":26,"sub":"t[3]"},{"id":"4","label":"5","x":14,"y":46,"sub":"t[4]"},{"id":"5","label":"3","x":38,"y":46,"sub":"t[5]"},{"id":"6","label":"8","x":62,"y":46,"sub":"t[6]","st":"ok"},{"id":"7","label":"6","x":86,"y":46,"sub":"t[7]"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"l":2,"r":2,"sum":16}},{"note":"l and r have met, so we're done. The answer is 16, and we only read two nodes for three elements. On a big array, that's the whole trick.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"22","x":50,"y":7,"sub":"t[1]"},{"id":"2","label":"8","x":27,"y":26,"sub":"t[2]","st":"ok"},{"id":"3","label":"14","x":73,"y":26,"sub":"t[3]"},{"id":"4","label":"5","x":14,"y":46,"sub":"t[4]"},{"id":"5","label":"3","x":38,"y":46,"sub":"t[5]"},{"id":"6","label":"8","x":62,"y":46,"sub":"t[6]","st":"ok"},{"id":"7","label":"6","x":86,"y":46,"sub":"t[7]"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"sum":16}}]},
-  {"at":"Making it generic","type":"predict","q":"You build a **max** tree on `{-5, -2, -9}` and pass 0 as the identity. What does a query over the whole array return?","opts":["-2","0","-9","INT_MIN"],"a":1,"why":"`resl` starts at the identity, and max(0, anything negative) is 0. That's a number that isn't even in the array. The identity must never win, so for max you pass `INT_MIN`."},
-  {"at":"Common traps (and how to dodge them)","type":"recall","q":"One small mistake in a template call gives you a hundred lines of errors. What do you do, and why there?","answer":"Scroll up to the **first** `error:` line. It usually names the call you wrote and the types the compiler saw, for example `chmin(long long int&, int)`.\n\nThe rest is mostly noise that follows from that one mistake. Fix it, compile again, and only then look at what's left."}
-] }
+{
+ "items": [
+  {
+   "at": "A function with a type as a parameter",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\ntemplate <class T>\nT half(T x) { return x / 2; }\n\nint main() {\n    cout << half(7) << ' ' << half(7.0) << ' ' << half<double>(7);\n}",
+   "opts": [
+    "3.5 3.5 3.5",
+    "3 3.5 3",
+    "3 3.5 3.5",
+    "3 3 3.5"
+   ],
+   "a": 2,
+   "why": "The first call builds an `int` version, so it uses whole-number division. The second builds a `double` version. The third names the type itself, so the 7 becomes 7.0 before the body runs.",
+   "run": {}
+  },
+  {
+   "at": "Deduction must agree",
+   "type": "type",
+   "title": "chmin, ready for your template",
+   "prompt": "If `b` is smaller than `a`, store it in `a` and say `true`. The caller's variable has to change.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;",
+   "code": "template <class T>\nbool chmin([[T& a]], const T& b) {\n    if ([[b < a||a > b]]) { a = b; return true; }\n    return false;\n}",
+   "post": "int main() { int x = 5; chmin(x, 3); cout << x; }",
+   "hint": "The first parameter needs one symbol so it isn't a copy.",
+   "why": "Without the `&`, you'd improve a copy and the caller would never see it. The strict `<` makes `true` mean that something really got better."
+  },
+  {
+   "at": "Deduction must agree",
+   "type": "predict",
+   "q": "`best` is a `long long` and `v` is a `vector<int>`. Which call compiles?",
+   "opts": [
+    "`chmax(best, 5)`",
+    "`chmax(best, v.size())`",
+    "`chmax(best, v[0])`",
+    "`chmax<long long>(best, v[0])`"
+   ],
+   "a": 3,
+   "why": "In the first three, the two arguments vote for different types, and deduction never converts to settle a vote. Once you name `T` yourself, nothing is left to vote on, and the `int` is converted as usual."
+  },
+  {
+   "at": "`auto` and `decltype`",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v = {1, 2, 3};\n    for (auto x : v) x *= 10;\n    for (auto& x : v) x += 1;\n    auto first = v[0];\n    first = 50;\n    cout << v[0] << ' ' << v[2];\n}",
+   "opts": [
+    "2 4",
+    "11 31",
+    "50 4",
+    "1 3"
+   ],
+   "a": 0,
+   "why": "Only the loop with `auto&` reaches the real elements. The first loop multiplies copies, and `first` is a copy as well.",
+   "run": {}
+  },
+  {
+   "at": "`auto` and `decltype`",
+   "type": "sort",
+   "title": "Compiles or not?",
+   "say": "Given: `vector<int> v = {4, 5};` and `const vector<int> cv = {1};` and `long long best = 9;` and `const int c = 5;`",
+   "bins": [
+    "Compiles",
+    "Error"
+   ],
+   "items": [
+    [
+     "`max(3, 4.5)`",
+     1,
+     "`int` votes against `double`, and nobody converts to settle it."
+    ],
+    [
+     "`max<double>(3, 4.5)`",
+     0,
+     "You named the type, so nothing has to be deduced. The 3 becomes 3.0."
+    ],
+    [
+     "`max(v.size(), 1)`",
+     1,
+     "`size()` has an unsigned type, 1 is an `int`. This one catches everybody once."
+    ],
+    [
+     "`min(best, 7LL)`",
+     0,
+     "Both are `long long`."
+    ],
+    [
+     "`auto x = cv[0]; x = 50;`",
+     0,
+     "Plain `auto` makes a copy and drops the `const`, so `x` is an ordinary int."
+    ],
+    [
+     "`auto& x = cv[0]; x = 50;`",
+     1,
+     "Here `x` is a reference into a `const` vector, and the `const` stays."
+    ],
+    [
+     "`decltype(c) e = 7; e++;`",
+     1,
+     "`decltype` keeps the exact type, and that's `const int`."
+    ],
+    [
+     "`pair p(3, 2.5);`",
+     0,
+     "`pair` has two separate type parameters, so an `int` and a `double` don't get in each other's way."
+    ]
+   ],
+   "why": "Count the votes for each type parameter. Then remember what `auto` does: a fresh copy without `const`, unless you write the `&`."
+  },
+  {
+   "at": "The data structure",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A range sum from two nodes",
+   "say": "The array is 5, 3, 8, 6. We want the sum of the first three. At each level, check whether l or r is odd.",
+   "frames": [
+    {
+     "note": "The bottom row holds the array. Every other node holds the sum of its two children.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "22",
+         "x": 50,
+         "y": 7,
+         "sub": "t[1]"
+        },
+        {
+         "id": "2",
+         "label": "8",
+         "x": 27,
+         "y": 26,
+         "sub": "t[2]"
+        },
+        {
+         "id": "3",
+         "label": "14",
+         "x": 73,
+         "y": 26,
+         "sub": "t[3]"
+        },
+        {
+         "id": "4",
+         "label": "5",
+         "x": 14,
+         "y": 46,
+         "sub": "t[4]"
+        },
+        {
+         "id": "5",
+         "label": "3",
+         "x": 38,
+         "y": 46,
+         "sub": "t[5]"
+        },
+        {
+         "id": "6",
+         "label": "8",
+         "x": 62,
+         "y": 46,
+         "sub": "t[6]"
+        },
+        {
+         "id": "7",
+         "label": "6",
+         "x": 86,
+         "y": 46,
+         "sub": "t[7]"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "We ask for positions 0 up to but not including 3. At the bottom row, l starts at node 4 and r at node 7. Node 7 itself is outside.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "22",
+         "x": 50,
+         "y": 7,
+         "sub": "t[1]"
+        },
+        {
+         "id": "2",
+         "label": "8",
+         "x": 27,
+         "y": 26,
+         "sub": "t[2]"
+        },
+        {
+         "id": "3",
+         "label": "14",
+         "x": 73,
+         "y": 26,
+         "sub": "t[3]"
+        },
+        {
+         "id": "4",
+         "label": "5",
+         "x": 14,
+         "y": 46,
+         "sub": "t[4]",
+         "st": "cur"
+        },
+        {
+         "id": "5",
+         "label": "3",
+         "x": 38,
+         "y": 46,
+         "sub": "t[5]",
+         "st": "cur"
+        },
+        {
+         "id": "6",
+         "label": "8",
+         "x": 62,
+         "y": 46,
+         "sub": "t[6]",
+         "st": "cur"
+        },
+        {
+         "id": "7",
+         "label": "6",
+         "x": 86,
+         "y": 46,
+         "sub": "t[7]"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "l": 4,
+      "r": 7,
+      "sum": 0
+     }
+    },
+    {
+     "note": "l is 4. That's even, so it's a left child, and its parent might cover it for us. We take nothing on this side.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "22",
+         "x": 50,
+         "y": 7,
+         "sub": "t[1]"
+        },
+        {
+         "id": "2",
+         "label": "8",
+         "x": 27,
+         "y": 26,
+         "sub": "t[2]"
+        },
+        {
+         "id": "3",
+         "label": "14",
+         "x": 73,
+         "y": 26,
+         "sub": "t[3]"
+        },
+        {
+         "id": "4",
+         "label": "5",
+         "x": 14,
+         "y": 46,
+         "sub": "t[4]",
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "3",
+         "x": 38,
+         "y": 46,
+         "sub": "t[5]",
+         "st": "win"
+        },
+        {
+         "id": "6",
+         "label": "8",
+         "x": 62,
+         "y": 46,
+         "sub": "t[6]",
+         "st": "win"
+        },
+        {
+         "id": "7",
+         "label": "6",
+         "x": 86,
+         "y": 46,
+         "sub": "t[7]"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "l": 4,
+      "r": 7,
+      "sum": 0
+     }
+    },
+    {
+     "note": "r is 7, which is odd. So the last node in our range is node 6.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "22",
+         "x": 50,
+         "y": 7,
+         "sub": "t[1]"
+        },
+        {
+         "id": "2",
+         "label": "8",
+         "x": 27,
+         "y": 26,
+         "sub": "t[2]"
+        },
+        {
+         "id": "3",
+         "label": "14",
+         "x": 73,
+         "y": 26,
+         "sub": "t[3]"
+        },
+        {
+         "id": "4",
+         "label": "5",
+         "x": 14,
+         "y": 46,
+         "sub": "t[4]"
+        },
+        {
+         "id": "5",
+         "label": "3",
+         "x": 38,
+         "y": 46,
+         "sub": "t[5]"
+        },
+        {
+         "id": "6",
+         "label": "8",
+         "x": 62,
+         "y": 46,
+         "sub": "t[6]",
+         "st": "cur"
+        },
+        {
+         "id": "7",
+         "label": "6",
+         "x": 86,
+         "y": 46,
+         "sub": "t[7]",
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "l": 4,
+      "r": 7,
+      "sum": 0
+     },
+     "ask": {
+      "q": "Why not wait and use the parent of node 6?",
+      "opts": [
+       "Its parent also covers node 7, which is outside the range",
+       "Its parent was already used",
+       "Parents are only for updates"
+      ],
+      "a": 0,
+      "why": "Node 3 is node 6 plus node 7. Using it would add the last element, and we don't want that one."
+     }
+    },
+    {
+     "note": "So we take node 6 on its own. The sum is 8, and r moves left to 6.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "22",
+         "x": 50,
+         "y": 7,
+         "sub": "t[1]"
+        },
+        {
+         "id": "2",
+         "label": "8",
+         "x": 27,
+         "y": 26,
+         "sub": "t[2]"
+        },
+        {
+         "id": "3",
+         "label": "14",
+         "x": 73,
+         "y": 26,
+         "sub": "t[3]"
+        },
+        {
+         "id": "4",
+         "label": "5",
+         "x": 14,
+         "y": 46,
+         "sub": "t[4]"
+        },
+        {
+         "id": "5",
+         "label": "3",
+         "x": 38,
+         "y": 46,
+         "sub": "t[5]"
+        },
+        {
+         "id": "6",
+         "label": "8",
+         "x": 62,
+         "y": 46,
+         "sub": "t[6]",
+         "st": "ok"
+        },
+        {
+         "id": "7",
+         "label": "6",
+         "x": 86,
+         "y": 46,
+         "sub": "t[7]"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "l": 4,
+      "r": 6,
+      "sum": 8
+     }
+    },
+    {
+     "note": "Both go up one level by halving. l is 2 and r is 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "22",
+         "x": 50,
+         "y": 7,
+         "sub": "t[1]"
+        },
+        {
+         "id": "2",
+         "label": "8",
+         "x": 27,
+         "y": 26,
+         "sub": "t[2]",
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "14",
+         "x": 73,
+         "y": 26,
+         "sub": "t[3]"
+        },
+        {
+         "id": "4",
+         "label": "5",
+         "x": 14,
+         "y": 46,
+         "sub": "t[4]"
+        },
+        {
+         "id": "5",
+         "label": "3",
+         "x": 38,
+         "y": 46,
+         "sub": "t[5]"
+        },
+        {
+         "id": "6",
+         "label": "8",
+         "x": 62,
+         "y": 46,
+         "sub": "t[6]",
+         "st": "ok"
+        },
+        {
+         "id": "7",
+         "label": "6",
+         "x": 86,
+         "y": 46,
+         "sub": "t[7]"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "l": 2,
+      "r": 3,
+      "sum": 8
+     }
+    },
+    {
+     "note": "r is odd again, so we take node 2. That one node stands for the first two elements.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "22",
+         "x": 50,
+         "y": 7,
+         "sub": "t[1]"
+        },
+        {
+         "id": "2",
+         "label": "8",
+         "x": 27,
+         "y": 26,
+         "sub": "t[2]",
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "14",
+         "x": 73,
+         "y": 26,
+         "sub": "t[3]"
+        },
+        {
+         "id": "4",
+         "label": "5",
+         "x": 14,
+         "y": 46,
+         "sub": "t[4]"
+        },
+        {
+         "id": "5",
+         "label": "3",
+         "x": 38,
+         "y": 46,
+         "sub": "t[5]"
+        },
+        {
+         "id": "6",
+         "label": "8",
+         "x": 62,
+         "y": 46,
+         "sub": "t[6]",
+         "st": "ok"
+        },
+        {
+         "id": "7",
+         "label": "6",
+         "x": 86,
+         "y": 46,
+         "sub": "t[7]"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "l": 2,
+      "r": 2,
+      "sum": 16
+     }
+    },
+    {
+     "note": "l and r have met, so we're done. The answer is 16, and we only read two nodes for three elements. On a big array, that's the whole trick.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "22",
+         "x": 50,
+         "y": 7,
+         "sub": "t[1]"
+        },
+        {
+         "id": "2",
+         "label": "8",
+         "x": 27,
+         "y": 26,
+         "sub": "t[2]",
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "14",
+         "x": 73,
+         "y": 26,
+         "sub": "t[3]"
+        },
+        {
+         "id": "4",
+         "label": "5",
+         "x": 14,
+         "y": 46,
+         "sub": "t[4]"
+        },
+        {
+         "id": "5",
+         "label": "3",
+         "x": 38,
+         "y": 46,
+         "sub": "t[5]"
+        },
+        {
+         "id": "6",
+         "label": "8",
+         "x": 62,
+         "y": 46,
+         "sub": "t[6]",
+         "st": "ok"
+        },
+        {
+         "id": "7",
+         "label": "6",
+         "x": 86,
+         "y": 46,
+         "sub": "t[7]"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "sum": 16
+     }
+    }
+   ]
+  },
+  {
+   "at": "Making it generic",
+   "type": "predict",
+   "q": "You build a **max** tree on `{-5, -2, -9}` and pass 0 as the identity. What does a query over the whole array return?",
+   "opts": [
+    "-2",
+    "0",
+    "-9",
+    "INT_MIN"
+   ],
+   "a": 1,
+   "why": "`resl` starts at the identity, and max(0, anything negative) is 0. That's a number that isn't even in the array. The identity must never win, so for max you pass `INT_MIN`."
+  },
+  {
+   "at": "Making it generic",
+   "type": "trace",
+   "title": "Climb with l and r",
+   "say": "A sum tree over `5 3 8 6 1 4 7 2`, so n is 8. We ask for positions 1 up to but not including 7.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint n = 8;\nvector<int> t = {0, 36, 22, 14, 8, 14, 5, 9, 5, 3, 8, 6, 1, 4, 7, 2};",
+   "code": "int query(int l, int r) {\n    int resl = 0, resr = 0;\n    for (l += n, r += n; l < r; l /= 2, r /= 2) {\n        if (l & 1) resl += t[l++];\n        if (r & 1) resr += t[--r];\n    }\n    int res = resl + resr;\n    return res;\n}",
+   "post": "int main() { cout << query(1, 7); }",
+   "watch": {
+    "4": [
+     "l",
+     "r",
+     "t[l]",
+     "resl",
+     "resr"
+    ],
+    "5": [
+     "l",
+     "r",
+     "t[r - 1]",
+     "resl",
+     "resr"
+    ],
+    "7": [
+     "l",
+     "r",
+     "resl",
+     "resr"
+    ],
+    "8": [
+     "resl",
+     "resr",
+     "res"
+    ]
+   },
+   "ask": [
+    "resl",
+    "resr",
+    "res",
+    "l"
+   ],
+   "why": "Six elements, but only four nodes were read: one single leaf and one pair on each side. The left pieces went into `resl`, the right ones into `resr`, so the order is kept.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "l": "9",
+      "r": "15",
+      "t[l]": "3",
+      "resl": "0",
+      "resr": "0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "10",
+      "r": "15",
+      "t[r - 1]": "7",
+      "resl": "3",
+      "resr": "0"
+     },
+     "ask": "resl"
+    },
+    {
+     "l": 4,
+     "v": {
+      "l": "5",
+      "r": "7",
+      "t[l]": "14",
+      "resl": "3",
+      "resr": "7"
+     },
+     "ask": "resr"
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "6",
+      "r": "7",
+      "t[r - 1]": "5",
+      "resl": "17",
+      "resr": "7"
+     },
+     "ask": "resl"
+    },
+    {
+     "l": 7,
+     "v": {
+      "l": "3",
+      "r": "3",
+      "resl": "17",
+      "resr": "12"
+     },
+     "ask": "resr"
+    },
+    {
+     "l": 8,
+     "v": {
+      "resl": "17",
+      "resr": "12",
+      "res": "29"
+     },
+     "ask": "res"
+    }
+   ],
+   "stamp": 541
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "One small mistake in a template call gives you a hundred lines of errors. What do you do, and why there?",
+   "answer": "Scroll up to the **first** `error:` line. It usually names the call you wrote and the types the compiler saw, for example `chmin(long long int&, int)`.\n\nThe rest is mostly noise that follows from that one mistake. Fix it, compile again, and only then look at what's left."
+  }
+ ]
+}

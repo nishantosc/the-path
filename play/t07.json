@@ -1,9 +1,409 @@
-{ "items": [
-  {"at":"The method, step by step","type":"predict","q":"You're designing a cinema booking system. Seats are either Regular or Recliner, and the only difference is the price. How do you model that?","opts":["A `Seat` class with two subclasses","One `Seat` class with a `type` or `price` field","A `Recliner` class that contains a `Seat`"],"a":1,"why":"Only a value differs, and a value belongs in a field. A subclass earns its place when something *behaves* differently. If you picked subclasses, ask yourself what they would override."},
-  {"at":"SOLID in plain words (the parts interns need)","type":"type","title":"The rule that may change","prompt":"Write the abstract pricing class: `fee` has no body here, and deleting through a base pointer must be safe. Then have the student price replace `fee`, and let the compiler check it.","pre":"#include <bits/stdc++.h>\nusing namespace std;\n","code":"class PricingStrategy {\npublic:\n    virtual int fee(int hours) const [[= 0]];\n    [[virtual]] ~PricingStrategy() = default;\n};\nstruct StudentPricing : PricingStrategy {\n    int fee(int hours) const [[override]] { return 10 * hours; }\n};","post":"int main(){ unique_ptr<PricingStrategy> p = make_unique<StudentPricing>(); cout << p->fee(3); }","hint":"Pure, safe to delete, checked by the compiler.","why":"Interviewers look for all three. If you forget the virtual destructor, deleting through a base pointer is undefined behaviour. `override` turns a mistyped signature into a compile error."},
-  {"at":"Four patterns that genuinely show up","type":"predict","q":"The stock tells its watchers about a new price. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nstruct Observer { virtual void onPrice(int p) = 0; virtual ~Observer() = default; };\nstruct Stock {\n    vector<Observer*> watchers;\n    void subscribe(Observer* o) { watchers.push_back(o); }\n    void setPrice(int p) { for (Observer* o : watchers) o->onPrice(p); }\n};\nstruct Show : Observer { void onPrice(int p) override { cout << p << ' '; } };\nstruct Max : Observer {\n    int best = 0;\n    void onPrice(int p) override { best = max(best, p); }\n};\nint main() {\n    Stock s; Show a; Max m;\n    s.subscribe(&m);\n    s.setPrice(80);\n    s.subscribe(&a);\n    s.setPrice(50);\n    cout << m.best;\n}","opts":["`80 50 80`","`50 50`","`50 80`"],"a":2,"why":"`Show` subscribed after the first price, so it only hears about 50. `Max` heard both and kept 80. A subject calls whoever is on the list at that moment.","run":{}},
-  {"at":"Four patterns that genuinely show up","type":"predict","q":"\"The config file says `json` or `csv`, and we need the matching exporter object.\" Which pattern is this?","opts":["Factory","Observer","Singleton"],"a":0,"why":"A piece of input decides which class to create, and that decision should live in one place. Once you have the exporter, swapping it around is strategy. The two often appear together."},
-  {"at":"Design 1: Parking lot","type":"viz","algo":"custom","title":"A busy morning at the lot","say":"Four spots: one small, two medium, one large. Each vehicle takes the smallest free spot that fits.","frames":[{"note":"The lot opens. S is small, M is medium, L is large.","rows":[{"k":"arr","label":"free","cells":["S","M","M","L"],"st":{},"ptr":{},"idx":true}]},{"note":"A car arrives. It needs at least a medium. The small one is out, so it takes the first M.","rows":[{"k":"arr","label":"spots","cells":["S","car 1","M","L"],"st":{"1":"cur"},"ptr":{},"idx":true}]},{"note":"A motorbike arrives and takes the small spot. A second car takes the other M.","rows":[{"k":"arr","label":"spots","cells":["bike","car 1","car 2","L"],"st":{"0":"cur","2":"cur"},"ptr":{},"idx":true}]},{"note":"A third car arrives.","rows":[{"k":"arr","label":"spots","cells":["bike","car 1","car 2","L"],"st":{"3":"win"},"ptr":{},"idx":true}],"ask":{"q":"What does our rule do with it?","opts":["It's refused, there's no medium left","It gets the large spot","It waits for a medium"],"a":1,"why":"The requirement says its own size or larger, so L fits. It's now the smallest free spot that does."}},{"note":"Now a truck comes, and the only spot it could use is taken. The park method returns nothing, and that has to be a normal answer, not a crash.","rows":[{"k":"arr","label":"spots","cells":["bike","car 1","car 2","car 3"],"st":{"3":"no"},"ptr":{},"idx":true},{"k":"text","t":"park(truck) returns nullopt"}]},{"note":"Car 3 leaves with its ticket. The spot is free, the truck tries again, and this time it fits.","rows":[{"k":"arr","label":"spots","cells":["bike","car 1","car 2","truck"],"st":{"3":"ok"},"ptr":{},"idx":true}]}]},
-  {"at":"Design 1: Parking lot","type":"order","title":"The smallest spot that fits","prompt":"Walk over the free spots and return the index of the smallest one with size at least `need`, or -1 if none fits.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint find(const vector<int>& spots, int need) {\n","lines":["int best = -1;","for (int i = 0; i < (int)spots.size(); i++) {","    if (spots[i] < need) continue;","    if (best == -1 || spots[i] < spots[best]) best = i;","}","return best;"],"extra":["    if (spots[i] >= need) return i;"],"post":"}\nint main(){ cout << find({3,1,2},2); }","hint":"First skip what doesn't fit, then compare with the best so far.","why":"Returning the first spot that fits also parks the car, but it may waste a large spot while a medium one stands empty. A truck would pay for that later."},
-  {"at":"Design 2: Library management","type":"predict","q":"The library owns three copies of one title. You put `bool available` in `Book` and leave out `BookCopy`. Which request breaks first?","opts":["Search titles by a word","Show the author of a title","Two members borrow the same title"],"a":2,"why":"One flag can't say \"two out, one in\". Title and author belong to the book, but being on loan belongs to one physical copy. When a noun has two meanings, make two classes."}
-] }
+{
+ "items": [
+  {
+   "at": "The method, step by step",
+   "type": "predict",
+   "q": "You're designing a cinema booking system. Seats are either Regular or Recliner, and the only difference is the price. How do you model that?",
+   "opts": [
+    "A `Seat` class with two subclasses",
+    "One `Seat` class with a `type` or `price` field",
+    "A `Recliner` class that contains a `Seat`"
+   ],
+   "a": 1,
+   "why": "Only a value differs, and a value belongs in a field. A subclass earns its place when something *behaves* differently. If you picked subclasses, ask yourself what they would override."
+  },
+  {
+   "at": "Sketching classes in ASCII",
+   "type": "sort",
+   "title": "Which arrow, or no arrow?",
+   "say": "Before you draw an arrow, say it out loud: is a, has a, or just a value?",
+   "bins": [
+    "Is a: inherit",
+    "Has a: hold it",
+    "Just a value"
+   ],
+   "items": [
+    [
+     "`SmsNotifier` and `Notifier`",
+     0,
+     "It is a notifier, and it sends in its own way. Different behaviour earns a subclass."
+    ],
+    [
+     "`Car` and `Engine`",
+     1,
+     "A car isn't an engine. It holds one, and you could swap it."
+    ],
+    [
+     "Small, medium and large parking spots",
+     2,
+     "They all do the same thing. Only the size differs, so it's a field."
+    ],
+    [
+     "`Stack` and the `vector` inside it",
+     1,
+     "Inheriting would hand everyone `insert` and `erase`. Keep the vector private."
+    ],
+    [
+     "Weekend price and hourly price",
+     0,
+     "They sound like two values, but each has its own formula. That's behaviour, so each is a kind of `PricingStrategy`."
+    ],
+    [
+     "Regular and recliner seats that differ only in price",
+     2,
+     "It sounds like two kinds of seat, but nothing acts differently."
+    ],
+    [
+     "`Playlist` and `Song`",
+     1,
+     "A playlist has many songs. That's the `1` and the `*` in the sketch."
+    ]
+   ],
+   "why": "Look at what changes. Another behaviour: inherit. Another object inside: hold it. Another number or word: a field. When in doubt, the simpler one wins."
+  },
+  {
+   "at": "SOLID in plain words (the parts interns need)",
+   "type": "type",
+   "title": "The rule that may change",
+   "prompt": "Write the abstract pricing class: `fee` has no body here, and deleting through a base pointer must be safe. Then have the student price replace `fee`, and let the compiler check it.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\n",
+   "code": "class PricingStrategy {\npublic:\n    virtual int fee(int hours) const [[= 0]];\n    [[virtual]] ~PricingStrategy() = default;\n};\nstruct StudentPricing : PricingStrategy {\n    int fee(int hours) const [[override]] { return 10 * hours; }\n};",
+   "post": "int main(){ unique_ptr<PricingStrategy> p = make_unique<StudentPricing>(); cout << p->fee(3); }",
+   "hint": "Pure, safe to delete, checked by the compiler.",
+   "why": "Interviewers look for all three. If you forget the virtual destructor, deleting through a base pointer is undefined behaviour. `override` turns a mistyped signature into a compile error."
+  },
+  {
+   "at": "SOLID in plain words (the parts interns need)",
+   "type": "sort",
+   "title": "Which letter is broken?",
+   "say": "One of the principles is hurt most in each case. Which one?",
+   "bins": [
+    "S: one job",
+    "O: add, don't edit",
+    "L: no surprises",
+    "D: depend on the abstract"
+   ],
+   "items": [
+    [
+     "`Report` adds up the numbers, draws the PDF and sends the email.",
+     0,
+     "Three jobs, three reasons to change."
+    ],
+    [
+     "Each new payment method means another `else if` in `pay()`.",
+     1,
+     "You keep opening code that already works. One class per method would fix it."
+    ],
+    [
+     "`ReadOnlyFile` inherits from `File`, and its `write()` throws.",
+     2,
+     "Code that works with any `File` suddenly crashes. The parent made a promise that this child can't keep."
+    ],
+    [
+     "`Alarm` creates its own `RealSiren`, so every test wakes the building.",
+     3,
+     "Pass in an abstract `Siren`, and a test can bring a silent one."
+    ],
+    [
+     "A new tax rule and a new receipt layout both mean editing `Bill`.",
+     0,
+     "You're editing here too, but the trouble is that two unrelated reasons lead to the same class."
+    ],
+    [
+     "`Square` inherits from `Rectangle`, and `setWidth` secretly changes the height as well.",
+     2,
+     "It compiles and it looks logical, but whoever set the width of a rectangle doesn't expect that."
+    ],
+    [
+     "To support triangles, you have to open the `switch` in `totalArea` again.",
+     1,
+     "A virtual `area()` lets you add a triangle without touching the loop."
+    ],
+    [
+     "`OrderService` has a member of type `MySqlDatabase` and can't work with anything else.",
+     3,
+     "The high-level class is welded to one concrete product. Let it know only an interface."
+    ]
+   ],
+   "why": "The symptom points to the letter. Too many reasons to change: S. The same place edited for every new kind: O. A child that breaks the parent's promise: L. A concrete class you can't swap: D."
+  },
+  {
+   "at": "Four patterns that genuinely show up",
+   "type": "predict",
+   "q": "The stock tells its watchers about a new price. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Observer { virtual void onPrice(int p) = 0; virtual ~Observer() = default; };\nstruct Stock {\n    vector<Observer*> watchers;\n    void subscribe(Observer* o) { watchers.push_back(o); }\n    void setPrice(int p) { for (Observer* o : watchers) o->onPrice(p); }\n};\nstruct Show : Observer { void onPrice(int p) override { cout << p << ' '; } };\nstruct Max : Observer {\n    int best = 0;\n    void onPrice(int p) override { best = max(best, p); }\n};\nint main() {\n    Stock s; Show a; Max m;\n    s.subscribe(&m);\n    s.setPrice(80);\n    s.subscribe(&a);\n    s.setPrice(50);\n    cout << m.best;\n}",
+   "opts": [
+    "`80 50 80`",
+    "`50 50`",
+    "`50 80`"
+   ],
+   "a": 2,
+   "why": "`Show` subscribed after the first price, so it only hears about 50. `Max` heard both and kept 80. A subject calls whoever is on the list at that moment.",
+   "run": {}
+  },
+  {
+   "at": "Four patterns that genuinely show up",
+   "type": "predict",
+   "q": "\"The config file says `json` or `csv`, and we need the matching exporter object.\" Which pattern is this?",
+   "opts": [
+    "Factory",
+    "Observer",
+    "Singleton"
+   ],
+   "a": 0,
+   "why": "A piece of input decides which class to create, and that decision should live in one place. Once you have the exporter, swapping it around is strategy. The two often appear together."
+  },
+  {
+   "at": "Four patterns that genuinely show up",
+   "type": "trace",
+   "title": "Swap the rule while it's running",
+   "say": "The hourly price charges for at least one hour. The flat price ignores the hours. `p` holds whichever rule is plugged in right now.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Pricing { virtual int fee(int hours) const = 0; virtual ~Pricing() = default; };\nstruct Hourly : Pricing { int r; Hourly(int r) : r(r) {} int fee(int h) const override { return r * max(1, h); } };\nstruct Flat : Pricing { int a; Flat(int a) : a(a) {} int fee(int) const override { return a; } };\nint main() {",
+   "code": "unique_ptr<Pricing> p = make_unique<Hourly>(20);\nint f = 0;\nf = p->fee(3);\nf = p->fee(0);\np = make_unique<Flat>(50);\nf = p->fee(9);\nf += p->fee(1);\np = make_unique<Hourly>(30);\nf += p->fee(2);\ncout << f;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "f"
+    ],
+    "4": [
+     "f"
+    ],
+    "5": [
+     "f"
+    ],
+    "7": [
+     "f"
+    ],
+    "8": [
+     "f"
+    ],
+    "10": [
+     "f"
+    ]
+   },
+   "ask": [
+    "f"
+   ],
+   "why": "The call `p->fee(...)` looks the same every time. What it does depends on the object behind `p`. That's the whole strategy pattern: the lot asks for a fee and never needs to know which rule is answering.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "f": "0"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "f": "60"
+     },
+     "ask": "f"
+    },
+    {
+     "l": 5,
+     "v": {
+      "f": "20"
+     },
+     "ask": "f"
+    },
+    {
+     "l": 7,
+     "v": {
+      "f": "50"
+     },
+     "ask": "f"
+    },
+    {
+     "l": 8,
+     "v": {
+      "f": "100"
+     },
+     "ask": "f"
+    },
+    {
+     "l": 10,
+     "v": {
+      "f": "160"
+     },
+     "ask": "f"
+    }
+   ],
+   "stamp": 656
+  },
+  {
+   "at": "Design 1: Parking lot",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A busy morning at the lot",
+   "say": "Four spots: one small, two medium, one large. Each vehicle takes the smallest free spot that fits.",
+   "frames": [
+    {
+     "note": "The lot opens. S is small, M is medium, L is large.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "free",
+       "cells": [
+        "S",
+        "M",
+        "M",
+        "L"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "A car arrives. It needs at least a medium. The small one is out, so it takes the first M.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "spots",
+       "cells": [
+        "S",
+        "car 1",
+        "M",
+        "L"
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "A motorbike arrives and takes the small spot. A second car takes the other M.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "spots",
+       "cells": [
+        "bike",
+        "car 1",
+        "car 2",
+        "L"
+       ],
+       "st": {
+        "0": "cur",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "A third car arrives.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "spots",
+       "cells": [
+        "bike",
+        "car 1",
+        "car 2",
+        "L"
+       ],
+       "st": {
+        "3": "win"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "What does our rule do with it?",
+      "opts": [
+       "It's refused, there's no medium left",
+       "It gets the large spot",
+       "It waits for a medium"
+      ],
+      "a": 1,
+      "why": "The requirement says its own size or larger, so L fits. It's now the smallest free spot that does."
+     }
+    },
+    {
+     "note": "Now a truck comes, and the only spot it could use is taken. The park method returns nothing, and that has to be a normal answer, not a crash.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "spots",
+       "cells": [
+        "bike",
+        "car 1",
+        "car 2",
+        "car 3"
+       ],
+       "st": {
+        "3": "no"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "park(truck) returns nullopt"
+      }
+     ]
+    },
+    {
+     "note": "Car 3 leaves with its ticket. The spot is free, the truck tries again, and this time it fits.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "spots",
+       "cells": [
+        "bike",
+        "car 1",
+        "car 2",
+        "truck"
+       ],
+       "st": {
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Design 1: Parking lot",
+   "type": "order",
+   "title": "The smallest spot that fits",
+   "prompt": "Walk over the free spots and return the index of the smallest one with size at least `need`, or -1 if none fits.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint find(const vector<int>& spots, int need) {\n",
+   "lines": [
+    "int best = -1;",
+    "for (int i = 0; i < (int)spots.size(); i++) {",
+    "    if (spots[i] < need) continue;",
+    "    if (best == -1 || spots[i] < spots[best]) best = i;",
+    "}",
+    "return best;"
+   ],
+   "extra": [
+    "    if (spots[i] >= need) return i;"
+   ],
+   "post": "}\nint main(){ cout << find({3,1,2},2); }",
+   "hint": "First skip what doesn't fit, then compare with the best so far.",
+   "why": "Returning the first spot that fits also parks the car, but it may waste a large spot while a medium one stands empty. A truck would pay for that later."
+  },
+  {
+   "at": "Design 2: Library management",
+   "type": "predict",
+   "q": "The library owns three copies of one title. You put `bool available` in `Book` and leave out `BookCopy`. Which request breaks first?",
+   "opts": [
+    "Search titles by a word",
+    "Show the author of a title",
+    "Two members borrow the same title"
+   ],
+   "a": 2,
+   "why": "One flag can't say \"two out, one in\". Title and author belong to the book, but being on loan belongs to one physical copy. When a noun has two meanings, make two classes."
+  }
+ ]
+}

@@ -1,10 +1,939 @@
-{ "items": [
-  {"at":"Move 1: Understand the statement properly","type":"predict","q":"\"Mia has n sticks. She may throw some away. The ones she keeps must all have the same length, and she wants to keep as many as possible. How many can she keep?\" What is this really asking?","opts":["How many different lengths are there?","How many times does the most common length appear?","How long is the longest stick?","What's the longest run of equal neighbours?"],"a":1,"why":"Keeping one length means keeping all its copies, so we want the most frequent value. The last option is a common misreading: nothing says the kept sticks were next to each other. Now it's a counting problem from c05."},
-  {"at":"Move 2: Work tiny cases by hand","type":"viz","algo":"custom","title":"Ten lockers, ten walks","say":"All lockers start shut. On walk 1 you flip every locker, on walk 2 every second one, on walk 3 every third one, and so on. Don't look for a trick yet, just watch the small case.","frames":[{"note":"Ten lockers, all shut. Flipping means an open one shuts and a shut one opens.","rows":[{"k":"arr","label":"locker","cells":[1,2,3,4,5,6,7,8,9,10],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"open?","cells":["shut","shut","shut","shut","shut","shut","shut","shut","shut","shut"],"st":{"0":"dim","1":"dim","2":"dim","3":"dim","4":"dim","5":"dim","6":"dim","7":"dim","8":"dim","9":"dim"},"ptr":{},"idx":false}]},{"note":"Walk 1 flips every locker. All open.","rows":[{"k":"arr","label":"locker","cells":[1,2,3,4,5,6,7,8,9,10],"st":{"0":"cur","1":"cur","2":"cur","3":"cur","4":"cur","5":"cur","6":"cur","7":"cur","8":"cur","9":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"open?","cells":["open","open","open","open","open","open","open","open","open","open"],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"ok","5":"ok","6":"ok","7":"ok","8":"ok","9":"ok"},"ptr":{},"idx":false}],"vars":{"walk":1}},{"note":"Walk 2 flips 2, 4, 6, 8 and 10. They shut again.","rows":[{"k":"arr","label":"locker","cells":[1,2,3,4,5,6,7,8,9,10],"st":{"1":"cur","3":"cur","5":"cur","7":"cur","9":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"open?","cells":["open","shut","open","shut","open","shut","open","shut","open","shut"],"st":{"0":"ok","1":"dim","2":"ok","3":"dim","4":"ok","5":"dim","6":"ok","7":"dim","8":"ok","9":"dim"},"ptr":{},"idx":false}],"vars":{"walk":2},"ask":{"q":"Walk 3 flips lockers 3, 6 and 9. What happens to locker 6?","opts":["It opens","It stays shut"],"a":0,"why":"It was opened on walk 1 and shut on walk 2, so the third flip opens it."}},{"note":"Walk 3 shuts 3 and 9, and opens 6.","rows":[{"k":"arr","label":"locker","cells":[1,2,3,4,5,6,7,8,9,10],"st":{"2":"cur","5":"cur","8":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"open?","cells":["open","shut","shut","shut","open","open","open","shut","shut","shut"],"st":{"0":"ok","1":"dim","2":"dim","3":"dim","4":"ok","5":"ok","6":"ok","7":"dim","8":"dim","9":"dim"},"ptr":{},"idx":false}],"vars":{"walk":3}},{"note":"Walk 4 flips 4 and 8. Both open.","rows":[{"k":"arr","label":"locker","cells":[1,2,3,4,5,6,7,8,9,10],"st":{"3":"cur","7":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"open?","cells":["open","shut","shut","open","open","open","open","open","shut","shut"],"st":{"0":"ok","1":"dim","2":"dim","3":"ok","4":"ok","5":"ok","6":"ok","7":"ok","8":"dim","9":"dim"},"ptr":{},"idx":false}],"vars":{"walk":4}},{"note":"Walk 5 flips 5 and 10. 5 shuts, and 10 opens.","rows":[{"k":"arr","label":"locker","cells":[1,2,3,4,5,6,7,8,9,10],"st":{"4":"cur","9":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"open?","cells":["open","shut","shut","open","shut","open","open","open","shut","open"],"st":{"0":"ok","1":"dim","2":"dim","3":"ok","4":"dim","5":"ok","6":"ok","7":"ok","8":"dim","9":"ok"},"ptr":{},"idx":false}],"vars":{"walk":5}},{"note":"Walks 6 to 10 each flip just one of our lockers: its own number. 6, 7, 8 and 10 shut, and 9 opens.","rows":[{"k":"arr","label":"locker","cells":[1,2,3,4,5,6,7,8,9,10],"st":{"5":"cur","6":"cur","7":"cur","8":"cur","9":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"open?","cells":["open","shut","shut","open","shut","shut","shut","shut","open","shut"],"st":{"0":"ok","1":"dim","2":"dim","3":"ok","4":"dim","5":"dim","6":"dim","7":"dim","8":"ok","9":"dim"},"ptr":{},"idx":false}],"vars":{"walk":10},"ask":{"q":"1, 4 and 9 stay open. With more lockers, which would be the next open one?","opts":["12","14","16"],"a":2,"why":"1, 4 and 9 are 1 times 1, 2 times 2 and 3 times 3. Next is 4 times 4."}},{"note":"The table gave us a guess: square numbers. The reason is that locker n is flipped once per divisor. Divisors come in pairs, like 2 and 3 for 6, except when a number pairs with itself, like 3 times 3.","rows":[{"k":"arr","label":"locker","cells":[1,2,3,4,5,6,7,8,9,10],"st":{"0":"cur","3":"cur","8":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"open?","cells":["open","shut","shut","open","shut","shut","shut","shut","open","shut"],"st":{"0":"ok","1":"dim","2":"dim","3":"ok","4":"dim","5":"dim","6":"dim","7":"dim","8":"ok","9":"dim"},"ptr":{},"idx":false}]}]},
-  {"at":"Move 3: Write the brute force first","type":"predict","q":"You get n ≤ 1000 numbers and must count the pairs whose sum is divisible by 7. You see a double loop at once, and you suspect there's something smarter. What's the best next step?","opts":["Look for the smarter way first, double loops are bad style","Sort the numbers and hope a pattern shows up","Write the double loop and submit it"],"a":2,"why":"1000 times 1000 is about a million steps, which is nothing. The small limit is telling you the simple solution is welcome. With n = 2·10⁵ you'd keep the double loop for testing and look for the waste."},
-  {"at":"Move 7: Look for something that never changes","type":"predict","q":"The numbers 1 to 10 are on a board. You repeatedly wipe out any two and write their difference (bigger minus smaller) instead, until one number is left. What do you know about it?","opts":["It's always odd","It's always even","It depends on your choices"],"a":0,"why":"Swapping a and b for their difference never changes whether the total is odd or even, because a + b and a - b have the same parity. The total starts at 55, which is odd, so the last number is odd. Its exact value can vary, but not its parity."},
-  {"at":"Example 1: The frog (tiny cases, then an invariant)","type":"predict","q":"Which of these can the frog **not** do?","opts":["End at -4 after 6 jumps","End at 9 after 9 jumps","End at 3 after 7 jumps","End at 0 after 5 jumps"],"a":3,"why":"5 is odd, so after 5 jumps the frog stands on an odd position, and 0 is even. The other three are close enough and match in parity. A negative target changes nothing, since only the distance counts."},
-  {"at":"Example 2: Even-sum pairs (brute force, then remove the waste)","type":"type","title":"Now the odd sums","prompt":"Count the pairs i < j from 1 to n whose sum is **odd**. First count the odd numbers, then the pairs, with no loop.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long n = 5;","code":"long long e = n / 2;\nlong long o = [[n - n / 2||n - e||(n + 1) / 2]];\nlong long pairs = [[e * o||o * e]];","post":"cout << pairs; }","hint":"An odd sum needs one number from each group. How many ways can you pick one even and one odd?","why":"Every even number pairs with every odd one, and no pair is counted twice. For n = 5 that's 2 times 3 = 6, and with the 4 even-sum pairs you get all 10."},
-  {"at":"Example 3: Double or add one (work backwards)","type":"viz","algo":"custom","title":"Walking back from 13","say":"The moves were double or add 1, starting from 1. At each number, ask what the last move must have been.","frames":[{"note":"We want to reach 13. Instead of guessing forwards, we start at 13 and undo moves.","rows":[{"k":"arr","label":"walking back","cells":[13],"st":{"0":"cur"},"ptr":{},"idx":false}],"vars":{"moves":0},"ask":{"q":"What was the last move into 13?","opts":["Doubling","Adding 1","It could be either"],"a":1,"why":"Doubling always gives an even number, and 13 is odd."}},{"note":"13 is odd, so it came from 12 by adding 1.","rows":[{"k":"arr","label":"walking back","cells":[13,12],"st":{"1":"cur"},"ptr":{},"idx":false}],"vars":{"moves":1},"ask":{"q":"12 is even. What do we undo?","opts":["A doubling, back to 6","An add 1, back to 11"],"a":0,"why":"Both are possible, but we showed that halving is never worse for an even number."}},{"note":"Halve it: 6.","rows":[{"k":"arr","label":"walking back","cells":[13,12,6],"st":{"2":"cur"},"ptr":{},"idx":false}],"vars":{"moves":2}},{"note":"6 is even too, so halve again: 3.","rows":[{"k":"arr","label":"walking back","cells":[13,12,6,3],"st":{"3":"cur"},"ptr":{},"idx":false}],"vars":{"moves":3}},{"note":"3 is odd, so it came from 2. And 2 is a doubled 1.","rows":[{"k":"arr","label":"walking back","cells":[13,12,6,3,2,1],"st":{"4":"win","5":"cur"},"ptr":{},"idx":false}],"vars":{"moves":5}},{"note":"Now read it forwards: 1, 2, 3, 6, 12, 13. Five moves, and we never had to guess.","rows":[{"k":"arr","label":"forwards","cells":[1,2,3,6,12,13],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"ok","5":"ok"},"ptr":{},"idx":false}],"vars":{"moves":5}}]},
-  {"at":"When to stop and read the solution","type":"predict","q":"You're 45 minutes in and have used both hints. Your brute force works, and two minutes ago you noticed that it keeps adding up the same numbers. What now?","opts":["Stop and read the solution, time is up","Give it another 15 minutes or so","Move on to another problem and forget this one"],"a":1,"why":"The time limit is for when you're stuck, and you're not: you just found the waste, which is often the last step before the idea. If those 15 minutes bring nothing new, read the solution without feeling bad about it."}
-] }
+{
+ "items": [
+  {
+   "at": "Move 1: Understand the statement properly",
+   "type": "predict",
+   "q": "\"Mia has n sticks. She may throw some away. The ones she keeps must all have the same length, and she wants to keep as many as possible. How many can she keep?\" What is this really asking?",
+   "opts": [
+    "How many different lengths are there?",
+    "How many times does the most common length appear?",
+    "How long is the longest stick?",
+    "What's the longest run of equal neighbours?"
+   ],
+   "a": 1,
+   "why": "Keeping one length means keeping all its copies, so we want the most frequent value. The last option is a common misreading: nothing says the kept sticks were next to each other. Now it's a counting problem from c05."
+  },
+  {
+   "at": "Move 2: Work tiny cases by hand",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Ten lockers, ten walks",
+   "say": "All lockers start shut. On walk 1 you flip every locker, on walk 2 every second one, on walk 3 every third one, and so on. Don't look for a trick yet, just watch the small case.",
+   "frames": [
+    {
+     "note": "Ten lockers, all shut. Flipping means an open one shuts and a shut one opens.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "locker",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "open?",
+       "cells": [
+        "shut",
+        "shut",
+        "shut",
+        "shut",
+        "shut",
+        "shut",
+        "shut",
+        "shut",
+        "shut",
+        "shut"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim",
+        "7": "dim",
+        "8": "dim",
+        "9": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Walk 1 flips every locker. All open.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "locker",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "st": {
+        "0": "cur",
+        "1": "cur",
+        "2": "cur",
+        "3": "cur",
+        "4": "cur",
+        "5": "cur",
+        "6": "cur",
+        "7": "cur",
+        "8": "cur",
+        "9": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "open?",
+       "cells": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "walk": 1
+     }
+    },
+    {
+     "note": "Walk 2 flips 2, 4, 6, 8 and 10. They shut again.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "locker",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "st": {
+        "1": "cur",
+        "3": "cur",
+        "5": "cur",
+        "7": "cur",
+        "9": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "open?",
+       "cells": [
+        "open",
+        "shut",
+        "open",
+        "shut",
+        "open",
+        "shut",
+        "open",
+        "shut",
+        "open",
+        "shut"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "ok",
+        "3": "dim",
+        "4": "ok",
+        "5": "dim",
+        "6": "ok",
+        "7": "dim",
+        "8": "ok",
+        "9": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "walk": 2
+     },
+     "ask": {
+      "q": "Walk 3 flips lockers 3, 6 and 9. What happens to locker 6?",
+      "opts": [
+       "It opens",
+       "It stays shut"
+      ],
+      "a": 0,
+      "why": "It was opened on walk 1 and shut on walk 2, so the third flip opens it."
+     }
+    },
+    {
+     "note": "Walk 3 shuts 3 and 9, and opens 6.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "locker",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "st": {
+        "2": "cur",
+        "5": "cur",
+        "8": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "open?",
+       "cells": [
+        "open",
+        "shut",
+        "shut",
+        "shut",
+        "open",
+        "open",
+        "open",
+        "shut",
+        "shut",
+        "shut"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "dim",
+        "8": "dim",
+        "9": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "walk": 3
+     }
+    },
+    {
+     "note": "Walk 4 flips 4 and 8. Both open.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "locker",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "st": {
+        "3": "cur",
+        "7": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "open?",
+       "cells": [
+        "open",
+        "shut",
+        "shut",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "shut",
+        "shut"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "dim",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "dim",
+        "9": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "walk": 4
+     }
+    },
+    {
+     "note": "Walk 5 flips 5 and 10. 5 shuts, and 10 opens.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "locker",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "st": {
+        "4": "cur",
+        "9": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "open?",
+       "cells": [
+        "open",
+        "shut",
+        "shut",
+        "open",
+        "shut",
+        "open",
+        "open",
+        "open",
+        "shut",
+        "open"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "dim",
+        "3": "ok",
+        "4": "dim",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "dim",
+        "9": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "walk": 5
+     }
+    },
+    {
+     "note": "Walks 6 to 10 each flip just one of our lockers: its own number. 6, 7, 8 and 10 shut, and 9 opens.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "locker",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "st": {
+        "5": "cur",
+        "6": "cur",
+        "7": "cur",
+        "8": "cur",
+        "9": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "open?",
+       "cells": [
+        "open",
+        "shut",
+        "shut",
+        "open",
+        "shut",
+        "shut",
+        "shut",
+        "shut",
+        "open",
+        "shut"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "dim",
+        "3": "ok",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim",
+        "7": "dim",
+        "8": "ok",
+        "9": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "walk": 10
+     },
+     "ask": {
+      "q": "1, 4 and 9 stay open. With more lockers, which would be the next open one?",
+      "opts": [
+       "12",
+       "14",
+       "16"
+      ],
+      "a": 2,
+      "why": "1, 4 and 9 are 1 times 1, 2 times 2 and 3 times 3. Next is 4 times 4."
+     }
+    },
+    {
+     "note": "The table gave us a guess: square numbers. The reason is that locker n is flipped once per divisor. Divisors come in pairs, like 2 and 3 for 6, except when a number pairs with itself, like 3 times 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "locker",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "st": {
+        "0": "cur",
+        "3": "cur",
+        "8": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "open?",
+       "cells": [
+        "open",
+        "shut",
+        "shut",
+        "open",
+        "shut",
+        "shut",
+        "shut",
+        "shut",
+        "open",
+        "shut"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "dim",
+        "3": "ok",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim",
+        "7": "dim",
+        "8": "ok",
+        "9": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Move 3: Write the brute force first",
+   "type": "predict",
+   "q": "You get n ≤ 1000 numbers and must count the pairs whose sum is divisible by 7. You see a double loop at once, and you suspect there's something smarter. What's the best next step?",
+   "opts": [
+    "Look for the smarter way first, double loops are bad style",
+    "Sort the numbers and hope a pattern shows up",
+    "Write the double loop and submit it"
+   ],
+   "a": 2,
+   "why": "1000 times 1000 is about a million steps, which is nothing. The small limit is telling you the simple solution is welcome. With n = 2·10⁵ you'd keep the double loop for testing and look for the waste."
+  },
+  {
+   "at": "Move 7: Look for something that never changes",
+   "type": "predict",
+   "q": "The numbers 1 to 10 are on a board. You repeatedly wipe out any two and write their difference (bigger minus smaller) instead, until one number is left. What do you know about it?",
+   "opts": [
+    "It's always odd",
+    "It's always even",
+    "It depends on your choices"
+   ],
+   "a": 0,
+   "why": "Swapping a and b for their difference never changes whether the total is odd or even, because a + b and a - b have the same parity. The total starts at 55, which is odd, so the last number is odd. Its exact value can vary, but not its parity."
+  },
+  {
+   "at": "Example 1: The frog (tiny cases, then an invariant)",
+   "type": "predict",
+   "q": "Which of these can the frog **not** do?",
+   "opts": [
+    "End at -4 after 6 jumps",
+    "End at 9 after 9 jumps",
+    "End at 3 after 7 jumps",
+    "End at 0 after 5 jumps"
+   ],
+   "a": 3,
+   "why": "5 is odd, so after 5 jumps the frog stands on an odd position, and 0 is even. The other three are close enough and match in parity. A negative target changes nothing, since only the distance counts."
+  },
+  {
+   "at": "Example 2: Even-sum pairs (brute force, then remove the waste)",
+   "type": "type",
+   "title": "Now the odd sums",
+   "prompt": "Count the pairs i < j from 1 to n whose sum is **odd**. First count the odd numbers, then the pairs, with no loop.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long n = 5;",
+   "code": "long long e = n / 2;\nlong long o = [[n - n / 2||n - e||(n + 1) / 2]];\nlong long pairs = [[e * o||o * e]];",
+   "post": "cout << pairs; }",
+   "hint": "An odd sum needs one number from each group. How many ways can you pick one even and one odd?",
+   "why": "Every even number pairs with every odd one, and no pair is counted twice. For n = 5 that's 2 times 3 = 6, and with the 4 even-sum pairs you get all 10."
+  },
+  {
+   "at": "Example 2: Even-sum pairs (brute force, then remove the waste)",
+   "type": "trace",
+   "title": "Pairs in one walk",
+   "say": "A pair has an even sum if both are even or both are odd. So each number only asks how many of its own kind came before.",
+   "code": "int even = 0, odd = 0, pairs = 0;\nfor (int x : a) {\n    if (x % 2 == 0) {\n        pairs += even;\n        even++;\n    } else {\n        pairs += odd;\n        odd++;\n    }\n}\ncout << pairs;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nvector<int> a = {3, 8, 5, 1, 6};\n",
+   "post": "}",
+   "watch": {
+    "3": [
+     "x",
+     "even",
+     "odd",
+     "pairs"
+    ],
+    "5": [
+     "pairs"
+    ],
+    "8": [
+     "pairs"
+    ],
+    "11": [
+     "even",
+     "odd",
+     "pairs"
+    ]
+   },
+   "ask": [
+    "pairs",
+    "odd",
+    "even"
+   ],
+   "why": "Each number is paired only with the ones before it, so every pair is counted exactly once. Check it by hand: three odd numbers make 3 pairs, two even numbers make 1.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "x": "3",
+      "even": "0",
+      "odd": "0",
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 8,
+     "v": {
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "8",
+      "even": "0",
+      "odd": "1",
+      "pairs": "0"
+     },
+     "ask": "odd"
+    },
+    {
+     "l": 5,
+     "v": {
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "5",
+      "even": "1",
+      "odd": "1",
+      "pairs": "0"
+     },
+     "ask": "even"
+    },
+    {
+     "l": 8,
+     "v": {
+      "pairs": "1"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "1",
+      "even": "1",
+      "odd": "2",
+      "pairs": "1"
+     },
+     "ask": "odd"
+    },
+    {
+     "l": 8,
+     "v": {
+      "pairs": "3"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "6",
+      "even": "1",
+      "odd": "3",
+      "pairs": "3"
+     },
+     "ask": "odd"
+    },
+    {
+     "l": 5,
+     "v": {
+      "pairs": "4"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 11,
+     "v": {
+      "even": "2",
+      "odd": "3",
+      "pairs": "4"
+     },
+     "ask": "even"
+    }
+   ],
+   "stamp": 396
+  },
+  {
+   "at": "Example 3: Double or add one (work backwards)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Walking back from 13",
+   "say": "The moves were double or add 1, starting from 1. At each number, ask what the last move must have been.",
+   "frames": [
+    {
+     "note": "We want to reach 13. Instead of guessing forwards, we start at 13 and undo moves.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "walking back",
+       "cells": [
+        13
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "moves": 0
+     },
+     "ask": {
+      "q": "What was the last move into 13?",
+      "opts": [
+       "Doubling",
+       "Adding 1",
+       "It could be either"
+      ],
+      "a": 1,
+      "why": "Doubling always gives an even number, and 13 is odd."
+     }
+    },
+    {
+     "note": "13 is odd, so it came from 12 by adding 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "walking back",
+       "cells": [
+        13,
+        12
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "moves": 1
+     },
+     "ask": {
+      "q": "12 is even. What do we undo?",
+      "opts": [
+       "A doubling, back to 6",
+       "An add 1, back to 11"
+      ],
+      "a": 0,
+      "why": "Both are possible, but we showed that halving is never worse for an even number."
+     }
+    },
+    {
+     "note": "Halve it: 6.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "walking back",
+       "cells": [
+        13,
+        12,
+        6
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "moves": 2
+     }
+    },
+    {
+     "note": "6 is even too, so halve again: 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "walking back",
+       "cells": [
+        13,
+        12,
+        6,
+        3
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "moves": 3
+     }
+    },
+    {
+     "note": "3 is odd, so it came from 2. And 2 is a doubled 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "walking back",
+       "cells": [
+        13,
+        12,
+        6,
+        3,
+        2,
+        1
+       ],
+       "st": {
+        "4": "win",
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "moves": 5
+     }
+    },
+    {
+     "note": "Now read it forwards: 1, 2, 3, 6, 12, 13. Five moves, and we never had to guess.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "forwards",
+       "cells": [
+        1,
+        2,
+        3,
+        6,
+        12,
+        13
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "moves": 5
+     }
+    }
+   ]
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which move first?",
+   "say": "You don't have to solve these. Just say which move you'd try first.",
+   "bins": [
+    "Work backwards",
+    "Look for what never changes",
+    "Fix one, ask about the other"
+   ],
+   "items": [
+    [
+     "Start at 1. Each move triples the number or adds 1. What's the fewest moves to reach a million?",
+     0,
+     "Going forward, you have a choice at every step. Going back, you can undo a tripling only when the number divides by 3, so there is much less to try."
+    ],
+    [
+     "Three times in a row, a number is doubled and then 7 is added. The result is 97. What was the start?",
+     0,
+     "You know the end and every step can be undone: 97, 45, 19, 6."
+    ],
+    [
+     "Seven coins show heads. Each move turns over exactly two of them. Can they all show tails?",
+     1,
+     "The number of tails always changes by 0 or 2, so it stays even. Seven is odd, so it's impossible."
+    ],
+    [
+     "A frog sits on 0 and always jumps 2 or 4 squares, left or right. Can it land on 101?",
+     1,
+     "It's always on an even square, whatever it does."
+    ],
+    [
+     "Count the pairs with sum 100 among 200,000 numbers",
+     2,
+     "Fix one number x. Then the question is only: how many earlier numbers are 100 − x?"
+    ],
+    [
+     "How many pairs of students in a school share a birthday?",
+     2,
+     "Take one student and ask how many before them have the same birthday."
+    ],
+    [
+     "You erase two numbers from the board and write their sum, until one number is left. Which one?",
+     1,
+     "The total on the board never changes, so the last number is the total."
+    ]
+   ],
+   "why": "Words like \"reach\" and a known end point to working backwards. \"Is it possible\" points to something that never changes. \"Count the pairs\" points to fixing one of the two."
+  },
+  {
+   "at": "When to stop and read the solution",
+   "type": "predict",
+   "q": "You're 45 minutes in and have used both hints. Your brute force works, and two minutes ago you noticed that it keeps adding up the same numbers. What now?",
+   "opts": [
+    "Stop and read the solution, time is up",
+    "Give it another 15 minutes or so",
+    "Move on to another problem and forget this one"
+   ],
+   "a": 1,
+   "why": "The time limit is for when you're stuck, and you're not: you just found the waste, which is often the last step before the idea. If those 15 minutes bring nothing new, read the solution without feeling bad about it."
+  }
+ ]
+}

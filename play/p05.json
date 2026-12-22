@@ -1,11 +1,1469 @@
-{ "items": [
-  {"at":"A query: cover the range with whole nodes","type":"viz","algo":"segtree","input":{"a":[3,2,4,5,1,1,5,3],"l":2,"r":6},"say":"Same array as above, but with sums instead of minimums. Count how often we stop early without looking at single elements."},
-  {"at":"What can a node store?","type":"predict","q":"You store one number per node and merge the two children's numbers. For which question does that **not** work?","opts":["Largest element","Median","Gcd of the elements","Number of even elements"],"a":1,"why":"Knowing that the halves have medians 2 and 9 doesn't tell you the median of the whole: it depends on all the values around them. Max, gcd and a count can be computed from the halves' answers alone, and that is the only thing a node needs."},
-  {"at":"Walking down instead of searching (descent)","type":"viz","algo":"custom","title":"First hotel with 5 free rooms","say":"Every node shows the largest number of free rooms below it. Watch how one look at the left child decides each step.","frames":[{"note":"The root says 6, so somebody has at least 5 rooms. Now find the first one.","rows":[{"k":"graph","h":62,"nodes":[{"id":"1","label":"6","x":50,"y":7,"st":"cur"},{"id":"2","label":"4","x":25,"y":22},{"id":"3","label":"6","x":75,"y":22},{"id":"4","label":"3","x":12.5,"y":37},{"id":"5","label":"4","x":37.5,"y":37},{"id":"6","label":"6","x":62.5,"y":37},{"id":"7","label":"2","x":87.5,"y":37},{"id":"8","label":"3","x":6.25,"y":52,"sub":"h0"},{"id":"9","label":"2","x":18.75,"y":52,"sub":"h1"},{"id":"10","label":"4","x":31.25,"y":52,"sub":"h2"},{"id":"11","label":"1","x":43.75,"y":52,"sub":"h3"},{"id":"12","label":"5","x":56.25,"y":52,"sub":"h4"},{"id":"13","label":"6","x":68.75,"y":52,"sub":"h5"},{"id":"14","label":"1","x":81.25,"y":52,"sub":"h6"},{"id":"15","label":"2","x":93.75,"y":52,"sub":"h7"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"},{"a":"4","b":"8"},{"a":"4","b":"9"},{"a":"5","b":"10"},{"a":"5","b":"11"},{"a":"6","b":"12"},{"a":"6","b":"13"},{"a":"7","b":"14"},{"a":"7","b":"15"}]}],"ask":{"q":"The left child says 4 and the right child says 6. Where do we go?","opts":["Left, because we want the first hotel","Right, because nobody on the left has 5"],"a":1,"why":"We prefer left, but a maximum of 4 rules out all four hotels there at once."}},{"note":"The left half has at most 4 rooms anywhere, so skip all of it. Go right.","rows":[{"k":"graph","h":62,"nodes":[{"id":"1","label":"6","x":50,"y":7},{"id":"2","label":"4","x":25,"y":22,"st":"no"},{"id":"3","label":"6","x":75,"y":22,"st":"cur"},{"id":"4","label":"3","x":12.5,"y":37},{"id":"5","label":"4","x":37.5,"y":37},{"id":"6","label":"6","x":62.5,"y":37},{"id":"7","label":"2","x":87.5,"y":37},{"id":"8","label":"3","x":6.25,"y":52,"sub":"h0"},{"id":"9","label":"2","x":18.75,"y":52,"sub":"h1"},{"id":"10","label":"4","x":31.25,"y":52,"sub":"h2"},{"id":"11","label":"1","x":43.75,"y":52,"sub":"h3"},{"id":"12","label":"5","x":56.25,"y":52,"sub":"h4"},{"id":"13","label":"6","x":68.75,"y":52,"sub":"h5"},{"id":"14","label":"1","x":81.25,"y":52,"sub":"h6"},{"id":"15","label":"2","x":93.75,"y":52,"sub":"h7"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"},{"a":"4","b":"8"},{"a":"4","b":"9"},{"a":"5","b":"10"},{"a":"5","b":"11"},{"a":"6","b":"12"},{"a":"6","b":"13"},{"a":"7","b":"14"},{"a":"7","b":"15"}]}],"ask":{"q":"Now the left child says 6 and the right child says 2. Where to?","opts":["Left","Right"],"a":0,"why":"Someone on the left fits, and the left comes first."}},{"note":"Left it is. This node covers hotels 4 and 5.","rows":[{"k":"graph","h":62,"nodes":[{"id":"1","label":"6","x":50,"y":7},{"id":"2","label":"4","x":25,"y":22,"st":"no"},{"id":"3","label":"6","x":75,"y":22},{"id":"4","label":"3","x":12.5,"y":37},{"id":"5","label":"4","x":37.5,"y":37},{"id":"6","label":"6","x":62.5,"y":37,"st":"cur"},{"id":"7","label":"2","x":87.5,"y":37,"st":"dim"},{"id":"8","label":"3","x":6.25,"y":52,"sub":"h0"},{"id":"9","label":"2","x":18.75,"y":52,"sub":"h1"},{"id":"10","label":"4","x":31.25,"y":52,"sub":"h2"},{"id":"11","label":"1","x":43.75,"y":52,"sub":"h3"},{"id":"12","label":"5","x":56.25,"y":52,"sub":"h4"},{"id":"13","label":"6","x":68.75,"y":52,"sub":"h5"},{"id":"14","label":"1","x":81.25,"y":52,"sub":"h6"},{"id":"15","label":"2","x":93.75,"y":52,"sub":"h7"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"},{"a":"4","b":"8"},{"a":"4","b":"9"},{"a":"5","b":"10"},{"a":"5","b":"11"},{"a":"6","b":"12"},{"a":"6","b":"13"},{"a":"7","b":"14"},{"a":"7","b":"15"}]}],"ask":{"q":"Hotel 4 has 5 rooms, hotel 5 has 6. Which one do we take?","opts":["Hotel 5, it has more","Hotel 4, it comes first"],"a":1,"why":"We asked for the first hotel with at least 5, not for the biggest."}},{"note":"Hotel 4 has 5 rooms and is the first that fits. Three steps down for eight hotels, one per level.","rows":[{"k":"graph","h":62,"nodes":[{"id":"1","label":"6","x":50,"y":7,"st":"win"},{"id":"2","label":"4","x":25,"y":22},{"id":"3","label":"6","x":75,"y":22,"st":"win"},{"id":"4","label":"3","x":12.5,"y":37},{"id":"5","label":"4","x":37.5,"y":37},{"id":"6","label":"6","x":62.5,"y":37,"st":"win"},{"id":"7","label":"2","x":87.5,"y":37},{"id":"8","label":"3","x":6.25,"y":52,"sub":"h0"},{"id":"9","label":"2","x":18.75,"y":52,"sub":"h1"},{"id":"10","label":"4","x":31.25,"y":52,"sub":"h2"},{"id":"11","label":"1","x":43.75,"y":52,"sub":"h3"},{"id":"12","label":"5","x":56.25,"y":52,"sub":"h4","st":"ok"},{"id":"13","label":"6","x":68.75,"y":52,"sub":"h5"},{"id":"14","label":"1","x":81.25,"y":52,"sub":"h6"},{"id":"15","label":"2","x":93.75,"y":52,"sub":"h7"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"},{"a":"4","b":"8"},{"a":"4","b":"9"},{"a":"5","b":"10"},{"a":"5","b":"11"},{"a":"6","b":"12"},{"a":"6","b":"13"},{"a":"7","b":"14"},{"a":"7","b":"15"}]}]}]},
-  {"at":"Range updates: be lazy","type":"viz","algo":"custom","title":"A note that travels only when needed","say":"The array is 2, 1, 4, 3, and nodes store sums. Watch the note \"owes 5\": it moves down only when somebody has to look below it.","frames":[{"note":"The tree before anything happens. The root says 10.","rows":[{"k":"graph","h":52,"nodes":[{"id":"1","label":"10","x":50,"y":8,"sub":"0-3"},{"id":"2","label":"3","x":26,"y":24,"sub":"0-1"},{"id":"3","label":"7","x":74,"y":24,"sub":"2-3"},{"id":"4","label":"2","x":13,"y":40,"sub":"0"},{"id":"5","label":"1","x":39,"y":40,"sub":"1"},{"id":"6","label":"4","x":61,"y":40,"sub":"2"},{"id":"7","label":"3","x":87,"y":40,"sub":"3"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}]},{"note":"Add 5 to all four positions. The root is fully covered, so it fixes its own sum, writes a note and stops.","rows":[{"k":"graph","h":52,"nodes":[{"id":"1","label":"30","x":50,"y":8,"sub":"0-3, owes 5","st":"cur"},{"id":"2","label":"3","x":26,"y":24,"sub":"0-1"},{"id":"3","label":"7","x":74,"y":24,"sub":"2-3"},{"id":"4","label":"2","x":13,"y":40,"sub":"0"},{"id":"5","label":"1","x":39,"y":40,"sub":"1"},{"id":"6","label":"4","x":61,"y":40,"sub":"2"},{"id":"7","label":"3","x":87,"y":40,"sub":"3"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"ask":{"q":"Node 2-3 still says 7. Is that a problem?","opts":["Yes, the tree is broken now","No, nobody reaches it without passing the note"],"a":1,"why":"Every walk to that node goes through the root, and the root hands its note down first."}},{"note":"Now someone asks for the sum of positions 2 to 3. We must go below the root, so the note moves to both children.","rows":[{"k":"graph","h":52,"nodes":[{"id":"1","label":"30","x":50,"y":8,"sub":"0-3","st":"dim"},{"id":"2","label":"13","x":26,"y":24,"sub":"0-1, owes 5","st":"win"},{"id":"3","label":"17","x":74,"y":24,"sub":"2-3, owes 5","st":"cur"},{"id":"4","label":"2","x":13,"y":40,"sub":"0"},{"id":"5","label":"1","x":39,"y":40,"sub":"1"},{"id":"6","label":"4","x":61,"y":40,"sub":"2"},{"id":"7","label":"3","x":87,"y":40,"sub":"3"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}]},{"note":"Node 2-3 is fully inside the question. It answers 17 at once, and its own note stays where it is.","rows":[{"k":"graph","h":52,"nodes":[{"id":"1","label":"30","x":50,"y":8,"sub":"0-3"},{"id":"2","label":"13","x":26,"y":24,"sub":"0-1, owes 5"},{"id":"3","label":"17","x":74,"y":24,"sub":"2-3, owes 5","st":"ok"},{"id":"4","label":"2","x":13,"y":40,"sub":"0"},{"id":"5","label":"1","x":39,"y":40,"sub":"1"},{"id":"6","label":"4","x":61,"y":40,"sub":"2"},{"id":"7","label":"3","x":87,"y":40,"sub":"3"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"answer":17},"ask":{"q":"Next question: position 3 alone. What must happen first?","opts":["Push the note of node 2-3","Push all notes in the tree","Nothing, just read the 3"],"a":0,"why":"The leaf still says 3, which is old. Only the notes on our own path matter."}},{"note":"Node 2-3 pushes, so the leaves become 9 and 8. The answer is 8, and the left side was never touched.","rows":[{"k":"graph","h":52,"nodes":[{"id":"1","label":"30","x":50,"y":8,"sub":"0-3"},{"id":"2","label":"13","x":26,"y":24,"sub":"0-1, owes 5"},{"id":"3","label":"17","x":74,"y":24,"sub":"2-3","st":"dim"},{"id":"4","label":"2","x":13,"y":40,"sub":"0"},{"id":"5","label":"1","x":39,"y":40,"sub":"1"},{"id":"6","label":"9","x":61,"y":40,"sub":"2, owes 5"},{"id":"7","label":"8","x":87,"y":40,"sub":"3, owes 5","st":"ok"}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"2","b":"4"},{"a":"2","b":"5"},{"a":"3","b":"6"},{"a":"3","b":"7"}]}],"vars":{"answer":8}}]},
-  {"at":"Range updates: be lazy","type":"predict","q":"Every node stores the **maximum** of its segment. A range add of v fully covers a node with 8 elements. How does the stored value change?","opts":["It grows by 8 · v","It doesn't change until a push","It grows by v"],"a":2,"why":"Every element grows by v, so the largest one does too. The factor 8 belongs to sums, where all eight increases add up. And the node itself is updated right away: only its children are left waiting."},
-  {"at":"Worked example","type":"type","title":"Apply to a whole node","prompt":"Node `x` covers positions l to r and stores a sum. Add `v` to every one of its elements, and note what the children still owe.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nvector<long long> sum(16, 0), lz(16, 0);","code":"void apply(int x, int l, int r, long long v) {\n    sum[x] += [[v * (r - l + 1)||(r - l + 1) * v]];\n    lz[x] [[+= v||= lz[x] + v]];\n}","post":"int main(){ apply(1, 0, 3, 5); cout << sum[1] << lz[1]; }","hint":"There may already be an older note on this node.","why":"The sum grows once per element. The note is per element too, so it takes plain v, and it adds to an older note instead of replacing it."},
-  {"at":"Worked example","type":"order","title":"The query with push","prompt":"Sum over [ql, qr] at node `x`, which covers [l, r]. First the \"outside\" case, then the \"inside\" case, then go down.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nvector<long long> sum(16, 1), lz(16, 0); void push(int, int, int) {}","lines":["long long query(int x, int l, int r, int ql, int qr) {","    if (qr < l || r < ql) return 0;","    if (ql <= l && r <= qr) return sum[x];","    push(x, l, r); int m = (l + r) / 2;","    return query(2 * x, l, m, ql, qr) + query(2 * x + 1, m + 1, r, ql, qr);","}"],"extra":["    if (l <= ql && qr <= r) return sum[x];"],"post":"int main(){ cout << query(1, 0, 3, 1, 2); }","hint":"We may stop when the node lies inside the question, not when the question lies inside the node.","why":"The push has to happen before the children are read, even though a query changes nothing itself."},
-  {"at":"The template","type":"predict","q":"A node gets three range updates in this order: add 3, assign 7, add 2. With tags that mean \"first assign, then add\", what does its tag say?","opts":["assign 7, add 5","assign 7, add 2","assign 9, add 0","assign 7, add 3"],"a":1,"why":"The assign wipes out everything before it, so the add 3 is gone. The add 2 comes after and stays. `assign 9, add 0` gives the same values, but the code never produces it: `applyAdd` only touches the add part."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"A max tree returns 0 for nodes outside the query. The array is [-5, -2, -8, -4]. What does it answer for the maximum of positions 0 to 2?","opts":["-2","-8","0","-4"],"a":2,"why":"The leaf for position 3 is outside and returns 0, which beats every negative number. The neutral value must lose against everything, so for max it has to be −∞. With positive test data you'd never notice."}
-] }
+{
+ "items": [
+  {
+   "at": "A query: cover the range with whole nodes",
+   "type": "viz",
+   "algo": "segtree",
+   "input": {
+    "a": [
+     3,
+     2,
+     4,
+     5,
+     1,
+     1,
+     5,
+     3
+    ],
+    "l": 2,
+    "r": 6
+   },
+   "say": "Same array as above, but with sums instead of minimums. Count how often we stop early without looking at single elements."
+  },
+  {
+   "at": "A query: cover the range with whole nodes",
+   "type": "lab",
+   "lab": "segtree"
+  },
+  {
+   "at": "What can a node store?",
+   "type": "predict",
+   "q": "You store one number per node and merge the two children's numbers. For which question does that **not** work?",
+   "opts": [
+    "Largest element",
+    "Median",
+    "Gcd of the elements",
+    "Number of even elements"
+   ],
+   "a": 1,
+   "why": "Knowing that the halves have medians 2 and 9 doesn't tell you the median of the whole: it depends on all the values around them. Max, gcd and a count can be computed from the halves' answers alone, and that is the only thing a node needs."
+  },
+  {
+   "at": "What can a node store?",
+   "type": "sort",
+   "title": "What should an outside node return?",
+   "say": "Pick the neutral value for each question. If two halves aren't enough to answer it at all, choose the last pile.",
+   "bins": [
+    "0",
+    "+∞",
+    "−∞",
+    "Halves aren't enough"
+   ],
+   "items": [
+    [
+     "Sum of a range",
+     0,
+     "Adding 0 changes nothing."
+    ],
+    [
+     "Minimum of a range",
+     1,
+     "The neutral value must lose every comparison, and nothing is bigger than +∞."
+    ],
+    [
+     "Maximum of a range",
+     2,
+     "With 0, a range of negative numbers would answer 0. Only −∞ always loses."
+    ],
+    [
+     "Gcd of a range",
+     0,
+     "gcd(0, x) = x, because every number divides 0."
+    ],
+    [
+     "The most frequent value of a range",
+     3,
+     "A value can come second in both halves and still win overall. The halves' winners don't tell you that."
+    ],
+    [
+     "Xor of a range",
+     0,
+     "x xor 0 is x again."
+    ],
+    [
+     "How many elements of the range are even",
+     0,
+     "It's a count, and counts are added. No elements means 0."
+    ],
+    [
+     "How many different values the range has",
+     3,
+     "Two halves with 3 different values each could have 3 or 6 together. The counts can't say which."
+    ]
+   ],
+   "why": "Two tests for every new node type: can I merge the answers of two halves, and which value leaves the other side alone?"
+  },
+  {
+   "at": "Walking down instead of searching (descent)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "First hotel with 5 free rooms",
+   "say": "Every node shows the largest number of free rooms below it. Watch how one look at the left child decides each step.",
+   "frames": [
+    {
+     "note": "The root says 6, so somebody has at least 5 rooms. Now find the first one.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "6",
+         "x": 50,
+         "y": 7,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "4",
+         "x": 25,
+         "y": 22
+        },
+        {
+         "id": "3",
+         "label": "6",
+         "x": 75,
+         "y": 22
+        },
+        {
+         "id": "4",
+         "label": "3",
+         "x": 12.5,
+         "y": 37
+        },
+        {
+         "id": "5",
+         "label": "4",
+         "x": 37.5,
+         "y": 37
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 62.5,
+         "y": 37
+        },
+        {
+         "id": "7",
+         "label": "2",
+         "x": 87.5,
+         "y": 37
+        },
+        {
+         "id": "8",
+         "label": "3",
+         "x": 6.25,
+         "y": 52,
+         "sub": "h0"
+        },
+        {
+         "id": "9",
+         "label": "2",
+         "x": 18.75,
+         "y": 52,
+         "sub": "h1"
+        },
+        {
+         "id": "10",
+         "label": "4",
+         "x": 31.25,
+         "y": 52,
+         "sub": "h2"
+        },
+        {
+         "id": "11",
+         "label": "1",
+         "x": 43.75,
+         "y": 52,
+         "sub": "h3"
+        },
+        {
+         "id": "12",
+         "label": "5",
+         "x": 56.25,
+         "y": 52,
+         "sub": "h4"
+        },
+        {
+         "id": "13",
+         "label": "6",
+         "x": 68.75,
+         "y": 52,
+         "sub": "h5"
+        },
+        {
+         "id": "14",
+         "label": "1",
+         "x": 81.25,
+         "y": 52,
+         "sub": "h6"
+        },
+        {
+         "id": "15",
+         "label": "2",
+         "x": 93.75,
+         "y": 52,
+         "sub": "h7"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        },
+        {
+         "a": "4",
+         "b": "8"
+        },
+        {
+         "a": "4",
+         "b": "9"
+        },
+        {
+         "a": "5",
+         "b": "10"
+        },
+        {
+         "a": "5",
+         "b": "11"
+        },
+        {
+         "a": "6",
+         "b": "12"
+        },
+        {
+         "a": "6",
+         "b": "13"
+        },
+        {
+         "a": "7",
+         "b": "14"
+        },
+        {
+         "a": "7",
+         "b": "15"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "The left child says 4 and the right child says 6. Where do we go?",
+      "opts": [
+       "Left, because we want the first hotel",
+       "Right, because nobody on the left has 5"
+      ],
+      "a": 1,
+      "why": "We prefer left, but a maximum of 4 rules out all four hotels there at once."
+     }
+    },
+    {
+     "note": "The left half has at most 4 rooms anywhere, so skip all of it. Go right.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "6",
+         "x": 50,
+         "y": 7
+        },
+        {
+         "id": "2",
+         "label": "4",
+         "x": 25,
+         "y": 22,
+         "st": "no"
+        },
+        {
+         "id": "3",
+         "label": "6",
+         "x": 75,
+         "y": 22,
+         "st": "cur"
+        },
+        {
+         "id": "4",
+         "label": "3",
+         "x": 12.5,
+         "y": 37
+        },
+        {
+         "id": "5",
+         "label": "4",
+         "x": 37.5,
+         "y": 37
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 62.5,
+         "y": 37
+        },
+        {
+         "id": "7",
+         "label": "2",
+         "x": 87.5,
+         "y": 37
+        },
+        {
+         "id": "8",
+         "label": "3",
+         "x": 6.25,
+         "y": 52,
+         "sub": "h0"
+        },
+        {
+         "id": "9",
+         "label": "2",
+         "x": 18.75,
+         "y": 52,
+         "sub": "h1"
+        },
+        {
+         "id": "10",
+         "label": "4",
+         "x": 31.25,
+         "y": 52,
+         "sub": "h2"
+        },
+        {
+         "id": "11",
+         "label": "1",
+         "x": 43.75,
+         "y": 52,
+         "sub": "h3"
+        },
+        {
+         "id": "12",
+         "label": "5",
+         "x": 56.25,
+         "y": 52,
+         "sub": "h4"
+        },
+        {
+         "id": "13",
+         "label": "6",
+         "x": 68.75,
+         "y": 52,
+         "sub": "h5"
+        },
+        {
+         "id": "14",
+         "label": "1",
+         "x": 81.25,
+         "y": 52,
+         "sub": "h6"
+        },
+        {
+         "id": "15",
+         "label": "2",
+         "x": 93.75,
+         "y": 52,
+         "sub": "h7"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        },
+        {
+         "a": "4",
+         "b": "8"
+        },
+        {
+         "a": "4",
+         "b": "9"
+        },
+        {
+         "a": "5",
+         "b": "10"
+        },
+        {
+         "a": "5",
+         "b": "11"
+        },
+        {
+         "a": "6",
+         "b": "12"
+        },
+        {
+         "a": "6",
+         "b": "13"
+        },
+        {
+         "a": "7",
+         "b": "14"
+        },
+        {
+         "a": "7",
+         "b": "15"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Now the left child says 6 and the right child says 2. Where to?",
+      "opts": [
+       "Left",
+       "Right"
+      ],
+      "a": 0,
+      "why": "Someone on the left fits, and the left comes first."
+     }
+    },
+    {
+     "note": "Left it is. This node covers hotels 4 and 5.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "6",
+         "x": 50,
+         "y": 7
+        },
+        {
+         "id": "2",
+         "label": "4",
+         "x": 25,
+         "y": 22,
+         "st": "no"
+        },
+        {
+         "id": "3",
+         "label": "6",
+         "x": 75,
+         "y": 22
+        },
+        {
+         "id": "4",
+         "label": "3",
+         "x": 12.5,
+         "y": 37
+        },
+        {
+         "id": "5",
+         "label": "4",
+         "x": 37.5,
+         "y": 37
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 62.5,
+         "y": 37,
+         "st": "cur"
+        },
+        {
+         "id": "7",
+         "label": "2",
+         "x": 87.5,
+         "y": 37,
+         "st": "dim"
+        },
+        {
+         "id": "8",
+         "label": "3",
+         "x": 6.25,
+         "y": 52,
+         "sub": "h0"
+        },
+        {
+         "id": "9",
+         "label": "2",
+         "x": 18.75,
+         "y": 52,
+         "sub": "h1"
+        },
+        {
+         "id": "10",
+         "label": "4",
+         "x": 31.25,
+         "y": 52,
+         "sub": "h2"
+        },
+        {
+         "id": "11",
+         "label": "1",
+         "x": 43.75,
+         "y": 52,
+         "sub": "h3"
+        },
+        {
+         "id": "12",
+         "label": "5",
+         "x": 56.25,
+         "y": 52,
+         "sub": "h4"
+        },
+        {
+         "id": "13",
+         "label": "6",
+         "x": 68.75,
+         "y": 52,
+         "sub": "h5"
+        },
+        {
+         "id": "14",
+         "label": "1",
+         "x": 81.25,
+         "y": 52,
+         "sub": "h6"
+        },
+        {
+         "id": "15",
+         "label": "2",
+         "x": 93.75,
+         "y": 52,
+         "sub": "h7"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        },
+        {
+         "a": "4",
+         "b": "8"
+        },
+        {
+         "a": "4",
+         "b": "9"
+        },
+        {
+         "a": "5",
+         "b": "10"
+        },
+        {
+         "a": "5",
+         "b": "11"
+        },
+        {
+         "a": "6",
+         "b": "12"
+        },
+        {
+         "a": "6",
+         "b": "13"
+        },
+        {
+         "a": "7",
+         "b": "14"
+        },
+        {
+         "a": "7",
+         "b": "15"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Hotel 4 has 5 rooms, hotel 5 has 6. Which one do we take?",
+      "opts": [
+       "Hotel 5, it has more",
+       "Hotel 4, it comes first"
+      ],
+      "a": 1,
+      "why": "We asked for the first hotel with at least 5, not for the biggest."
+     }
+    },
+    {
+     "note": "Hotel 4 has 5 rooms and is the first that fits. Three steps down for eight hotels, one per level.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "6",
+         "x": 50,
+         "y": 7,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "4",
+         "x": 25,
+         "y": 22
+        },
+        {
+         "id": "3",
+         "label": "6",
+         "x": 75,
+         "y": 22,
+         "st": "win"
+        },
+        {
+         "id": "4",
+         "label": "3",
+         "x": 12.5,
+         "y": 37
+        },
+        {
+         "id": "5",
+         "label": "4",
+         "x": 37.5,
+         "y": 37
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 62.5,
+         "y": 37,
+         "st": "win"
+        },
+        {
+         "id": "7",
+         "label": "2",
+         "x": 87.5,
+         "y": 37
+        },
+        {
+         "id": "8",
+         "label": "3",
+         "x": 6.25,
+         "y": 52,
+         "sub": "h0"
+        },
+        {
+         "id": "9",
+         "label": "2",
+         "x": 18.75,
+         "y": 52,
+         "sub": "h1"
+        },
+        {
+         "id": "10",
+         "label": "4",
+         "x": 31.25,
+         "y": 52,
+         "sub": "h2"
+        },
+        {
+         "id": "11",
+         "label": "1",
+         "x": 43.75,
+         "y": 52,
+         "sub": "h3"
+        },
+        {
+         "id": "12",
+         "label": "5",
+         "x": 56.25,
+         "y": 52,
+         "sub": "h4",
+         "st": "ok"
+        },
+        {
+         "id": "13",
+         "label": "6",
+         "x": 68.75,
+         "y": 52,
+         "sub": "h5"
+        },
+        {
+         "id": "14",
+         "label": "1",
+         "x": 81.25,
+         "y": 52,
+         "sub": "h6"
+        },
+        {
+         "id": "15",
+         "label": "2",
+         "x": 93.75,
+         "y": 52,
+         "sub": "h7"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        },
+        {
+         "a": "4",
+         "b": "8"
+        },
+        {
+         "a": "4",
+         "b": "9"
+        },
+        {
+         "a": "5",
+         "b": "10"
+        },
+        {
+         "a": "5",
+         "b": "11"
+        },
+        {
+         "a": "6",
+         "b": "12"
+        },
+        {
+         "a": "6",
+         "b": "13"
+        },
+        {
+         "a": "7",
+         "b": "14"
+        },
+        {
+         "a": "7",
+         "b": "15"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Walking down instead of searching (descent)",
+   "type": "trace",
+   "title": "Descent in code",
+   "say": "`t` holds the maximums of a tree over 8 hotels. The first entry, t[0], is unused, and the hotels themselves are t[8] to t[15]. We look for the first hotel with at least 6 rooms.",
+   "code": "int x = 1, l = 0, r = 7;\nwhile (l < r) {\n    int m = (l + r) / 2;\n    if (t[2 * x] >= need) {\n        x = 2 * x; r = m;\n    } else {\n        x = 2 * x + 1; l = m + 1;\n    }\n}\ncout << l;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> t = {0, 8, 5, 8, 5, 4, 7, 8, 3, 5, 2, 4, 7, 1, 6, 8}; int need = 6;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "t",
+     "need",
+     "x",
+     "l",
+     "r"
+    ],
+    "4": [
+     "t",
+     "need",
+     "x",
+     "l",
+     "m",
+     "r",
+     "t[2 * x]"
+    ],
+    "10": [
+     "x",
+     "l"
+    ]
+   },
+   "ask": [
+    "x",
+    "t[2 * x]"
+   ],
+   "why": "One comparison per level. Going right skips the whole left half, and that's safe because its maximum was too small. Hotel 4 has 7 rooms, and no earlier hotel had 6.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "t": "0 8 5 8 5 4 7 8 3 5 2 4 7 1 6 8",
+      "need": "6",
+      "x": "1",
+      "l": "0",
+      "r": "7"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "t": "0 8 5 8 5 4 7 8 3 5 2 4 7 1 6 8",
+      "need": "6",
+      "x": "1",
+      "l": "0",
+      "m": "3",
+      "r": "7",
+      "t[2 * x]": "5"
+     },
+     "ask": "t[2 * x]"
+    },
+    {
+     "l": 3,
+     "v": {
+      "t": "0 8 5 8 5 4 7 8 3 5 2 4 7 1 6 8",
+      "need": "6",
+      "x": "3",
+      "l": "4",
+      "r": "7"
+     },
+     "ask": "x"
+    },
+    {
+     "l": 4,
+     "v": {
+      "t": "0 8 5 8 5 4 7 8 3 5 2 4 7 1 6 8",
+      "need": "6",
+      "x": "3",
+      "l": "4",
+      "m": "5",
+      "r": "7",
+      "t[2 * x]": "7"
+     },
+     "ask": "t[2 * x]"
+    },
+    {
+     "l": 3,
+     "v": {
+      "t": "0 8 5 8 5 4 7 8 3 5 2 4 7 1 6 8",
+      "need": "6",
+      "x": "6",
+      "l": "4",
+      "r": "5"
+     },
+     "ask": "x"
+    },
+    {
+     "l": 4,
+     "v": {
+      "t": "0 8 5 8 5 4 7 8 3 5 2 4 7 1 6 8",
+      "need": "6",
+      "x": "6",
+      "l": "4",
+      "m": "4",
+      "r": "5",
+      "t[2 * x]": "7"
+     }
+    },
+    {
+     "l": 10,
+     "v": {
+      "x": "12",
+      "l": "4"
+     },
+     "ask": "x"
+    }
+   ],
+   "stamp": 445
+  },
+  {
+   "at": "Range updates: be lazy",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A note that travels only when needed",
+   "say": "The array is 2, 1, 4, 3, and nodes store sums. Watch the note \"owes 5\": it moves down only when somebody has to look below it.",
+   "frames": [
+    {
+     "note": "The tree before anything happens. The root says 10.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "10",
+         "x": 50,
+         "y": 8,
+         "sub": "0-3"
+        },
+        {
+         "id": "2",
+         "label": "3",
+         "x": 26,
+         "y": 24,
+         "sub": "0-1"
+        },
+        {
+         "id": "3",
+         "label": "7",
+         "x": 74,
+         "y": 24,
+         "sub": "2-3"
+        },
+        {
+         "id": "4",
+         "label": "2",
+         "x": 13,
+         "y": 40,
+         "sub": "0"
+        },
+        {
+         "id": "5",
+         "label": "1",
+         "x": 39,
+         "y": 40,
+         "sub": "1"
+        },
+        {
+         "id": "6",
+         "label": "4",
+         "x": 61,
+         "y": 40,
+         "sub": "2"
+        },
+        {
+         "id": "7",
+         "label": "3",
+         "x": 87,
+         "y": 40,
+         "sub": "3"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Add 5 to all four positions. The root is fully covered, so it fixes its own sum, writes a note and stops.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "30",
+         "x": 50,
+         "y": 8,
+         "sub": "0-3, owes 5",
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "3",
+         "x": 26,
+         "y": 24,
+         "sub": "0-1"
+        },
+        {
+         "id": "3",
+         "label": "7",
+         "x": 74,
+         "y": 24,
+         "sub": "2-3"
+        },
+        {
+         "id": "4",
+         "label": "2",
+         "x": 13,
+         "y": 40,
+         "sub": "0"
+        },
+        {
+         "id": "5",
+         "label": "1",
+         "x": 39,
+         "y": 40,
+         "sub": "1"
+        },
+        {
+         "id": "6",
+         "label": "4",
+         "x": 61,
+         "y": 40,
+         "sub": "2"
+        },
+        {
+         "id": "7",
+         "label": "3",
+         "x": 87,
+         "y": 40,
+         "sub": "3"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Node 2-3 still says 7. Is that a problem?",
+      "opts": [
+       "Yes, the tree is broken now",
+       "No, nobody reaches it without passing the note"
+      ],
+      "a": 1,
+      "why": "Every walk to that node goes through the root, and the root hands its note down first."
+     }
+    },
+    {
+     "note": "Now someone asks for the sum of positions 2 to 3. We must go below the root, so the note moves to both children.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "30",
+         "x": 50,
+         "y": 8,
+         "sub": "0-3",
+         "st": "dim"
+        },
+        {
+         "id": "2",
+         "label": "13",
+         "x": 26,
+         "y": 24,
+         "sub": "0-1, owes 5",
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "17",
+         "x": 74,
+         "y": 24,
+         "sub": "2-3, owes 5",
+         "st": "cur"
+        },
+        {
+         "id": "4",
+         "label": "2",
+         "x": 13,
+         "y": 40,
+         "sub": "0"
+        },
+        {
+         "id": "5",
+         "label": "1",
+         "x": 39,
+         "y": 40,
+         "sub": "1"
+        },
+        {
+         "id": "6",
+         "label": "4",
+         "x": 61,
+         "y": 40,
+         "sub": "2"
+        },
+        {
+         "id": "7",
+         "label": "3",
+         "x": 87,
+         "y": 40,
+         "sub": "3"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Node 2-3 is fully inside the question. It answers 17 at once, and its own note stays where it is.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "30",
+         "x": 50,
+         "y": 8,
+         "sub": "0-3"
+        },
+        {
+         "id": "2",
+         "label": "13",
+         "x": 26,
+         "y": 24,
+         "sub": "0-1, owes 5"
+        },
+        {
+         "id": "3",
+         "label": "17",
+         "x": 74,
+         "y": 24,
+         "sub": "2-3, owes 5",
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "2",
+         "x": 13,
+         "y": 40,
+         "sub": "0"
+        },
+        {
+         "id": "5",
+         "label": "1",
+         "x": 39,
+         "y": 40,
+         "sub": "1"
+        },
+        {
+         "id": "6",
+         "label": "4",
+         "x": 61,
+         "y": 40,
+         "sub": "2"
+        },
+        {
+         "id": "7",
+         "label": "3",
+         "x": 87,
+         "y": 40,
+         "sub": "3"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "answer": 17
+     },
+     "ask": {
+      "q": "Next question: position 3 alone. What must happen first?",
+      "opts": [
+       "Push the note of node 2-3",
+       "Push all notes in the tree",
+       "Nothing, just read the 3"
+      ],
+      "a": 0,
+      "why": "The leaf still says 3, which is old. Only the notes on our own path matter."
+     }
+    },
+    {
+     "note": "Node 2-3 pushes, so the leaves become 9 and 8. The answer is 8, and the left side was never touched.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "30",
+         "x": 50,
+         "y": 8,
+         "sub": "0-3"
+        },
+        {
+         "id": "2",
+         "label": "13",
+         "x": 26,
+         "y": 24,
+         "sub": "0-1, owes 5"
+        },
+        {
+         "id": "3",
+         "label": "17",
+         "x": 74,
+         "y": 24,
+         "sub": "2-3",
+         "st": "dim"
+        },
+        {
+         "id": "4",
+         "label": "2",
+         "x": 13,
+         "y": 40,
+         "sub": "0"
+        },
+        {
+         "id": "5",
+         "label": "1",
+         "x": 39,
+         "y": 40,
+         "sub": "1"
+        },
+        {
+         "id": "6",
+         "label": "9",
+         "x": 61,
+         "y": 40,
+         "sub": "2, owes 5"
+        },
+        {
+         "id": "7",
+         "label": "8",
+         "x": 87,
+         "y": 40,
+         "sub": "3, owes 5",
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "4"
+        },
+        {
+         "a": "2",
+         "b": "5"
+        },
+        {
+         "a": "3",
+         "b": "6"
+        },
+        {
+         "a": "3",
+         "b": "7"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "answer": 8
+     }
+    }
+   ]
+  },
+  {
+   "at": "Range updates: be lazy",
+   "type": "predict",
+   "q": "Every node stores the **maximum** of its segment. A range add of v fully covers a node with 8 elements. How does the stored value change?",
+   "opts": [
+    "It grows by 8 · v",
+    "It doesn't change until a push",
+    "It grows by v"
+   ],
+   "a": 2,
+   "why": "Every element grows by v, so the largest one does too. The factor 8 belongs to sums, where all eight increases add up. And the node itself is updated right away: only its children are left waiting."
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "Apply to a whole node",
+   "prompt": "Node `x` covers positions l to r and stores a sum. Add `v` to every one of its elements, and note what the children still owe.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<long long> sum(16, 0), lz(16, 0);",
+   "code": "void apply(int x, int l, int r, long long v) {\n    sum[x] += [[v * (r - l + 1)||(r - l + 1) * v]];\n    lz[x] [[+= v||= lz[x] + v]];\n}",
+   "post": "int main(){ apply(1, 0, 3, 5); cout << sum[1] << lz[1]; }",
+   "hint": "There may already be an older note on this node.",
+   "why": "The sum grows once per element. The note is per element too, so it takes plain v, and it adds to an older note instead of replacing it."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "The query with push",
+   "prompt": "Sum over [ql, qr] at node `x`, which covers [l, r]. First the \"outside\" case, then the \"inside\" case, then go down.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<long long> sum(16, 1), lz(16, 0); void push(int, int, int) {}",
+   "lines": [
+    "long long query(int x, int l, int r, int ql, int qr) {",
+    "    if (qr < l || r < ql) return 0;",
+    "    if (ql <= l && r <= qr) return sum[x];",
+    "    push(x, l, r); int m = (l + r) / 2;",
+    "    return query(2 * x, l, m, ql, qr) + query(2 * x + 1, m + 1, r, ql, qr);",
+    "}"
+   ],
+   "extra": [
+    "    if (l <= ql && qr <= r) return sum[x];"
+   ],
+   "post": "int main(){ cout << query(1, 0, 3, 1, 2); }",
+   "hint": "We may stop when the node lies inside the question, not when the question lies inside the node.",
+   "why": "The push has to happen before the children are read, even though a query changes nothing itself."
+  },
+  {
+   "at": "The template",
+   "type": "predict",
+   "q": "A node gets three range updates in this order: add 3, assign 7, add 2. With tags that mean \"first assign, then add\", what does its tag say?",
+   "opts": [
+    "assign 7, add 5",
+    "assign 7, add 2",
+    "assign 9, add 0",
+    "assign 7, add 3"
+   ],
+   "a": 1,
+   "why": "The assign wipes out everything before it, so the add 3 is gone. The add 2 comes after and stays. `assign 9, add 0` gives the same values, but the code never produces it: `applyAdd` only touches the add part."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "A max tree returns 0 for nodes outside the query. The array is [-5, -2, -8, -4]. What does it answer for the maximum of positions 0 to 2?",
+   "opts": [
+    "-2",
+    "-8",
+    "0",
+    "-4"
+   ],
+   "a": 2,
+   "why": "The leaf for position 3 is outside and returns 0, which beats every negative number. The neutral value must lose against everything, so for max it has to be −∞. With positive test data you'd never notice."
+  }
+ ]
+}

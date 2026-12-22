@@ -1,0 +1,120 @@
+{
+ "items": [
+  {
+   "at": "What \"done\" means",
+   "type": "predict",
+   "q": "Pass 3 on Subarray Sums II: accepted after 16 minutes, no notes. One wrong submission before that, because you'd forgotten to put the empty prefix in the map. Is the problem done?",
+   "opts": [
+    "No, it goes back to pass 1",
+    "Yes, one wrong submission is allowed",
+    "Yes, 16 minutes is well under the limit"
+   ],
+   "a": 0,
+   "why": "One wrong submission is allowed if the bug was a typo. Here an idea was missing, and it's the idea this problem is about. Write it in the last column, so you'll read it the night before."
+  },
+  {
+   "at": "Recognising the pattern before you solve",
+   "type": "sort",
+   "title": "Name the pattern, don't solve it",
+   "say": "In an interview, there's no heading above the problem. Which signal do you hear?",
+   "bins": [
+    "Prefix sums + hash map",
+    "Sliding window",
+    "Binary search on the answer",
+    "Monotonic stack"
+   ],
+   "items": [
+    [
+     "Count the subarrays with sum exactly x. Values can be negative.",
+     0,
+     "An exact sum and negative values: look for an earlier prefix, don't move a window."
+    ],
+    [
+     "The longest substring with at most two different letters",
+     1,
+     "One contiguous piece, and a condition that only gets worse as the piece grows."
+    ],
+    [
+     "The smallest ship that carries all packages within D days",
+     2,
+     "If a size works, every bigger one works too. Search for the first yes."
+    ],
+    [
+     "For each day, how many days until it gets warmer?",
+     3,
+     "\"The next greater one\" is the signal."
+    ],
+    [
+     "The longest subarray with sum at most S. All values are positive.",
+     1,
+     "It says sum, but with positive values the sum only grows as the window grows. That's all a window needs."
+    ],
+    [
+     "Place k cows in stalls so that the smallest gap is as large as possible.",
+     2,
+     "There's no sorted array to see, but a yes or no question that flips only once: does gap g work?"
+    ],
+    [
+     "Count the subarrays whose sum is divisible by n.",
+     0,
+     "Two prefixes with the same remainder. Again you're asking what you've seen before."
+    ],
+    [
+     "For each tower, the nearest taller one to its left",
+     3,
+     "Nearest and taller. Keep a stack of the towers that can still block the view."
+    ]
+   ],
+   "why": "Two problems with the word \"sum\" landed in different piles, and that's the lesson. The signal is what makes the condition easy to check, not the noun in the text."
+  },
+  {
+   "at": "The template: fitting it into a week",
+   "type": "sort",
+   "title": "What's due today?",
+   "say": "Today is 20 March. Pass 2 comes at least 7 days after a clean pass 1. Pass 3 comes at least 3 days after a clean pass 2.",
+   "bins": [
+    "Pass 2 today",
+    "Pass 3 today",
+    "Not yet"
+   ],
+   "items": [
+    [
+     "Clean pass 1 on 12 March",
+     0,
+     "Eight days ago. Half forgotten, so it's ready."
+    ],
+    [
+     "Clean pass 1 on 16 March",
+     2,
+     "Only four days. It would still be fresh, and the pass would prove little."
+    ],
+    [
+     "Clean pass 2 on 15 March",
+     1,
+     "Five days are enough. Set the timer."
+    ],
+    [
+     "Clean pass 2 on 19 March",
+     2,
+     "That was yesterday. Leave it alone for two more days."
+    ],
+    [
+     "Clean pass 1 on 13 March",
+     0,
+     "Exactly seven days, and that counts."
+    ],
+    [
+     "Solved with a hint on 10 March, no clean solve since",
+     2,
+     "Ten days have passed, but the clock for pass 2 only starts with a clean solve. Finish pass 1 first."
+    ],
+    [
+     "Clean pass 2 on 17 March",
+     1,
+     "Exactly three days ago, so it's due."
+    ]
+   ],
+   "why": "You need two facts: which pass was the last clean one, and how long ago. That's why the table has dates in it, and why a hint isn't a clean pass."
+  }
+ ]
+}

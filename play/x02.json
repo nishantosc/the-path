@@ -1,9 +1,653 @@
-{ "items": [
-  {"at":"1. Counting subarrays: every valid window brings its suffixes along","type":"viz","algo":"custom","title":"Count windows with sum at most 4","say":"Each time the window settles, its length is added to the total. Watch which subarrays that length stands for.","frames":[{"note":"We count the subarrays with sum at most 4. At r equals 0, only the block with the single 1 ends here. Add 1.","rows":[{"k":"arr","label":"a","cells":[1,2,3,1],"st":{"0":"win"},"ptr":{"0":"l r"},"idx":true},{"k":"text","t":"new: [1]"}],"vars":{"sum":1,"total":1}},{"note":"Take in 2. The sum is 3, so the window is fine.","rows":[{"k":"arr","label":"a","cells":[1,2,3,1],"st":{"0":"win","1":"win"},"ptr":{"0":"l","1":"r"},"idx":true}],"vars":{"sum":3,"total":1},"ask":{"q":"How many valid subarrays end at this 2?","opts":["1","2","3"],"a":1,"why":"Two starts work: `[1, 2]` and `[2]`. The block `[1]` on its own ended earlier and has already been counted."}},{"note":"Two of them, so the total is 3.","rows":[{"k":"arr","label":"a","cells":[1,2,3,1],"st":{"0":"win","1":"win"},"ptr":{"0":"l","1":"r"},"idx":true},{"k":"text","t":"new: [1,2] and [2]"}],"vars":{"sum":3,"total":3}},{"note":"Take in 3. The sum is 6, over the limit. Drop the 1, still 5. Drop the 2, now 3.","rows":[{"k":"arr","label":"a","cells":[1,2,3,1],"st":{"0":"dim","1":"dim","2":"win"},"ptr":{"2":"l r"},"idx":true},{"k":"text","t":"new: [3]"}],"vars":{"sum":3,"total":4}},{"note":"Take in the last 1. The sum is 4, which is allowed. Two starts work, so the total is 6.","rows":[{"k":"arr","label":"a","cells":[1,2,3,1],"st":{"0":"dim","1":"dim","2":"win","3":"win"},"ptr":{"2":"l","3":"r"},"idx":true},{"k":"text","t":"new: [3,1] and [1]"}],"vars":{"sum":4,"total":6}}]},
-  {"at":"1. Counting subarrays: every valid window brings its suffixes along","type":"predict","q":"The numbers are non-negative and we count sums of at most S. At `r = 7` the shrinking stops with `l = 4`. How many valid subarrays end at index 7?","opts":["3","4","7","8"],"a":1,"why":"The starts 4, 5, 6 and 7 all work, and that's 7 − 4 + 1 of them. It's easy to say 3 and forget the subarray that's just `a[7]`."},
-  {"at":"2. Exactly K = at most K − at most (K − 1)","type":"predict","q":"For some array of non-negative integers, atMost(3) = 9, atMost(4) = 12 and atMost(5) = 17. How many subarrays have sum exactly 4?","opts":["12","5","3"],"a":2,"why":"Of the 12 with sum up to 4, 9 already fit under 3. The other 3 must be exactly 4. The number 5 comes from 17 − 12, and that counts the sums equal to 5."},
-  {"at":"3. Two pointers on two arrays","type":"viz","algo":"custom","title":"Pairs with sum at most 9","say":"One pointer climbs A, the other walks down B. Notice that a value of B, once dropped, never returns.","frames":[{"note":"Count the pairs, one from A and one from B, with sum at most 9. i starts at the small end of A, j at the big end of B.","rows":[{"k":"arr","label":"A","cells":[1,4,6],"st":{"0":"cur"},"ptr":{"0":"i"},"idx":true},{"k":"arr","label":"B","cells":[2,3,5,8],"st":{"3":"cur"},"ptr":{"3":"j"},"idx":true}],"vars":{"pairs":0}},{"note":"1 plus 8 is 9, which fits. Everything smaller in B fits too, so that's 4 partners at once.","rows":[{"k":"arr","label":"A","cells":[1,4,6],"st":{"0":"cur"},"ptr":{"0":"i"},"idx":true},{"k":"arr","label":"B","cells":[2,3,5,8],"st":{"0":"ok","1":"ok","2":"ok","3":"ok"},"ptr":{"3":"j"},"idx":true}],"vars":{"pairs":4}},{"note":"Next is 4. 4 plus 8 is 12, too big, so j steps down to 5. 4 plus 5 is 9, which fits: 3 partners.","rows":[{"k":"arr","label":"A","cells":[1,4,6],"st":{"1":"cur"},"ptr":{"1":"i"},"idx":true},{"k":"arr","label":"B","cells":[2,3,5,8],"st":{"0":"ok","1":"ok","2":"ok","3":"no"},"ptr":{"2":"j"},"idx":true}],"vars":{"pairs":7},"ask":{"q":"i moves on to 6. Should j jump back up to try 8 again?","opts":["Yes, a new value of A deserves a fresh start","No, 8 was too big for 4, so it's too big for 6"],"a":1,"why":"A is sorted, so its later values are at least as big. What failed for 4 fails for all of them, and that's why j never climbs back."}},{"note":"6 plus 5 is 11, too big, so j drops to 3. 6 plus 3 is 9: 2 partners. 9 pairs in total, and j only ever walked one way.","rows":[{"k":"arr","label":"A","cells":[1,4,6],"st":{"2":"cur"},"ptr":{"2":"i"},"idx":true},{"k":"arr","label":"B","cells":[2,3,5,8],"st":{"0":"ok","1":"ok","2":"no","3":"no"},"ptr":{"1":"j"},"idx":true}],"vars":{"pairs":9}}]},
-  {"at":"5. Windows with a multiset","type":"type","title":"A window that knows its ends","prompt":"All values are positive. Find the longest window where the maximum is at most **twice** the minimum.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {4,7,3,5}; int n = 4, l = 0, best = 0; multiset<int> win;","code":"for (int r = 0; r < n; r++) {\n    win.insert(a[r]);\n    while ([[*win.rbegin()||*prev(win.end())]] > 2 * [[*win.begin()]]) {\n        win.erase([[win.find(a[l])]]);\n        l++;\n    }\n    best = max(best, r - l + 1);\n}","post":"cout << best; }","hint":"The smallest value sits at the front, the biggest at the back. Remove one copy, not all of them.","why":"`find` hands `erase` one exact copy. Passing the value itself would wipe out every equal element, including ones still in the window."},
-  {"at":"The template","type":"order","title":"Count the pairs","prompt":"`A` and `B` are already sorted. Count the pairs with `A[i] + B[j] <= S`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> A = {1,4,6}, B = {2,3,5,8}; int n = 3, m = 4, S = 9;","lines":["int j = m - 1; long long pairs = 0;","for (int i = 0; i < n; i++) {","    while (j >= 0 && A[i] + B[j] > S)","        j--;","    pairs += j + 1;","}"],"extra":["    pairs += j;","    while (A[i] + B[j] > S && j >= 0)"],"post":"cout << pairs; }","hint":"If `j` stops at index 2, how many elements of `B` are at or before it? And what if `j` reaches −1?","why":"Indices 0 to `j` are `j + 1` partners. The check `j >= 0` must come first, or the loop reads `B[-1]` before noticing."},
-  {"at":"How to recognize these patterns","type":"predict","q":"Daily profit can be anywhere from −500 to 500. You must count the stretches of days whose total is exactly 0. What do you reach for?","opts":["atMost(0) − atMost(−1) with a window","A window with a multiset","Prefix sums and a map of the ones seen so far"],"a":2,"why":"With negative numbers, dropping a day can raise the total, so the window never knows when to shrink and both atMost counts are wrong. The map needs no such rule: it just counts equal prefix sums."}
-] }
+{
+ "items": [
+  {
+   "at": "1. Counting subarrays: every valid window brings its suffixes along",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Count windows with sum at most 4",
+   "say": "Each time the window settles, its length is added to the total. Watch which subarrays that length stands for.",
+   "frames": [
+    {
+     "note": "We count the subarrays with sum at most 4. At r equals 0, only the block with the single 1 ends here. Add 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {
+        "0": "l r"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "new: [1]"
+      }
+     ],
+     "vars": {
+      "sum": 1,
+      "total": 1
+     }
+    },
+    {
+     "note": "Take in 2. The sum is 3, so the window is fine.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {
+        "0": "l",
+        "1": "r"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "sum": 3,
+      "total": 1
+     },
+     "ask": {
+      "q": "How many valid subarrays end at this 2?",
+      "opts": [
+       "1",
+       "2",
+       "3"
+      ],
+      "a": 1,
+      "why": "Two starts work: `[1, 2]` and `[2]`. The block `[1]` on its own ended earlier and has already been counted."
+     }
+    },
+    {
+     "note": "Two of them, so the total is 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {
+        "0": "l",
+        "1": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "new: [1,2] and [2]"
+      }
+     ],
+     "vars": {
+      "sum": 3,
+      "total": 3
+     }
+    },
+    {
+     "note": "Take in 3. The sum is 6, over the limit. Drop the 1, still 5. Drop the 2, now 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "win"
+       },
+       "ptr": {
+        "2": "l r"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "new: [3]"
+      }
+     ],
+     "vars": {
+      "sum": 3,
+      "total": 4
+     }
+    },
+    {
+     "note": "Take in the last 1. The sum is 4, which is allowed. Two starts work, so the total is 6.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        2,
+        3,
+        1
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "win",
+        "3": "win"
+       },
+       "ptr": {
+        "2": "l",
+        "3": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "new: [3,1] and [1]"
+      }
+     ],
+     "vars": {
+      "sum": 4,
+      "total": 6
+     }
+    }
+   ]
+  },
+  {
+   "at": "1. Counting subarrays: every valid window brings its suffixes along",
+   "type": "predict",
+   "q": "The numbers are non-negative and we count sums of at most S. At `r = 7` the shrinking stops with `l = 4`. How many valid subarrays end at index 7?",
+   "opts": [
+    "3",
+    "4",
+    "7",
+    "8"
+   ],
+   "a": 1,
+   "why": "The starts 4, 5, 6 and 7 all work, and that's 7 − 4 + 1 of them. It's easy to say 3 and forget the subarray that's just `a[7]`."
+  },
+  {
+   "at": "2. Exactly K = at most K − at most (K − 1)",
+   "type": "predict",
+   "q": "For some array of non-negative integers, atMost(3) = 9, atMost(4) = 12 and atMost(5) = 17. How many subarrays have sum exactly 4?",
+   "opts": [
+    "12",
+    "5",
+    "3"
+   ],
+   "a": 2,
+   "why": "Of the 12 with sum up to 4, 9 already fit under 3. The other 3 must be exactly 4. The number 5 comes from 17 − 12, and that counts the sums equal to 5."
+  },
+  {
+   "at": "3. Two pointers on two arrays",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Pairs with sum at most 9",
+   "say": "One pointer climbs A, the other walks down B. Notice that a value of B, once dropped, never returns.",
+   "frames": [
+    {
+     "note": "Count the pairs, one from A and one from B, with sum at most 9. i starts at the small end of A, j at the big end of B.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        1,
+        4,
+        6
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {
+        "0": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        2,
+        3,
+        5,
+        8
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {
+        "3": "j"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "pairs": 0
+     }
+    },
+    {
+     "note": "1 plus 8 is 9, which fits. Everything smaller in B fits too, so that's 4 partners at once.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        1,
+        4,
+        6
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {
+        "0": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        2,
+        3,
+        5,
+        8
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {
+        "3": "j"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "pairs": 4
+     }
+    },
+    {
+     "note": "Next is 4. 4 plus 8 is 12, too big, so j steps down to 5. 4 plus 5 is 9, which fits: 3 partners.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        1,
+        4,
+        6
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {
+        "1": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        2,
+        3,
+        5,
+        8
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "no"
+       },
+       "ptr": {
+        "2": "j"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "pairs": 7
+     },
+     "ask": {
+      "q": "i moves on to 6. Should j jump back up to try 8 again?",
+      "opts": [
+       "Yes, a new value of A deserves a fresh start",
+       "No, 8 was too big for 4, so it's too big for 6"
+      ],
+      "a": 1,
+      "why": "A is sorted, so its later values are at least as big. What failed for 4 fails for all of them, and that's why j never climbs back."
+     }
+    },
+    {
+     "note": "6 plus 5 is 11, too big, so j drops to 3. 6 plus 3 is 9: 2 partners. 9 pairs in total, and j only ever walked one way.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        1,
+        4,
+        6
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {
+        "2": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "B",
+       "cells": [
+        2,
+        3,
+        5,
+        8
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "no",
+        "3": "no"
+       },
+       "ptr": {
+        "1": "j"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "pairs": 9
+     }
+    }
+   ]
+  },
+  {
+   "at": "5. Windows with a multiset",
+   "type": "type",
+   "title": "A window that knows its ends",
+   "prompt": "All values are positive. Find the longest window where the maximum is at most **twice** the minimum.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {4,7,3,5}; int n = 4, l = 0, best = 0; multiset<int> win;",
+   "code": "for (int r = 0; r < n; r++) {\n    win.insert(a[r]);\n    while ([[*win.rbegin()||*prev(win.end())]] > 2 * [[*win.begin()]]) {\n        win.erase([[win.find(a[l])]]);\n        l++;\n    }\n    best = max(best, r - l + 1);\n}",
+   "post": "cout << best; }",
+   "hint": "The smallest value sits at the front, the biggest at the back. Remove one copy, not all of them.",
+   "why": "`find` hands `erase` one exact copy. Passing the value itself would wipe out every equal element, including ones still in the window."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Count in batches",
+   "say": "We count the subarrays with sum at most 4. There are zeros in the array, and one number that's too big all by itself. Watch what they do to the count.",
+   "code": "for (int r = 0; r < n; r++) {\n    sum += a[r];\n    while (l <= r && sum > S) sum -= a[l++];\n    cnt += r - l + 1;\n}\ncout << cnt;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 0, 3, 0, 2, 5}; int n = a.size(), l = 0; long long S = 4, sum = 0, cnt = 0;",
+   "post": "}",
+   "watch": {
+    "2": [
+     "a",
+     "r",
+     "l",
+     "cnt"
+    ],
+    "4": [
+     "a",
+     "r",
+     "l",
+     "sum"
+    ],
+    "6": [
+     "cnt"
+    ]
+   },
+   "ask": [
+    "cnt",
+    "l",
+    "sum"
+   ],
+   "why": "The 5 doesn't fit even alone, so `l` moved past `r`, the window was empty, and it added 0. The guard `l <= r` is what stops it right there. The answer is 12.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "0",
+      "l": "0",
+      "cnt": "0"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "0",
+      "l": "0",
+      "sum": "1"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 2,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "1",
+      "l": "0",
+      "cnt": "1"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "1",
+      "l": "0",
+      "sum": "1"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "2",
+      "l": "0",
+      "cnt": "3"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "2",
+      "l": "0",
+      "sum": "4"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 2,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "3",
+      "l": "0",
+      "cnt": "6"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "3",
+      "l": "0",
+      "sum": "4"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "4",
+      "l": "0",
+      "cnt": "10"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "4",
+      "l": "3",
+      "sum": "2"
+     },
+     "ask": "l"
+    },
+    {
+     "l": 2,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "5",
+      "l": "3",
+      "cnt": "12"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "1 0 3 0 2 5",
+      "r": "5",
+      "l": "6",
+      "sum": "0"
+     },
+     "ask": "l"
+    },
+    {
+     "l": 6,
+     "v": {
+      "cnt": "12"
+     }
+    }
+   ],
+   "stamp": 372
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "Count the pairs",
+   "prompt": "`A` and `B` are already sorted. Count the pairs with `A[i] + B[j] <= S`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> A = {1,4,6}, B = {2,3,5,8}; int n = 3, m = 4, S = 9;",
+   "lines": [
+    "int j = m - 1; long long pairs = 0;",
+    "for (int i = 0; i < n; i++) {",
+    "    while (j >= 0 && A[i] + B[j] > S)",
+    "        j--;",
+    "    pairs += j + 1;",
+    "}"
+   ],
+   "extra": [
+    "    pairs += j;",
+    "    while (A[i] + B[j] > S && j >= 0)"
+   ],
+   "post": "cout << pairs; }",
+   "hint": "If `j` stops at index 2, how many elements of `B` are at or before it? And what if `j` reaches −1?",
+   "why": "Indices 0 to `j` are `j + 1` partners. The check `j >= 0` must come first, or the loop reads `B[-1]` before noticing."
+  },
+  {
+   "at": "How to recognize these patterns",
+   "type": "predict",
+   "q": "Daily profit can be anywhere from −500 to 500. You must count the stretches of days whose total is exactly 0. What do you reach for?",
+   "opts": [
+    "atMost(0) − atMost(−1) with a window",
+    "A window with a multiset",
+    "Prefix sums and a map of the ones seen so far"
+   ],
+   "a": 2,
+   "why": "With negative numbers, dropping a day can raise the total, so the window never knows when to shrink and both atMost counts are wrong. The map needs no such rule: it just counts equal prefix sums."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Pick the counting tool",
+   "say": "Which of these does the job? Check for the words \"exactly\" and \"at least\", and for negative numbers.",
+   "bins": [
+    "One `atMost` pass",
+    "Two `atMost` passes",
+    "Prefix sums and a map",
+    "Window with a multiset"
+   ],
+   "items": [
+    [
+     "Count subarrays with sum at most S. No value is negative",
+     0,
+     "Monotone, so add r − l + 1 at every step."
+    ],
+    [
+     "Count subarrays with exactly 3 different values",
+     1,
+     "\"Exactly\" isn't monotone. atMost(3) − atMost(2) is."
+    ],
+    [
+     "Count subarrays with sum exactly 100. Values run from −50 to 50",
+     2,
+     "With negative values the window doesn't know when to shrink. The map only counts earlier prefix sums."
+    ],
+    [
+     "Count subarrays with sum at least S. No value is negative",
+     0,
+     "All n(n + 1)/2 subarrays, minus the ones with sum at most S − 1. One pass is enough."
+    ],
+    [
+     "The median of every block of k neighbours",
+     3,
+     "The state must stay sorted while elements come and go."
+    ],
+    [
+     "Count subarrays with exactly 2 odd numbers",
+     1,
+     "Count at most 2 odds, then take away at most 1."
+    ],
+    [
+     "Count stretches of games with as many wins as losses",
+     2,
+     "Win is +1, loss is −1, and we want sum 0. The −1s break the window."
+    ],
+    [
+     "The longest stretch where max − min is at most K",
+     3,
+     "When the maximum leaves, you need the next one. A multiset has both ends ready."
+    ]
+   ],
+   "why": "Monotone condition: one pass. \"Exactly\" with a monotone cousin: two passes. Negative numbers: prefix sums and a map. Max, min or median: keep the window sorted."
+  }
+ ]
+}

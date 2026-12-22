@@ -1,0 +1,48 @@
+{
+ "items": [
+  {
+   "at": "How to use the uni block",
+   "type": "sort",
+   "title": "What do you open tonight?",
+   "say": "Match the situation to the part of a lesson that helps most.",
+   "bins": [
+    "Read the lesson",
+    "Do its core problems",
+    "Open the Java corner"
+   ],
+   "items": [
+    [
+     "Tomorrow's lecture is Prefix Sum, and you've never heard of it.",
+     0,
+     "Read it the evening before. Then the lecture is already your second pass."
+    ],
+    [
+     "You missed the last two lectures.",
+     0,
+     "Go down the block in order, about one lesson per day, starting with the first one you missed."
+    ],
+    [
+     "The lab on Carry Forward is tomorrow. You've read the lesson.",
+     1,
+     "Labs mostly bring the same ideas with a small twist. Solving prepares you better than reading again."
+    ],
+    [
+     "The mid-term is next week. You've read everything from d01 to d09.",
+     1,
+     "Now find out what you can do without looking. The Check yourself questions and the core problems show you the gaps."
+    ],
+    [
+     "You know how to solve it in C++, but the lab wants Java.",
+     2,
+     "The idea stays the same, only the words change. The corner shows the same code in Java."
+    ],
+    [
+     "What was `push_back` called for an `ArrayList` again?",
+     2,
+     "It's `add`. Small translations like this are what the corner is for."
+    ]
+   ],
+   "why": "New topic: read. Topic you've read: solve. Only the language is missing: Java corner. Reading again feels safe, but solving is what the lab and the exam ask for."
+  }
+ ]
+}

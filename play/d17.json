@@ -1,9 +1,520 @@
-{ "items": [
-  {"at":"Why prime table sizes help","type":"predict","q":"All your keys are multiples of 4. Which table size lets them reach every slot?","opts":["12","15","16"],"a":1,"why":"What hurts is a factor shared with the step. 4 shares a 4 with both 12 and 16, so only a quarter of the slots get used. 15 isn't prime, but it shares nothing with 4. A prime is simply the safe choice when you don't know the pattern."},
-  {"at":"4. Collisions are inevitable","type":"predict","q":"Take a guess. A table has a million slots and a perfect, random-looking hash. After roughly how many keys do you expect the first collision?","opts":["About 1,250","About 100,000","About 500,000"],"a":0,"why":"Collisions are about **pairs** of keys, and pairs pile up fast: 1,250 keys already make about 780,000 pairs. Read on for the birthday version of this.","pos":"start"},
-  {"at":"5. Fix #1: separate chaining","type":"viz","algo":"hash","input":{"a":[5,9,2,13],"m":4},"say":"The same keys as above, with four buckets. Say each remainder before the key lands."},
-  {"at":"5. Fix #1: separate chaining","type":"type","title":"An index that survives negative keys","prompt":"Return the bucket for `key` in a table of size `m`. It has to be between 0 and m − 1, also when `key` is −3.","pre":"#include <bits/stdc++.h>\nusing namespace std;\n","code":"int bucketOf(int key, int m) {\n    return [[((key % m) + m) % m||(key % m + m) % m||(m + key % m) % m||(m + (key % m)) % m]];\n}","post":"int main() { cout << bucketOf(-3, 8); }","hint":"In C++, `-3 % 8` is −3. Shift it up by one full table, then clean up.","why":"Adding `m` lifts a negative remainder into range. The outer `% m` is there for keys that were fine already, because the lift pushed those past the end."},
-  {"at":"Quadratic probing","type":"predict","q":"A table has 11 slots. A key's home is slot 8, but 8 and 9 are both taken. Which slot does quadratic probing try next?","opts":["10","1","2"],"a":1,"why":"The offsets 1, 4, 9 count from the **home** slot. So it's 8 + 4 = 12, and 12 mod 11 = 1. Slot 10 would be linear probing. Slot 2 comes from adding 4 to the last slot you tried, which is the classic slip."},
-  {"at":"The hashCode/equals contract","type":"predict","q":"A Java class has a correct `equals`, but `hashCode` always returns 1. You put many of these objects in a `HashSet`. What happens?","opts":["`contains` misses objects that are there","It doesn't compile","Correct answers, but slow"],"a":2,"why":"Equal objects do get equal hash codes, so the contract holds and nothing gets lost. But every object lands in the same bucket, so the spreading is gone. Correct and fast are two separate promises."},
-  {"at":"Worked example","type":"viz","algo":"custom","title":"Delete 10, then look for 31","say":"The table is full except for slot 6. 31 lives at home slot 3 plus one, because 10 was there first.","frames":[{"note":"This is the table after six inserts. 31 wanted slot 3, but 10 had it, so 31 went to slot 4.","rows":[{"k":"arr","label":"table","cells":[28,22,15,10,31,4,"_"],"st":{"3":"win","4":"win"},"ptr":{},"idx":true}]},{"note":"Delete 10 the naive way: just empty slot 3.","rows":[{"k":"arr","label":"table","cells":[28,22,15,"_",31,4,"_"],"st":{"3":"no"},"ptr":{},"idx":true}],"ask":{"q":"Now search for 31, starting at slot 3. What does the search say?","opts":["Found in slot 4","Not found","It loops forever"],"a":1,"why":"Slot 3 is empty, and an empty slot means: this key was never pushed past here. So the search stops at once."}},{"note":"31 is still there, one step away, and nobody can reach it. The hole broke the path.","rows":[{"k":"arr","label":"table","cells":[28,22,15,"_",31,4,"_"],"st":{"3":"no","4":"dim"},"ptr":{"3":"stop"},"idx":true}]},{"note":"Try again with a tombstone. X means: someone was here, keep walking.","rows":[{"k":"arr","label":"table","cells":[28,22,15,"X",31,4,"_"],"st":{"3":"cur"},"ptr":{"3":"i"},"idx":true}]},{"note":"The search steps over the X and finds 31 in slot 4.","rows":[{"k":"arr","label":"table","cells":[28,22,15,"X",31,4,"_"],"st":{"3":"win","4":"ok"},"ptr":{"4":"i"},"idx":true}]},{"note":"Now insert 17. Its home is slot 3 as well, and slot 3 has the X.","rows":[{"k":"arr","label":"table","cells":[28,22,15,"X",31,4,"_"],"st":{"3":"cur"},"ptr":{"3":"i"},"idx":true}],"ask":{"q":"May we write 17 into slot 3 straight away?","opts":["Yes, a tombstone is free","No, first check that 17 isn't further along","No, tombstones can never be reused"],"a":1,"why":"17 could already be stored behind the X. Then the set would hold it twice."}},{"note":"Walk on to the empty slot 6. No 17 on the way.","rows":[{"k":"arr","label":"table","cells":[28,22,15,"X",31,4,"_"],"st":{"3":"win","4":"dim","5":"dim","6":"cur"},"ptr":{"6":"i"},"idx":true}]},{"note":"So 17 is new. Go back and reuse the tombstone.","rows":[{"k":"arr","label":"table","cells":[28,22,15,17,31,4,"_"],"st":{"3":"ok"},"ptr":{},"idx":true}]}]}
-] }
+{
+ "items": [
+  {
+   "at": "2. Squeezing keys into a small table: the hash function",
+   "type": "explore",
+   "scene": "chains",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "Why prime table sizes help",
+   "type": "predict",
+   "q": "All your keys are multiples of 4. Which table size lets them reach every slot?",
+   "opts": [
+    "12",
+    "15",
+    "16"
+   ],
+   "a": 1,
+   "why": "What hurts is a factor shared with the step. 4 shares a 4 with both 12 and 16, so only a quarter of the slots get used. 15 isn't prime, but it shares nothing with 4. A prime is simply the safe choice when you don't know the pattern."
+  },
+  {
+   "at": "4. Collisions are inevitable",
+   "type": "predict",
+   "q": "Take a guess. A table has a million slots and a perfect, random-looking hash. After roughly how many keys do you expect the first collision?",
+   "opts": [
+    "About 1,250",
+    "About 100,000",
+    "About 500,000"
+   ],
+   "a": 0,
+   "why": "Collisions are about **pairs** of keys, and pairs pile up fast: 1,250 keys already make about 780,000 pairs. Read on for the birthday version of this.",
+   "pos": "start"
+  },
+  {
+   "at": "5. Fix #1: separate chaining",
+   "type": "viz",
+   "algo": "hash",
+   "input": {
+    "a": [
+     5,
+     9,
+     2,
+     13
+    ],
+    "m": 4
+   },
+   "say": "The same keys as above, with four buckets. Say each remainder before the key lands."
+  },
+  {
+   "at": "5. Fix #1: separate chaining",
+   "type": "lab",
+   "lab": "hash"
+  },
+  {
+   "at": "5. Fix #1: separate chaining",
+   "type": "type",
+   "title": "An index that survives negative keys",
+   "prompt": "Return the bucket for `key` in a table of size `m`. It has to be between 0 and m − 1, also when `key` is −3.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\n",
+   "code": "int bucketOf(int key, int m) {\n    return [[((key % m) + m) % m||(key % m + m) % m||(m + key % m) % m||(m + (key % m)) % m]];\n}",
+   "post": "int main() { cout << bucketOf(-3, 8); }",
+   "hint": "In C++, `-3 % 8` is −3. Shift it up by one full table, then clean up.",
+   "why": "Adding `m` lifts a negative remainder into range. The outer `% m` is there for keys that were fine already, because the lift pushed those past the end."
+  },
+  {
+   "at": "Linear probing",
+   "type": "trace",
+   "title": "Find a free slot",
+   "say": "Seven slots, and −1 means empty. First work out the home slot `i` of each key, then the slot where it really ends up.",
+   "code": "int steps = 0;\nfor (int k : keys) {\n    int i = k % 7;\n    while (slot[i] != -1) {\n        i = (i + 1) % 7;\n        steps++;\n    }\n    slot[i] = k;\n}\ncout << steps;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> keys = {15, 8, 22, 6, 13, 9}, slot(7, -1);",
+   "post": "}",
+   "watch": {
+    "4": [
+     "slot",
+     "k",
+     "i"
+    ],
+    "8": [
+     "slot",
+     "k",
+     "i",
+     "steps"
+    ],
+    "10": [
+     "slot",
+     "steps"
+    ]
+   },
+   "ask": [
+    "i",
+    "steps"
+   ],
+   "why": "13 wrapped from slot 6 to slot 0. And 9 has a home nobody else hashes to, but the block built by 8 and 22 still pushed it two steps along. That's primary clustering.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "slot": "-1 -1 -1 -1 -1 -1 -1",
+      "k": "15",
+      "i": "1"
+     }
+    },
+    {
+     "l": 8,
+     "v": {
+      "slot": "-1 -1 -1 -1 -1 -1 -1",
+      "k": "15",
+      "i": "1",
+      "steps": "0"
+     },
+     "ask": "steps"
+    },
+    {
+     "l": 4,
+     "v": {
+      "slot": "-1 15 -1 -1 -1 -1 -1",
+      "k": "8",
+      "i": "1"
+     }
+    },
+    {
+     "l": 8,
+     "v": {
+      "slot": "-1 15 -1 -1 -1 -1 -1",
+      "k": "8",
+      "i": "2",
+      "steps": "1"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 4,
+     "v": {
+      "slot": "-1 15 8 -1 -1 -1 -1",
+      "k": "22",
+      "i": "1"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 8,
+     "v": {
+      "slot": "-1 15 8 -1 -1 -1 -1",
+      "k": "22",
+      "i": "3",
+      "steps": "3"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 4,
+     "v": {
+      "slot": "-1 15 8 22 -1 -1 -1",
+      "k": "6",
+      "i": "6"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 8,
+     "v": {
+      "slot": "-1 15 8 22 -1 -1 -1",
+      "k": "6",
+      "i": "6",
+      "steps": "3"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "slot": "-1 15 8 22 -1 -1 6",
+      "k": "13",
+      "i": "6"
+     }
+    },
+    {
+     "l": 8,
+     "v": {
+      "slot": "-1 15 8 22 -1 -1 6",
+      "k": "13",
+      "i": "0",
+      "steps": "4"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 4,
+     "v": {
+      "slot": "13 15 8 22 -1 -1 6",
+      "k": "9",
+      "i": "2"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 8,
+     "v": {
+      "slot": "13 15 8 22 -1 -1 6",
+      "k": "9",
+      "i": "4",
+      "steps": "6"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 10,
+     "v": {
+      "slot": "13 15 8 22 9 -1 6",
+      "steps": "6"
+     }
+    }
+   ],
+   "stamp": 383
+  },
+  {
+   "at": "Quadratic probing",
+   "type": "predict",
+   "q": "A table has 11 slots. A key's home is slot 8, but 8 and 9 are both taken. Which slot does quadratic probing try next?",
+   "opts": [
+    "10",
+    "1",
+    "2"
+   ],
+   "a": 1,
+   "why": "The offsets 1, 4, 9 count from the **home** slot. So it's 8 + 4 = 12, and 12 mod 11 = 1. Slot 10 would be linear probing. Slot 2 comes from adding 4 to the last slot you tried, which is the classic slip."
+  },
+  {
+   "at": "The hashCode/equals contract",
+   "type": "predict",
+   "q": "A Java class has a correct `equals`, but `hashCode` always returns 1. You put many of these objects in a `HashSet`. What happens?",
+   "opts": [
+    "`contains` misses objects that are there",
+    "It doesn't compile",
+    "Correct answers, but slow"
+   ],
+   "a": 2,
+   "why": "Equal objects do get equal hash codes, so the contract holds and nothing gets lost. But every object lands in the same bucket, so the spreading is gone. Correct and fast are two separate promises."
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Delete 10, then look for 31",
+   "say": "The table is full except for slot 6. 31 lives at home slot 3 plus one, because 10 was there first.",
+   "frames": [
+    {
+     "note": "This is the table after six inserts. 31 wanted slot 3, but 10 had it, so 31 went to slot 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "table",
+       "cells": [
+        28,
+        22,
+        15,
+        10,
+        31,
+        4,
+        "_"
+       ],
+       "st": {
+        "3": "win",
+        "4": "win"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Delete 10 the naive way: just empty slot 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "table",
+       "cells": [
+        28,
+        22,
+        15,
+        "_",
+        31,
+        4,
+        "_"
+       ],
+       "st": {
+        "3": "no"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Now search for 31, starting at slot 3. What does the search say?",
+      "opts": [
+       "Found in slot 4",
+       "Not found",
+       "It loops forever"
+      ],
+      "a": 1,
+      "why": "Slot 3 is empty, and an empty slot means: this key was never pushed past here. So the search stops at once."
+     }
+    },
+    {
+     "note": "31 is still there, one step away, and nobody can reach it. The hole broke the path.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "table",
+       "cells": [
+        28,
+        22,
+        15,
+        "_",
+        31,
+        4,
+        "_"
+       ],
+       "st": {
+        "3": "no",
+        "4": "dim"
+       },
+       "ptr": {
+        "3": "stop"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Try again with a tombstone. X means: someone was here, keep walking.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "table",
+       "cells": [
+        28,
+        22,
+        15,
+        "X",
+        31,
+        4,
+        "_"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {
+        "3": "i"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "The search steps over the X and finds 31 in slot 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "table",
+       "cells": [
+        28,
+        22,
+        15,
+        "X",
+        31,
+        4,
+        "_"
+       ],
+       "st": {
+        "3": "win",
+        "4": "ok"
+       },
+       "ptr": {
+        "4": "i"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Now insert 17. Its home is slot 3 as well, and slot 3 has the X.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "table",
+       "cells": [
+        28,
+        22,
+        15,
+        "X",
+        31,
+        4,
+        "_"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {
+        "3": "i"
+       },
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "May we write 17 into slot 3 straight away?",
+      "opts": [
+       "Yes, a tombstone is free",
+       "No, first check that 17 isn't further along",
+       "No, tombstones can never be reused"
+      ],
+      "a": 1,
+      "why": "17 could already be stored behind the X. Then the set would hold it twice."
+     }
+    },
+    {
+     "note": "Walk on to the empty slot 6. No 17 on the way.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "table",
+       "cells": [
+        28,
+        22,
+        15,
+        "X",
+        31,
+        4,
+        "_"
+       ],
+       "st": {
+        "3": "win",
+        "4": "dim",
+        "5": "dim",
+        "6": "cur"
+       },
+       "ptr": {
+        "6": "i"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "So 17 is new. Go back and reuse the tombstone.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "table",
+       "cells": [
+        28,
+        22,
+        15,
+        17,
+        31,
+        4,
+        "_"
+       ],
+       "st": {
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Chaining, open addressing, or both?",
+   "say": "Which kind of hash table does each statement describe?",
+   "bins": [
+    "Chaining",
+    "Open addressing",
+    "Both"
+   ],
+   "items": [
+    [
+     "Deleting a key never affects a search for another key",
+     0,
+     "You take it out of its own small list, and nobody's path runs through it."
+    ],
+    [
+     "A deleted slot must be marked, not emptied",
+     1,
+     "An empty slot would stop searches that need to walk past it. That's what tombstones are for."
+    ],
+    [
+     "It keeps working with more keys than slots",
+     0,
+     "The lists just get longer. Without lists, an array of m slots holds at most m keys."
+    ],
+    [
+     "When the table grows, every key must be placed again",
+     2,
+     "The slot is `k % m`, so a new m means a new slot, whatever happens on a collision."
+    ],
+    [
+     "One operation can cost O(n) if the keys are unlucky",
+     2,
+     "One long list or one long probe path. O(1) is a promise about the average."
+    ],
+    [
+     "Neighbouring full slots grow into one long block",
+     1,
+     "Primary clustering, the weakness of linear probing."
+    ],
+    [
+     "It's what `unordered_map` and Java's `HashMap` use inside",
+     0,
+     "Both hang nodes off an array of buckets."
+    ]
+   ],
+   "why": "Where does a colliding key go? Into a list at its own slot, or into some other slot? Almost every difference follows from that."
+  }
+ ]
+}

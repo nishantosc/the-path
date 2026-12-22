@@ -1,17 +1,613 @@
-{ "items": [
-  { "at": "What % really means", "type": "viz", "algo": "modring", "input": { "m": 5, "a": 17, "d": 4 }, "say": "Full laps change nothing. Only the leftover steps decide where you land." },
-  { "at": "Properties of % with +, −, × and power", "type": "recall", "q": "The true answer has thousands of digits. Why can we take the remainder after every step and still end up right?", "answer": "Every number is some full laps of m plus a leftover. When you add, subtract or multiply, the laps only ever produce more full laps, so they never change the final position. Only the leftovers matter, and keeping just those means the numbers stay small enough for a `long long`." },
-  { "at": "Negative numbers: C++ disagrees with the clock", "type": "predict", "q": "What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int a = 11, b = 14, m = 5;\n    cout << (a % m - b % m) % m;\n}", "opts": ["2", "3", "-3", "0"], "a": 2, "why": "The remainders are 1 and 4, and 1 − 4 = −3. The last `%` keeps the minus sign. The clock position is 2, and you get it by adding m before that last `%`. Both inputs were positive, so this bug is easy to miss.", "run": {} },
-  { "at": "Division does NOT work this way", "type": "predict", "q": "You need n(n − 1) / 2 modulo 10⁹ + 7, with n up to 10⁹ in a `long long`. What's right?", "opts": ["`(n % MOD) * ((n - 1) % MOD) % MOD / 2`", "`n * (n - 1) / 2 % MOD`", "It can't be done without a modular inverse"], "a": 1, "why": "n(n − 1) is below 10¹⁸, so it fits in a `long long`. Divide while you still have the real number, then reduce. The first line divides after `%`, when the real number is already gone." },
-  { "at": "Huge powers by hand: (37¹⁰³ − 1) % 12 and friends", "type": "predict", "q": "The last digits of 2¹, 2², 2³, ... go 2, 4, 8, 6, 2, 4, 8, 6, ... A 1 never shows up, but there's still a cycle. What is 2⁵⁰ % 10?", "opts": ["2", "4", "8", "6"], "a": 1, "why": "The cycle has length 4, and 50 = 4 · 12 + 2, so we take the second entry: 4. If the leftover were 0, we'd take the last entry, 6. What you need is a repeat, and a 1 is just the easiest one to spot." },
-  { "at": "Fast power (a preview)", "type": "viz", "algo": "fastpow", "input": { "b": 3, "e": 13 }, "say": "13 is 1101 in binary. We square every time, but we multiply into the result only when the current bit is 1. The visual leaves out the remainder step, so you can see the real powers." },
-  { "at": "Fast power (a preview)", "type": "type", "title": "The three lines of fast power", "prompt": "Inside the loop: if the last bit of `n` is 1, multiply the current square into `res`. Then square `a`. Reduce by `m` both times.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long a = 3, n = 5, m = 7, res = 1 % m; a %= m;", "code": "while (n > 0) {\n    if ([[n & 1||n % 2||n % 2 == 1||(n & 1) == 1||n % 2 != 0||1 & n]]) res = [[res * a % m||a * res % m||(res * a) % m||(a * res) % m]];\n    a = [[a * a % m||(a * a) % m]];\n    n >>= 1;\n}", "post": "cout << res; }", "hint": "An odd number has 1 as its last bit.", "why": "`a` is squared in every round, also when the bit is 0, because the next bit stands for the next square." },
-  { "at": "Step 4: dry run", "type": "viz", "algo": "custom", "title": "Pairs through remainder buckets", "say": "This time M is 5 and one number is negative. For each number, look up its partner's bucket first, then drop it into its own.", "frames": [
-    { "note": "Five numbers. We count pairs whose sum is divisible by 5. All five buckets start at 0.", "rows": [ { "k": "arr", "label": "a", "cells": [3, 7, -3, 10, 5], "st": {}, "ptr": {}, "idx": true }, { "k": "arr", "label": "cnt by remainder", "cells": [0, 0, 0, 0, 0], "st": {}, "ptr": {}, "idx": true } ], "vars": { "answer": 0 } },
-    { "note": "3 has remainder 3, so it needs a partner with remainder 2. That bucket is empty. Then 3 goes into bucket 3.", "rows": [ { "k": "arr", "label": "a", "cells": [3, 7, -3, 10, 5], "st": { "0": "cur" }, "ptr": { "0": "x" }, "idx": true }, { "k": "arr", "label": "cnt by remainder", "cells": [0, 0, 0, 1, 0], "st": { "2": "win", "3": "ok" }, "ptr": { "2": "need", "3": "own" }, "idx": true } ], "vars": { "answer": 0 } },
-    { "note": "7 has remainder 2 and needs remainder 3. One is waiting there, so we have a pair: 3 plus 7 is 10.", "rows": [ { "k": "arr", "label": "a", "cells": [3, 7, -3, 10, 5], "st": { "1": "cur" }, "ptr": { "1": "x" }, "idx": true }, { "k": "arr", "label": "cnt by remainder", "cells": [0, 0, 1, 1, 0], "st": { "3": "win", "2": "ok" }, "ptr": { "3": "need", "2": "own" }, "idx": true } ], "vars": { "answer": 1 }, "ask": { "q": "Next is -3. Which bucket does it belong to?", "opts": ["Bucket 3", "Bucket 2", "Bucket -3"], "a": 1, "why": "-3 + 5 = 2. C++ would give you -3 for -3 % 5, and that isn't a valid index, so we normalize first." } },
-    { "note": "Minus 3 sits at position 2, so it needs remainder 3 as well. It pairs with the 3: their sum is 0, and 0 is divisible by 5.", "rows": [ { "k": "arr", "label": "a", "cells": [3, 7, -3, 10, 5], "st": { "2": "cur" }, "ptr": { "2": "x" }, "idx": true }, { "k": "arr", "label": "cnt by remainder", "cells": [0, 0, 2, 1, 0], "st": { "3": "win", "2": "ok" }, "ptr": { "3": "need", "2": "own" }, "idx": true } ], "vars": { "answer": 2 }, "ask": { "q": "Next is 10, with remainder 0. It needs remainder 0 too. How many partners does it find?", "opts": ["0", "1, itself"], "a": 0, "why": "We look up before we record, so 10 isn't in the bucket yet. A number can't be its own partner." } },
-    { "note": "10 finds bucket 0 empty, and only then steps into it.", "rows": [ { "k": "arr", "label": "a", "cells": [3, 7, -3, 10, 5], "st": { "3": "cur" }, "ptr": { "3": "x" }, "idx": true }, { "k": "arr", "label": "cnt by remainder", "cells": [1, 0, 2, 1, 0], "st": { "0": "ok" }, "ptr": { "0": "need, own" }, "idx": true } ], "vars": { "answer": 2 } },
-    { "note": "5 also has remainder 0. Now the 10 is waiting there. Three pairs in total, in one pass.", "rows": [ { "k": "arr", "label": "a", "cells": [3, 7, -3, 10, 5], "st": { "4": "cur" }, "ptr": { "4": "x" }, "idx": true }, { "k": "arr", "label": "cnt by remainder", "cells": [2, 0, 2, 1, 0], "st": { "0": "ok" }, "ptr": { "0": "need, own" }, "idx": true } ], "vars": { "answer": 3 } }
-  ] }
-] }
+{
+ "items": [
+  {
+   "at": "What % really means",
+   "type": "viz",
+   "algo": "modring",
+   "input": {
+    "m": 5,
+    "a": 17,
+    "d": 4
+   },
+   "say": "Full laps change nothing. Only the leftover steps decide where you land."
+  },
+  {
+   "at": "Properties of % with +, −, × and power",
+   "type": "recall",
+   "q": "The true answer has thousands of digits. Why can we take the remainder after every step and still end up right?",
+   "answer": "Every number is some full laps of m plus a leftover. When you add, subtract or multiply, the laps only ever produce more full laps, so they never change the final position. Only the leftovers matter, and keeping just those means the numbers stay small enough for a `long long`."
+  },
+  {
+   "at": "Negative numbers: C++ disagrees with the clock",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int a = 11, b = 14, m = 5;\n    cout << (a % m - b % m) % m;\n}",
+   "opts": [
+    "2",
+    "3",
+    "-3",
+    "0"
+   ],
+   "a": 2,
+   "why": "The remainders are 1 and 4, and 1 − 4 = −3. The last `%` keeps the minus sign. The clock position is 2, and you get it by adding m before that last `%`. Both inputs were positive, so this bug is easy to miss.",
+   "run": {}
+  },
+  {
+   "at": "Negative numbers: C++ disagrees with the clock",
+   "type": "lab",
+   "lab": "modring",
+   "say": "Walk forwards and backwards. The clock has no negative numbers, so a step back from 0 lands on the largest one."
+  },
+  {
+   "at": "Division does NOT work this way",
+   "type": "predict",
+   "q": "You need n(n − 1) / 2 modulo 10⁹ + 7, with n up to 10⁹ in a `long long`. What's right?",
+   "opts": [
+    "`(n % MOD) * ((n - 1) % MOD) % MOD / 2`",
+    "`n * (n - 1) / 2 % MOD`",
+    "It can't be done without a modular inverse"
+   ],
+   "a": 1,
+   "why": "n(n − 1) is below 10¹⁸, so it fits in a `long long`. Divide while you still have the real number, then reduce. The first line divides after `%`, when the real number is already gone."
+  },
+  {
+   "at": "Huge powers by hand: (37¹⁰³ − 1) % 12 and friends",
+   "type": "predict",
+   "q": "The last digits of 2¹, 2², 2³, ... go 2, 4, 8, 6, 2, 4, 8, 6, ... A 1 never shows up, but there's still a cycle. What is 2⁵⁰ % 10?",
+   "opts": [
+    "2",
+    "4",
+    "8",
+    "6"
+   ],
+   "a": 1,
+   "why": "The cycle has length 4, and 50 = 4 · 12 + 2, so we take the second entry: 4. If the leftover were 0, we'd take the last entry, 6. What you need is a repeat, and a 1 is just the easiest one to spot."
+  },
+  {
+   "at": "Fast power (a preview)",
+   "type": "viz",
+   "algo": "fastpow",
+   "input": {
+    "b": 3,
+    "e": 13
+   },
+   "say": "13 is 1101 in binary. We square every time, but we multiply into the result only when the current bit is 1. The visual leaves out the remainder step, so you can see the real powers."
+  },
+  {
+   "at": "Fast power (a preview)",
+   "type": "lab",
+   "lab": "fastpow",
+   "input": {
+    "b": 2,
+    "e": 11,
+    "m": 100
+   },
+   "say": "The computer reads the exponent in binary. You decide at each bit: only square, or multiply as well."
+  },
+  {
+   "at": "Fast power (a preview)",
+   "type": "type",
+   "title": "The three lines of fast power",
+   "prompt": "Inside the loop: if the last bit of `n` is 1, multiply the current square into `res`. Then square `a`. Reduce by `m` both times.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long a = 3, n = 5, m = 7, res = 1 % m; a %= m;",
+   "code": "while (n > 0) {\n    if ([[n & 1||n % 2||n % 2 == 1||(n & 1) == 1||n % 2 != 0||1 & n]]) res = [[res * a % m||a * res % m||(res * a) % m||(a * res) % m]];\n    a = [[a * a % m||(a * a) % m]];\n    n >>= 1;\n}",
+   "post": "cout << res; }",
+   "hint": "An odd number has 1 as its last bit.",
+   "why": "`a` is squared in every round, also when the bit is 0, because the next bit stands for the next square."
+  },
+  {
+   "at": "Step 4: dry run",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Pairs through remainder buckets",
+   "say": "This time M is 5 and one number is negative. For each number, look up its partner's bucket first, then drop it into its own.",
+   "frames": [
+    {
+     "note": "Five numbers. We count pairs whose sum is divisible by 5. All five buckets start at 0.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        3,
+        7,
+        -3,
+        10,
+        5
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "cnt by remainder",
+       "cells": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "answer": 0
+     }
+    },
+    {
+     "note": "3 has remainder 3, so it needs a partner with remainder 2. That bucket is empty. Then 3 goes into bucket 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        3,
+        7,
+        -3,
+        10,
+        5
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {
+        "0": "x"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "cnt by remainder",
+       "cells": [
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       "st": {
+        "2": "win",
+        "3": "ok"
+       },
+       "ptr": {
+        "2": "need",
+        "3": "own"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "answer": 0
+     }
+    },
+    {
+     "note": "7 has remainder 2 and needs remainder 3. One is waiting there, so we have a pair: 3 plus 7 is 10.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        3,
+        7,
+        -3,
+        10,
+        5
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {
+        "1": "x"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "cnt by remainder",
+       "cells": [
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       "st": {
+        "2": "ok",
+        "3": "win"
+       },
+       "ptr": {
+        "2": "own",
+        "3": "need"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "answer": 1
+     },
+     "ask": {
+      "q": "Next is -3. Which bucket does it belong to?",
+      "opts": [
+       "Bucket 3",
+       "Bucket 2",
+       "Bucket -3"
+      ],
+      "a": 1,
+      "why": "-3 + 5 = 2. C++ would give you -3 for -3 % 5, and that isn't a valid index, so we normalize first."
+     }
+    },
+    {
+     "note": "Minus 3 sits at position 2, so it needs remainder 3 as well. It pairs with the 3: their sum is 0, and 0 is divisible by 5.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        3,
+        7,
+        -3,
+        10,
+        5
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {
+        "2": "x"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "cnt by remainder",
+       "cells": [
+        0,
+        0,
+        2,
+        1,
+        0
+       ],
+       "st": {
+        "2": "ok",
+        "3": "win"
+       },
+       "ptr": {
+        "2": "own",
+        "3": "need"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "answer": 2
+     },
+     "ask": {
+      "q": "Next is 10, with remainder 0. It needs remainder 0 too. How many partners does it find?",
+      "opts": [
+       "0",
+       "1, itself"
+      ],
+      "a": 0,
+      "why": "We look up before we record, so 10 isn't in the bucket yet. A number can't be its own partner."
+     }
+    },
+    {
+     "note": "10 finds bucket 0 empty, and only then steps into it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        3,
+        7,
+        -3,
+        10,
+        5
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {
+        "3": "x"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "cnt by remainder",
+       "cells": [
+        1,
+        0,
+        2,
+        1,
+        0
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {
+        "0": "need, own"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "answer": 2
+     }
+    },
+    {
+     "note": "5 also has remainder 0. Now the 10 is waiting there. Three pairs in total, in one pass.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        3,
+        7,
+        -3,
+        10,
+        5
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {
+        "4": "x"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "cnt by remainder",
+       "cells": [
+        2,
+        0,
+        2,
+        1,
+        0
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {
+        "0": "need, own"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "answer": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "Step 5: the code",
+   "type": "trace",
+   "title": "Find the partners",
+   "say": "M is 5. For each number we ask how many earlier ones complete it to a multiple of 5. `cnt` shows the counters for the remainders 0 to 4.",
+   "code": "for (int x : a) {\n    int r = ((x % M) + M) % M;\n    int need = (M - r) % M;\n    ans += cnt[need];\n    cnt[r]++;\n}\ncout << ans;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nvector<int> a = {7, -2, 10, 5};\nint M = 5, ans = 0;\nvector<int> cnt(M, 0);\n",
+   "post": "}",
+   "watch": {
+    "2": [
+     "x"
+    ],
+    "3": [
+     "x",
+     "r"
+    ],
+    "4": [
+     "r",
+     "need",
+     "cnt"
+    ],
+    "5": [
+     "r",
+     "need",
+     "ans"
+    ],
+    "7": [
+     "ans"
+    ]
+   },
+   "ask": [
+    "r",
+    "need",
+    "ans"
+   ],
+   "why": "The pairs are 7 with −2, and 10 with 5. Remainder 0 needs remainder 0, and the last `% M` in line 3 takes care of that. We look before we record, so no number is paired with itself.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "x": "7"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "7",
+      "r": "2"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "2",
+      "need": "3",
+      "cnt": "0 0 0 0 0"
+     },
+     "ask": "need"
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "2",
+      "need": "3",
+      "ans": "0"
+     },
+     "ask": "ans"
+    },
+    {
+     "l": 2,
+     "v": {
+      "x": "-2"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "-2",
+      "r": "3"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "3",
+      "need": "2",
+      "cnt": "0 0 1 0 0"
+     },
+     "ask": "need"
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "3",
+      "need": "2",
+      "ans": "1"
+     },
+     "ask": "ans"
+    },
+    {
+     "l": 2,
+     "v": {
+      "x": "10"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "10",
+      "r": "0"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "0",
+      "need": "0",
+      "cnt": "0 0 1 1 0"
+     },
+     "ask": "need"
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "0",
+      "need": "0",
+      "ans": "1"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "x": "5"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "5",
+      "r": "0"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "0",
+      "need": "0",
+      "cnt": "1 0 1 1 0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "0",
+      "need": "0",
+      "ans": "2"
+     },
+     "ask": "ans"
+    },
+    {
+     "l": 7,
+     "v": {
+      "ans": "2"
+     }
+    }
+   ],
+   "stamp": 373
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Safe or not?",
+   "say": "`a`, `b` and `c` are `long long` values that were already reduced, so each is between 0 and MOD − 1. MOD is 10⁹ + 7. Do you always get the right result?",
+   "bins": [
+    "Always right",
+    "Can go wrong"
+   ],
+   "items": [
+    [
+     "`(a + b) % MOD`",
+     0,
+     "The sum is at most about 2 · 10⁹. That easily fits in a `long long`."
+    ],
+    [
+     "`(a - b) % MOD`",
+     1,
+     "If `b` is larger, the result is negative."
+    ],
+    [
+     "`(a - b + MOD) % MOD`",
+     0,
+     "Adding MOD lifts the difference above zero, and `%` removes it again if it wasn't needed."
+    ],
+    [
+     "`a * b % MOD`",
+     0,
+     "The product is at most about 10¹⁸, and a `long long` holds up to about 9 · 10¹⁸."
+    ],
+    [
+     "`a * b * c % MOD`",
+     1,
+     "Three factors reach about 10²⁷ before the `%` gets a chance."
+    ],
+    [
+     "`a * b % MOD * c % MOD`",
+     0,
+     "It's reduced after each multiplication, so there are never more than two factors at once."
+    ],
+    [
+     "`a / b % MOD`, to divide the original numbers",
+     1,
+     "Division doesn't survive reducing. You need a modular inverse, which comes later."
+    ],
+    [
+     "`max(a, b)`, to find which original number was larger",
+     1,
+     "A remainder forgets the size. A huge number can have a tiny remainder."
+    ]
+   ],
+   "why": "Adding, subtracting and multiplying work if you reduce every time and lift negative results. Dividing and comparing don't."
+  }
+ ]
+}

@@ -1,10 +1,277 @@
-{ "items": [
-  { "at": "Tool 1: topological sort, or \"what order do I do things in?\"", "type": "viz", "algo": "topo", "input": { "e": [0,1,0,2,1,3,2,3] }, "say": "These are the four courses from the lesson. Watch course 3: it needs two arrows removed before it can start." },
-  { "at": "Tool 1: topological sort, or \"what order do I do things in?\"", "type": "predict", "q": "Arrows: 0 → 1, 1 → 2, 2 → 1, 2 → 3. Which courses does Kahn's algorithm manage to place?", "opts": ["0 and 3, because only 1 and 2 are on the cycle", "Only 0", "All four", "None, because there is a cycle"], "a": 1, "why": "Course 0 has nothing to wait for, so it goes first. Then 1 and 2 wait on each other forever, and 3 waits on 2. So a leftover node isn't always on the cycle. It may just be stuck behind one." },
-  { "at": "Tool 2: union-find, or \"are these in the same group?\"", "type": "viz", "algo": "dsu", "input": { "n": 5, "e": [1,2,3,4,2,4,1,3] }, "say": "Same edges as the table, but this version hangs the smaller tree under the bigger one, so the leaders differ. The groups come out the same. Watch the last edge." },
-  { "at": "Tool 3: Dijkstra, or \"the cheapest route\"", "type": "viz", "algo": "dijkstra", "input": { "e": [0,1,4,0,2,1,2,1,2,1,3,1,2,3,5,3,4,3] }, "say": "This is the graph from the trace, with every node number one lower. Before each step, find the smallest distance that isn't settled yet." },
-  { "at": "Worked example", "type": "predict", "q": "Course 1 needs 0, and course 2 needs 1. You draw every arrow the wrong way round, from a course to its prerequisite. What does Kahn's algorithm return?", "opts": ["`[0, 1, 2]`", "An empty array", "`[2, 1, 0]`"], "a": 2, "why": "Flipping every arrow never creates a cycle, so you still get a full order, just backwards. That makes this bug sneaky: the \"is it possible?\" answer is still right, and only the order is wrong." },
-  { "at": "The template", "type": "type", "title": "The heart of Dijkstra", "prompt": "Skip outdated heap entries, then relax each edge from `u` to `v` with cost `w`.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3, src = 0; vector<vector<pair<int,int>>> adj(n);\nvector<long long> dist(n, LLONG_MAX);\npriority_queue<pair<long long,int>, vector<pair<long long,int>>, greater<>> pq;\ndist[src] = 0; pq.push({0, src});\nwhile (!pq.empty()) {", "code": "auto [d, u] = pq.top(); pq.pop();\nif ([[d > dist[u]||dist[u] < d||d != dist[u]]]) continue;\nfor (auto [v, w] : adj[u])\n    if ([[d + w < dist[v]||dist[u] + w < dist[v]||dist[v] > d + w]]) {\n        dist[v] = d + w;\n        pq.push([[{dist[v], v}||{d + w, v}]]);\n    }", "post": "} }", "hint": "An entry is outdated when we have since found something smaller for that node.", "why": "The heap can't change an entry, so we push a better copy and ignore the old one when it comes out. The distance goes first in the pair because the heap sorts by the first element." },
-  { "at": "The template", "type": "predict", "q": "Roads open one at a time. After each one, someone asks whether towns A and B are connected yet. There are 100,000 roads and 100,000 questions. What do you reach for?", "opts": ["BFS from A for every question", "Topological sort", "Dijkstra from A", "Union-find"], "a": 3, "why": "Connections only arrive, and you only need yes or no. Union-find answers each question in almost constant time. A fresh BFS each time gives the right answer too, but repeats up to 100,000 steps for every question." },
-  { "at": "Common traps (and how to dodge them)", "type": "predict", "q": "1, 2 and 3 are all in one group. What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> parent = {0, 2, 3, 3};\nint find(int x) {\n    return parent[x] == x ? x : find(parent[x]);\n}\nint main() {\n    cout << (parent[1] == parent[3]) << \" \";\n    cout << (find(1) == find(3));\n}", "opts": ["1 1", "0 1", "1 0", "0 0"], "a": 1, "why": "`parent[1]` is 2, just one step up, while `parent[3]` is 3. Only `find` walks all the way to the leader, and there both reach 3. Comparing parents misses this pair.", "run": {} }
-] }
+{
+ "items": [
+  {
+   "at": "Tool 1: topological sort, or \"what order do I do things in?\"",
+   "type": "viz",
+   "algo": "topo",
+   "input": {
+    "e": [
+     0,
+     1,
+     0,
+     2,
+     1,
+     3,
+     2,
+     3
+    ]
+   },
+   "say": "These are the four courses from the lesson. Watch course 3: it needs two arrows removed before it can start."
+  },
+  {
+   "at": "Tool 1: topological sort, or \"what order do I do things in?\"",
+   "type": "lab",
+   "lab": "topo"
+  },
+  {
+   "at": "Tool 1: topological sort, or \"what order do I do things in?\"",
+   "type": "predict",
+   "q": "Arrows: 0 → 1, 1 → 2, 2 → 1, 2 → 3. Which courses does Kahn's algorithm manage to place?",
+   "opts": [
+    "0 and 3, because only 1 and 2 are on the cycle",
+    "Only 0",
+    "All four",
+    "None, because there is a cycle"
+   ],
+   "a": 1,
+   "why": "Course 0 has nothing to wait for, so it goes first. Then 1 and 2 wait on each other forever, and 3 waits on 2. So a leftover node isn't always on the cycle. It may just be stuck behind one."
+  },
+  {
+   "at": "Tool 2: union-find, or \"are these in the same group?\"",
+   "type": "viz",
+   "algo": "dsu",
+   "input": {
+    "n": 5,
+    "e": [
+     1,
+     2,
+     3,
+     4,
+     2,
+     4,
+     1,
+     3
+    ]
+   },
+   "say": "Same edges as the table, but this version hangs the smaller tree under the bigger one, so the leaders differ. The groups come out the same. Watch the last edge."
+  },
+  {
+   "at": "Tool 2: union-find, or \"are these in the same group?\"",
+   "type": "lab",
+   "lab": "dsu"
+  },
+  {
+   "at": "Tool 3: Dijkstra, or \"the cheapest route\"",
+   "type": "viz",
+   "algo": "dijkstra",
+   "input": {
+    "e": [
+     0,
+     1,
+     4,
+     0,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1,
+     3,
+     1,
+     2,
+     3,
+     5,
+     3,
+     4,
+     3
+    ]
+   },
+   "say": "This is the graph from the trace, with every node number one lower. Before each step, find the smallest distance that isn't settled yet."
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "Course 1 needs 0, and course 2 needs 1. You draw every arrow the wrong way round, from a course to its prerequisite. What does Kahn's algorithm return?",
+   "opts": [
+    "`[0, 1, 2]`",
+    "An empty array",
+    "`[2, 1, 0]`"
+   ],
+   "a": 2,
+   "why": "Flipping every arrow never creates a cycle, so you still get a full order, just backwards. That makes this bug sneaky: the \"is it possible?\" answer is still right, and only the order is wrong."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Who gets stuck?",
+   "say": "Seven courses, 0 to 6. Arrows: 0→1, 0→2, 1→3, 2→3, 3→4, 5→6, 6→5, 4→6. Type lists with spaces, or `empty`. `indeg` starts at course 0.",
+   "code": "while (!q.empty()) {\n    int u = q.front(); q.pop();\n    order.push_back(u);\n    for (int v : adj[u]) {\n        if (--indeg[v] == 0) q.push(v);\n    }\n}\ncout << order.size();",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<vector<int>> adj = {{1,2},{3},{3},{4},{6},{6},{5}};\n    vector<int> indeg = {0,1,1,2,1,1,2}, order; queue<int> q; q.push(0);",
+   "post": "}",
+   "watch": {
+    "3": [
+     "u",
+     "q",
+     "indeg"
+    ],
+    "8": [
+     "order.size()"
+    ]
+   },
+   "ask": [
+    "q",
+    "indeg",
+    "order.size()"
+   ],
+   "why": "Only 5 of the 7 courses came out. 5 and 6 wait for each other, so neither count ever reaches 0. A short order means there's a cycle.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "u": "0",
+      "q": "empty",
+      "indeg": "0 1 1 2 1 1 2"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "u": "1",
+      "q": "2",
+      "indeg": "0 0 0 2 1 1 2"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 3,
+     "v": {
+      "u": "2",
+      "q": "empty",
+      "indeg": "0 0 0 1 1 1 2"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 3,
+     "v": {
+      "u": "3",
+      "q": "empty",
+      "indeg": "0 0 0 0 1 1 2"
+     },
+     "ask": "indeg"
+    },
+    {
+     "l": 3,
+     "v": {
+      "u": "4",
+      "q": "empty",
+      "indeg": "0 0 0 0 0 1 2"
+     },
+     "ask": "indeg"
+    },
+    {
+     "l": 8,
+     "v": {
+      "order.size()": "5"
+     },
+     "ask": "order.size()"
+    }
+   ],
+   "stamp": 439
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "The heart of Dijkstra",
+   "prompt": "Skip outdated heap entries, then relax each edge from `u` to `v` with cost `w`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3, src = 0; vector<vector<pair<int,int>>> adj(n);\nvector<long long> dist(n, LLONG_MAX);\npriority_queue<pair<long long,int>, vector<pair<long long,int>>, greater<>> pq;\ndist[src] = 0; pq.push({0, src});\nwhile (!pq.empty()) {",
+   "code": "auto [d, u] = pq.top(); pq.pop();\nif ([[d > dist[u]||dist[u] < d||d != dist[u]]]) continue;\nfor (auto [v, w] : adj[u])\n    if ([[d + w < dist[v]||dist[u] + w < dist[v]||dist[v] > d + w]]) {\n        dist[v] = d + w;\n        pq.push([[{dist[v], v}||{d + w, v}]]);\n    }",
+   "post": "} }",
+   "hint": "An entry is outdated when we have since found something smaller for that node.",
+   "why": "The heap can't change an entry, so we push a better copy and ignore the old one when it comes out. The distance goes first in the pair because the heap sorts by the first element."
+  },
+  {
+   "at": "The template",
+   "type": "predict",
+   "q": "Roads open one at a time. After each one, someone asks whether towns A and B are connected yet. There are 100,000 roads and 100,000 questions. What do you reach for?",
+   "opts": [
+    "BFS from A for every question",
+    "Topological sort",
+    "Dijkstra from A",
+    "Union-find"
+   ],
+   "a": 3,
+   "why": "Connections only arrive, and you only need yes or no. Union-find answers each question in almost constant time. A fresh BFS each time gives the right answer too, but repeats up to 100,000 steps for every question."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which graph tool?",
+   "say": "Look for the clue: an order, a growing network, or a cost.",
+   "bins": [
+    "Topological sort",
+    "Union-find",
+    "Dijkstra",
+    "Plain BFS"
+   ],
+   "items": [
+    [
+     "Find an order to install packages that need each other.",
+     0,
+     "\"Needs\" is an arrow, and you want a valid order."
+    ],
+    [
+     "Friend requests get accepted one by one. Are Ana and Ben linked by now?",
+     1,
+     "Links only get added, and you ask about groups in between."
+    ],
+    [
+     "The cheapest flight route when every flight has its own price",
+     2,
+     "Different costs, none negative, one start."
+    ],
+    [
+     "The fewest flights between two cities",
+     3,
+     "Every flight counts as one, so there's nothing to weigh."
+    ],
+    [
+     "Do the formulas in this spreadsheet depend on each other in a circle?",
+     0,
+     "Dependencies are directed. If the order comes out short, there's a cycle."
+    ],
+    [
+     "Two-way cables are laid one by one. Which one is the first to close a loop?",
+     1,
+     "It's about a cycle too, but the edges have no direction and arrive over time. It's the first `unite` that fails."
+    ],
+    [
+     "The fastest way across town when every street takes exactly one minute",
+     3,
+     "\"Fastest\" sounds like Dijkstra, but with equal costs BFS already gives the answer."
+    ],
+    [
+     "A signal starts at one computer, and each cable has its own delay. When has it reached everyone?",
+     2,
+     "Find the cheapest time to each computer. The largest of them is the answer."
+    ]
+   ],
+   "why": "Arrows that mean \"before\": topological sort. Links that keep arriving: union-find. Different costs: Dijkstra. Equal costs: BFS."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "1, 2 and 3 are all in one group. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> parent = {0, 2, 3, 3};\nint find(int x) {\n    return parent[x] == x ? x : find(parent[x]);\n}\nint main() {\n    cout << (parent[1] == parent[3]) << \" \";\n    cout << (find(1) == find(3));\n}",
+   "opts": [
+    "1 1",
+    "0 1",
+    "1 0",
+    "0 0"
+   ],
+   "a": 1,
+   "why": "`parent[1]` is 2, just one step up, while `parent[3]` is 3. Only `find` walks all the way to the leader, and there both reach 3. Comparing parents misses this pair.",
+   "run": {}
+  }
+ ]
+}

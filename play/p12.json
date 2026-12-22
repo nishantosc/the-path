@@ -1,8 +1,1348 @@
-{ "items": [
-  {"at":"Warm-up: DP on a DAG","type":"order","title":"Count the paths","prompt":"`topo` holds the vertices in topological order. Count the paths from 1 to `n`, pushing counts forward along each edge.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 4; vector<vector<int>> g = {{}, {2, 3, 4}, {4}, {4}, {}}; vector<int> topo = {1, 2, 3, 4}; vector<long long> ways(n + 1, 0);","lines":["ways[1] = 1;","for (int v : topo)","    for (int u : g[v])","        ways[u] += ways[v];","cout << ways[n];"],"extra":["        ways[v] += ways[u];"],"post":"}","hint":"The edge goes from `v` to `u`. Whose count is already final when we stand at `v`?","why":"When the loop reaches `v`, every edge into `v` has already been used, so `ways[v]` is final and safe to pass on."},
-  {"at":"Strongly connected components","type":"predict","q":"Take the picture above, with groups {1, 2, 3} and {4, 5}, and add one edge 5 → 2. How many strongly connected components are there now?","opts":["3","2","1"],"a":2,"why":"Traffic could only flow from the first group to the second. The new edge gives a way back, so everyone can now reach everyone, and the two groups melt into one."},
-  {"at":"Finding SCCs: Kosaraju's algorithm","type":"viz","algo":"custom","title":"Two passes, and no leaks","say":"Pass 1 only writes down who finishes when. In pass 2 the arrows are reversed. Watch where the search gets stuck.","frames":[{"note":"Vertices 1, 2 and 3 form a cycle, 4 and 5 form another, and one edge leads from 3 to 4.","rows":[{"k":"graph","h":54,"nodes":[{"id":"1","label":"1","x":14,"y":10},{"id":"2","label":"2","x":14,"y":46},{"id":"3","label":"3","x":38,"y":28},{"id":"4","label":"4","x":64,"y":28},{"id":"5","label":"5","x":90,"y":28}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"1","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true,"bend":1},{"a":"5","b":"4","dir":true,"bend":1}]},{"k":"arr","label":"finished","cells":["","","","",""],"st":{},"ptr":{}}]},{"note":"Pass 1. The search from 1 goes to 2, 3, 4 and 5, as deep as it can. Then it finishes on the way back: 5 first, 1 last.","rows":[{"k":"graph","h":54,"nodes":[{"id":"1","label":"1","x":14,"y":10,"st":"win"},{"id":"2","label":"2","x":14,"y":46,"st":"win"},{"id":"3","label":"3","x":38,"y":28,"st":"win"},{"id":"4","label":"4","x":64,"y":28,"st":"win"},{"id":"5","label":"5","x":90,"y":28,"st":"win"}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"1","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true,"bend":1},{"a":"5","b":"4","dir":true,"bend":1}]},{"k":"arr","label":"finished","cells":[5,4,3,2,1],"st":{"4":"cur"},"ptr":{}}]},{"note":"Notice what happened: a plain search from 1 reached all five vertices. It leaked out of its own group through the edge from 3 to 4.","rows":[{"k":"graph","h":54,"nodes":[{"id":"1","label":"1","x":14,"y":10,"st":"win"},{"id":"2","label":"2","x":14,"y":46,"st":"win"},{"id":"3","label":"3","x":38,"y":28,"st":"win"},{"id":"4","label":"4","x":64,"y":28,"st":"no"},{"id":"5","label":"5","x":90,"y":28,"st":"no"}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"1","dir":true},{"a":"3","b":"4","dir":true,"st":"no"},{"a":"4","b":"5","dir":true,"bend":1},{"a":"5","b":"4","dir":true,"bend":1}]},{"k":"arr","label":"finished","cells":[5,4,3,2,1],"st":{},"ptr":{}}]},{"note":"Pass 2. Reverse every arrow, and start from the latest finisher, vertex 1.","rows":[{"k":"graph","h":54,"nodes":[{"id":"1","label":"1","x":14,"y":10,"st":"cur"},{"id":"2","label":"2","x":14,"y":46},{"id":"3","label":"3","x":38,"y":28},{"id":"4","label":"4","x":64,"y":28},{"id":"5","label":"5","x":90,"y":28}],"edges":[{"a":"2","b":"1","dir":true},{"a":"3","b":"2","dir":true},{"a":"1","b":"3","dir":true},{"a":"4","b":"3","dir":true},{"a":"5","b":"4","dir":true,"bend":1},{"a":"4","b":"5","dir":true,"bend":1}]},{"k":"arr","label":"finished","cells":[5,4,3,2,1],"st":{"4":"cur"},"ptr":{}}],"ask":{"q":"With reversed arrows, which vertices can 1 reach?","opts":["1, 3 and 2","All five","Only 1"],"a":0,"why":"The arrow between the groups now points from 4 to 3, so nothing leads out of the first group. The search is trapped in exactly one component."}},{"note":"It collects 1, 3 and 2 and gets stuck. That is component 0.","rows":[{"k":"graph","h":54,"nodes":[{"id":"1","label":"1","x":14,"y":10,"st":"ok","sub":"comp 0"},{"id":"2","label":"2","x":14,"y":46,"st":"ok","sub":"comp 0"},{"id":"3","label":"3","x":38,"y":28,"st":"ok","sub":"comp 0"},{"id":"4","label":"4","x":64,"y":28},{"id":"5","label":"5","x":90,"y":28}],"edges":[{"a":"2","b":"1","dir":true},{"a":"3","b":"2","dir":true},{"a":"1","b":"3","dir":true},{"a":"4","b":"3","dir":true},{"a":"5","b":"4","dir":true,"bend":1},{"a":"4","b":"5","dir":true,"bend":1}]},{"k":"arr","label":"finished","cells":[5,4,3,2,1],"st":{"2":"ok","3":"ok","4":"ok"},"ptr":{}}]},{"note":"The next finisher without a label is 4. It reaches 5. The arrow to 3 leads to a vertex with a label, so we skip it.","rows":[{"k":"graph","h":54,"nodes":[{"id":"1","label":"1","x":14,"y":10,"st":"dim","sub":"comp 0"},{"id":"2","label":"2","x":14,"y":46,"st":"dim","sub":"comp 0"},{"id":"3","label":"3","x":38,"y":28,"st":"dim","sub":"comp 0"},{"id":"4","label":"4","x":64,"y":28,"st":"win","sub":"comp 1"},{"id":"5","label":"5","x":90,"y":28,"st":"win","sub":"comp 1"}],"edges":[{"a":"2","b":"1","dir":true},{"a":"3","b":"2","dir":true},{"a":"1","b":"3","dir":true},{"a":"4","b":"3","dir":true,"st":"dim"},{"a":"5","b":"4","dir":true,"bend":1},{"a":"4","b":"5","dir":true,"bend":1}]},{"k":"arr","label":"finished","cells":[5,4,3,2,1],"st":{"0":"ok","1":"cur"},"ptr":{}}]},{"note":"Two components. Turn the arrows back, and the edge between them goes from component 0 to component 1. The labels come out in topological order, for free.","rows":[{"k":"graph","h":54,"nodes":[{"id":"1","label":"1","x":14,"y":10,"st":"ok","sub":"comp 0"},{"id":"2","label":"2","x":14,"y":46,"st":"ok","sub":"comp 0"},{"id":"3","label":"3","x":38,"y":28,"st":"ok","sub":"comp 0"},{"id":"4","label":"4","x":64,"y":28,"st":"win","sub":"comp 1"},{"id":"5","label":"5","x":90,"y":28,"st":"win","sub":"comp 1"}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"1","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true,"bend":1},{"a":"5","b":"4","dir":true,"bend":1}]}]}]},
-  {"at":"Bridges and articulation points (undirected graphs)","type":"viz","algo":"custom","title":"Who has an escape route?","say":"tin is the visit time. low is the earliest vertex a subtree can climb back to. Watch low drop when a back edge appears.","frames":[{"note":"We search from 1. It gets time 1, and for now it can climb no higher than itself.","rows":[{"k":"graph","h":52,"nodes":[{"id":"2","label":"2","x":12,"y":10},{"id":"1","label":"1","x":44,"y":10,"st":"cur","sub":"tin 1, low 1"},{"id":"3","label":"3","x":28,"y":40},{"id":"4","label":"4","x":60,"y":40},{"id":"5","label":"5","x":90,"y":40}],"edges":[{"a":"1","b":"2"},{"a":"1","b":"3"},{"a":"1","b":"4"},{"a":"3","b":"4"},{"a":"4","b":"5"}]}]},{"note":"Go to 2. It has no other edges, so its low stays 2.","rows":[{"k":"graph","h":52,"nodes":[{"id":"2","label":"2","x":12,"y":10,"st":"cur","sub":"tin 2, low 2"},{"id":"1","label":"1","x":44,"y":10,"st":"win","sub":"tin 1, low 1"},{"id":"3","label":"3","x":28,"y":40},{"id":"4","label":"4","x":60,"y":40},{"id":"5","label":"5","x":90,"y":40}],"edges":[{"a":"1","b":"2","st":"ok"},{"a":"1","b":"3"},{"a":"1","b":"4"},{"a":"3","b":"4"},{"a":"4","b":"5"}]}],"ask":{"q":"Is the edge between 1 and 2 a bridge?","opts":["Yes","No"],"a":0,"why":"The low of 2 is 2, later than the time of 1. Nothing below that edge can climb back to 1 or above, so the edge is the only link."}},{"note":"Next, from 1 to 3 and on to 4. Vertex 4 sees a back edge to 1, so its low drops to 1.","rows":[{"k":"graph","h":52,"nodes":[{"id":"2","label":"2","x":12,"y":10,"st":"dim","sub":"tin 2, low 2"},{"id":"1","label":"1","x":44,"y":10,"st":"win","sub":"tin 1, low 1"},{"id":"3","label":"3","x":28,"y":40,"st":"win","sub":"tin 3, low 3"},{"id":"4","label":"4","x":60,"y":40,"st":"cur","sub":"tin 4, low 1"},{"id":"5","label":"5","x":90,"y":40}],"edges":[{"a":"1","b":"2","st":"no"},{"a":"1","b":"3"},{"a":"1","b":"4","st":"ok"},{"a":"3","b":"4"},{"a":"4","b":"5"}]}]},{"note":"From 4 to 5, a dead end. Its low is 5, later than the time of 4, so this edge is a bridge too.","rows":[{"k":"graph","h":52,"nodes":[{"id":"2","label":"2","x":12,"y":10,"st":"dim","sub":"tin 2, low 2"},{"id":"1","label":"1","x":44,"y":10,"st":"win","sub":"tin 1, low 1"},{"id":"3","label":"3","x":28,"y":40,"st":"win","sub":"tin 3, low 3"},{"id":"4","label":"4","x":60,"y":40,"st":"win","sub":"tin 4, low 1"},{"id":"5","label":"5","x":90,"y":40,"st":"cur","sub":"tin 5, low 5"}],"edges":[{"a":"1","b":"2","st":"no"},{"a":"1","b":"3"},{"a":"1","b":"4","st":"ok"},{"a":"3","b":"4"},{"a":"4","b":"5","st":"no"}]}]},{"note":"Back at 3. Its child 4 can climb to 1, so 3 can as well. Its low becomes 1, and the triangle has no bridges.","rows":[{"k":"graph","h":52,"nodes":[{"id":"2","label":"2","x":12,"y":10,"st":"dim","sub":"tin 2, low 2"},{"id":"1","label":"1","x":44,"y":10,"st":"win","sub":"tin 1, low 1"},{"id":"3","label":"3","x":28,"y":40,"st":"cur","sub":"tin 3, low 1"},{"id":"4","label":"4","x":60,"y":40,"st":"win","sub":"tin 4, low 1"},{"id":"5","label":"5","x":90,"y":40,"st":"dim","sub":"tin 5, low 5"}],"edges":[{"a":"1","b":"2","st":"no"},{"a":"1","b":"3"},{"a":"1","b":"4"},{"a":"3","b":"4"},{"a":"4","b":"5","st":"no"}]}],"ask":{"q":"Remove a vertex instead. Which of 3 and 4 would cut the graph?","opts":["Only 4","Only 3","Both"],"a":0,"why":"5 can only climb to itself, so it depends on 4. But 4 has its own way around 3, straight to 1."}},{"note":"Two bridges, and two cut vertices. 4 holds on to 5. The root, 1, counts because it has two separate search children, 2 and 3.","rows":[{"k":"graph","h":52,"nodes":[{"id":"2","label":"2","x":12,"y":10,"sub":"tin 2, low 2"},{"id":"1","label":"1","x":44,"y":10,"st":"no","sub":"tin 1, low 1"},{"id":"3","label":"3","x":28,"y":40,"sub":"tin 3, low 1"},{"id":"4","label":"4","x":60,"y":40,"st":"no","sub":"tin 4, low 1"},{"id":"5","label":"5","x":90,"y":40,"sub":"tin 5, low 5"}],"edges":[{"a":"1","b":"2","st":"no"},{"a":"1","b":"3"},{"a":"1","b":"4"},{"a":"3","b":"4"},{"a":"4","b":"5","st":"no"}]}]}]},
-  {"at":"The template","type":"type","title":"tin or low?","prompt":"Fill in what a back edge gives us, what a finished child gives us, and the bridge test.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint timer_ = 0; vector<vector<pair<int,int>>> adj; vector<int> tin, low; vector<pair<int,int>> bridges;\nvoid dfs(int v, int pe) { tin[v] = low[v] = ++timer_; for (auto [u, id] : adj[v]) { if (id == pe) continue;","code":"if (tin[u]) {              // back edge\n    low[v] = min(low[v], [[tin[u]]]);\n    continue;\n}\ndfs(u, id);                // tree edge\nlow[v] = min(low[v], [[low[u]]]);\nif ([[low[u] > tin[v]||tin[v] < low[u]]]) bridges.push_back({v, u});","post":"} }\nint main(){ adj.resize(2); tin.resize(2); low.resize(2); adj[0].push_back({1,0}); adj[1].push_back({0,0}); dfs(0,-1); cout << bridges.size(); }","hint":"A path may use only one back edge, and only at its very end.","why":"A back edge ends the climb, so it gives `tin[u]`. A child has already collected the best its whole subtree can do, so it gives `low[u]`."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"Two cities are joined by two parallel roads, and nothing else exists. A bridge search skips the parent **vertex** instead of the edge it came by. How many bridges does it report?","opts":["0, which is right","1, which is wrong","2, which is wrong"],"a":1,"why":"At the second city it skips both roads, because both lead to the parent. It never sees the second road as a back edge, so it reports a bridge that isn't one. Skipping by edge id leaves the second road visible."}
-] }
+{
+ "items": [
+  {
+   "at": "Warm-up: DP on a DAG",
+   "type": "lab",
+   "lab": "topo",
+   "pos": "start",
+   "say": "A refresher before we use it. The order you build here is the one the DP walks along."
+  },
+  {
+   "at": "Warm-up: DP on a DAG",
+   "type": "order",
+   "title": "Count the paths",
+   "prompt": "`topo` holds the vertices in topological order. Count the paths from 1 to `n`, pushing counts forward along each edge.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 4; vector<vector<int>> g = {{}, {2, 3, 4}, {4}, {4}, {}}; vector<int> topo = {1, 2, 3, 4}; vector<long long> ways(n + 1, 0);",
+   "lines": [
+    "ways[1] = 1;",
+    "for (int v : topo)",
+    "    for (int u : g[v])",
+    "        ways[u] += ways[v];",
+    "cout << ways[n];"
+   ],
+   "extra": [
+    "        ways[v] += ways[u];"
+   ],
+   "post": "}",
+   "hint": "The edge goes from `v` to `u`. Whose count is already final when we stand at `v`?",
+   "why": "When the loop reaches `v`, every edge into `v` has already been used, so `ways[v]` is final and safe to pass on."
+  },
+  {
+   "at": "Warm-up: DP on a DAG",
+   "type": "trace",
+   "title": "The longest path",
+   "say": "The edges are 1 → 2 (length 3), 1 → 3 (9), 2 → 3 (4), 2 → 4 (8) and 3 → 4 (1). `best[x]` is the longest way from 1 to x that we've found so far.",
+   "code": "for (int v : topo) {\n    for (auto [u, w] : g[v]) {\n        int cand = best[v] + w;\n        best[u] = max(best[u], cand);\n    }\n}\ncout << best[4];",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<vector<pair<int,int>>> g(5); g[1] = {{2, 3}, {3, 9}}; g[2] = {{3, 4}, {4, 8}}; g[3] = {{4, 1}}; vector<int> topo = {1, 2, 3, 4}, best(5, 0);",
+   "post": "}",
+   "watch": {
+    "4": [
+     "v",
+     "u",
+     "w",
+     "best[v]",
+     "best[u]",
+     "cand"
+    ],
+    "7": [
+     "best[4]"
+    ]
+   },
+   "ask": [
+    "best[v]",
+    "cand",
+    "best[4]"
+   ],
+   "why": "The road 1 → 3 is longer than going through 2, so vertex 3 keeps its 9. But for vertex 4 the way through 2 wins, 11 against 10. It all works because both edges into 3 were used before we stood at 3.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "v": "1",
+      "u": "2",
+      "w": "3",
+      "best[v]": "0",
+      "best[u]": "0",
+      "cand": "3"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "v": "1",
+      "u": "3",
+      "w": "9",
+      "best[v]": "0",
+      "best[u]": "0",
+      "cand": "9"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 4,
+     "v": {
+      "v": "2",
+      "u": "3",
+      "w": "4",
+      "best[v]": "3",
+      "best[u]": "9",
+      "cand": "7"
+     },
+     "ask": "best[v]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "v": "2",
+      "u": "4",
+      "w": "8",
+      "best[v]": "3",
+      "best[u]": "0",
+      "cand": "11"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 4,
+     "v": {
+      "v": "3",
+      "u": "4",
+      "w": "1",
+      "best[v]": "9",
+      "best[u]": "11",
+      "cand": "10"
+     },
+     "ask": "best[v]"
+    },
+    {
+     "l": 7,
+     "v": {
+      "best[4]": "11"
+     },
+     "ask": "best[4]"
+    }
+   ],
+   "stamp": 444
+  },
+  {
+   "at": "Strongly connected components",
+   "type": "predict",
+   "q": "Take the picture above, with groups {1, 2, 3} and {4, 5}, and add one edge 5 → 2. How many strongly connected components are there now?",
+   "opts": [
+    "3",
+    "2",
+    "1"
+   ],
+   "a": 2,
+   "why": "Traffic could only flow from the first group to the second. The new edge gives a way back, so everyone can now reach everyone, and the two groups melt into one."
+  },
+  {
+   "at": "Finding SCCs: Kosaraju's algorithm",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Two passes, and no leaks",
+   "say": "Pass 1 only writes down who finishes when. In pass 2 the arrows are reversed. Watch where the search gets stuck.",
+   "frames": [
+    {
+     "note": "Vertices 1, 2 and 3 form a cycle, 4 and 5 form another, and one edge leads from 3 to 4.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 54,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 14,
+         "y": 10
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 14,
+         "y": 46
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 38,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 64,
+         "y": 28
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "5",
+         "b": "4",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "finished",
+       "cells": [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Pass 1. The search from 1 goes to 2, 3, 4 and 5, as deep as it can. Then it finishes on the way back: 5 first, 1 last.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 54,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 14,
+         "y": 10,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 14,
+         "y": 46,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 38,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 64,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 28,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "5",
+         "b": "4",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "finished",
+       "cells": [
+        5,
+        4,
+        3,
+        2,
+        1
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Notice what happened: a plain search from 1 reached all five vertices. It leaked out of its own group through the edge from 3 to 4.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 54,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 14,
+         "y": 10,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 14,
+         "y": 46,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 38,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 64,
+         "y": 28,
+         "st": "no"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 28,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true,
+         "st": "no"
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "5",
+         "b": "4",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "finished",
+       "cells": [
+        5,
+        4,
+        3,
+        2,
+        1
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Pass 2. Reverse every arrow, and start from the latest finisher, vertex 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 54,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 14,
+         "y": 10,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 14,
+         "y": 46
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 38,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 64,
+         "y": 28
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "2",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "4",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "finished",
+       "cells": [
+        5,
+        4,
+        3,
+        2,
+        1
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "With reversed arrows, which vertices can 1 reach?",
+      "opts": [
+       "1, 3 and 2",
+       "All five",
+       "Only 1"
+      ],
+      "a": 0,
+      "why": "The arrow between the groups now points from 4 to 3, so nothing leads out of the first group. The search is trapped in exactly one component."
+     }
+    },
+    {
+     "note": "It collects 1, 3 and 2 and gets stuck. That is component 0.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 54,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 14,
+         "y": 10,
+         "st": "ok",
+         "sub": "comp 0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 14,
+         "y": 46,
+         "st": "ok",
+         "sub": "comp 0"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 38,
+         "y": 28,
+         "st": "ok",
+         "sub": "comp 0"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 64,
+         "y": 28
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 28
+        }
+       ],
+       "edges": [
+        {
+         "a": "2",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "4",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "finished",
+       "cells": [
+        5,
+        4,
+        3,
+        2,
+        1
+       ],
+       "st": {
+        "2": "ok",
+        "3": "ok",
+        "4": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "The next finisher without a label is 4. It reaches 5. The arrow to 3 leads to a vertex with a label, so we skip it.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 54,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 14,
+         "y": 10,
+         "st": "dim",
+         "sub": "comp 0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 14,
+         "y": 46,
+         "st": "dim",
+         "sub": "comp 0"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 38,
+         "y": 28,
+         "st": "dim",
+         "sub": "comp 0"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 64,
+         "y": 28,
+         "st": "win",
+         "sub": "comp 1"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 28,
+         "st": "win",
+         "sub": "comp 1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "2",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "3",
+         "dir": true,
+         "st": "dim"
+        },
+        {
+         "a": "5",
+         "b": "4",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "finished",
+       "cells": [
+        5,
+        4,
+        3,
+        2,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Two components. Turn the arrows back, and the edge between them goes from component 0 to component 1. The labels come out in topological order, for free.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 54,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 14,
+         "y": 10,
+         "st": "ok",
+         "sub": "comp 0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 14,
+         "y": 46,
+         "st": "ok",
+         "sub": "comp 0"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 38,
+         "y": 28,
+         "st": "ok",
+         "sub": "comp 0"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 64,
+         "y": 28,
+         "st": "win",
+         "sub": "comp 1"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 28,
+         "st": "win",
+         "sub": "comp 1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "5",
+         "b": "4",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Bridges and articulation points (undirected graphs)",
+   "type": "lab",
+   "lab": "bridges",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "Bridges and articulation points (undirected graphs)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Who has an escape route?",
+   "say": "tin is the visit time. low is the earliest vertex a subtree can climb back to. Watch low drop when a back edge appears.",
+   "frames": [
+    {
+     "note": "We search from 1. It gets time 1, and for now it can climb no higher than itself.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "2",
+         "label": "2",
+         "x": 12,
+         "y": 10
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 44,
+         "y": 10,
+         "st": "cur",
+         "sub": "tin 1, low 1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 28,
+         "y": 40
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 60,
+         "y": 40
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 40
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Go to 2. It has no other edges, so its low stays 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "2",
+         "label": "2",
+         "x": 12,
+         "y": 10,
+         "st": "cur",
+         "sub": "tin 2, low 2"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 44,
+         "y": 10,
+         "st": "win",
+         "sub": "tin 1, low 1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 28,
+         "y": 40
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 60,
+         "y": 40
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 40
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Is the edge between 1 and 2 a bridge?",
+      "opts": [
+       "Yes",
+       "No"
+      ],
+      "a": 0,
+      "why": "The low of 2 is 2, later than the time of 1. Nothing below that edge can climb back to 1 or above, so the edge is the only link."
+     }
+    },
+    {
+     "note": "Next, from 1 to 3 and on to 4. Vertex 4 sees a back edge to 1, so its low drops to 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "2",
+         "label": "2",
+         "x": 12,
+         "y": 10,
+         "st": "dim",
+         "sub": "tin 2, low 2"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 44,
+         "y": 10,
+         "st": "win",
+         "sub": "tin 1, low 1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 28,
+         "y": 40,
+         "st": "win",
+         "sub": "tin 3, low 3"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 60,
+         "y": 40,
+         "st": "cur",
+         "sub": "tin 4, low 1"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 40
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "no"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4",
+         "st": "ok"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "From 4 to 5, a dead end. Its low is 5, later than the time of 4, so this edge is a bridge too.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "2",
+         "label": "2",
+         "x": 12,
+         "y": 10,
+         "st": "dim",
+         "sub": "tin 2, low 2"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 44,
+         "y": 10,
+         "st": "win",
+         "sub": "tin 1, low 1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 28,
+         "y": 40,
+         "st": "win",
+         "sub": "tin 3, low 3"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 60,
+         "y": 40,
+         "st": "win",
+         "sub": "tin 4, low 1"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 40,
+         "st": "cur",
+         "sub": "tin 5, low 5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "no"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4",
+         "st": "ok"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Back at 3. Its child 4 can climb to 1, so 3 can as well. Its low becomes 1, and the triangle has no bridges.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "2",
+         "label": "2",
+         "x": 12,
+         "y": 10,
+         "st": "dim",
+         "sub": "tin 2, low 2"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 44,
+         "y": 10,
+         "st": "win",
+         "sub": "tin 1, low 1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 28,
+         "y": 40,
+         "st": "cur",
+         "sub": "tin 3, low 1"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 60,
+         "y": 40,
+         "st": "win",
+         "sub": "tin 4, low 1"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 40,
+         "st": "dim",
+         "sub": "tin 5, low 5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "no"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "st": "no"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Remove a vertex instead. Which of 3 and 4 would cut the graph?",
+      "opts": [
+       "Only 4",
+       "Only 3",
+       "Both"
+      ],
+      "a": 0,
+      "why": "5 can only climb to itself, so it depends on 4. But 4 has its own way around 3, straight to 1."
+     }
+    },
+    {
+     "note": "Two bridges, and two cut vertices. 4 holds on to 5. The root, 1, counts because it has two separate search children, 2 and 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "2",
+         "label": "2",
+         "x": 12,
+         "y": 10,
+         "sub": "tin 2, low 2"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 44,
+         "y": 10,
+         "st": "no",
+         "sub": "tin 1, low 1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 28,
+         "y": 40,
+         "sub": "tin 3, low 1"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 60,
+         "y": 40,
+         "st": "no",
+         "sub": "tin 4, low 1"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 90,
+         "y": 40,
+         "sub": "tin 5, low 5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "no"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "1",
+         "b": "4"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "tin or low?",
+   "prompt": "Fill in what a back edge gives us, what a finished child gives us, and the bridge test.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint timer_ = 0; vector<vector<pair<int,int>>> adj; vector<int> tin, low; vector<pair<int,int>> bridges;\nvoid dfs(int v, int pe) { tin[v] = low[v] = ++timer_; for (auto [u, id] : adj[v]) { if (id == pe) continue;",
+   "code": "if (tin[u]) {              // back edge\n    low[v] = min(low[v], [[tin[u]]]);\n    continue;\n}\ndfs(u, id);                // tree edge\nlow[v] = min(low[v], [[low[u]]]);\nif ([[low[u] > tin[v]||tin[v] < low[u]]]) bridges.push_back({v, u});",
+   "post": "} }\nint main(){ adj.resize(2); tin.resize(2); low.resize(2); adj[0].push_back({1,0}); adj[1].push_back({0,0}); dfs(0,-1); cout << bridges.size(); }",
+   "hint": "A path may use only one back edge, and only at its very end.",
+   "why": "A back edge ends the climb, so it gives `tin[u]`. A child has already collected the best its whole subtree can do, so it gives `low[u]`."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Condense, walk, or look for weak links?",
+   "say": "First check whether the connections have a direction, then whether you can go round in circles.",
+   "bins": [
+    "SCC, then a DAG",
+    "DP on a DAG",
+    "Bridges and cut vertices"
+   ],
+   "items": [
+    [
+     "Courses with prerequisites and no cycles: the longest chain",
+     1,
+     "No cycles, so a topological order exists and one pass is enough."
+    ],
+    [
+     "Which single cable failure would split the network?",
+     2,
+     "Cables work both ways, and you want the edge that has no way around it."
+    ],
+    [
+     "One-way streets with coins on each square, and you may pass squares again",
+     0,
+     "On a cycle you can collect everything, so treat each component as one square. Then find the best path."
+    ],
+    [
+     "Web pages in groups where each page can reach every other page of its group",
+     0,
+     "That's the definition of a strongly connected component."
+    ],
+    [
+     "The number of ways through a game whose levels only lead forward",
+     1,
+     "Forward only means no cycles. Push the counts along the edges."
+    ],
+    [
+     "Which airports would cut the country apart if they closed?",
+     2,
+     "Removing a vertex that disconnects the graph: an articulation point."
+    ],
+    [
+     "Building steps with durations and dependencies: the earliest finishing day",
+     1,
+     "Dependencies can't be circular, or nobody could ever start. It's a longest path."
+    ]
+   ],
+   "why": "Two-way connections and \"what if this one fails\" means low values. One-way with cycles means SCC first. One-way without cycles is already a DAG."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "Two cities are joined by two parallel roads, and nothing else exists. A bridge search skips the parent **vertex** instead of the edge it came by. How many bridges does it report?",
+   "opts": [
+    "0, which is right",
+    "1, which is wrong",
+    "2, which is wrong"
+   ],
+   "a": 1,
+   "why": "At the second city it skips both roads, because both lead to the parent. It never sees the second road as a back edge, so it reports a bridge that isn't one. Skipping by edge id leaves the second road visible."
+  }
+ ]
+}

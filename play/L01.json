@@ -1,10 +1,862 @@
-{ "items": [
-  {"at":"Every variable lives at an address","type":"predict","q":"In an `int` array, `a[0]` sits at address 1000 (written in decimal to keep it easy). Where is `a[3]`?","opts":["1003","1012","1016","You can't know, it could be anywhere"],"a":1,"why":"Three elements further, 4 bytes each: 1000 + 3 · 4 = 1012. Addresses count bytes, but each `int` takes four of them. You can't predict where the array starts, but inside it the spacing is fixed."},
-  {"at":"Stack and heap: two neighbourhoods with different rules","type":"viz","algo":"custom","title":"Where a vector really lives","say":"Watch what sits on the stack and what sits on the heap, and what's left when a function returns.","frames":[{"note":"main starts and gets its frame on the stack. A local int lives right there.","rows":[{"k":"mem","label":"stack: main","boxes":[{"label":"local","value":5,"st":"cur"}]},{"k":"mem","label":"heap","boxes":[]}]},{"note":"Now main makes a vector with a million ints. The vector object on the stack is tiny. The ints go to the heap.","rows":[{"k":"mem","label":"stack: main","boxes":[{"label":"local","value":5},{"label":"v","value":"24 bytes","to":"heap block","st":"cur"}]},{"k":"mem","label":"heap","boxes":[{"label":"v's block","value":"1,000,000 ints","st":"win"}]}]},{"note":"We resize v to two million ints.","rows":[{"k":"mem","label":"stack: main","boxes":[{"label":"local","value":5},{"label":"v","value":"24 bytes","to":"heap block","st":"cur"}]},{"k":"mem","label":"heap","boxes":[{"label":"v's block","value":"growing...","st":"win"}]}],"ask":{"q":"How much does v's part on the stack grow?","opts":["It doubles","By 4 million bytes","Not at all"],"a":2,"why":"On the stack, v is only three pointers. However many elements it owns, that's 24 bytes on 64-bit g++."}},{"note":"Only the heap block got bigger. The object on the stack still takes 24 bytes and just points to the new block.","rows":[{"k":"mem","label":"stack: main","boxes":[{"label":"local","value":5},{"label":"v","value":"24 bytes","to":"new block","st":"ok"}]},{"k":"mem","label":"heap","boxes":[{"label":"new block","value":"2,000,000 ints","st":"win"}]}]},{"note":"main calls a function f. It gets its own frame on top, with its own locals.","rows":[{"k":"mem","label":"stack: f","boxes":[{"label":"x","value":1,"st":"cur"},{"label":"y","value":2,"st":"cur"}]},{"k":"mem","label":"stack: main","boxes":[{"label":"local","value":5},{"label":"v","value":"24 bytes","to":"new block"}]},{"k":"mem","label":"heap","boxes":[{"label":"new block","value":"2,000,000 ints"}]}]},{"note":"f returns. Its whole frame goes away at once, x and y with it. main's variables haven't noticed a thing.","rows":[{"k":"mem","label":"stack: f, gone","boxes":[{"label":"x","value":"","st":"dim"},{"label":"y","value":"","st":"dim"}]},{"k":"mem","label":"stack: main","boxes":[{"label":"local","value":5,"st":"ok"},{"label":"v","value":"24 bytes","to":"new block","st":"ok"}]},{"k":"mem","label":"heap","boxes":[{"label":"new block","value":"2,000,000 ints","st":"ok"}]}]}]},
-  {"at":"Pointers: a variable that holds an address","type":"type","title":"Point, then write","prompt":"Make `p` hold the address of `x`. Then set `x` to 99 without writing its name.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {","code":"int x = 10;\nint *p = [[&x]];\n[[*p]] = 99;\ncout << x;   // 99","post":"}","hint":"One symbol asks for an address, the other follows it.","why":"`&x` gives you the slip with the house number. `*p` walks to that house."},
-  {"at":"References: another name for an existing variable","type":"viz","algo":"custom","title":"Does r = y re-bind r?","say":"Look at which box each name belongs to. A reference never gets a box of its own.","frames":[{"note":"Two ordinary variables, two boxes.","rows":[{"k":"mem","label":"memory","boxes":[{"label":"x","value":1},{"label":"y","value":2}]}]},{"note":"int and r equals x. No new box appears. The first box simply has two names now.","rows":[{"k":"mem","label":"memory","boxes":[{"label":"x, also called r","value":1,"st":"cur"},{"label":"y","value":2}]}]},{"note":"r equals 5. We write into the box that r names.","rows":[{"k":"mem","label":"memory","boxes":[{"label":"x, also called r","value":5,"st":"cur"},{"label":"y","value":2}]}]},{"note":"Now the famous line: r equals y.","rows":[{"k":"mem","label":"memory","boxes":[{"label":"x, also called r","value":5,"st":"win"},{"label":"y","value":2,"st":"win"}]}],"ask":{"q":"What does r = y do?","opts":["r becomes a second name for y","It copies y's value into x","It doesn't compile"],"a":1,"why":"r was tied to x when it was created, and that never changes. So this is a normal assignment into x's box."}},{"note":"The value 2 was copied into x's box. The names didn't move.","rows":[{"k":"mem","label":"memory","boxes":[{"label":"x, also called r","value":2,"st":"ok"},{"label":"y","value":2}]}]},{"note":"To prove it, set y to 7. If r had moved to y, r would be 7 now. It's still 2.","rows":[{"k":"mem","label":"memory","boxes":[{"label":"x, also called r","value":2,"st":"ok"},{"label":"y","value":7,"st":"cur"}]}]}]},
-  {"at":"Why both exist: the swap that doesn't swap","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nvoid addCopy(vector<int> v) { v.push_back(9); }\nvoid addRef(vector<int> &v) { v.push_back(9); }\n\nint main() {\n    vector<int> v = {1, 2, 3};\n    addCopy(v);\n    addRef(v);\n    addCopy(v);\n    cout << v.size();\n}","opts":["3","6","4","5"],"a":2,"why":"Only `addRef` works on main's vector. Each `addCopy` pushes onto its own copy, and that copy is thrown away when the function returns.","run":{}},
-  {"at":"Pointer arithmetic on arrays","type":"type","title":"Walk an array with a pointer","prompt":"Print all five elements. Stop when `p` is one past the end, and step one element at a time.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main() { int a[5] = {10, 20, 30, 40, 50};","code":"for (int *p = a; [[p != a + 5||p < a + 5||p != &a[0] + 5||a + 5 != p]]; p++)\n    cout << [[*p]] << ' ';","post":"}","hint":"`a + 5` is the position just past the last element.","why":"You compare with `a + 5` but never follow it. This is the same begin and end idea that `sort(a, a + n)` uses."},
-  {"at":"Dangling pointers and references","type":"viz","algo":"custom","title":"A pointer meets push_back","say":"p is taken while the vector is full. Watch what the next push does to the block that p points into.","frames":[{"note":"v holds three ints and its block has room for exactly three.","rows":[{"k":"mem","label":"v","boxes":[{"label":"size","value":3},{"label":"capacity","value":3}]},{"k":"arr","label":"block A","cells":[1,2,3],"st":{},"ptr":{}}]},{"note":"We store the address of the first element. p points into block A.","rows":[{"k":"mem","label":"pointer","boxes":[{"label":"p","value":"address","to":"block A, slot 0","st":"cur"}]},{"k":"arr","label":"block A","cells":[1,2,3],"st":{"0":"cur"},"ptr":{"0":"p"}}]},{"note":"Now push_back 4.","rows":[{"k":"mem","label":"v","boxes":[{"label":"size","value":3},{"label":"capacity","value":3,"st":"no"}]},{"k":"arr","label":"block A","cells":[1,2,3],"st":{},"ptr":{"0":"p"}}],"ask":{"q":"Block A has no free slot. What does the vector do?","opts":["It makes block A longer","It gets a bigger block and copies everything over","It refuses the push"],"a":1,"why":"The memory right after block A may belong to something else, so a block can't just be made longer."}},{"note":"It asks the heap for block B, twice as big, and copies the elements across. p still points into A.","rows":[{"k":"arr","label":"block A","cells":[1,2,3],"st":{},"ptr":{"0":"p"}},{"k":"arr","label":"block B","cells":[1,2,3,4,"",""],"st":{"0":"win","1":"win","2":"win","3":"cur"},"ptr":{}}]},{"note":"Then it gives block A back. Nobody told p.","rows":[{"k":"mem","label":"pointer","boxes":[{"label":"p","value":"same address","to":"freed memory","st":"no"}]},{"k":"arr","label":"block A, freed","cells":["?","?","?"],"st":{"0":"dim","1":"dim","2":"dim"},"ptr":{"0":"p"}},{"k":"arr","label":"block B","cells":[1,2,3,4,"",""],"st":{},"ptr":{}}]},{"note":"Reading through p now breaks the rules. It may still show 1, which is the nasty part, because then the bug hides.","rows":[{"k":"mem","label":"pointer","boxes":[{"label":"p","value":"dangling","to":"freed memory","st":"no"}]},{"k":"arr","label":"block B","cells":[1,2,3,4,"",""],"st":{},"ptr":{}}]},{"note":"The cure is to remember the index instead. v of 0 always looks in the current block.","rows":[{"k":"mem","label":"index","boxes":[{"label":"i","value":0,"st":"ok"}]},{"k":"arr","label":"block B","cells":[1,2,3,4,"",""],"st":{"0":"ok"},"ptr":{"0":"v[i]"}}]}]},
-  {"at":"Common traps (and how to dodge them)","type":"recall","q":"Your friend keeps `int *best = &v[i];` while still pushing into `v`. It works on every small test and fails on the judge. How would you explain both halves: why it worked, and why it broke?","answer":"On small tests the vector had **spare capacity**, so `push_back` never moved the elements and the pointer stayed good, or the old memory just happened to still hold the old value.\n\nOn the bigger test the vector ran out of room, moved everything to a new block and freed the old one. The pointer still held the old address. Store `i` and read `v[i]` instead."}
-] }
+{
+ "items": [
+  {
+   "at": "Every variable lives at an address",
+   "type": "explore",
+   "scene": "address",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "Every variable lives at an address",
+   "type": "predict",
+   "q": "In an `int` array, `a[0]` sits at address 1000 (written in decimal to keep it easy). Where is `a[3]`?",
+   "opts": [
+    "1003",
+    "1012",
+    "1016",
+    "You can't know, it could be anywhere"
+   ],
+   "a": 1,
+   "why": "Three elements further, 4 bytes each: 1000 + 3 · 4 = 1012. Addresses count bytes, but each `int` takes four of them. You can't predict where the array starts, but inside it the spacing is fixed."
+  },
+  {
+   "at": "Stack and heap: two neighbourhoods with different rules",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Where a vector really lives",
+   "say": "Watch what sits on the stack and what sits on the heap, and what's left when a function returns.",
+   "frames": [
+    {
+     "note": "main starts and gets its frame on the stack. A local int lives right there.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "stack: main",
+       "boxes": [
+        {
+         "label": "local",
+         "value": 5,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "heap",
+       "boxes": []
+      }
+     ]
+    },
+    {
+     "note": "Now main makes a vector with a million ints. The vector object on the stack is tiny. The ints go to the heap.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "stack: main",
+       "boxes": [
+        {
+         "label": "local",
+         "value": 5
+        },
+        {
+         "label": "v",
+         "value": "24 bytes",
+         "to": "heap block",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "heap",
+       "boxes": [
+        {
+         "label": "v's block",
+         "value": "1,000,000 ints",
+         "st": "win"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "We resize v to two million ints.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "stack: main",
+       "boxes": [
+        {
+         "label": "local",
+         "value": 5
+        },
+        {
+         "label": "v",
+         "value": "24 bytes",
+         "to": "heap block",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "heap",
+       "boxes": [
+        {
+         "label": "v's block",
+         "value": "growing...",
+         "st": "win"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "How much does v's part on the stack grow?",
+      "opts": [
+       "It doubles",
+       "By 4 million bytes",
+       "Not at all"
+      ],
+      "a": 2,
+      "why": "On the stack, v is only three pointers. However many elements it owns, that's 24 bytes on 64-bit g++."
+     }
+    },
+    {
+     "note": "Only the heap block got bigger. The object on the stack still takes 24 bytes and just points to the new block.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "stack: main",
+       "boxes": [
+        {
+         "label": "local",
+         "value": 5
+        },
+        {
+         "label": "v",
+         "value": "24 bytes",
+         "to": "new block",
+         "st": "ok"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "heap",
+       "boxes": [
+        {
+         "label": "new block",
+         "value": "2,000,000 ints",
+         "st": "win"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "main calls a function f. It gets its own frame on top, with its own locals.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "stack: f",
+       "boxes": [
+        {
+         "label": "x",
+         "value": 1,
+         "st": "cur"
+        },
+        {
+         "label": "y",
+         "value": 2,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "stack: main",
+       "boxes": [
+        {
+         "label": "local",
+         "value": 5
+        },
+        {
+         "label": "v",
+         "value": "24 bytes",
+         "to": "new block"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "heap",
+       "boxes": [
+        {
+         "label": "new block",
+         "value": "2,000,000 ints"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "f returns. Its whole frame goes away at once, x and y with it. main's variables haven't noticed a thing.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "stack: f, gone",
+       "boxes": [
+        {
+         "label": "x",
+         "value": "",
+         "st": "dim"
+        },
+        {
+         "label": "y",
+         "value": "",
+         "st": "dim"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "stack: main",
+       "boxes": [
+        {
+         "label": "local",
+         "value": 5,
+         "st": "ok"
+        },
+        {
+         "label": "v",
+         "value": "24 bytes",
+         "to": "new block",
+         "st": "ok"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "heap",
+       "boxes": [
+        {
+         "label": "new block",
+         "value": "2,000,000 ints",
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Pointers: a variable that holds an address",
+   "type": "type",
+   "title": "Point, then write",
+   "prompt": "Make `p` hold the address of `x`. Then set `x` to 99 without writing its name.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {",
+   "code": "int x = 10;\nint *p = [[&x]];\n[[*p]] = 99;\ncout << x;   // 99",
+   "post": "}",
+   "hint": "One symbol asks for an address, the other follows it.",
+   "why": "`&x` gives you the slip with the house number. `*p` walks to that house."
+  },
+  {
+   "at": "References: another name for an existing variable",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Does r = y re-bind r?",
+   "say": "Look at which box each name belongs to. A reference never gets a box of its own.",
+   "frames": [
+    {
+     "note": "Two ordinary variables, two boxes.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "x",
+         "value": 1
+        },
+        {
+         "label": "y",
+         "value": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "int and r equals x. No new box appears. The first box simply has two names now.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "x, also called r",
+         "value": 1,
+         "st": "cur"
+        },
+        {
+         "label": "y",
+         "value": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "r equals 5. We write into the box that r names.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "x, also called r",
+         "value": 5,
+         "st": "cur"
+        },
+        {
+         "label": "y",
+         "value": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Now the famous line: r equals y.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "x, also called r",
+         "value": 5,
+         "st": "win"
+        },
+        {
+         "label": "y",
+         "value": 2,
+         "st": "win"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What does r = y do?",
+      "opts": [
+       "r becomes a second name for y",
+       "It copies y's value into x",
+       "It doesn't compile"
+      ],
+      "a": 1,
+      "why": "r was tied to x when it was created, and that never changes. So this is a normal assignment into x's box."
+     }
+    },
+    {
+     "note": "The value 2 was copied into x's box. The names didn't move.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "x, also called r",
+         "value": 2,
+         "st": "ok"
+        },
+        {
+         "label": "y",
+         "value": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "To prove it, set y to 7. If r had moved to y, r would be 7 now. It's still 2.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "memory",
+       "boxes": [
+        {
+         "label": "x, also called r",
+         "value": 2,
+         "st": "ok"
+        },
+        {
+         "label": "y",
+         "value": 7,
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "References: another name for an existing variable",
+   "type": "lab",
+   "lab": "pointers"
+  },
+  {
+   "at": "Why both exist: the swap that doesn't swap",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid addCopy(vector<int> v) { v.push_back(9); }\nvoid addRef(vector<int> &v) { v.push_back(9); }\n\nint main() {\n    vector<int> v = {1, 2, 3};\n    addCopy(v);\n    addRef(v);\n    addCopy(v);\n    cout << v.size();\n}",
+   "opts": [
+    "3",
+    "6",
+    "4",
+    "5"
+   ],
+   "a": 2,
+   "why": "Only `addRef` works on main's vector. Each `addCopy` pushes onto its own copy, and that copy is thrown away when the function returns.",
+   "run": {}
+  },
+  {
+   "at": "Pointer arithmetic on arrays",
+   "type": "type",
+   "title": "Walk an array with a pointer",
+   "prompt": "Print all five elements. Stop when `p` is one past the end, and step one element at a time.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() { int a[5] = {10, 20, 30, 40, 50};",
+   "code": "for (int *p = a; [[p != a + 5||p < a + 5||p != &a[0] + 5||a + 5 != p]]; p++)\n    cout << [[*p]] << ' ';",
+   "post": "}",
+   "hint": "`a + 5` is the position just past the last element.",
+   "why": "You compare with `a + 5` but never follow it. This is the same begin and end idea that `sort(a, a + n)` uses."
+  },
+  {
+   "at": "Pointer arithmetic on arrays",
+   "type": "trace",
+   "title": "Follow the pointer",
+   "say": "`*p` is whatever p points at right now. Some lines move p, others change the array. Keep the two apart.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {",
+   "code": "int a[5] = {10, 20, 30, 40, 50};\nint *p = a;\np += 3;\n*p = 7;\np--;\np[1] += *p;\nint k = p - a;\na[k] = *(a + k - 1) + 1;\ncout << *p;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "a",
+     "*p"
+    ],
+    "4": [
+     "a",
+     "*p"
+    ],
+    "5": [
+     "a",
+     "*p"
+    ],
+    "6": [
+     "a",
+     "*p"
+    ],
+    "7": [
+     "a",
+     "*p"
+    ],
+    "8": [
+     "a",
+     "*p",
+     "k"
+    ],
+    "9": [
+     "a",
+     "*p",
+     "k"
+    ]
+   },
+   "ask": [
+    "*p",
+    "a",
+    "k"
+   ],
+   "why": "`p += 3` and `p--` move the pointer and leave the array alone. `*p = 7` and `p[1] += *p` change the array and leave the pointer alone. The star or the brackets are the difference.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "a": "10 20 30 40 50",
+      "*p": "10"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "10 20 30 40 50",
+      "*p": "40"
+     },
+     "ask": "*p"
+    },
+    {
+     "l": 5,
+     "v": {
+      "a": "10 20 30 7 50",
+      "*p": "7"
+     },
+     "ask": "*p"
+    },
+    {
+     "l": 6,
+     "v": {
+      "a": "10 20 30 7 50",
+      "*p": "30"
+     },
+     "ask": "*p"
+    },
+    {
+     "l": 7,
+     "v": {
+      "a": "10 20 30 37 50",
+      "*p": "30"
+     },
+     "ask": "a"
+    },
+    {
+     "l": 8,
+     "v": {
+      "a": "10 20 30 37 50",
+      "*p": "30",
+      "k": "2"
+     },
+     "ask": "k"
+    },
+    {
+     "l": 9,
+     "v": {
+      "a": "10 20 21 37 50",
+      "*p": "21",
+      "k": "2"
+     },
+     "ask": "*p"
+    }
+   ],
+   "stamp": 328
+  },
+  {
+   "at": "new and delete (and why contests avoid them)",
+   "type": "sort",
+   "title": "Stack or heap?",
+   "say": "All of these lines stand inside `main`. Where does the thing in question live?",
+   "bins": [
+    "Stack",
+    "Heap"
+   ],
+   "items": [
+    [
+     "The variable `x` in `int x = 5;`",
+     0,
+     "An ordinary local lives in the function's frame."
+    ],
+    [
+     "The million ints inside `vector<int> v(1000000);`",
+     1,
+     "The vector asks the heap for its elements. The stack would be too small."
+    ],
+    [
+     "The vector object `v` itself, all 24 bytes of it",
+     0,
+     "`v` is a local variable. It only holds three pointers to the block on the heap."
+    ],
+    [
+     "The 42 in `int *p = new int(42);`",
+     1,
+     "`new` always gives you heap memory."
+    ],
+    [
+     "The pointer `p` in `int *p = new int(42);`",
+     0,
+     "`p` is a local like any other. It holds an address on the heap, but it lives on the stack itself."
+    ],
+    [
+     "The array in `int a[100];`",
+     0,
+     "A plain local array sits in the frame. That's why a huge one crashes."
+    ],
+    [
+     "The five ints in `int *arr = new int[5];`",
+     1,
+     "`new[]` takes them from the heap, and they stay until `delete[]`."
+    ]
+   ],
+   "why": "Ask two questions: who made it, and is it the pointer or the thing it points at? Locals are on the stack. What `new` or a vector fetched is on the heap."
+  },
+  {
+   "at": "Dangling pointers and references",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A pointer meets push_back",
+   "say": "p is taken while the vector is full. Watch what the next push does to the block that p points into.",
+   "frames": [
+    {
+     "note": "v holds three ints and its block has room for exactly three.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "v",
+       "boxes": [
+        {
+         "label": "size",
+         "value": 3
+        },
+        {
+         "label": "capacity",
+         "value": 3
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "block A",
+       "cells": [
+        1,
+        2,
+        3
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "We store the address of the first element. p points into block A.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "pointer",
+       "boxes": [
+        {
+         "label": "p",
+         "value": "address",
+         "to": "block A, slot 0",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "block A",
+       "cells": [
+        1,
+        2,
+        3
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {
+        "0": "p"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Now push_back 4.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "v",
+       "boxes": [
+        {
+         "label": "size",
+         "value": 3
+        },
+        {
+         "label": "capacity",
+         "value": 3,
+         "st": "no"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "block A",
+       "cells": [
+        1,
+        2,
+        3
+       ],
+       "st": {},
+       "ptr": {
+        "0": "p"
+       }
+      }
+     ],
+     "ask": {
+      "q": "Block A has no free slot. What does the vector do?",
+      "opts": [
+       "It makes block A longer",
+       "It gets a bigger block and copies everything over",
+       "It refuses the push"
+      ],
+      "a": 1,
+      "why": "The memory right after block A may belong to something else, so a block can't just be made longer."
+     }
+    },
+    {
+     "note": "It asks the heap for block B, twice as big, and copies the elements across. p still points into A.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "block A",
+       "cells": [
+        1,
+        2,
+        3
+       ],
+       "st": {},
+       "ptr": {
+        "0": "p"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "block B",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        "",
+        ""
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Then it gives block A back. Nobody told p.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "pointer",
+       "boxes": [
+        {
+         "label": "p",
+         "value": "same address",
+         "to": "freed memory",
+         "st": "no"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "block A, freed",
+       "cells": [
+        "?",
+        "?",
+        "?"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "ptr": {
+        "0": "p"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "block B",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Reading through p now breaks the rules. It may still show 1, which is the nasty part, because then the bug hides.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "pointer",
+       "boxes": [
+        {
+         "label": "p",
+         "value": "dangling",
+         "to": "freed memory",
+         "st": "no"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "block B",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "The cure is to remember the index instead. v of 0 always looks in the current block.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "index",
+       "boxes": [
+        {
+         "label": "i",
+         "value": 0,
+         "st": "ok"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "block B",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        "",
+        ""
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {
+        "0": "v[i]"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "Your friend keeps `int *best = &v[i];` while still pushing into `v`. It works on every small test and fails on the judge. How would you explain both halves: why it worked, and why it broke?",
+   "answer": "On small tests the vector had **spare capacity**, so `push_back` never moved the elements and the pointer stayed good, or the old memory just happened to still hold the old value.\n\nOn the bigger test the vector ran out of room, moved everything to a new block and freed the old one. The pointer still held the old address. Store `i` and read `v[i]` instead."
+  }
+ ]
+}

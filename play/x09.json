@@ -1,22 +1,1020 @@
-{ "items": [
-  { "at": "Part 1: Dijkstra, done right", "type": "predict", "q": "New twist: you have two coupons, and each one halves a flight. There are `n` cities. How many nodes does the state graph need?", "opts": ["`n`", "`2n`", "`3n`", "`n²`"], "a": 2, "why": "What matters for the rest of the trip is where you are and how many coupons you've used: 0, 1 or 2. That's three versions of every city. Two coupons doesn't mean two versions, because \"none used yet\" counts as well." },
-  { "at": "Part 2: Bellman-Ford, when edges can be negative", "type": "viz", "algo": "custom", "title": "Bellman-Ford, round by round", "say": "The number under each node is its best distance so far. Watch the correct distances spread outward from node 1, one edge further each round.", "frames": [
-    { "note": "Start at node 1 with distance 0. Every round goes through the edges in the listed order: 2 to 4, 3 to 2, 1 to 3, 1 to 2.", "rows": [{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":12,"y":10,"st":"cur","sub":"0"},{"id":"2","label":"2","x":50,"y":10,"sub":"∞"},{"id":"3","label":"3","x":50,"y":42,"sub":"∞"},{"id":"4","label":"4","x":88,"y":10,"sub":"∞"}],"edges":[{"a":"1","b":"2","w":4,"dir":true},{"a":"1","b":"3","w":2,"dir":true},{"a":"3","b":"2","w":-3,"dir":true},{"a":"2","b":"4","w":1,"dir":true}]}], "vars": {"round":0}, "ask": {"q":"Round 1 begins with the edge 2 to 4. What happens?","opts":["Node 4 becomes 1","Nothing: node 2 has no distance yet","Node 2 becomes 1"],"a":1,"why":"Infinity plus 1 is not a real route. An edge only helps once its starting node has been reached."} },
-    { "note": "Round 1. The first two edges start from unreached nodes, so they do nothing. Then node 3 gets 2 and node 2 gets 4.", "rows": [{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":12,"y":10,"st":"ok","sub":"0"},{"id":"2","label":"2","x":50,"y":10,"st":"cur","sub":"4"},{"id":"3","label":"3","x":50,"y":42,"st":"cur","sub":"2"},{"id":"4","label":"4","x":88,"y":10,"sub":"∞"}],"edges":[{"a":"1","b":"2","w":4,"dir":true,"st":"cur"},{"a":"1","b":"3","w":2,"dir":true,"st":"cur"},{"a":"3","b":"2","w":-3,"dir":true},{"a":"2","b":"4","w":1,"dir":true}]}], "vars": {"round":1} },
-    { "note": "Round 2 starts. The edge 2 to 4 comes first again, so node 4 becomes 4 plus 1, which is 5.", "rows": [{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":12,"y":10,"st":"ok","sub":"0"},{"id":"2","label":"2","x":50,"y":10,"sub":"4"},{"id":"3","label":"3","x":50,"y":42,"st":"ok","sub":"2"},{"id":"4","label":"4","x":88,"y":10,"st":"cur","sub":"5"}],"edges":[{"a":"1","b":"2","w":4,"dir":true},{"a":"1","b":"3","w":2,"dir":true},{"a":"3","b":"2","w":-3,"dir":true},{"a":"2","b":"4","w":1,"dir":true,"st":"cur"}]}], "vars": {"round":2}, "ask": {"q":"Next in this round: the edge 3 to 2, with cost -3. What is node 2's new distance?","opts":["-1","1","-3","It stays 4"],"a":0,"why":"Reach node 3 for 2, then pay -3. That gives -1, which beats 4."} },
-    { "note": "Node 2 drops to minus 1. But node 4 was already handled this round, so it still holds a 5 built on the old value.", "rows": [{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":12,"y":10,"st":"ok","sub":"0"},{"id":"2","label":"2","x":50,"y":10,"st":"cur","sub":"-1"},{"id":"3","label":"3","x":50,"y":42,"st":"ok","sub":"2"},{"id":"4","label":"4","x":88,"y":10,"st":"no","sub":"5"}],"edges":[{"a":"1","b":"2","w":4,"dir":true},{"a":"1","b":"3","w":2,"dir":true},{"a":"3","b":"2","w":-3,"dir":true,"st":"cur"},{"a":"2","b":"4","w":1,"dir":true}]}], "vars": {"round":2} },
-    { "note": "Round 3 repairs it: minus 1 plus 1 is 0. The best route to node 4 has three edges, and it took three rounds.", "rows": [{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":12,"y":10,"st":"ok","sub":"0"},{"id":"2","label":"2","x":50,"y":10,"st":"ok","sub":"-1"},{"id":"3","label":"3","x":50,"y":42,"st":"ok","sub":"2"},{"id":"4","label":"4","x":88,"y":10,"st":"cur","sub":"0"}],"edges":[{"a":"1","b":"2","w":4,"dir":true},{"a":"1","b":"3","w":2,"dir":true,"st":"ok"},{"a":"3","b":"2","w":-3,"dir":true,"st":"ok"},{"a":"2","b":"4","w":1,"dir":true,"st":"ok"}]}], "vars": {"round":3} },
-    { "note": "Round 4 is only a check. Nothing improves, so there is no negative cycle and every distance is final.", "rows": [{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":12,"y":10,"st":"ok","sub":"0"},{"id":"2","label":"2","x":50,"y":10,"st":"ok","sub":"-1"},{"id":"3","label":"3","x":50,"y":42,"st":"ok","sub":"2"},{"id":"4","label":"4","x":88,"y":10,"st":"ok","sub":"0"}],"edges":[{"a":"1","b":"2","w":4,"dir":true},{"a":"1","b":"3","w":2,"dir":true},{"a":"3","b":"2","w":-3,"dir":true},{"a":"2","b":"4","w":1,"dir":true}]}], "vars": {"round":4} }
-  ] },
-  { "at": "Part 3: Floyd-Warshall, every pair at once", "type": "viz", "algo": "custom", "title": "One more allowed stopover each time", "say": "Rows are where you start, columns are where you end. In each stage one new city becomes a legal stopover, and only a few cells get better.", "frames": [
-    { "note": "Direct roads only, no stopovers yet. Getting from 3 to 2 looks impossible.", "rows": [{"k":"grid","label":"d[from][to]","rows":["1","2","3"],"cols":["1","2","3"],"cells":[[0,5,9],["∞",0,2],[1,"∞",0]],"st":{"2,1":"no"}}], "ask": {"q":"Now city 1 may be a stopover. What does 3 to 2 become?","opts":["5","6","7","Still ∞"],"a":1,"why":"Go 3 to 1 for 1, then 1 to 2 for 5. Together that's 6."} },
-    { "note": "Stage 1. From 3 we can now go through 1 and reach 2 for 6. Nothing else gets better.", "rows": [{"k":"grid","label":"stops allowed: 1","rows":["1","2","3"],"cols":["1","2","3"],"cells":[[0,5,9],["∞",0,2],[1,6,0]],"st":{"2,1":"ok","2,0":"win","0,1":"win"}}] },
-    { "note": "Stage 2. Going 1 to 2 to 3 costs 5 plus 2, which is 7. That beats the direct road of 9.", "rows": [{"k":"grid","label":"stops allowed: 1, 2","rows":["1","2","3"],"cols":["1","2","3"],"cells":[[0,5,7],["∞",0,2],[1,6,0]],"st":{"0,2":"ok","0,1":"win","1,2":"win"}}], "ask": {"q":"City 3 joins. Which cell finally stops being ∞?","opts":["2 to 1","1 to 3","3 to 2"],"a":0,"why":"From 2 you reach 3 for 2, and from 3 you reach 1 for 1. So 2 to 1 costs 3."} },
-    { "note": "Stage 3. Going 2 to 3 to 1 costs 3. Every city has had its turn as a stopover, so all the distances are final.", "rows": [{"k":"grid","label":"stops allowed: 1, 2, 3","rows":["1","2","3"],"cols":["1","2","3"],"cells":[[0,5,7],[3,0,2],[1,6,0]],"st":{"1,0":"ok","1,2":"win","2,0":"win"}}] }
-  ] },
-  { "at": "Part 4: the minimum spanning tree", "type": "viz", "algo": "kruskal", "input": { "e": [1,3,1,2,3,2,4,5,2,1,2,3,2,4,4,3,4,5] }, "say": "Same five villages as the trace. For each road, ask only one thing: are its two ends already connected?" },
-  { "at": "Part 4: the minimum spanning tree", "type": "order", "title": "Kruskal, line by line", "prompt": "Build the cheapest network. `e` holds edges as `{cost, a, b}`, and `unite` returns false when both ends are already connected.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct DSU { vector<int> p; DSU(int n) : p(n) { iota(p.begin(), p.end(), 0); } int find(int x) { return p[x] == x ? x : p[x] = find(p[x]); } bool unite(int a, int b) { a = find(a); b = find(b); if (a == b) return false; p[b] = a; return true; } };\nint main(){ int n = 3; vector<array<long long,3>> e = {{1,1,2},{2,2,3}}; DSU dsu(n + 1); long long total = 0; int used = 0;", "lines": ["sort(e.begin(), e.end());", "for (auto [c, a, b] : e) {", "    if (!dsu.unite(a, b)) continue;", "    total += c; used++;", "}", "if (used < n - 1) cout << \"IMPOSSIBLE\";"], "extra": ["    if (dsu.unite(a, b)) continue;"], "post": "cout << total; }", "hint": "We skip an edge when joining its ends fails.", "why": "A failed `unite` means the edge would close a loop, so we skip it. If fewer than `n - 1` edges were useful, some village was never reached." },
-  { "at": "Choosing the right tool", "type": "predict", "q": "Some edges are negative, and the smallest is -10. A friend says: \"Add 10 to every edge, then run Dijkstra. The best path will be the same one.\" Is that right?", "opts": ["Yes, every path shifts by the same amount", "No, paths with more edges get a bigger penalty", "Only if the graph has no cycle"], "a": 1, "why": "A path with 5 edges grows by 50, and a path with 1 edge grows by 10. So a cheap route with many edges can lose to a worse short one. Use Bellman-Ford instead." },
-  { "at": "Worked example", "type": "type", "title": "Walk back along the parents", "prompt": "Rebuild the path from node 1 to node `n`. `par[v]` is the node before `v`, and it's -1 for the start.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 5; vector<int> par = {-1,-1,1,4,1,3};", "code": "vector<int> path;\nfor (int x = [[n]]; x != -1; x = [[par[x]]])\n    path.push_back(x);\n[[reverse(path.begin(), path.end())||ranges::reverse(path)]];", "post": "for (int x : path) cout << x << ' '; }", "hint": "You can only walk backwards, so begin at the target.", "why": "Each node only knows who came before it. So we collect the path from the end, and the last line puts it the right way round." },
-  { "at": "Common traps (and how to dodge them)", "type": "predict", "q": "The real shortest route from 1 to 2 is 1 → 3 → 4 → 2, with cost 3. Look at the loop order. What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 4;\n    vector<vector<int>> d(5, vector<int>(5, 1000));\n    for (int i = 1; i <= n; i++) d[i][i] = 0;\n    d[1][3] = 1; d[3][4] = 1; d[4][2] = 1;\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= n; j++)\n            for (int k = 1; k <= n; k++)\n                d[i][j] = min(d[i][j], d[i][k] + d[k][j]);\n    cout << d[1][2];\n}", "opts": ["3", "2", "1000"], "a": 2, "why": "With `k` inside, the cell from 1 to 2 gets its only turn very early. At that moment neither 1 to 4 nor 3 to 2 is known, so no stopover helps. With `k` outside, this prints 3.", "run": {} }
-] }
+{
+ "items": [
+  {
+   "at": "Part 1: Dijkstra, done right",
+   "type": "predict",
+   "q": "New twist: you have two coupons, and each one halves a flight. There are `n` cities. How many nodes does the state graph need?",
+   "opts": [
+    "`n`",
+    "`2n`",
+    "`3n`",
+    "`n²`"
+   ],
+   "a": 2,
+   "why": "What matters for the rest of the trip is where you are and how many coupons you've used: 0, 1 or 2. That's three versions of every city. Two coupons doesn't mean two versions, because \"none used yet\" counts as well."
+  },
+  {
+   "at": "Part 1: Dijkstra, done right",
+   "type": "lab",
+   "lab": "dijkstra",
+   "input": {
+    "n": 6,
+    "e": [
+     [
+      0,
+      1,
+      7
+     ],
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      2
+     ],
+     [
+      1,
+      3,
+      4
+     ],
+     [
+      2,
+      4,
+      8
+     ],
+     [
+      3,
+      5,
+      1
+     ],
+     [
+      4,
+      5,
+      5
+     ]
+    ]
+   },
+   "say": "Watch for nodes whose first distance isn't their best one."
+  },
+  {
+   "at": "Part 2: Bellman-Ford, when edges can be negative",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Bellman-Ford, round by round",
+   "say": "The number under each node is its best distance so far. Watch the correct distances spread outward from node 1, one edge further each round.",
+   "frames": [
+    {
+     "note": "Start at node 1 with distance 0. Every round goes through the edges in the listed order: 2 to 4, 3 to 2, 1 to 3, 1 to 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 12,
+         "y": 10,
+         "st": "cur",
+         "sub": "0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 10,
+         "sub": "∞"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 42,
+         "sub": "∞"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 10,
+         "sub": "∞"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "w": 4,
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "w": 2,
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "w": -3,
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "w": 1,
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "round": 0
+     },
+     "ask": {
+      "q": "Round 1 begins with the edge 2 to 4. What happens?",
+      "opts": [
+       "Node 4 becomes 1",
+       "Nothing: node 2 has no distance yet",
+       "Node 2 becomes 1"
+      ],
+      "a": 1,
+      "why": "Infinity plus 1 is not a real route. An edge only helps once its starting node has been reached."
+     }
+    },
+    {
+     "note": "Round 1. The first two edges start from unreached nodes, so they do nothing. Then node 3 gets 2 and node 2 gets 4.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 12,
+         "y": 10,
+         "st": "ok",
+         "sub": "0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 10,
+         "st": "cur",
+         "sub": "4"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 42,
+         "st": "cur",
+         "sub": "2"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 10,
+         "sub": "∞"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "w": 4,
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "w": 2,
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "w": -3,
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "w": 1,
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "round": 1
+     }
+    },
+    {
+     "note": "Round 2 starts. The edge 2 to 4 comes first again, so node 4 becomes 4 plus 1, which is 5.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 12,
+         "y": 10,
+         "st": "ok",
+         "sub": "0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 10,
+         "sub": "4"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 42,
+         "st": "ok",
+         "sub": "2"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 10,
+         "st": "cur",
+         "sub": "5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "w": 4,
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "w": 2,
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "w": -3,
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "w": 1,
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "round": 2
+     },
+     "ask": {
+      "q": "Next in this round: the edge 3 to 2, with cost -3. What is node 2's new distance?",
+      "opts": [
+       "-1",
+       "1",
+       "-3",
+       "It stays 4"
+      ],
+      "a": 0,
+      "why": "Reach node 3 for 2, then pay -3. That gives -1, which beats 4."
+     }
+    },
+    {
+     "note": "Node 2 drops to minus 1. But node 4 was already handled this round, so it still holds a 5 built on the old value.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 12,
+         "y": 10,
+         "st": "ok",
+         "sub": "0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 10,
+         "st": "cur",
+         "sub": "-1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 42,
+         "st": "ok",
+         "sub": "2"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 10,
+         "st": "no",
+         "sub": "5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "w": 4,
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "w": 2,
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "w": -3,
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "w": 1,
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "round": 2
+     }
+    },
+    {
+     "note": "Round 3 repairs it: minus 1 plus 1 is 0. The best route to node 4 has three edges, and it took three rounds.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 12,
+         "y": 10,
+         "st": "ok",
+         "sub": "0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 10,
+         "st": "ok",
+         "sub": "-1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 42,
+         "st": "ok",
+         "sub": "2"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 10,
+         "st": "cur",
+         "sub": "0"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "w": 4,
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "w": 2,
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "w": -3,
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "w": 1,
+         "dir": true,
+         "st": "ok"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "round": 3
+     }
+    },
+    {
+     "note": "Round 4 is only a check. Nothing improves, so there is no negative cycle and every distance is final.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 12,
+         "y": 10,
+         "st": "ok",
+         "sub": "0"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 10,
+         "st": "ok",
+         "sub": "-1"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 42,
+         "st": "ok",
+         "sub": "2"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 88,
+         "y": 10,
+         "st": "ok",
+         "sub": "0"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "w": 4,
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "w": 2,
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "2",
+         "w": -3,
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "4",
+         "w": 1,
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "round": 4
+     }
+    }
+   ]
+  },
+  {
+   "at": "Part 3: Floyd-Warshall, every pair at once",
+   "type": "viz",
+   "algo": "custom",
+   "title": "One more allowed stopover each time",
+   "say": "Rows are where you start, columns are where you end. In each stage one new city becomes a legal stopover, and only a few cells get better.",
+   "frames": [
+    {
+     "note": "Direct roads only, no stopovers yet. Getting from 3 to 2 looks impossible.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "d[from][to]",
+       "rows": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         0,
+         5,
+         9
+        ],
+        [
+         "∞",
+         0,
+         2
+        ],
+        [
+         1,
+         "∞",
+         0
+        ]
+       ],
+       "st": {
+        "2,1": "no"
+       }
+      }
+     ],
+     "ask": {
+      "q": "Now city 1 may be a stopover. What does 3 to 2 become?",
+      "opts": [
+       "5",
+       "6",
+       "7",
+       "Still ∞"
+      ],
+      "a": 1,
+      "why": "Go 3 to 1 for 1, then 1 to 2 for 5. Together that's 6."
+     }
+    },
+    {
+     "note": "Stage 1. From 3 we can now go through 1 and reach 2 for 6. Nothing else gets better.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "stops allowed: 1",
+       "rows": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         0,
+         5,
+         9
+        ],
+        [
+         "∞",
+         0,
+         2
+        ],
+        [
+         1,
+         6,
+         0
+        ]
+       ],
+       "st": {
+        "2,1": "ok",
+        "2,0": "win",
+        "0,1": "win"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Stage 2. Going 1 to 2 to 3 costs 5 plus 2, which is 7. That beats the direct road of 9.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "stops allowed: 1, 2",
+       "rows": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         0,
+         5,
+         7
+        ],
+        [
+         "∞",
+         0,
+         2
+        ],
+        [
+         1,
+         6,
+         0
+        ]
+       ],
+       "st": {
+        "0,2": "ok",
+        "0,1": "win",
+        "1,2": "win"
+       }
+      }
+     ],
+     "ask": {
+      "q": "City 3 joins. Which cell finally stops being ∞?",
+      "opts": [
+       "2 to 1",
+       "1 to 3",
+       "3 to 2"
+      ],
+      "a": 0,
+      "why": "From 2 you reach 3 for 2, and from 3 you reach 1 for 1. So 2 to 1 costs 3."
+     }
+    },
+    {
+     "note": "Stage 3. Going 2 to 3 to 1 costs 3. Every city has had its turn as a stopover, so all the distances are final.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "stops allowed: 1, 2, 3",
+       "rows": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         0,
+         5,
+         7
+        ],
+        [
+         3,
+         0,
+         2
+        ],
+        [
+         1,
+         6,
+         0
+        ]
+       ],
+       "st": {
+        "1,0": "ok",
+        "1,2": "win",
+        "2,0": "win"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Part 4: the minimum spanning tree",
+   "type": "viz",
+   "algo": "kruskal",
+   "input": {
+    "e": [
+     0,
+     2,
+     1,
+     1,
+     2,
+     2,
+     3,
+     4,
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     4,
+     2,
+     3,
+     5
+    ]
+   },
+   "say": "Same five villages as the trace, with every number one lower. For each road, ask only one thing: are its two ends already connected?"
+  },
+  {
+   "at": "Part 4: the minimum spanning tree",
+   "type": "lab",
+   "lab": "kruskal"
+  },
+  {
+   "at": "Part 4: the minimum spanning tree",
+   "type": "order",
+   "title": "Kruskal, line by line",
+   "prompt": "Build the cheapest network. `e` holds edges as `{cost, a, b}`, and `unite` returns false when both ends are already connected.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct DSU { vector<int> p; DSU(int n) : p(n) { iota(p.begin(), p.end(), 0); } int find(int x) { return p[x] == x ? x : p[x] = find(p[x]); } bool unite(int a, int b) { a = find(a); b = find(b); if (a == b) return false; p[b] = a; return true; } };\nint main(){ int n = 3; vector<array<long long,3>> e = {{1,1,2},{2,2,3}}; DSU dsu(n + 1); long long total = 0; int used = 0;",
+   "lines": [
+    "sort(e.begin(), e.end());",
+    "for (auto [c, a, b] : e) {",
+    "    if (!dsu.unite(a, b)) continue;",
+    "    total += c; used++;",
+    "}",
+    "if (used < n - 1) cout << \"IMPOSSIBLE\";"
+   ],
+   "extra": [
+    "    if (dsu.unite(a, b)) continue;"
+   ],
+   "post": "cout << total; }",
+   "hint": "We skip an edge when joining its ends fails.",
+   "why": "A failed `unite` means the edge would close a loop, so we skip it. If fewer than `n - 1` edges were useful, some village was never reached."
+  },
+  {
+   "at": "Choosing the right tool",
+   "type": "predict",
+   "q": "Some edges are negative, and the smallest is -10. A friend says: \"Add 10 to every edge, then run Dijkstra. The best path will be the same one.\" Is that right?",
+   "opts": [
+    "Yes, every path shifts by the same amount",
+    "No, paths with more edges get a bigger penalty",
+    "Only if the graph has no cycle"
+   ],
+   "a": 1,
+   "why": "A path with 5 edges grows by 50, and a path with 1 edge grows by 10. So a cheap route with many edges can lose to a worse short one. Use Bellman-Ford instead."
+  },
+  {
+   "at": "Choosing the right tool",
+   "type": "sort",
+   "title": "Read the limits, pick the tool",
+   "say": "Look at the weights, the size of n, and whether it's about one route, all pairs, or a whole network.",
+   "bins": [
+    "Dijkstra",
+    "Bellman-Ford",
+    "Floyd-Warshall",
+    "Spanning tree"
+   ],
+   "items": [
+    [
+     "300 cities and 100,000 questions: how far is it from a to b?",
+     2,
+     "Small n and lots of pairs. 300³ is only 27 million."
+    ],
+    [
+     "Lay cable so that 100,000 houses are all connected, with the lowest total cost.",
+     3,
+     "No start and no end, only \"connect everything\"."
+    ],
+    [
+     "100,000 cities with toll roads. Cheapest trip from home to work.",
+     0,
+     "One start, no negative weights, a big graph."
+    ],
+    [
+     "Some roads pay you for using them. There are 1,000 cities. Cheapest way from 1 to n?",
+     1,
+     "Getting paid means a negative weight. And 1,000 cities keep n · m small enough."
+    ],
+    [
+     "Can you change money around in a circle and end up with more than you started with?",
+     1,
+     "With the right weights, a profitable circle is a negative cycle. The extra round finds it."
+    ],
+    [
+     "Every village should be as **close** as possible to the power station.",
+     0,
+     "It sounds like a network, but it asks for distances from one place. A spanning tree doesn't care how far a village is from the station."
+    ],
+    [
+     "Repair roads so that every village can reach every other one, as cheaply as possible.",
+     3,
+     "Only the total cost counts, not how long each trip is."
+    ],
+    [
+     "A list of 200 stops. For each pair, print the shortest trip.",
+     2,
+     "All pairs and a small n: three loops and you're done."
+    ]
+   ],
+   "why": "One start: Dijkstra, or Bellman-Ford if a weight can be negative. All pairs with small n: Floyd-Warshall. Connect everything: spanning tree."
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "Walk back along the parents",
+   "prompt": "Rebuild the path from node 1 to node `n`. `par[v]` is the node before `v`, and it's -1 for the start.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 5; vector<int> par = {-1,-1,1,4,1,3};",
+   "code": "vector<int> path;\nfor (int x = [[n]]; x != -1; x = [[par[x]]])\n    path.push_back(x);\n[[reverse(path.begin(), path.end())||ranges::reverse(path)]];",
+   "post": "for (int x : path) cout << x << ' '; }",
+   "hint": "You can only walk backwards, so begin at the target.",
+   "why": "Each node only knows who came before it. So we collect the path from the end, and the last line puts it the right way round."
+  },
+  {
+   "at": "The template",
+   "type": "trace",
+   "title": "What does round n tell us?",
+   "say": "Three nodes, and the edges in this order: 1→2 (3), 2→3 (−4), 3→1 (0). Type minus signs as `-`.",
+   "code": "for (int round = 1; round <= n; round++) {\n    bool changed = false;\n    for (auto [a, b, c] : edges) {\n        if (dist[a] + c < dist[b]) {\n            dist[b] = dist[a] + c;\n            changed = true;\n        }\n    }\n    cout << changed << ' ';\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 3; vector<long long> dist = {0, 0, 1000, 1000};\n    vector<array<int,3>> edges = {{1,2,3},{2,3,-4},{3,1,0}};",
+   "post": "}",
+   "watch": {
+    "4": [
+     "round",
+     "a",
+     "b",
+     "c",
+     "dist[a]"
+    ],
+    "9": [
+     "round",
+     "dist[1]",
+     "changed"
+    ]
+   },
+   "ask": [
+    "changed",
+    "dist[a]",
+    "dist[1]"
+   ],
+   "why": "Round 3 is round n, and the distances still drop. The loop 1, 2, 3 costs 3 − 4 + 0 = −1 per lap, so you could go round forever and always save more.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "round": "1",
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "dist[a]": "0"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "round": "1",
+      "a": "2",
+      "b": "3",
+      "c": "-4",
+      "dist[a]": "3"
+     },
+     "ask": "dist[a]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "round": "1",
+      "a": "3",
+      "b": "1",
+      "c": "0",
+      "dist[a]": "-1"
+     },
+     "ask": "dist[a]"
+    },
+    {
+     "l": 9,
+     "v": {
+      "round": "1",
+      "dist[1]": "-1",
+      "changed": "true"
+     },
+     "ask": "changed"
+    },
+    {
+     "l": 4,
+     "v": {
+      "round": "2",
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "dist[a]": "-1"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "round": "2",
+      "a": "2",
+      "b": "3",
+      "c": "-4",
+      "dist[a]": "2"
+     },
+     "ask": "dist[a]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "round": "2",
+      "a": "3",
+      "b": "1",
+      "c": "0",
+      "dist[a]": "-2"
+     },
+     "ask": "dist[a]"
+    },
+    {
+     "l": 9,
+     "v": {
+      "round": "2",
+      "dist[1]": "-2",
+      "changed": "true"
+     },
+     "ask": "dist[1]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "round": "3",
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "dist[a]": "-2"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "round": "3",
+      "a": "2",
+      "b": "3",
+      "c": "-4",
+      "dist[a]": "1"
+     },
+     "ask": "dist[a]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "round": "3",
+      "a": "3",
+      "b": "1",
+      "c": "0",
+      "dist[a]": "-3"
+     },
+     "ask": "dist[a]"
+    },
+    {
+     "l": 9,
+     "v": {
+      "round": "3",
+      "dist[1]": "-3",
+      "changed": "true"
+     },
+     "ask": "dist[1]"
+    }
+   ],
+   "stamp": 529
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "The real shortest route from 1 to 2 is 1 → 3 → 4 → 2, with cost 3. Look at the loop order. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 4;\n    vector<vector<int>> d(5, vector<int>(5, 1000));\n    for (int i = 1; i <= n; i++) d[i][i] = 0;\n    d[1][3] = 1; d[3][4] = 1; d[4][2] = 1;\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= n; j++)\n            for (int k = 1; k <= n; k++)\n                d[i][j] = min(d[i][j], d[i][k] + d[k][j]);\n    cout << d[1][2];\n}",
+   "opts": [
+    "3",
+    "2",
+    "1000"
+   ],
+   "a": 2,
+   "why": "With `k` inside, the cell from 1 to 2 gets its only turn very early. At that moment neither 1 to 4 nor 3 to 2 is known, so no stopover helps. With `k` outside, this prints 3.",
+   "run": {}
+  }
+ ]
+}

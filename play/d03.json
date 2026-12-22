@@ -1,16 +1,522 @@
-{ "items": [
-  { "at": "Why a dynamic array doubles", "type": "viz", "algo": "dynarr", "input": { "n": 9 }, "say": "Compare size with capacity before every push. Copies happen only at the moment they're equal." },
-  { "at": "Why a dynamic array doubles", "type": "predict", "q": "Your own dynamic array adds **1000 extra slots** each time it's full, instead of doubling. You push a million elements. How does it do?", "opts": ["Great, growing is rare, so it's amortized O(1)", "Badly, about 500 million copies", "Same as doubling, about a million copies"], "a": 1, "why": "It grows about 1000 times, copying 1000, then 2000, then 3000 elements and so on, which adds up to about 5 · 10⁸. Push ten times more and you get a hundred times more copies, so it's still O(n²). The new space has to grow with the array." },
-  { "at": "The five everyday operations: add, get, set, remove, size", "type": "predict", "q": "This loop tries to remove all the even numbers. What does it print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v = {2, 4, 5, 6};\n    for (int i = 0; i < (int)v.size(); i++)\n        if (v[i] % 2 == 0) v.erase(v.begin() + i);\n    for (int x : v) cout << x << ' ';\n}", "opts": ["5", "4 5", "4 5 6", "2 4 5 6"], "a": 1, "why": "Erasing the 2 shifts the 4 into index 0, but then `i` moves on to 1, so the 4 is never checked. Besides being O(n²), erasing in a loop skips neighbours. Build a new vector instead.", "run": {} },
-  { "at": "Elements with frequency 1", "type": "type", "title": "Count first, decide second", "prompt": "Pass 1 counts every value. Pass 2 keeps the values that appear exactly once, in their original order.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {4,1,4,3,1,7}, res;", "code": "map<int, int> cnt;\nfor (int x : a) [[cnt[x]++||++cnt[x]||cnt[x] += 1||cnt[x] = cnt[x] + 1]];\nfor (int x : a)\n    if ([[cnt[x] == 1||1 == cnt[x]]]) res.push_back(x);", "post": "for (int x : res) cout << x << ' '; }", "hint": "The value itself is the key you look up.", "why": "The second pass walks `a`, not the map, because the map is sorted and would lose the original order." },
-  { "at": "Even elements from every row", "type": "predict", "q": "Here `keep` is declared **outside** the row loop. What does it print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<vector<int>> g = {{2, 3}, {4, 5}}, res;\n    vector<int> keep;\n    for (auto& row : g) {\n        for (int x : row) if (x % 2 == 0) keep.push_back(x);\n        res.push_back(keep);\n    }\n    for (auto& row : res) {\n        for (int x : row) cout << x << ' ';\n        cout << \"| \";\n    }\n}", "opts": ["2 | 4 |", "2 4 | 2 4 |", "2 | 2 4 |"], "a": 2, "why": "`keep` still holds the 2 when row 1 starts. The first row stays `2`, because C++ `push_back` stores a copy of `keep` as it was then. In Java both rows would be the same list object and both would show `2 4`.", "run": {} },
-  { "at": "Spiral order: peeling the onion", "type": "viz", "algo": "spiral", "input": { "n": 3, "m": 4 }, "say": "Watch the borders close in after each side. The interesting moment is the second lap, when only the row 6, 7 is left." },
-  { "at": "Diagonals: i + j is constant", "type": "viz", "algo": "custom", "title": "Dropping cells into diagonal buckets", "say": "We visit the matrix in plain reading order. The sum i plus j decides which bucket each cell goes to.", "frames": [
-    { "note": "A 3 by 4 matrix has 3 plus 4 minus 1, so 6 anti-diagonals. We make 6 empty buckets.", "rows": [ { "k": "grid", "label": "g", "cells": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], "st": {}, "rows": true, "cols": true }, { "k": "map", "label": "bucket i + j", "pairs": [[0, ""], [1, ""], [2, ""], [3, ""], [4, ""], [5, ""]], "hot": -1 } ] },
-    { "note": "Row 0 goes into buckets 0, 1, 2 and 3, one cell each.", "rows": [ { "k": "grid", "label": "g", "cells": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], "st": { "0,0": "cur", "0,1": "cur", "0,2": "cur", "0,3": "cur" }, "rows": true, "cols": true }, { "k": "map", "label": "bucket i + j", "pairs": [[0, "1"], [1, "2"], [2, "3"], [3, "4"], [4, ""], [5, ""]], "hot": 3 } ], "ask": { "q": "Next is row 1, starting with the 5 at (1, 0). Which bucket does it join?", "opts": ["Bucket 0", "Bucket 1", "Bucket 4"], "a": 1, "why": "1 + 0 = 1, so 5 lands behind the 2. They're neighbours on the same anti-diagonal." } },
-    { "note": "Row 1 starts one bucket later, at bucket 1, and ends at bucket 4.", "rows": [ { "k": "grid", "label": "g", "cells": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], "st": { "0,0": "dim", "0,1": "dim", "0,2": "dim", "0,3": "dim", "1,0": "cur", "1,1": "cur", "1,2": "cur", "1,3": "cur" }, "rows": true, "cols": true }, { "k": "map", "label": "bucket i + j", "pairs": [[0, "1"], [1, "2 5"], [2, "3 6"], [3, "4 7"], [4, "8"], [5, ""]], "hot": 4 } ] },
-    { "note": "Row 2 fills buckets 2 to 5. Every cell has found its place, in one simple double loop.", "rows": [ { "k": "grid", "label": "g", "cells": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], "st": { "2,0": "cur", "2,1": "cur", "2,2": "cur", "2,3": "cur" }, "rows": true, "cols": true }, { "k": "map", "label": "bucket i + j", "pairs": [[0, "1"], [1, "2 5"], [2, "3 6 9"], [3, "4 7 10"], [4, "8 11"], [5, "12"]], "hot": 5 } ] },
-    { "note": "Look at bucket 2. It holds 3, 6, 9, from top right to bottom left, because we visited the rows from top to bottom.", "rows": [ { "k": "grid", "label": "g", "cells": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], "st": { "0,2": "ok", "1,1": "ok", "2,0": "ok" }, "rows": true, "cols": true }, { "k": "map", "label": "bucket i + j", "pairs": [[0, "1"], [1, "2 5"], [2, "3 6 9"], [3, "4 7 10"], [4, "8 11"], [5, "12"]], "hot": 2 } ] }
-  ] },
-  { "at": "Worked example", "type": "order", "title": "Three sides of a spiral", "prompt": "Put one lap in order: top row, right column, bottom row. Move each border right after its side is walked. The left column comes afterwards and is already written.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<vector<int>> g = {{1,2,3,4},{5,6,7,8},{9,10,11,12}}; vector<int> res; int top = 0, bottom = 2, left = 0, right = 3;\nwhile (top <= bottom && left <= right) {", "lines": ["for (int c = left; c <= right; c++) res.push_back(g[top][c]);", "top++;", "for (int r = top; r <= bottom; r++) res.push_back(g[r][right]);", "right--;", "if (top <= bottom) {", "    for (int c = right; c >= left; c--) res.push_back(g[bottom][c]);", "    bottom--;", "}"], "extra": ["if (left <= right) {"], "post": "if (left <= right) { for (int r = bottom; r >= top; r--) res.push_back(g[r][left]); left++; } }\nfor (int x : res) cout << x << ' '; }", "hint": "The bottom row may already be gone. Which two borders tell you whether a row is left?", "why": "Moving `top` before the right column keeps the corner from being printed twice. The check before the bottom row asks about rows, so it compares `top` with `bottom`." }
-] }
+{
+ "items": [
+  {
+   "at": "Why a dynamic array doubles",
+   "type": "viz",
+   "algo": "dynarr",
+   "input": {
+    "n": 9
+   },
+   "say": "Compare size with capacity before every push. Copies happen only at the moment they're equal."
+  },
+  {
+   "at": "Why a dynamic array doubles",
+   "type": "predict",
+   "q": "Your own dynamic array adds **1000 extra slots** each time it's full, instead of doubling. You push a million elements. How does it do?",
+   "opts": [
+    "Great, growing is rare, so it's amortized O(1)",
+    "Badly, about 500 million copies",
+    "Same as doubling, about a million copies"
+   ],
+   "a": 1,
+   "why": "It grows about 1000 times, copying 1000, then 2000, then 3000 elements and so on, which adds up to about 5 · 10⁸. Push ten times more and you get a hundred times more copies, so it's still O(n²). The new space has to grow with the array."
+  },
+  {
+   "at": "The five everyday operations: add, get, set, remove, size",
+   "type": "predict",
+   "q": "This loop tries to remove all the even numbers. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v = {2, 4, 5, 6};\n    for (int i = 0; i < (int)v.size(); i++)\n        if (v[i] % 2 == 0) v.erase(v.begin() + i);\n    for (int x : v) cout << x << ' ';\n}",
+   "opts": [
+    "5",
+    "4 5",
+    "4 5 6",
+    "2 4 5 6"
+   ],
+   "a": 1,
+   "why": "Erasing the 2 shifts the 4 into index 0, but then `i` moves on to 1, so the 4 is never checked. Besides being O(n²), erasing in a loop skips neighbours. Build a new vector instead.",
+   "run": {}
+  },
+  {
+   "at": "The five everyday operations: add, get, set, remove, size",
+   "type": "sort",
+   "title": "What does it cost?",
+   "say": "`v` is a vector with n elements. What does one call cost?",
+   "bins": [
+    "Always O(1)",
+    "Usually O(1), now and then O(n)",
+    "O(n)"
+   ],
+   "items": [
+    [
+     "`v[i]`",
+     0,
+     "The address is start plus 4 times i. One calculation, one jump."
+    ],
+    [
+     "`v[0] = 7`",
+     0,
+     "Overwriting doesn't move anything, not even at the front."
+    ],
+    [
+     "`v.push_back(x)`",
+     1,
+     "Normally there's a free place. When the block is full, everything moves to a bigger one. Over many calls that averages out to O(1)."
+    ],
+    [
+     "`v.insert(v.begin(), x)`",
+     2,
+     "Every element has to move one place to the right."
+    ],
+    [
+     "`v.erase(v.begin())`",
+     2,
+     "Every remaining element has to move one place to the left."
+    ],
+    [
+     "`v.pop_back()`",
+     0,
+     "Nothing comes after the last element, so nothing has to move."
+    ],
+    [
+     "`v.size()`",
+     0,
+     "The vector keeps the number ready. It doesn't count."
+    ],
+    [
+     "Checking whether the value 7 appears anywhere",
+     2,
+     "A vector has no idea where a value is, so you may have to look at all of them."
+    ]
+   ],
+   "why": "The end is cheap and the front is expensive. If you find yourself using `insert` or `erase` in a loop, build a new vector instead."
+  },
+  {
+   "at": "Elements with frequency 1",
+   "type": "type",
+   "title": "Count first, decide second",
+   "prompt": "Pass 1 counts every value. Pass 2 keeps the values that appear exactly once, in their original order.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {4,1,4,3,1,7}, res;",
+   "code": "map<int, int> cnt;\nfor (int x : a) [[cnt[x]++||++cnt[x]||cnt[x] += 1||cnt[x] = cnt[x] + 1]];\nfor (int x : a)\n    if ([[cnt[x] == 1||1 == cnt[x]]]) res.push_back(x);",
+   "post": "for (int x : res) cout << x << ' '; }",
+   "hint": "The value itself is the key you look up.",
+   "why": "The second pass walks `a`, not the map, because the map is sorted and would lose the original order."
+  },
+  {
+   "at": "Even elements from every row",
+   "type": "predict",
+   "q": "Here `keep` is declared **outside** the row loop. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<vector<int>> g = {{2, 3}, {4, 5}}, res;\n    vector<int> keep;\n    for (auto& row : g) {\n        for (int x : row) if (x % 2 == 0) keep.push_back(x);\n        res.push_back(keep);\n    }\n    for (auto& row : res) {\n        for (int x : row) cout << x << ' ';\n        cout << \"| \";\n    }\n}",
+   "opts": [
+    "2 | 4 |",
+    "2 4 | 2 4 |",
+    "2 | 2 4 |"
+   ],
+   "a": 2,
+   "why": "`keep` still holds the 2 when row 1 starts. The first row stays `2`, because C++ `push_back` stores a copy of `keep` as it was then. In Java both rows would be the same list object and both would show `2 4`.",
+   "run": {}
+  },
+  {
+   "at": "Walking a rectangular matrix",
+   "pos": "start",
+   "type": "explore",
+   "scene": "flat",
+   "first": true
+  },
+  {
+   "at": "Spiral order: peeling the onion",
+   "type": "viz",
+   "algo": "spiral",
+   "input": {
+    "n": 3,
+    "m": 4
+   },
+   "say": "Watch the borders close in after each side. The interesting moment is the second lap, when only the row 6, 7 is left."
+  },
+  {
+   "at": "Spiral order: peeling the onion",
+   "type": "lab",
+   "lab": "spiral",
+   "say": "Now walk it yourself. The only interesting moments are the corners."
+  },
+  {
+   "at": "Diagonals: i + j is constant",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Dropping cells into diagonal buckets",
+   "say": "We visit the matrix in plain reading order. The sum i plus j decides which bucket each cell goes to.",
+   "frames": [
+    {
+     "note": "A 3 by 4 matrix has 3 plus 4 minus 1, so 6 anti-diagonals. We make 6 empty buckets.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "g",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4
+        ],
+        [
+         5,
+         6,
+         7,
+         8
+        ],
+        [
+         9,
+         10,
+         11,
+         12
+        ]
+       ],
+       "st": {},
+       "rows": true,
+       "cols": true
+      },
+      {
+       "k": "map",
+       "label": "bucket i + j",
+       "pairs": [
+        [
+         0,
+         ""
+        ],
+        [
+         1,
+         ""
+        ],
+        [
+         2,
+         ""
+        ],
+        [
+         3,
+         ""
+        ],
+        [
+         4,
+         ""
+        ],
+        [
+         5,
+         ""
+        ]
+       ],
+       "hot": -1
+      }
+     ]
+    },
+    {
+     "note": "Row 0 goes into buckets 0, 1, 2 and 3, one cell each.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "g",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4
+        ],
+        [
+         5,
+         6,
+         7,
+         8
+        ],
+        [
+         9,
+         10,
+         11,
+         12
+        ]
+       ],
+       "st": {
+        "0,0": "cur",
+        "0,1": "cur",
+        "0,2": "cur",
+        "0,3": "cur"
+       },
+       "rows": true,
+       "cols": true
+      },
+      {
+       "k": "map",
+       "label": "bucket i + j",
+       "pairs": [
+        [
+         0,
+         "1"
+        ],
+        [
+         1,
+         "2"
+        ],
+        [
+         2,
+         "3"
+        ],
+        [
+         3,
+         "4"
+        ],
+        [
+         4,
+         ""
+        ],
+        [
+         5,
+         ""
+        ]
+       ],
+       "hot": 3
+      }
+     ],
+     "ask": {
+      "q": "Next is row 1, starting with the 5 at (1, 0). Which bucket does it join?",
+      "opts": [
+       "Bucket 0",
+       "Bucket 1",
+       "Bucket 4"
+      ],
+      "a": 1,
+      "why": "1 + 0 = 1, so 5 lands behind the 2. They're neighbours on the same anti-diagonal."
+     }
+    },
+    {
+     "note": "Row 1 starts one bucket later, at bucket 1, and ends at bucket 4.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "g",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4
+        ],
+        [
+         5,
+         6,
+         7,
+         8
+        ],
+        [
+         9,
+         10,
+         11,
+         12
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "1,0": "cur",
+        "1,1": "cur",
+        "1,2": "cur",
+        "1,3": "cur"
+       },
+       "rows": true,
+       "cols": true
+      },
+      {
+       "k": "map",
+       "label": "bucket i + j",
+       "pairs": [
+        [
+         0,
+         "1"
+        ],
+        [
+         1,
+         "2 5"
+        ],
+        [
+         2,
+         "3 6"
+        ],
+        [
+         3,
+         "4 7"
+        ],
+        [
+         4,
+         "8"
+        ],
+        [
+         5,
+         ""
+        ]
+       ],
+       "hot": 4
+      }
+     ]
+    },
+    {
+     "note": "Row 2 fills buckets 2 to 5. Every cell has found its place, in one simple double loop.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "g",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4
+        ],
+        [
+         5,
+         6,
+         7,
+         8
+        ],
+        [
+         9,
+         10,
+         11,
+         12
+        ]
+       ],
+       "st": {
+        "2,0": "cur",
+        "2,1": "cur",
+        "2,2": "cur",
+        "2,3": "cur"
+       },
+       "rows": true,
+       "cols": true
+      },
+      {
+       "k": "map",
+       "label": "bucket i + j",
+       "pairs": [
+        [
+         0,
+         "1"
+        ],
+        [
+         1,
+         "2 5"
+        ],
+        [
+         2,
+         "3 6 9"
+        ],
+        [
+         3,
+         "4 7 10"
+        ],
+        [
+         4,
+         "8 11"
+        ],
+        [
+         5,
+         "12"
+        ]
+       ],
+       "hot": 5
+      }
+     ]
+    },
+    {
+     "note": "Look at bucket 2. It holds 3, 6, 9, from top right to bottom left, because we visited the rows from top to bottom.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "g",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4
+        ],
+        [
+         5,
+         6,
+         7,
+         8
+        ],
+        [
+         9,
+         10,
+         11,
+         12
+        ]
+       ],
+       "st": {
+        "0,2": "ok",
+        "1,1": "ok",
+        "2,0": "ok"
+       },
+       "rows": true,
+       "cols": true
+      },
+      {
+       "k": "map",
+       "label": "bucket i + j",
+       "pairs": [
+        [
+         0,
+         "1"
+        ],
+        [
+         1,
+         "2 5"
+        ],
+        [
+         2,
+         "3 6 9"
+        ],
+        [
+         3,
+         "4 7 10"
+        ],
+        [
+         4,
+         "8 11"
+        ],
+        [
+         5,
+         "12"
+        ]
+       ],
+       "hot": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Three sides of a spiral",
+   "prompt": "Put one lap in order: top row, right column, bottom row. Move each border right after its side is walked. The left column comes afterwards and is already written.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<vector<int>> g = {{1,2,3,4},{5,6,7,8},{9,10,11,12}}; vector<int> res; int top = 0, bottom = 2, left = 0, right = 3;\nwhile (top <= bottom && left <= right) {",
+   "lines": [
+    "for (int c = left; c <= right; c++) res.push_back(g[top][c]);",
+    "top++;",
+    "for (int r = top; r <= bottom; r++) res.push_back(g[r][right]);",
+    "right--;",
+    "if (top <= bottom) {",
+    "    for (int c = right; c >= left; c--) res.push_back(g[bottom][c]);",
+    "    bottom--;",
+    "}"
+   ],
+   "extra": [
+    "if (left <= right) {"
+   ],
+   "post": "if (left <= right) { for (int r = bottom; r >= top; r--) res.push_back(g[r][left]); left++; } }\nfor (int x : res) cout << x << ' '; }",
+   "hint": "The bottom row may already be gone. Which two borders tell you whether a row is left?",
+   "why": "Moving `top` before the right column keeps the corner from being printed twice. The check before the bottom row asks about rows, so it compares `top` with `bottom`."
+  }
+ ]
+}

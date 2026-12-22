@@ -1,8 +1,336 @@
-{ "items": [
-  {"at":"What they're really listening for","type":"predict","q":"\"Tell me about a bug you caused.\" Your honest story: you deleted a teammate's file, told them the same evening, and rebuilt it together. Should you tell it?","opts":["No, it makes you look careless","Only if you say that Git was confusing","Yes, and add what you do differently now"],"a":2,"why":"They asked for a mistake, so a mistake is expected. What they listen for is that you owned up and changed something. Blaming the tool removes both."},
-  {"at":"STAR: the shape every story takes","type":"viz","algo":"custom","title":"Where do your 100 seconds go?","say":"Each bar is a part of the story: Situation, Task, Action, Result. Watch which bar should be tall.","frames":[{"note":"Here's a typical first try. A full minute goes into the background.","rows":[{"k":"bars","label":"seconds for S, T, A, R","cells":[60,10,20,10],"st":{"0":"no"},"ptr":{},"idx":false}]},{"note":"The Action gets twenty seconds, and that's the only part that shows how you work.","rows":[{"k":"bars","label":"seconds for S, T, A, R","cells":[60,10,20,10],"st":{"0":"no","2":"cur"},"ptr":{},"idx":false}],"ask":{"q":"You must cut 50 seconds. Where from?","opts":["The Situation","The Action","A bit from each part"],"a":0,"why":"The listener needs just enough to follow: where, when, who. Two sentences do that. Everything else about the project can wait for a follow-up question."}},{"note":"Now the Situation takes ten seconds. We have fifty seconds to spend.","rows":[{"k":"bars","label":"seconds for S, T, A, R","cells":[10,10,20,10],"st":{"0":"ok"},"ptr":{},"idx":false}]},{"note":"Forty more go to the Action: what you tried, what you dropped, and why.","rows":[{"k":"bars","label":"seconds for S, T, A, R","cells":[10,10,60,10],"st":{"2":"ok"},"ptr":{},"idx":false}]},{"note":"And ten more to the Result, for a number and what you do since then. It's the same hundred seconds, but now they're about you.","rows":[{"k":"bars","label":"seconds for S, T, A, R","cells":[10,10,60,20],"st":{"2":"ok","3":"ok"},"ptr":{},"idx":false}]}]},
-  {"at":"A worked before and after","type":"predict","q":"Three versions of one Action sentence. Which one gives the interviewer the most to go on?","opts":["We optimised the queries and it became much faster.","I timed each page, saw one query run 200 times, and replaced it with a single join.","I used my knowledge of databases to improve the performance."],"a":1,"why":"You can see the person working: measure, find, change. The first hides who did it. The last says \"I\", but it could be about any project on earth."},
-  {"at":"\"Why this company?\"","type":"predict","q":"Try the swap test: put a competitor's name in the answer. Which one stops being true?","opts":["I tried your route planner, and I'd like to know how it copes with closed roads. I hit that problem in my bus project.","You're a fast-growing company with smart people and a great culture.","I want to learn a lot and work on real products."],"a":0,"why":"It names a thing they built, a real question about it, and a link to you. The other two are pleasant, but you could send them to a hundred companies."},
-  {"at":"When you have no story for the question","type":"predict","q":"\"Tell me about a time you handled an angry customer.\" You've never had a customer. Which start is best?","opts":["Sure, last year a client called me, furious about a delay...","I've never had a customer, so I can't answer that.","I haven't had customers, but at our college fest I ran the desk when registration broke, and people were angry."],"a":2,"why":"It's true, it admits the gap, and it still shows the skill they asked about. The invented client falls apart at the second follow-up question."},
-  {"at":"Talking about your projects, deeply","type":"recall","q":"Pick one project of yours. Write one decision you made in it: what you chose, what you didn't choose, and why. Two or three sentences.","answer":"Check yours against this shape: \"I stored the scores in a file, not in a database, because there was one user and I wanted it to run without any setup. With several users at once I'd switch.\" A good answer names the road you didn't take and says when it would have been the right one."}
-] }
+{
+ "items": [
+  {
+   "at": "What they're really listening for",
+   "type": "predict",
+   "q": "\"Tell me about a bug you caused.\" Your honest story: you deleted a teammate's file, told them the same evening, and rebuilt it together. Should you tell it?",
+   "opts": [
+    "No, it makes you look careless",
+    "Only if you say that Git was confusing",
+    "Yes, and add what you do differently now"
+   ],
+   "a": 2,
+   "why": "They asked for a mistake, so a mistake is expected. What they listen for is that you owned up and changed something. Blaming the tool removes both."
+  },
+  {
+   "at": "STAR: the shape every story takes",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Where do your 100 seconds go?",
+   "say": "Each bar is a part of the story: Situation, Task, Action, Result. Watch which bar should be tall.",
+   "frames": [
+    {
+     "note": "Here's a typical first try. A full minute goes into the background.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "seconds for S, T, A, R",
+       "cells": [
+        60,
+        10,
+        20,
+        10
+       ],
+       "st": {
+        "0": "no"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "The Action gets twenty seconds, and that's the only part that shows how you work.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "seconds for S, T, A, R",
+       "cells": [
+        60,
+        10,
+        20,
+        10
+       ],
+       "st": {
+        "0": "no",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "You must cut 50 seconds. Where from?",
+      "opts": [
+       "The Situation",
+       "The Action",
+       "A bit from each part"
+      ],
+      "a": 0,
+      "why": "The listener needs just enough to follow: where, when, who. Two sentences do that. Everything else about the project can wait for a follow-up question."
+     }
+    },
+    {
+     "note": "Now the Situation takes ten seconds. We have fifty seconds to spend.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "seconds for S, T, A, R",
+       "cells": [
+        10,
+        10,
+        20,
+        10
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Forty more go to the Action: what you tried, what you dropped, and why.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "seconds for S, T, A, R",
+       "cells": [
+        10,
+        10,
+        60,
+        10
+       ],
+       "st": {
+        "2": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "And ten more to the Result, for a number and what you do since then. It's the same hundred seconds, but now they're about you.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "seconds for S, T, A, R",
+       "cells": [
+        10,
+        10,
+        60,
+        20
+       ],
+       "st": {
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "A worked before and after",
+   "type": "predict",
+   "q": "Three versions of one Action sentence. Which one gives the interviewer the most to go on?",
+   "opts": [
+    "We optimised the queries and it became much faster.",
+    "I timed each page, saw one query run 200 times, and replaced it with a single join.",
+    "I used my knowledge of databases to improve the performance."
+   ],
+   "a": 1,
+   "why": "You can see the person working: measure, find, change. The first hides who did it. The last says \"I\", but it could be about any project on earth."
+  },
+  {
+   "at": "\"Why this company?\"",
+   "type": "predict",
+   "q": "Try the swap test: put a competitor's name in the answer. Which one stops being true?",
+   "opts": [
+    "I tried your route planner, and I'd like to know how it copes with closed roads. I hit that problem in my bus project.",
+    "You're a fast-growing company with smart people and a great culture.",
+    "I want to learn a lot and work on real products."
+   ],
+   "a": 0,
+   "why": "It names a thing they built, a real question about it, and a link to you. The other two are pleasant, but you could send them to a hundred companies."
+  },
+  {
+   "at": "\"What's your biggest weakness?\"",
+   "type": "sort",
+   "title": "Would you say this?",
+   "say": "\"What's your biggest weakness?\" Which answers work in the room?",
+   "bins": [
+    "Works",
+    "Doesn't work"
+   ],
+   "items": [
+    [
+     "\"I go quiet when I'm stuck. I've started recording my practice, and now I say half-finished ideas out loud.\"",
+     0,
+     "It's real, it isn't fatal, and they can watch you work on it."
+    ],
+    [
+     "\"I'm a perfectionist. I can't stop until everything is right.\"",
+     1,
+     "It's praise dressed up as a weakness, and they've heard it a thousand times."
+    ],
+    [
+     "\"I say yes too often. Last term I missed a club deadline, so now I look at my calendar before I promise anything.\"",
+     0,
+     "It says what it cost and what changed. Admitting the missed deadline makes it believable."
+    ],
+    [
+     "\"I'm not good at programming, but I'm motivated.\"",
+     1,
+     "It's honest, but it's the core of the job. Choose something they can live with."
+    ],
+    [
+     "\"I'm often late. That's just how I am.\"",
+     1,
+     "It's a real weakness, but the second sentence says you aren't doing anything about it."
+    ],
+    [
+     "\"I can't think of one right now.\"",
+     1,
+     "Everybody has one. It sounds as if you don't know yourself or don't want to say."
+    ],
+    [
+     "\"I used to code before reading the whole problem, and it cost me an hour in a contest. Now I write down input and output first.\"",
+     0,
+     "An example, a price and a new habit. It even tells them how you'll work."
+    ]
+   ],
+   "why": "The good ones share a shape: something real, what it cost, what you do now. Miss the last part and it's a confession. Miss the first and it's an advert."
+  },
+  {
+   "at": "When you have no story for the question",
+   "type": "predict",
+   "q": "\"Tell me about a time you handled an angry customer.\" You've never had a customer. Which start is best?",
+   "opts": [
+    "Sure, last year a client called me, furious about a delay...",
+    "I've never had a customer, so I can't answer that.",
+    "I haven't had customers, but at our college fest I ran the desk when registration broke, and people were angry."
+   ],
+   "a": 2,
+   "why": "It's true, it admits the gap, and it still shows the skill they asked about. The invented client falls apart at the second follow-up question."
+  },
+  {
+   "at": "Talking about your projects, deeply",
+   "type": "recall",
+   "q": "Pick one project of yours. Write one decision you made in it: what you chose, what you didn't choose, and why. Two or three sentences.",
+   "answer": "Check yours against this shape: \"I stored the scores in a file, not in a database, because there was one user and I wanted it to run without any setup. With several users at once I'd switch.\" A good answer names the road you didn't take and says when it would have been the right one."
+  },
+  {
+   "at": "Questions to ask the interviewer",
+   "type": "sort",
+   "title": "Who should answer this?",
+   "say": "You have time for two questions at the end of a technical round with an engineer from the team.",
+   "bins": [
+    "Ask the engineer",
+    "Keep for the recruiter",
+    "Look it up first"
+   ],
+   "items": [
+    [
+     "\"What does a typical week look like for an intern on your team?\"",
+     0,
+     "They know it first hand, and no website will tell you."
+    ],
+    [
+     "\"What's the stipend?\"",
+     1,
+     "A fair question, but the engineer usually can't answer it. The recruiter can."
+    ],
+    [
+     "\"What does your company do?\"",
+     2,
+     "This tells them you didn't prepare. Twenty minutes the day before is enough."
+    ],
+    [
+     "\"What's the hardest problem your team is working on right now?\"",
+     0,
+     "Most engineers love this one, and you learn what the work is really like."
+    ],
+    [
+     "\"How many days of leave do interns get?\"",
+     1,
+     "It's about the contract, so it belongs with the recruiter, later on."
+    ],
+    [
+     "\"In which cities do you have offices?\"",
+     2,
+     "It sounds interested, but the careers page answers it in ten seconds."
+    ],
+    [
+     "\"How soon does an intern usually ship something?\"",
+     0,
+     "The answer tells you how much they trust interns."
+    ],
+    [
+     "\"Did I pass?\"",
+     1,
+     "The person across from you often can't say yet, and it puts them on the spot. The result comes through the recruiter."
+    ]
+   ],
+   "why": "The best questions are the ones only this person can answer. Contract and results go to the recruiter, facts go into a search box."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Hear the question, pick the story",
+   "say": "Interviewers rarely say the name of the theme. Which kind of story would you reach for?",
+   "bins": [
+    "Conflict",
+    "Failure",
+    "Learning fast",
+    "Leadership"
+   ],
+   "items": [
+    [
+     "\"Tell me about someone on your team who saw things differently.\"",
+     0,
+     "Two views that don't fit together. They want to know how you got to a decision."
+    ],
+    [
+     "\"Which decision do you regret?\"",
+     1,
+     "You did something wrong, and they want to hear what you did about it."
+    ],
+    [
+     "\"When did you have to work with something you'd never used before?\"",
+     2,
+     "The new thing isn't what matters. How you got into it is."
+    ],
+    [
+     "\"When did you do something nobody had asked you to do?\"",
+     3,
+     "You don't need a title for this. Starting something is leadership too."
+    ],
+    [
+     "\"Tell me about a project that didn't go to plan, and your part in that.\"",
+     1,
+     "The words \"your part\" give it away. Don't hide behind the team."
+    ],
+    [
+     "\"Your group was stuck and nobody knew who was doing what. What did you do?\"",
+     3,
+     "It starts like a problem in the team, but they're asking who got it moving again."
+    ],
+    [
+     "\"When did you have to tell a friend that you couldn't agree?\"",
+     0,
+     "A quiet conflict is still a conflict. How you said it is the story."
+    ],
+    [
+     "\"It's Monday, the exam is on Friday, and the subject is new to you. When was that, and what did you do?\"",
+     2,
+     "There's pressure in it, but what they want to see is how you learn."
+    ]
+   ],
+   "why": "Don't listen for the setting, listen for what you had to do: agree, own up, learn or start something. One story can serve two themes if you tell it from another side."
+  }
+ ]
+}

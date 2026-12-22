@@ -1,11 +1,1053 @@
-{ "items": [
-  {"at":"The type of a calculation is decided by its ingredients","type":"predict","q":"`a` and `b` are `int`s, both around 10⁹. Which line gives the right product?","opts":["`long long p = a * b;`","`long long p = (long long)(a * b);`","`long long p = (long long)a * b;`","`long long p = a * b * 1LL;`"],"a":2,"why":"Here `a` becomes a `long long` before the `*` runs, so the whole multiplication happens in 64 bits. The second line looks similar, but its brackets make `a * b` run first, in `int`. Converting a broken result doesn't repair it."},
-  {"at":"\"How big can this get?\": the one question to ask","type":"predict","q":"A grid is 1000 by 1000 and every cell holds at most 10⁴. What type do you need for the sum of all cells?","opts":["`int`, because every cell is small","`int`, because there are only a million cells","`long long`, because the sum can reach 10¹⁰"],"a":2,"why":"1000 times 1000 is 10⁶ cells, times 10⁴ each is 10¹⁰. That's about five times too big for an `int`. Grids hide their size, so multiply it out."},
-  {"at":"Integer division throws away the fraction","type":"viz","algo":"modring","input":{"m":5,"a":-7,"d":4},"title":"Where does -7 land?","say":"C++ says -7 % 5 is -2, which means two steps back from 0. Find the same spot on the clock, counted forwards from 0."},
-  {"at":"Integer division throws away the fraction","type":"type","title":"Which weekday is it?","prompt":"Days are numbered 0 to 6. `shift` can be a big negative number. Make `result` the new day, always from 0 to 6.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","code":"int day = 2, shift = -31;\nint result = [[((day + shift) % 7 + 7) % 7||(((day + shift) % 7) + 7) % 7||(7 + (day + shift) % 7) % 7||((shift + day) % 7 + 7) % 7||(((shift + day) % 7) + 7) % 7||(day + shift % 7 + 7) % 7]];","post":"cout << result; }","hint":"Take the remainder first, add 7 to lift it above zero, then take the remainder again.","why":"-29 % 7 is -1 in C++. Adding 7 gives 6. The last `% 7` is there for the days that were already positive."},
-  {"at":"Rounding up without decimals","type":"predict","q":"A friend rounds up with `a / b + 1`. It gives 3 for 7 cupcakes in boxes of 3, which is right. When does it go wrong?","opts":["When `a` is an exact multiple of `b`","When `a` is smaller than `b`","Only when `b` is 1","Never, it's the same formula"],"a":0,"why":"6 cupcakes in boxes of 3 need 2 boxes, but `6 / 3 + 1` gives 3. It always adds a box, even with nothing left over. `(a + b - 1) / b` only spills over when there's a leftover."},
-  {"at":"Why `double` lies","type":"predict","q":"`x` is 10¹⁶, a whole number. What does this print? (1 means true, 0 means false.)","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    double x = 1e16;\n    cout << (x + 1 == x);\n}","opts":["0","1"],"a":1,"why":"Past about 9·10¹⁵ a `double` can't hold every whole number. 10¹⁶ + 1 isn't available, so it gets rounded back to 10¹⁶ and the 1 vanishes. A `long long` would keep it.","run":{}},
-  {"at":"Why `double` lies","type":"type","title":"Repair a square root","prompt":"`r` should be the biggest whole number whose square is at most `n`. The guess may be a little off, so fix it with whole numbers only.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long n = 999999999999999999LL;","code":"long long r = (long long)sqrt((double)n);\nwhile ([[r * r > n||n < r * r]]) r--;\nwhile ([[(r + 1) * (r + 1) <= n||n >= (r + 1) * (r + 1)]]) r++;","post":"cout << r; }","hint":"Step down while `r` is too big. Step up while the next number would still fit.","why":"The `double` only gives a starting point. The two integer checks decide, and integers don't round."},
-  {"at":"Sentinels: writing \"infinity\"","type":"predict","q":"This should find the warmest of three temperatures. What does it print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> temp = {-5, -2, -9};\n    int best = 0;\n    for (int t : temp) best = max(best, t);\n    cout << best;\n}","opts":["-2","-9","0","-5"],"a":2,"why":"No temperature beats the starting value 0, so 0 wins without being in the list. For a maximum, start below every real answer (like `-1e9`) or at the first element.","run":{}},
-  {"at":"Worked example","type":"viz","algo":"custom","title":"Why 3 stones aren't enough","say":"The areas said 3 stones. Lay them down one at a time and look at what stays bare.","frames":[{"note":"The floor is 6 by 6. By area that's 36, and one stone covers 16, so 3 stones look like plenty.","rows":[{"k":"grid","label":"6 by 6 floor, stones are 4 by 4","cells":[["·","·","·","·","·","·","",""],["·","·","·","·","·","·","",""],["·","·","·","·","·","·","",""],["·","·","·","·","·","·","",""],["·","·","·","·","·","·","",""],["·","·","·","·","·","·","",""],["","","","","","","",""],["","","","","","","",""]],"st":{"0,6":"dim","0,7":"dim","1,6":"dim","1,7":"dim","2,6":"dim","2,7":"dim","3,6":"dim","3,7":"dim","4,6":"dim","4,7":"dim","5,6":"dim","5,7":"dim","6,0":"dim","6,1":"dim","6,2":"dim","6,3":"dim","6,4":"dim","6,5":"dim","6,6":"dim","6,7":"dim","7,0":"dim","7,1":"dim","7,2":"dim","7,3":"dim","7,4":"dim","7,5":"dim","7,6":"dim","7,7":"dim"}}]},{"note":"Stone 1 goes in the corner. It covers 4 of the 6 metres along each side.","rows":[{"k":"grid","label":"6 by 6 floor, stones are 4 by 4","cells":[["1","1","1","1","·","·","",""],["1","1","1","1","·","·","",""],["1","1","1","1","·","·","",""],["1","1","1","1","·","·","",""],["·","·","·","·","·","·","",""],["·","·","·","·","·","·","",""],["","","","","","","",""],["","","","","","","",""]],"st":{"0,0":"cur","0,1":"cur","0,2":"cur","0,3":"cur","0,6":"dim","0,7":"dim","1,0":"cur","1,1":"cur","1,2":"cur","1,3":"cur","1,6":"dim","1,7":"dim","2,0":"cur","2,1":"cur","2,2":"cur","2,3":"cur","2,6":"dim","2,7":"dim","3,0":"cur","3,1":"cur","3,2":"cur","3,3":"cur","3,6":"dim","3,7":"dim","4,6":"dim","4,7":"dim","5,6":"dim","5,7":"dim","6,0":"dim","6,1":"dim","6,2":"dim","6,3":"dim","6,4":"dim","6,5":"dim","6,6":"dim","6,7":"dim","7,0":"dim","7,1":"dim","7,2":"dim","7,3":"dim","7,4":"dim","7,5":"dim","7,6":"dim","7,7":"dim"}}],"ask":{"q":"Two columns on the right are still bare. How much of stone 2 will stick out past the edge?","opts":["2 columns","None of it","4 columns"],"a":0,"why":"The stone is 4 wide and only 2 columns are left, so 2 hang over."}},{"note":"Stone 2 finishes the top rows. Half of it hangs over the edge, and that part is wasted.","rows":[{"k":"grid","label":"6 by 6 floor, stones are 4 by 4","cells":[["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["·","·","·","·","·","·","",""],["·","·","·","·","·","·","",""],["","","","","","","",""],["","","","","","","",""]],"st":{"0,0":"win","0,1":"win","0,2":"win","0,3":"win","0,4":"cur","0,5":"cur","0,6":"dim","0,7":"dim","1,0":"win","1,1":"win","1,2":"win","1,3":"win","1,4":"cur","1,5":"cur","1,6":"dim","1,7":"dim","2,0":"win","2,1":"win","2,2":"win","2,3":"win","2,4":"cur","2,5":"cur","2,6":"dim","2,7":"dim","3,0":"win","3,1":"win","3,2":"win","3,3":"win","3,4":"cur","3,5":"cur","3,6":"dim","3,7":"dim","4,6":"dim","4,7":"dim","5,6":"dim","5,7":"dim","6,0":"dim","6,1":"dim","6,2":"dim","6,3":"dim","6,4":"dim","6,5":"dim","6,6":"dim","6,7":"dim","7,0":"dim","7,1":"dim","7,2":"dim","7,3":"dim","7,4":"dim","7,5":"dim","7,6":"dim","7,7":"dim"}}]},{"note":"Stone 3 covers the bottom left. There's still a bare corner, although 3 times 16 is more than 36.","rows":[{"k":"grid","label":"6 by 6 floor, stones are 4 by 4","cells":[["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["3","3","3","3","·","·","",""],["3","3","3","3","·","·","",""],["3","3","3","3","","","",""],["3","3","3","3","","","",""]],"st":{"0,0":"win","0,1":"win","0,2":"win","0,3":"win","0,4":"win","0,5":"win","0,6":"dim","0,7":"dim","1,0":"win","1,1":"win","1,2":"win","1,3":"win","1,4":"win","1,5":"win","1,6":"dim","1,7":"dim","2,0":"win","2,1":"win","2,2":"win","2,3":"win","2,4":"win","2,5":"win","2,6":"dim","2,7":"dim","3,0":"win","3,1":"win","3,2":"win","3,3":"win","3,4":"win","3,5":"win","3,6":"dim","3,7":"dim","4,0":"cur","4,1":"cur","4,2":"cur","4,3":"cur","4,6":"dim","4,7":"dim","5,0":"cur","5,1":"cur","5,2":"cur","5,3":"cur","5,6":"dim","5,7":"dim","6,0":"dim","6,1":"dim","6,2":"dim","6,3":"dim","6,4":"dim","6,5":"dim","6,6":"dim","6,7":"dim","7,0":"dim","7,1":"dim","7,2":"dim","7,3":"dim","7,4":"dim","7,5":"dim","7,6":"dim","7,7":"dim","4,4":"no","4,5":"no","5,4":"no","5,5":"no"}}],"ask":{"q":"Why did the area idea fail?","opts":["It rounded the wrong way","It counts the overhang as if we could cut it off and use it elsewhere","The floor is square"],"a":1,"why":"The areas add up only if no part of a stone is wasted."}},{"note":"Stone 4 closes the corner. Two stones per side, rounded up on each side separately, and 2 times 2 is 4.","rows":[{"k":"grid","label":"6 by 6 floor, stones are 4 by 4","cells":[["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["1","1","1","1","2","2","2","2"],["3","3","3","3","4","4","4","4"],["3","3","3","3","4","4","4","4"],["3","3","3","3","4","4","4","4"],["3","3","3","3","4","4","4","4"]],"st":{"0,0":"ok","0,1":"ok","0,2":"ok","0,3":"ok","0,4":"ok","0,5":"ok","0,6":"dim","0,7":"dim","1,0":"ok","1,1":"ok","1,2":"ok","1,3":"ok","1,4":"ok","1,5":"ok","1,6":"dim","1,7":"dim","2,0":"ok","2,1":"ok","2,2":"ok","2,3":"ok","2,4":"ok","2,5":"ok","2,6":"dim","2,7":"dim","3,0":"ok","3,1":"ok","3,2":"ok","3,3":"ok","3,4":"ok","3,5":"ok","3,6":"dim","3,7":"dim","4,0":"ok","4,1":"ok","4,2":"ok","4,3":"ok","4,4":"ok","4,5":"ok","4,6":"dim","4,7":"dim","5,0":"ok","5,1":"ok","5,2":"ok","5,3":"ok","5,4":"ok","5,5":"ok","5,6":"dim","5,7":"dim","6,0":"dim","6,1":"dim","6,2":"dim","6,3":"dim","6,4":"dim","6,5":"dim","6,6":"dim","6,7":"dim","7,0":"dim","7,1":"dim","7,2":"dim","7,3":"dim","7,4":"dim","7,5":"dim","7,6":"dim","7,7":"dim"}}]}]}
-] }
+{
+ "items": [
+  {
+   "at": "Every number lives in a box of fixed size",
+   "pos": "start",
+   "type": "explore",
+   "scene": "signed",
+   "first": true
+  },
+  {
+   "at": "Every number lives in a box of fixed size",
+   "type": "lab",
+   "lab": "bitset",
+   "say": "An `int` is a row of 32 switches like these. Here are five of them, to see how the switches make a number."
+  },
+  {
+   "at": "The type of a calculation is decided by its ingredients",
+   "type": "predict",
+   "q": "`a` and `b` are `int`s, both around 10⁹. Which line gives the right product?",
+   "opts": [
+    "`long long p = a * b;`",
+    "`long long p = (long long)(a * b);`",
+    "`long long p = (long long)a * b;`",
+    "`long long p = a * b * 1LL;`"
+   ],
+   "a": 2,
+   "why": "Here `a` becomes a `long long` before the `*` runs, so the whole multiplication happens in 64 bits. The second line looks similar, but its brackets make `a * b` run first, in `int`. Converting a broken result doesn't repair it."
+  },
+  {
+   "at": "\"How big can this get?\": the one question to ask",
+   "type": "predict",
+   "q": "A grid is 1000 by 1000 and every cell holds at most 10⁴. What type do you need for the sum of all cells?",
+   "opts": [
+    "`int`, because every cell is small",
+    "`int`, because there are only a million cells",
+    "`long long`, because the sum can reach 10¹⁰"
+   ],
+   "a": 2,
+   "why": "1000 times 1000 is 10⁶ cells, times 10⁴ each is 10¹⁰. That's about five times too big for an `int`. Grids hide their size, so multiply it out."
+  },
+  {
+   "at": "\"How big can this get?\": the one question to ask",
+   "type": "sort",
+   "title": "Is `int` big enough?",
+   "say": "An `int` holds up to about 2.1 · 10⁹. Work out the worst case first, then decide.",
+   "bins": [
+    "`int` is fine",
+    "Needs `long long`"
+   ],
+   "items": [
+    [
+     "The sum of 100,000 values, each up to 10⁹",
+     1,
+     "The worst case is 10⁵ · 10⁹ = 10¹⁴."
+    ],
+    [
+     "The number of pairs you can make from 100,000 people",
+     1,
+     "About 10⁵ · 10⁵ / 2 = 5 · 10⁹. Counting can overflow too, even if every value is tiny."
+    ],
+    [
+     "A loop counter that runs to 1,000,000",
+     0,
+     "10⁶ is about two thousand times smaller than the limit."
+    ],
+    [
+     "The sum of 1,000 values, each up to 1,000,000",
+     0,
+     "10³ · 10⁶ = 10⁹. That still fits, with room for one more doubling."
+    ],
+    [
+     "The difference of two values between 0 and 10⁹",
+     0,
+     "It lies between −10⁹ and 10⁹, so it fits."
+    ],
+    [
+     "The difference of two values between −2 · 10⁹ and 2 · 10⁹",
+     1,
+     "Each value fits, but the difference can be 4 · 10⁹."
+    ],
+    [
+     "The number of cells in a 50,000 × 50,000 grid",
+     1,
+     "That's 2.5 · 10⁹, just over the limit."
+    ],
+    [
+     "The number of cells in a 40,000 × 40,000 grid",
+     0,
+     "That's 1.6 · 10⁹, just under the limit."
+    ]
+   ],
+   "why": "Don't ask how big one value is. Ask how big the result of the calculation can get, and multiply out the worst case."
+  },
+  {
+   "at": "Integer division throws away the fraction",
+   "type": "viz",
+   "algo": "modring",
+   "input": {
+    "m": 5,
+    "a": -7,
+    "d": 4
+   },
+   "title": "Where does -7 land?",
+   "say": "C++ says -7 % 5 is -2, which means two steps back from 0. Find the same spot on the clock, counted forwards from 0."
+  },
+  {
+   "at": "Integer division throws away the fraction",
+   "type": "type",
+   "title": "Which weekday is it?",
+   "prompt": "Days are numbered 0 to 6. `shift` can be a big negative number. Make `result` the new day, always from 0 to 6.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "code": "int day = 2, shift = -31;\nint result = [[((day + shift) % 7 + 7) % 7||(((day + shift) % 7) + 7) % 7||(7 + (day + shift) % 7) % 7||((shift + day) % 7 + 7) % 7||(((shift + day) % 7) + 7) % 7||(day + shift % 7 + 7) % 7]];",
+   "post": "cout << result; }",
+   "hint": "Take the remainder first, add 7 to lift it above zero, then take the remainder again.",
+   "why": "-29 % 7 is -1 in C++. Adding 7 gives 6. The last `% 7` is there for the days that were already positive."
+  },
+  {
+   "at": "Rounding up without decimals",
+   "type": "predict",
+   "q": "A friend rounds up with `a / b + 1`. It gives 3 for 7 cupcakes in boxes of 3, which is right. When does it go wrong?",
+   "opts": [
+    "When `a` is an exact multiple of `b`",
+    "When `a` is smaller than `b`",
+    "Only when `b` is 1",
+    "Never, it's the same formula"
+   ],
+   "a": 0,
+   "why": "6 cupcakes in boxes of 3 need 2 boxes, but `6 / 3 + 1` gives 3. It always adds a box, even with nothing left over. `(a + b - 1) / b` only spills over when there's a leftover."
+  },
+  {
+   "at": "Why `double` lies",
+   "type": "predict",
+   "q": "`x` is 10¹⁶, a whole number. What does this print? (1 means true, 0 means false.)",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    double x = 1e16;\n    cout << (x + 1 == x);\n}",
+   "opts": [
+    "0",
+    "1"
+   ],
+   "a": 1,
+   "why": "Past about 9·10¹⁵ a `double` can't hold every whole number. 10¹⁶ + 1 isn't available, so it gets rounded back to 10¹⁶ and the 1 vanishes. A `long long` would keep it.",
+   "run": {}
+  },
+  {
+   "at": "Why `double` lies",
+   "type": "type",
+   "title": "Repair a square root",
+   "prompt": "`r` should be the biggest whole number whose square is at most `n`. The guess may be a little off, so fix it with whole numbers only.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long n = 999999999999999999LL;",
+   "code": "long long r = (long long)sqrt((double)n);\nwhile ([[r * r > n||n < r * r]]) r--;\nwhile ([[(r + 1) * (r + 1) <= n||n >= (r + 1) * (r + 1)]]) r++;",
+   "post": "cout << r; }",
+   "hint": "Step down while `r` is too big. Step up while the next number would still fit.",
+   "why": "The `double` only gives a starting point. The two integer checks decide, and integers don't round."
+  },
+  {
+   "at": "Sentinels: writing \"infinity\"",
+   "type": "predict",
+   "q": "This should find the warmest of three temperatures. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> temp = {-5, -2, -9};\n    int best = 0;\n    for (int t : temp) best = max(best, t);\n    cout << best;\n}",
+   "opts": [
+    "-2",
+    "-9",
+    "0",
+    "-5"
+   ],
+   "a": 2,
+   "why": "No temperature beats the starting value 0, so 0 wins without being in the list. For a maximum, start below every real answer (like `-1e9`) or at the first element.",
+   "run": {}
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Why 3 stones aren't enough",
+   "say": "The areas said 3 stones. Lay them down one at a time and look at what stays bare.",
+   "frames": [
+    {
+     "note": "The floor is 6 by 6. By area that's 36, and one stone covers 16, so 3 stones look like plenty.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "6 by 6 floor, stones are 4 by 4",
+       "cells": [
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,6": "dim",
+        "1,7": "dim",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,6": "dim",
+        "3,7": "dim",
+        "4,6": "dim",
+        "4,7": "dim",
+        "5,6": "dim",
+        "5,7": "dim",
+        "6,0": "dim",
+        "6,1": "dim",
+        "6,2": "dim",
+        "6,3": "dim",
+        "6,4": "dim",
+        "6,5": "dim",
+        "6,6": "dim",
+        "6,7": "dim",
+        "7,0": "dim",
+        "7,1": "dim",
+        "7,2": "dim",
+        "7,3": "dim",
+        "7,4": "dim",
+        "7,5": "dim",
+        "7,6": "dim",
+        "7,7": "dim"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Stone 1 goes in the corner. It covers 4 of the 6 metres along each side.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "6 by 6 floor, stones are 4 by 4",
+       "cells": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "0,0": "cur",
+        "0,1": "cur",
+        "0,2": "cur",
+        "0,3": "cur",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "cur",
+        "1,1": "cur",
+        "1,2": "cur",
+        "1,3": "cur",
+        "1,6": "dim",
+        "1,7": "dim",
+        "2,0": "cur",
+        "2,1": "cur",
+        "2,2": "cur",
+        "2,3": "cur",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "cur",
+        "3,1": "cur",
+        "3,2": "cur",
+        "3,3": "cur",
+        "3,6": "dim",
+        "3,7": "dim",
+        "4,6": "dim",
+        "4,7": "dim",
+        "5,6": "dim",
+        "5,7": "dim",
+        "6,0": "dim",
+        "6,1": "dim",
+        "6,2": "dim",
+        "6,3": "dim",
+        "6,4": "dim",
+        "6,5": "dim",
+        "6,6": "dim",
+        "6,7": "dim",
+        "7,0": "dim",
+        "7,1": "dim",
+        "7,2": "dim",
+        "7,3": "dim",
+        "7,4": "dim",
+        "7,5": "dim",
+        "7,6": "dim",
+        "7,7": "dim"
+       }
+      }
+     ],
+     "ask": {
+      "q": "Two columns on the right are still bare. How much of stone 2 will stick out past the edge?",
+      "opts": [
+       "2 columns",
+       "None of it",
+       "4 columns"
+      ],
+      "a": 0,
+      "why": "The stone is 4 wide and only 2 columns are left, so 2 hang over."
+     }
+    },
+    {
+     "note": "Stone 2 finishes the top rows. Half of it hangs over the edge, and that part is wasted.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "6 by 6 floor, stones are 4 by 4",
+       "cells": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "0,0": "win",
+        "0,1": "win",
+        "0,2": "win",
+        "0,3": "win",
+        "0,4": "cur",
+        "0,5": "cur",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "win",
+        "1,1": "win",
+        "1,2": "win",
+        "1,3": "win",
+        "1,4": "cur",
+        "1,5": "cur",
+        "1,6": "dim",
+        "1,7": "dim",
+        "2,0": "win",
+        "2,1": "win",
+        "2,2": "win",
+        "2,3": "win",
+        "2,4": "cur",
+        "2,5": "cur",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "win",
+        "3,1": "win",
+        "3,2": "win",
+        "3,3": "win",
+        "3,4": "cur",
+        "3,5": "cur",
+        "3,6": "dim",
+        "3,7": "dim",
+        "4,6": "dim",
+        "4,7": "dim",
+        "5,6": "dim",
+        "5,7": "dim",
+        "6,0": "dim",
+        "6,1": "dim",
+        "6,2": "dim",
+        "6,3": "dim",
+        "6,4": "dim",
+        "6,5": "dim",
+        "6,6": "dim",
+        "6,7": "dim",
+        "7,0": "dim",
+        "7,1": "dim",
+        "7,2": "dim",
+        "7,3": "dim",
+        "7,4": "dim",
+        "7,5": "dim",
+        "7,6": "dim",
+        "7,7": "dim"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Stone 3 covers the bottom left. There's still a bare corner, although 3 times 16 is more than 36.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "6 by 6 floor, stones are 4 by 4",
+       "cells": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "3",
+         "3",
+         "3",
+         "3",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "3",
+         "3",
+         "3",
+         "3",
+         "·",
+         "·",
+         "",
+         ""
+        ],
+        [
+         "3",
+         "3",
+         "3",
+         "3",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "3",
+         "3",
+         "3",
+         "3",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "0,0": "win",
+        "0,1": "win",
+        "0,2": "win",
+        "0,3": "win",
+        "0,4": "win",
+        "0,5": "win",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "win",
+        "1,1": "win",
+        "1,2": "win",
+        "1,3": "win",
+        "1,4": "win",
+        "1,5": "win",
+        "1,6": "dim",
+        "1,7": "dim",
+        "2,0": "win",
+        "2,1": "win",
+        "2,2": "win",
+        "2,3": "win",
+        "2,4": "win",
+        "2,5": "win",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "win",
+        "3,1": "win",
+        "3,2": "win",
+        "3,3": "win",
+        "3,4": "win",
+        "3,5": "win",
+        "3,6": "dim",
+        "3,7": "dim",
+        "4,0": "cur",
+        "4,1": "cur",
+        "4,2": "cur",
+        "4,3": "cur",
+        "4,6": "dim",
+        "4,7": "dim",
+        "5,0": "cur",
+        "5,1": "cur",
+        "5,2": "cur",
+        "5,3": "cur",
+        "5,6": "dim",
+        "5,7": "dim",
+        "6,0": "dim",
+        "6,1": "dim",
+        "6,2": "dim",
+        "6,3": "dim",
+        "6,4": "dim",
+        "6,5": "dim",
+        "6,6": "dim",
+        "6,7": "dim",
+        "7,0": "dim",
+        "7,1": "dim",
+        "7,2": "dim",
+        "7,3": "dim",
+        "7,4": "dim",
+        "7,5": "dim",
+        "7,6": "dim",
+        "7,7": "dim",
+        "4,4": "no",
+        "4,5": "no",
+        "5,4": "no",
+        "5,5": "no"
+       }
+      }
+     ],
+     "ask": {
+      "q": "Why did the area idea fail?",
+      "opts": [
+       "It rounded the wrong way",
+       "It counts the overhang as if we could cut it off and use it elsewhere",
+       "The floor is square"
+      ],
+      "a": 1,
+      "why": "The areas add up only if no part of a stone is wasted."
+     }
+    },
+    {
+     "note": "Stone 4 closes the corner. Two stones per side, rounded up on each side separately, and 2 times 2 is 4.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "6 by 6 floor, stones are 4 by 4",
+       "cells": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "3",
+         "3",
+         "3",
+         "3",
+         "4",
+         "4",
+         "4",
+         "4"
+        ],
+        [
+         "3",
+         "3",
+         "3",
+         "3",
+         "4",
+         "4",
+         "4",
+         "4"
+        ],
+        [
+         "3",
+         "3",
+         "3",
+         "3",
+         "4",
+         "4",
+         "4",
+         "4"
+        ],
+        [
+         "3",
+         "3",
+         "3",
+         "3",
+         "4",
+         "4",
+         "4",
+         "4"
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "0,1": "ok",
+        "0,2": "ok",
+        "0,3": "ok",
+        "0,4": "ok",
+        "0,5": "ok",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "ok",
+        "1,1": "ok",
+        "1,2": "ok",
+        "1,3": "ok",
+        "1,4": "ok",
+        "1,5": "ok",
+        "1,6": "dim",
+        "1,7": "dim",
+        "2,0": "ok",
+        "2,1": "ok",
+        "2,2": "ok",
+        "2,3": "ok",
+        "2,4": "ok",
+        "2,5": "ok",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "ok",
+        "3,1": "ok",
+        "3,2": "ok",
+        "3,3": "ok",
+        "3,4": "ok",
+        "3,5": "ok",
+        "3,6": "dim",
+        "3,7": "dim",
+        "4,0": "ok",
+        "4,1": "ok",
+        "4,2": "ok",
+        "4,3": "ok",
+        "4,4": "ok",
+        "4,5": "ok",
+        "4,6": "dim",
+        "4,7": "dim",
+        "5,0": "ok",
+        "5,1": "ok",
+        "5,2": "ok",
+        "5,3": "ok",
+        "5,4": "ok",
+        "5,5": "ok",
+        "5,6": "dim",
+        "5,7": "dim",
+        "6,0": "dim",
+        "6,1": "dim",
+        "6,2": "dim",
+        "6,3": "dim",
+        "6,4": "dim",
+        "6,5": "dim",
+        "6,6": "dim",
+        "6,7": "dim",
+        "7,0": "dim",
+        "7,1": "dim",
+        "7,2": "dim",
+        "7,3": "dim",
+        "7,4": "dim",
+        "7,5": "dim",
+        "7,6": "dim",
+        "7,7": "dim"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The template",
+   "type": "trace",
+   "title": "Remainders below zero",
+   "say": "Division and `%` with negative numbers, then the repair. Remember that C++ cuts towards zero.",
+   "code": "for (int a : {7, -7, -3}) {\n    int q = a / 3;\n    int r = a % 3;\n    int safe = (r + 3) % 3;\n    cout << q << ' ' << r << ' ' << safe << '\\n';\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n",
+   "post": "}",
+   "watch": {
+    "2": [
+     "a"
+    ],
+    "3": [
+     "a",
+     "q"
+    ],
+    "4": [
+     "a",
+     "q",
+     "r"
+    ],
+    "5": [
+     "a",
+     "q",
+     "r",
+     "safe"
+    ]
+   },
+   "ask": [
+    "safe",
+    "r",
+    "q"
+   ],
+   "why": "`a % 3` can be negative in C++, because the division cuts towards zero. Adding 3 and taking `% 3` again always lands on 0, 1 or 2, so you can use the result as an index.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "a": "7"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "7",
+      "q": "2"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "7",
+      "q": "2",
+      "r": "1"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 5,
+     "v": {
+      "a": "7",
+      "q": "2",
+      "r": "1",
+      "safe": "1"
+     },
+     "ask": "safe"
+    },
+    {
+     "l": 2,
+     "v": {
+      "a": "-7"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "-7",
+      "q": "-2"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "-7",
+      "q": "-2",
+      "r": "-1"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 5,
+     "v": {
+      "a": "-7",
+      "q": "-2",
+      "r": "-1",
+      "safe": "2"
+     },
+     "ask": "safe"
+    },
+    {
+     "l": 2,
+     "v": {
+      "a": "-3"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "-3",
+      "q": "-1"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "-3",
+      "q": "-1",
+      "r": "0"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 5,
+     "v": {
+      "a": "-3",
+      "q": "-1",
+      "r": "0",
+      "safe": "0"
+     },
+     "ask": "safe"
+    }
+   ],
+   "stamp": 298
+  }
+ ]
+}

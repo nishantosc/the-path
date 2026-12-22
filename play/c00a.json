@@ -1,10 +1,675 @@
-{ "items": [
-  {"at":"1. Program structure and `cout`","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    double avg = 7.456;\n    int n = 3;\n    cout << setprecision(2) << avg << \" \";\n    cout << fixed << avg << \" \" << n;\n}","opts":["7.46 7.46 3","7.5 7.46 3.00","7.5 7.46 3","7.46 7.46 3.00"],"a":2,"why":"Without `fixed`, the 2 means two significant digits, so you get 7.5. Once `fixed` is on, the same 2 means two decimals. An `int` has no decimals to format, so `n` stays 3.","run":{}},
-  {"at":"2. Data types","type":"type","title":"Beat the two silent bugs","prompt":"Both variables are roomy enough, but the calculation has to be right too. Make `big` the exact product and `avg` the exact average, fraction included.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","code":"int a = 300001, b = 500000;\nlong long big = [[1LL * a * b||1LL * b * a||(long long)a * b||(long long)b * a||a * 1LL * b||b * 1LL * a]];\ndouble avg = [[(a + b) / 2.0||(b + a) / 2.0||(double)(a + b) / 2||1.0 * (a + b) / 2||(a + b) * 0.5||(a + b) / (double)2||(a + b) / 2.]];","post":"cout << big << avg; }","hint":"Ask what type the two sides of `*` and `/` have at that moment.","why":"The operands pick the type, so one of them has to be big (or decimal) before the operation runs."},
-  {"at":"3. Reading input with `cin`","type":"viz","algo":"custom","title":"Follow the cursor","say":"The input is 7, then Hi Bo on the next line. Watch where the cursor stops after each read.","frames":[{"note":"This is what the program sees: one stream of characters. The bent arrow is the newline from pressing Enter.","rows":[{"k":"arr","label":"input","cells":["7","↵","H","i","␣","B","o","↵"],"st":{},"ptr":{"0":"cursor"},"idx":true}],"ask":{"q":"We run cin >> n. Where does the cursor stop?","opts":["On the H, at the start of the next line","On the newline right after the 7","At the very end of the input"],"a":1,"why":"Reading a number stops at the first character that can't belong to it. That's the newline, and it isn't removed."}},{"note":"n is 7. The newline is still there, waiting in front of the cursor.","rows":[{"k":"arr","label":"input","cells":["7","↵","H","i","␣","B","o","↵"],"st":{"0":"ok","1":"cur"},"ptr":{"1":"cursor"},"idx":true}],"ask":{"q":"Now getline(cin, line) runs. What ends up in line?","opts":["Nothing: an empty string","Hi Bo","Hi"],"a":0,"why":"getline takes everything up to the next newline, and the next newline is the very next character."}},{"note":"getline met the newline at once. It throws that newline away and hands back an empty string.","rows":[{"k":"arr","label":"input","cells":["7","↵","H","i","␣","B","o","↵"],"st":{"0":"ok","1":"no"},"ptr":{"2":"cursor"},"idx":true},{"k":"text","t":"line = \"\""}]},{"note":"Let's go back and do it properly. We're right after cin >> n again.","rows":[{"k":"arr","label":"input","cells":["7","↵","H","i","␣","B","o","↵"],"st":{"0":"ok","1":"cur"},"ptr":{"1":"cursor"},"idx":true}]},{"note":"cin >> ws skips spaces and newlines until it meets something real. The cursor now sits on the H.","rows":[{"k":"arr","label":"input","cells":["7","↵","H","i","␣","B","o","↵"],"st":{"0":"ok","1":"dim"},"ptr":{"2":"cursor"},"idx":true}]},{"note":"This time getline reads the whole line, space included.","rows":[{"k":"arr","label":"input","cells":["7","↵","H","i","␣","B","o","↵"],"st":{"0":"ok","1":"dim","2":"ok","3":"ok","4":"ok","5":"ok","6":"ok","7":"dim"},"ptr":{},"idx":true},{"k":"text","t":"line = \"Hi Bo\""}]}]},
-  {"at":"Integer division and `%`","type":"predict","q":"A clock shows 2 and you want the hour 5 hours earlier. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int hour = 2;\n    cout << (hour - 5) % 12;\n}","opts":["9","3","-9","-3"],"a":3,"why":"2 - 5 is -3, and -3 / 12 is 0, so the whole -3 is left over. C++ gives the remainder the sign of the left side. To get 9 on the clock, you'd add 12 first.","run":{}},
-  {"at":"`i++` versus `++i`","type":"viz","algo":"custom","title":"Filling boxes with i++ and ++i","say":"You'll see i++ inside square brackets a lot. For each line, ask which value of i picks the box.","frames":[{"note":"Four empty boxes, and i is 0. The first line is box[i++] = 4.","rows":[{"k":"arr","label":"box","cells":["","","",""],"st":{},"ptr":{"0":"i"},"idx":true},{"k":"text","t":"box[i++] = 4;"}],"vars":{"i":0},"ask":{"q":"Which box gets the 4?","opts":["Box 0","Box 1"],"a":0,"why":"i++ hands over the old value, 0, and only then adds 1."}},{"note":"Box 0 got the 4, and afterwards i moved to 1. It points at the next free box.","rows":[{"k":"arr","label":"box","cells":[4,"","",""],"st":{"0":"ok"},"ptr":{"1":"i"},"idx":true},{"k":"text","t":"box[i++] = 4;"}],"vars":{"i":1}},{"note":"The next line uses plus plus i instead: box[++i] = 9.","rows":[{"k":"arr","label":"box","cells":[4,"","",""],"st":{},"ptr":{"1":"i"},"idx":true},{"k":"text","t":"box[++i] = 9;"}],"vars":{"i":1},"ask":{"q":"Which box gets the 9?","opts":["Box 1","Box 2","Box 3"],"a":1,"why":"++i adds first, so i is already 2 when it picks the box."}},{"note":"i became 2 first, so the 9 landed in box 2. Box 1 was skipped.","rows":[{"k":"arr","label":"box","cells":[4,"",9,""],"st":{"1":"no","2":"ok"},"ptr":{"2":"i"},"idx":true},{"k":"text","t":"box[++i] = 9;"}],"vars":{"i":2}},{"note":"One more: box[i++] = 5. Look at where i is standing right now.","rows":[{"k":"arr","label":"box","cells":[4,"",9,""],"st":{},"ptr":{"2":"i"},"idx":true},{"k":"text","t":"box[i++] = 5;"}],"vars":{"i":2},"ask":{"q":"What happens?","opts":["5 goes into box 3","5 replaces the 9 in box 2"],"a":1,"why":"The old value of i is still 2, and box 2 already holds the 9."}},{"note":"The 9 is gone. Pick one style and stay with it: box[i++] fills boxes in order with no gaps.","rows":[{"k":"arr","label":"box","cells":[4,"",5,""],"st":{"2":"cur"},"ptr":{"3":"i"},"idx":true},{"k":"text","t":"box[i++] = 5;"}],"vars":{"i":3}}]},
-  {"at":"5. if/else and switch","type":"predict","q":"Read the `else`s carefully. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int marks = 85;\n    if (marks >= 50) cout << \"C\";\n    else if (marks >= 70) cout << \"B\";\n    if (marks >= 80) cout << \"A\";\n}","opts":["CA","C","A","CBA"],"a":0,"why":"The first two tests form one chain, and 85 already passes the first, so B is skipped. The last `if` has no `else` in front, so it starts a new question and also prints.","run":{}},
-  {"at":"6. Loops","type":"order","title":"Add up the digits","prompt":"Build a loop that adds the digits of 4721 and prints 14.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","lines":["int n = 4721, sum = 0;","while (n > 0) {","    sum += n % 10;","    n /= 10;","}","cout << sum << '\\n';"],"extra":["    n %= 10;"],"post":"}","hint":"Use the last digit before you throw it away.","why":"`% 10` reads the last digit and `/ 10` removes it. With `n %= 10` the number would stop shrinking and the loop could run forever."},
-  {"at":"7. Pattern printing as a method","type":"type","title":"Flip the pyramid","prompt":"Print the pyramid upside down. For n = 4 the rows have 0, 1, 2, 3 spaces, then 7, 5, 3, 1 stars. Fill in the two bounds.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 4;","code":"for (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= [[i - 1]]; j++) cout << ' ';\n    for (int j = 1; j <= [[2 * (n - i) + 1||2 * n - 2 * i + 1||2 * (n - i + 1) - 1||(n - i) * 2 + 1||1 + 2 * (n - i)||2 * n - (2 * i - 1)]]; j++) cout << '*';\n    cout << '\\n';\n}","post":"}","hint":"Stars drop by 2 each row and end at 1 when i is n.","why":"Row n has 1 star and each row above it has 2 more, so the count is 1 plus twice the distance to the last row."}
-] }
+{
+ "items": [
+  {
+   "at": "1. Program structure and `cout`",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    double avg = 7.456;\n    int n = 3;\n    cout << setprecision(2) << avg << \" \";\n    cout << fixed << avg << \" \" << n;\n}",
+   "opts": [
+    "7.46 7.46 3",
+    "7.5 7.46 3.00",
+    "7.5 7.46 3",
+    "7.46 7.46 3.00"
+   ],
+   "a": 2,
+   "why": "Without `fixed`, the 2 means two significant digits, so you get 7.5. Once `fixed` is on, the same 2 means two decimals. An `int` has no decimals to format, so `n` stays 3.",
+   "run": {}
+  },
+  {
+   "at": "2. Data types",
+   "type": "type",
+   "title": "Beat the two silent bugs",
+   "prompt": "Both variables are roomy enough, but the calculation has to be right too. Make `big` the exact product and `avg` the exact average, fraction included.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "code": "int a = 300001, b = 500000;\nlong long big = [[1LL * a * b||1LL * b * a||(long long)a * b||(long long)b * a||a * 1LL * b||b * 1LL * a]];\ndouble avg = [[(a + b) / 2.0||(b + a) / 2.0||(double)(a + b) / 2||1.0 * (a + b) / 2||(a + b) * 0.5||(a + b) / (double)2||(a + b) / 2.]];",
+   "post": "cout << big << avg; }",
+   "hint": "Ask what type the two sides of `*` and `/` have at that moment.",
+   "why": "The operands pick the type, so one of them has to be big (or decimal) before the operation runs."
+  },
+  {
+   "at": "2. Data types",
+   "type": "sort",
+   "title": "What type comes out?",
+   "say": "Ask for the type of the result, not its value. Two of these will try to trick you.",
+   "bins": [
+    "`int`",
+    "`double`",
+    "`bool`"
+   ],
+   "items": [
+    [
+     "`7 / 2`",
+     0,
+     "Two whole numbers in, a whole number out. The value is 3."
+    ],
+    [
+     "`7 / 2.0`",
+     1,
+     "One `double` is enough to make the whole calculation a `double`: 3.5."
+    ],
+    [
+     "`'A' + 1`",
+     0,
+     "A character is a small number. As soon as you calculate with it, C++ treats it as an `int`: 66, not `B`."
+    ],
+    [
+     "`5 > 3`",
+     2,
+     "A comparison is a yes or no question, so the answer is a `bool`."
+    ],
+    [
+     "`(double)7 / 2`",
+     1,
+     "The cast happens first. Then it's 7.0 divided by 2, which is 3.5."
+    ],
+    [
+     "`(double)(7 / 2)`",
+     1,
+     "The type is `double`, but the damage is already done: 7 / 2 gave 3 before the cast. You get 3.0."
+    ],
+    [
+     "`2.5 * 4`",
+     1,
+     "The value is exactly 10, but the type is still `double`. A whole value doesn't make it an `int`."
+    ],
+    [
+     "`'a' < 'b'`",
+     2,
+     "The inputs are characters, but the question is still yes or no."
+    ]
+   ],
+   "why": "Look at the ingredients. If one of them is a `double`, the result is a `double`. If they're whole numbers or characters, it's an `int`. A comparison always gives a `bool`."
+  },
+  {
+   "at": "3. Reading input with `cin`",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Follow the cursor",
+   "say": "The input is 7, then Hi Bo on the next line. Watch where the cursor stops after each read.",
+   "frames": [
+    {
+     "note": "This is what the program sees: one stream of characters. The bent arrow is the newline from pressing Enter.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "7",
+        "↵",
+        "H",
+        "i",
+        "␣",
+        "B",
+        "o",
+        "↵"
+       ],
+       "st": {},
+       "ptr": {
+        "0": "cursor"
+       },
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "We run cin >> n. Where does the cursor stop?",
+      "opts": [
+       "On the H, at the start of the next line",
+       "On the newline right after the 7",
+       "At the very end of the input"
+      ],
+      "a": 1,
+      "why": "Reading a number stops at the first character that can't belong to it. That's the newline, and it isn't removed."
+     }
+    },
+    {
+     "note": "n is 7. The newline is still there, waiting in front of the cursor.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "7",
+        "↵",
+        "H",
+        "i",
+        "␣",
+        "B",
+        "o",
+        "↵"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "cur"
+       },
+       "ptr": {
+        "1": "cursor"
+       },
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Now getline(cin, line) runs. What ends up in line?",
+      "opts": [
+       "Nothing: an empty string",
+       "Hi Bo",
+       "Hi"
+      ],
+      "a": 0,
+      "why": "getline takes everything up to the next newline, and the next newline is the very next character."
+     }
+    },
+    {
+     "note": "getline met the newline at once. It throws that newline away and hands back an empty string.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "7",
+        "↵",
+        "H",
+        "i",
+        "␣",
+        "B",
+        "o",
+        "↵"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "no"
+       },
+       "ptr": {
+        "2": "cursor"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "line = \"\""
+      }
+     ]
+    },
+    {
+     "note": "Let's go back and do it properly. We're right after cin >> n again.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "7",
+        "↵",
+        "H",
+        "i",
+        "␣",
+        "B",
+        "o",
+        "↵"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "cur"
+       },
+       "ptr": {
+        "1": "cursor"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "cin >> ws skips spaces and newlines until it meets something real. The cursor now sits on the H.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "7",
+        "↵",
+        "H",
+        "i",
+        "␣",
+        "B",
+        "o",
+        "↵"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim"
+       },
+       "ptr": {
+        "2": "cursor"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "This time getline reads the whole line, space included.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "7",
+        "↵",
+        "H",
+        "i",
+        "␣",
+        "B",
+        "o",
+        "↵"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "dim"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "line = \"Hi Bo\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Integer division and `%`",
+   "type": "predict",
+   "q": "A clock shows 2 and you want the hour 5 hours earlier. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int hour = 2;\n    cout << (hour - 5) % 12;\n}",
+   "opts": [
+    "9",
+    "3",
+    "-9",
+    "-3"
+   ],
+   "a": 3,
+   "why": "2 - 5 is -3, and -3 / 12 is 0, so the whole -3 is left over. C++ gives the remainder the sign of the left side. To get 9 on the clock, you'd add 12 first.",
+   "run": {}
+  },
+  {
+   "at": "`i++` versus `++i`",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Filling boxes with i++ and ++i",
+   "say": "You'll see i++ inside square brackets a lot. For each line, ask which value of i picks the box.",
+   "frames": [
+    {
+     "note": "Four empty boxes, and i is 0. The first line is box[i++] = 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "box",
+       "cells": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {
+        "0": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "box[i++] = 4;"
+      }
+     ],
+     "vars": {
+      "i": 0
+     },
+     "ask": {
+      "q": "Which box gets the 4?",
+      "opts": [
+       "Box 0",
+       "Box 1"
+      ],
+      "a": 0,
+      "why": "i++ hands over the old value, 0, and only then adds 1."
+     }
+    },
+    {
+     "note": "Box 0 got the 4, and afterwards i moved to 1. It points at the next free box.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "box",
+       "cells": [
+        4,
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {
+        "1": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "box[i++] = 4;"
+      }
+     ],
+     "vars": {
+      "i": 1
+     }
+    },
+    {
+     "note": "The next line uses plus plus i instead: box[++i] = 9.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "box",
+       "cells": [
+        4,
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {
+        "1": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "box[++i] = 9;"
+      }
+     ],
+     "vars": {
+      "i": 1
+     },
+     "ask": {
+      "q": "Which box gets the 9?",
+      "opts": [
+       "Box 1",
+       "Box 2",
+       "Box 3"
+      ],
+      "a": 1,
+      "why": "++i adds first, so i is already 2 when it picks the box."
+     }
+    },
+    {
+     "note": "i became 2 first, so the 9 landed in box 2. Box 1 was skipped.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "box",
+       "cells": [
+        4,
+        "",
+        9,
+        ""
+       ],
+       "st": {
+        "1": "no",
+        "2": "ok"
+       },
+       "ptr": {
+        "2": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "box[++i] = 9;"
+      }
+     ],
+     "vars": {
+      "i": 2
+     }
+    },
+    {
+     "note": "One more: box[i++] = 5. Look at where i is standing right now.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "box",
+       "cells": [
+        4,
+        "",
+        9,
+        ""
+       ],
+       "st": {},
+       "ptr": {
+        "2": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "box[i++] = 5;"
+      }
+     ],
+     "vars": {
+      "i": 2
+     },
+     "ask": {
+      "q": "What happens?",
+      "opts": [
+       "5 goes into box 3",
+       "5 replaces the 9 in box 2"
+      ],
+      "a": 1,
+      "why": "The old value of i is still 2, and box 2 already holds the 9."
+     }
+    },
+    {
+     "note": "The 9 is gone. Pick one style and stay with it: box[i++] fills boxes in order with no gaps.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "box",
+       "cells": [
+        4,
+        "",
+        5,
+        ""
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {
+        "3": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "box[i++] = 5;"
+      }
+     ],
+     "vars": {
+      "i": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "5. if/else and switch",
+   "type": "predict",
+   "q": "Read the `else`s carefully. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int marks = 85;\n    if (marks >= 50) cout << \"C\";\n    else if (marks >= 70) cout << \"B\";\n    if (marks >= 80) cout << \"A\";\n}",
+   "opts": [
+    "CA",
+    "C",
+    "A",
+    "CBA"
+   ],
+   "a": 0,
+   "why": "The first two tests form one chain, and 85 already passes the first, so B is skipped. The last `if` has no `else` in front, so it starts a new question and also prints.",
+   "run": {}
+  },
+  {
+   "at": "6. Loops",
+   "type": "order",
+   "title": "Add up the digits",
+   "prompt": "Build a loop that adds the digits of 4721 and prints 14.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "lines": [
+    "int n = 4721, sum = 0;",
+    "while (n > 0) {",
+    "    sum += n % 10;",
+    "    n /= 10;",
+    "}",
+    "cout << sum << '\\n';"
+   ],
+   "extra": [
+    "    n %= 10;"
+   ],
+   "post": "}",
+   "hint": "Use the last digit before you throw it away.",
+   "why": "`% 10` reads the last digit and `/ 10` removes it. With `n %= 10` the number would stop shrinking and the loop could run forever."
+  },
+  {
+   "at": "6. Loops",
+   "type": "trace",
+   "title": "Turn a number around",
+   "say": "Each stop shows the variables just before the highlighted line runs. Work out the one with the question mark.",
+   "code": "int n = 472, rev = 0;\nwhile (n > 0) {\n    int d = n % 10;\n    rev = rev * 10 + d;\n    n = n / 10;\n}\ncout << rev;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n",
+   "post": "}",
+   "watch": {
+    "3": [
+     "n",
+     "rev"
+    ],
+    "4": [
+     "n",
+     "d",
+     "rev"
+    ],
+    "5": [
+     "n",
+     "d",
+     "rev"
+    ],
+    "7": [
+     "n",
+     "rev"
+    ]
+   },
+   "ask": [
+    "d",
+    "rev",
+    "n"
+   ],
+   "why": "`n % 10` reads the last digit and `n / 10` removes it. Multiplying `rev` by 10 opens a free place at the end for the next digit. You'll use this pair of moves in every digit problem.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "n": "472",
+      "rev": "0"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "n": "472",
+      "d": "2",
+      "rev": "0"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 5,
+     "v": {
+      "n": "472",
+      "d": "2",
+      "rev": "2"
+     },
+     "ask": "rev"
+    },
+    {
+     "l": 3,
+     "v": {
+      "n": "47",
+      "rev": "2"
+     },
+     "ask": "n"
+    },
+    {
+     "l": 4,
+     "v": {
+      "n": "47",
+      "d": "7",
+      "rev": "2"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 5,
+     "v": {
+      "n": "47",
+      "d": "7",
+      "rev": "27"
+     },
+     "ask": "rev"
+    },
+    {
+     "l": 3,
+     "v": {
+      "n": "4",
+      "rev": "27"
+     },
+     "ask": "n"
+    },
+    {
+     "l": 4,
+     "v": {
+      "n": "4",
+      "d": "4",
+      "rev": "27"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 5,
+     "v": {
+      "n": "4",
+      "d": "4",
+      "rev": "274"
+     },
+     "ask": "rev"
+    },
+    {
+     "l": 7,
+     "v": {
+      "n": "0",
+      "rev": "274"
+     },
+     "ask": "n"
+    }
+   ],
+   "stamp": 270
+  },
+  {
+   "at": "7. Pattern printing as a method",
+   "type": "type",
+   "title": "Flip the pyramid",
+   "prompt": "Print the pyramid upside down. For n = 4 the rows have 0, 1, 2, 3 spaces, then 7, 5, 3, 1 stars. Fill in the two bounds.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 4;",
+   "code": "for (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= [[i - 1]]; j++) cout << ' ';\n    for (int j = 1; j <= [[2 * (n - i) + 1||2 * n - 2 * i + 1||2 * (n - i + 1) - 1||(n - i) * 2 + 1||1 + 2 * (n - i)||2 * n - (2 * i - 1)]]; j++) cout << '*';\n    cout << '\\n';\n}",
+   "post": "}",
+   "hint": "Stars drop by 2 each row and end at 1 when i is n.",
+   "why": "Row n has 1 star and each row above it has 2 more, so the count is 1 plus twice the distance to the last row."
+  }
+ ]
+}

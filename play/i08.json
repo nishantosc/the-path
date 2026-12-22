@@ -1,10 +1,183 @@
-{ "items": [
-  {"at":"Every answer is a sequence of decisions","pos":"start","type":"predict","q":"You own 5 shirts, and each one goes in the bag or stays home. How many different ways can you pack?","opts":["10","25","32","120"],"a":2,"why":"Two choices per shirt, five times over: 2 · 2 · 2 · 2 · 2 = 32. It isn't 5 · 2, because every choice splits all the earlier ones. 120 would be the number of ways to line the shirts up."},
-  {"at":"Every answer is a sequence of decisions","type":"viz","algo":"subsets","input":{"a":[4,7,9]},"say":"Left takes the item, right leaves it. Try to name the next leaf before it's reached."},
-  {"at":"Worked example","type":"order","title":"Take it, then leave it","prompt":"Save every subset of `a`. For each element, try **with** it first, then without.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nvector<int> a = {1,2,3}, cur; vector<vector<int>> res; int n = 3;","lines":["void go(int i) {","    if (i == n) { res.push_back(cur); return; }","    cur.push_back(a[i]);","    go(i + 1);   // with a[i]","    cur.pop_back();","    go(i + 1);   // without a[i]","}"],"extra":["    cur.clear();"],"post":"int main(){ go(0); cout << res.size(); }","hint":"Between the two calls, `cur` must look exactly as it did when we arrived.","why":"One pop undoes one push. Clearing the whole path would also throw away the choices made higher up in the tree."},
-  {"at":"Worked example","type":"predict","q":"Your subsets program takes 0.1 seconds for n = 20. Going by the number of leaves alone, how long for n = 30?","opts":["About 0.15 seconds","About 1 second","About 2 minutes"],"a":2,"why":"Ten more elements means ten more doublings, so about 1,000 times the leaves: around 100 seconds. n grew by half, but this work doubles with every single element."},
-  {"at":"The template","type":"type","title":"Choose, explore, unchoose","prompt":"Build every ordering of `a`. Skip numbers already on the path, and undo **both** changes after the call.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nvector<int> a = {1,2,3}, cur; vector<bool> used(3, false); int n = 3, total = 0;\nvoid go(){ if ((int)cur.size() == n) { total++; return; }","code":"for (int i = 0; i < n; i++) {\n    if ([[used[i]||used[i] == true]]) continue;\n    used[i] = true;  cur.push_back(a[i]);\n    go();\n    [[cur.pop_back()]];\n    [[used[i] = false]];\n}","post":"}\nint main(){ go(); cout << total; }","hint":"Read the choose line backwards.","why":"The path and the marks describe the same choice. If only one is undone they disagree: the number is off the path, yet still blocked."},
-  {"at":"How to recognize it, and which shape to pick","type":"predict","q":"The recursive call passes `i`, not `i + 1`. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nvector<int> a = {1, 2, 3}, cur;\nvoid go(int start) {\n    if (cur.size() == 2) {\n        cout << cur[0] << cur[1] << \" \";\n        return;\n    }\n    for (int i = start; i < 3; i++) {\n        cur.push_back(a[i]);\n        go(i);\n        cur.pop_back();\n    }\n}\nint main() { go(0); }","opts":["12 13 23","11 12 13 22 23 33","11 12 13 21 22 23 31 32 33","12 13 21 23 31 32"],"a":1,"why":"Passing `i` lets a number follow itself, so 11 appears. It never lets an earlier number come back, so there's no 21. Passing `i + 1` gives the first list, and passing 0 gives all nine.","run":{}},
-  {"at":"Duplicates in the input","type":"predict","q":"The input is `[2, 2, 2]`. With the skip rule, and saving `cur` at every call, how many lists come out?","opts":["2","3","4","8"],"a":2,"why":"All the copies look alike, so only the size can differ: none, one, two or three 2s. The rule blocks a second 2 in the same slot but still lets one go deeper. 8 is what you'd get without the rule, and 3 forgets the empty list."},
-  {"at":"Common traps (and how to dodge them)","type":"viz","algo":"queens","say":"No two queens may share a row, a column or a diagonal. Watch how early a bad square gets rejected, before anything is built below it."}
-] }
+{
+ "items": [
+  {
+   "at": "Every answer is a sequence of decisions",
+   "type": "lab",
+   "lab": "queens",
+   "pos": "start",
+   "first": true,
+   "say": "No method yet, just try. Notice what you do when you get stuck, because this whole lesson is about that move."
+  },
+  {
+   "at": "Every answer is a sequence of decisions",
+   "pos": "start",
+   "type": "predict",
+   "q": "You own 5 shirts, and each one goes in the bag or stays home. How many different ways can you pack?",
+   "opts": [
+    "10",
+    "25",
+    "32",
+    "120"
+   ],
+   "a": 2,
+   "why": "Two choices per shirt, five times over: 2 · 2 · 2 · 2 · 2 = 32. It isn't 5 · 2, because every choice splits all the earlier ones. 120 would be the number of ways to line the shirts up."
+  },
+  {
+   "at": "Every answer is a sequence of decisions",
+   "type": "viz",
+   "algo": "subsets",
+   "input": {
+    "a": [
+     4,
+     7,
+     9
+    ]
+   },
+   "say": "Left takes the item, right leaves it. Try to name the next leaf before it's reached."
+  },
+  {
+   "at": "Every answer is a sequence of decisions",
+   "type": "lab",
+   "lab": "subsets"
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Take it, then leave it",
+   "prompt": "Save every subset of `a`. For each element, try **with** it first, then without.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> a = {1,2,3}, cur; vector<vector<int>> res; int n = 3;",
+   "lines": [
+    "void go(int i) {",
+    "    if (i == n) { res.push_back(cur); return; }",
+    "    cur.push_back(a[i]);",
+    "    go(i + 1);   // with a[i]",
+    "    cur.pop_back();",
+    "    go(i + 1);   // without a[i]",
+    "}"
+   ],
+   "extra": [
+    "    cur.clear();"
+   ],
+   "post": "int main(){ go(0); cout << res.size(); }",
+   "hint": "Between the two calls, `cur` must look exactly as it did when we arrived.",
+   "why": "One pop undoes one push. Clearing the whole path would also throw away the choices made higher up in the tree."
+  },
+  {
+   "at": "Worked example",
+   "type": "explore",
+   "scene": "branching"
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "Your subsets program takes 0.1 seconds for n = 20. Going by the number of leaves alone, how long for n = 30?",
+   "opts": [
+    "About 0.15 seconds",
+    "About 1 second",
+    "About 2 minutes"
+   ],
+   "a": 2,
+   "why": "Ten more elements means ten more doublings, so about 1,000 times the leaves: around 100 seconds. n grew by half, but this work doubles with every single element."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "Choose, explore, unchoose",
+   "prompt": "Build every ordering of `a`. Skip numbers already on the path, and undo **both** changes after the call.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> a = {1,2,3}, cur; vector<bool> used(3, false); int n = 3, total = 0;\nvoid go(){ if ((int)cur.size() == n) { total++; return; }",
+   "code": "for (int i = 0; i < n; i++) {\n    if ([[used[i]||used[i] == true]]) continue;\n    used[i] = true;  cur.push_back(a[i]);\n    go();\n    [[cur.pop_back()]];\n    [[used[i] = false]];\n}",
+   "post": "}\nint main(){ go(); cout << total; }",
+   "hint": "Read the choose line backwards.",
+   "why": "The path and the marks describe the same choice. If only one is undone they disagree: the number is off the path, yet still blocked."
+  },
+  {
+   "at": "How to recognize it, and which shape to pick",
+   "type": "predict",
+   "q": "The recursive call passes `i`, not `i + 1`. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> a = {1, 2, 3}, cur;\nvoid go(int start) {\n    if (cur.size() == 2) {\n        cout << cur[0] << cur[1] << \" \";\n        return;\n    }\n    for (int i = start; i < 3; i++) {\n        cur.push_back(a[i]);\n        go(i);\n        cur.pop_back();\n    }\n}\nint main() { go(0); }",
+   "opts": [
+    "12 13 23",
+    "11 12 13 22 23 33",
+    "11 12 13 21 22 23 31 32 33",
+    "12 13 21 23 31 32"
+   ],
+   "a": 1,
+   "why": "Passing `i` lets a number follow itself, so 11 appears. It never lets an earlier number come back, so there's no 21. Passing `i + 1` gives the first list, and passing 0 gives all nine.",
+   "run": {}
+  },
+  {
+   "at": "How to recognize it, and which shape to pick",
+   "type": "sort",
+   "title": "Which shape fits?",
+   "say": "Ask two things about each task: does order matter, and is the tree small enough to walk?",
+   "bins": [
+    "Loop from a `start` index",
+    "Loop with `used[]`",
+    "Mark a grid cell, then unmark",
+    "Not backtracking"
+   ],
+   "items": [
+    [
+     "List all ways to choose 3 of 8 players for a team",
+     0,
+     "Anna, Ben, Cleo is the same team in any order. Moving only forward builds each team once."
+    ],
+    [
+     "List every order in which 5 songs can be played",
+     1,
+     "Order matters, so any song that isn't used yet may come next."
+    ],
+    [
+     "List all 3-digit codes made of three different digits from 1 to 5",
+     1,
+     "It looks like picking 3 of 5, but 123 and 321 are different codes. Order matters."
+    ],
+    [
+     "List all sets of coins worth 2, 3 and 5 that add up to 10, where each coin may repeat",
+     0,
+     "2+3+5 and 5+3+2 are the same set. Pass `i` instead of `i + 1`, so a coin can be used again."
+    ],
+    [
+     "Can you walk through neighbouring letters of a grid and spell STONE, using no cell twice?",
+     2,
+     "The path may not reuse a cell, but another path may. So we unmark on the way back."
+    ],
+    [
+     "Find a walk through a 5 × 5 maze that steps on every open cell exactly once",
+     2,
+     "Cells on the current path are blocked, and they're free again once we step back."
+    ],
+    [
+     "Count the subsets of 60 small numbers that add up to 1,000",
+     3,
+     "It sounds like the subsets problem, but 2⁶⁰ leaves would take decades. You need a different technique."
+    ],
+    [
+     "Find the shortest way through a 1,000 × 1,000 maze",
+     3,
+     "The number of possible paths explodes. Trying them all is hopeless, and a later lesson solves this one in a moment."
+    ]
+   ],
+   "why": "First check the size. Then: order matters means `used[]`, order doesn't matter means a `start` index."
+  },
+  {
+   "at": "Duplicates in the input",
+   "type": "predict",
+   "q": "The input is `[2, 2, 2]`. With the skip rule, and saving `cur` at every call, how many lists come out?",
+   "opts": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "a": 2,
+   "why": "All the copies look alike, so only the size can differ: none, one, two or three 2s. The rule blocks a second 2 in the same slot but still lets one go deeper. 8 is what you'd get without the rule, and 3 forgets the empty list."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "viz",
+   "algo": "queens",
+   "say": "No two queens may share a row, a column or a diagonal. Watch how early a bad square gets rejected, before anything is built below it."
+  }
+ ]
+}

@@ -1,9 +1,474 @@
-{ "items": [
-  {"at":"Guide 3: build tasks, so VS Code compiles for you","type":"predict","q":"The time limit is 1 second. On a big input, your **build (checks)** version takes 3 seconds. What do you do first?","opts":["Look for a faster algorithm","Drop the warning flags, since they slow the program","Time it again with **build (fast)**"],"a":2,"why":"Debug mode checks every container access, so this build can be many times slower than the judge's. The fast build uses the judge's flags, so only its time counts. Warnings cost nothing at run time: they happen while compiling."},
-  {"at":"Guide 4: one key to compile and run","type":"viz","algo":"custom","title":"What one press of F6 does","say":"Keep an eye on two things: which version of the code is in B.cpp, and which version is inside B.exe.","frames":[{"note":"You just fixed a bug and saved B.cpp. But B.exe on your disk was built before the fix.","rows":[{"k":"mem","label":"folder","boxes":[{"label":"B.cpp","value":"version 2","st":"cur"},{"label":"B.exe","value":"version 1"}]}]},{"note":"If you run B.exe by hand now, you test the old program. The bug is still there, and you'd wonder why your fix did nothing.","rows":[{"k":"mem","label":"folder","boxes":[{"label":"B.cpp","value":"version 2"},{"label":"B.exe","value":"version 1","st":"no"}]}]},{"note":"So press F6. The run task depends on the build task, and that means g++ goes first.","rows":[{"k":"mem","label":"folder","boxes":[{"label":"B.cpp","value":"version 2","st":"win"},{"label":"B.exe","value":"building...","st":"cur"}]}]},{"note":"The build worked. Now B.exe matches your code.","rows":[{"k":"mem","label":"folder","boxes":[{"label":"B.cpp","value":"version 2","st":"ok"},{"label":"B.exe","value":"version 2","st":"ok"}]}]},{"note":"Only then does the second half start: B.exe reads in.txt and its answer shows up in the terminal.","rows":[{"k":"mem","label":"folder","boxes":[{"label":"B.exe","value":"version 2","st":"cur"},{"label":"in.txt","value":"8","st":"win"}]},{"k":"mem","label":"terminal","boxes":[{"label":"answer","value":"YES","st":"ok"}]}]},{"note":"You keep editing, forget a semicolon, and press F6 again.","rows":[{"k":"mem","label":"folder","boxes":[{"label":"B.cpp","value":"version 3, typo","st":"cur"},{"label":"B.exe","value":"version 2"},{"label":"in.txt","value":"8"}]}],"ask":{"q":"What runs this time?","opts":["B.exe from version 2, because it's still there","Nothing","Version 3, without the broken line"],"a":1,"why":"The run task only starts if the build succeeds. The build failed, so the chain stops there."}},{"note":"Nothing ran, and that's what you want. An old answer that looks new would cost you more time than an error message.","rows":[{"k":"mem","label":"folder","boxes":[{"label":"B.cpp","value":"version 3, typo","st":"no"},{"label":"B.exe","value":"not started","st":"dim"}]},{"k":"mem","label":"Problems panel","boxes":[{"label":"error","value":"expected ';'","st":"cur"}]}]}]},
-  {"at":"Guide 5: a real debugger with gdb","type":"recall","q":"Two bugs. Program A crashes and you have no idea where. Program B runs fine but the judge says Wrong answer. Which tool do you pick for each, and why?","answer":"**A: the debugger.** It stops right at the crash, and the call stack shows which of your lines led there.\n\n**B: a stress test.** Nothing crashes, so the debugger has no place to stop. First you need a small input that gives a wrong answer. Once you have one, stepping through it in the debugger can help too."},
-  {"at":"Guide 6: your template, with a debug macro that disappears on the judge","type":"type","title":"The switch that hides debug output","prompt":"Finish the macro. On your laptop, `dbg(x)` should print the name and value to the **error** stream. On the judge it should do nothing.","pre":"#include <bits/stdc++.h>\nusing namespace std;","code":"#ifdef [[LOCAL]]\n#define dbg(x) [[cerr]] << #x << \" = \" << (x) << '\\n'\n#else\n#define dbg(x) ((void)0)\n#endif","post":"int main() { int a = 1; dbg(a); return a - 1; }","hint":"The first gap is the word your build task defines with `-D`. The second is the stream the judge doesn't compare.","why":"`-DLOCAL` is only in your own build task, so the judge always gets the empty version."},
-  {"at":"Guide 6: your template, with a debug macro that disappears on the judge","type":"predict","q":"The judge compiles this **without** `-DLOCAL`. What does it print?","code":"#include <bits/stdc++.h>\nusing namespace std;\n#ifdef LOCAL\n#define dbg(x) cerr << #x << \" = \" << (x) << '\\n'\n#else\n#define dbg(x) ((void)0)\n#endif\n\nint main() {\n    int n = 4;\n    dbg(n++);\n    cout << n;\n}","opts":["5","4","n++ = 4"],"a":1,"why":"Without `LOCAL`, the whole call is replaced by `((void)0)`, and the `n++` disappears with it. At home you'd see 5. So never put code that changes something inside `dbg(...)`.","run":{}},
-  {"at":"Worked example: let a stress test find your bug","type":"order","title":"A brute force that can't be wrong","prompt":"Build the slow version: the largest product of two **different** positions. Declare the answer first and print it last.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main() { int n; cin >> n; vector<long long> a(n); for (auto& x : a) cin >> x;","lines":["long long best = LLONG_MIN;","for (int i = 0; i < n; i++)","    for (int j = i + 1; j < n; j++)","        best = max(best, a[i] * a[j]);","cout << best << '\\n';"],"extra":["long long best = 0;","    for (int j = i; j < n; j++)"],"post":"}","hint":"What's the right answer for the two numbers -5 and 3? And may a number be multiplied by itself?","why":"Starting at 0 would give a wrong answer for -5 and 3, where the only product is -15. Starting `j` at `i` would let a number pair with itself. A brute force with a bug makes the whole stress test useless."},
-  {"at":"Worked example: let a stress test find your bug","type":"predict","q":"For this same problem, a friend's generator only makes values from 1 to 10. Their stress test ends with \"All 500 tests passed\", using the first attempt that multiplies the two largest numbers. What does that tell them?","opts":["The solution is right","The solution agrees with the brute force on small positive inputs, and that's all","The brute force must have a bug","500 rounds are too few, 5000 would find it"],"a":1,"why":"With only positive numbers, the two largest always win, so more rounds change nothing. The bug needs two negative numbers, and this generator can't make them. A stress test only covers inputs its generator can produce."}
-] }
+{
+ "items": [
+  {
+   "at": "Guide 3: build tasks, so VS Code compiles for you",
+   "type": "predict",
+   "q": "The time limit is 1 second. On a big input, your **build (checks)** version takes 3 seconds. What do you do first?",
+   "opts": [
+    "Look for a faster algorithm",
+    "Drop the warning flags, since they slow the program",
+    "Time it again with **build (fast)**"
+   ],
+   "a": 2,
+   "why": "Debug mode checks every container access, so this build can be many times slower than the judge's. The fast build uses the judge's flags, so only its time counts. Warnings cost nothing at run time: they happen while compiling."
+  },
+  {
+   "at": "Guide 4: one key to compile and run",
+   "type": "viz",
+   "algo": "custom",
+   "title": "What one press of F6 does",
+   "say": "Keep an eye on two things: which version of the code is in B.cpp, and which version is inside B.exe.",
+   "frames": [
+    {
+     "note": "You just fixed a bug and saved B.cpp. But B.exe on your disk was built before the fix.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "folder",
+       "boxes": [
+        {
+         "label": "B.cpp",
+         "value": "version 2",
+         "st": "cur"
+        },
+        {
+         "label": "B.exe",
+         "value": "version 1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "If you run B.exe by hand now, you test the old program. The bug is still there, and you'd wonder why your fix did nothing.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "folder",
+       "boxes": [
+        {
+         "label": "B.cpp",
+         "value": "version 2"
+        },
+        {
+         "label": "B.exe",
+         "value": "version 1",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "So press F6. The run task depends on the build task, and that means g++ goes first.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "folder",
+       "boxes": [
+        {
+         "label": "B.cpp",
+         "value": "version 2",
+         "st": "win"
+        },
+        {
+         "label": "B.exe",
+         "value": "building...",
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The build worked. Now B.exe matches your code.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "folder",
+       "boxes": [
+        {
+         "label": "B.cpp",
+         "value": "version 2",
+         "st": "ok"
+        },
+        {
+         "label": "B.exe",
+         "value": "version 2",
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Only then does the second half start: B.exe reads in.txt and its answer shows up in the terminal.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "folder",
+       "boxes": [
+        {
+         "label": "B.exe",
+         "value": "version 2",
+         "st": "cur"
+        },
+        {
+         "label": "in.txt",
+         "value": "8",
+         "st": "win"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "terminal",
+       "boxes": [
+        {
+         "label": "answer",
+         "value": "YES",
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "You keep editing, forget a semicolon, and press F6 again.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "folder",
+       "boxes": [
+        {
+         "label": "B.cpp",
+         "value": "version 3, typo",
+         "st": "cur"
+        },
+        {
+         "label": "B.exe",
+         "value": "version 2"
+        },
+        {
+         "label": "in.txt",
+         "value": "8"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What runs this time?",
+      "opts": [
+       "B.exe from version 2, because it's still there",
+       "Nothing",
+       "Version 3, without the broken line"
+      ],
+      "a": 1,
+      "why": "The run task only starts if the build succeeds. The build failed, so the chain stops there."
+     }
+    },
+    {
+     "note": "Nothing ran, and that's what you want. An old answer that looks new would cost you more time than an error message.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "folder",
+       "boxes": [
+        {
+         "label": "B.cpp",
+         "value": "version 3, typo",
+         "st": "no"
+        },
+        {
+         "label": "B.exe",
+         "value": "not started",
+         "st": "dim"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "Problems panel",
+       "boxes": [
+        {
+         "label": "error",
+         "value": "expected ';'",
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Guide 5: a real debugger with gdb",
+   "type": "recall",
+   "q": "Two bugs. Program A crashes and you have no idea where. Program B runs fine but the judge says Wrong answer. Which tool do you pick for each, and why?",
+   "answer": "**A: the debugger.** It stops right at the crash, and the call stack shows which of your lines led there.\n\n**B: a stress test.** Nothing crashes, so the debugger has no place to stop. First you need a small input that gives a wrong answer. Once you have one, stepping through it in the debugger can help too."
+  },
+  {
+   "at": "Guide 6: your template, with a debug macro that disappears on the judge",
+   "type": "type",
+   "title": "The switch that hides debug output",
+   "prompt": "Finish the macro. On your laptop, `dbg(x)` should print the name and value to the **error** stream. On the judge it should do nothing.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;",
+   "code": "#ifdef [[LOCAL]]\n#define dbg(x) [[cerr]] << #x << \" = \" << (x) << '\\n'\n#else\n#define dbg(x) ((void)0)\n#endif",
+   "post": "int main() { int a = 1; dbg(a); return a - 1; }",
+   "hint": "The first gap is the word your build task defines with `-D`. The second is the stream the judge doesn't compare.",
+   "why": "`-DLOCAL` is only in your own build task, so the judge always gets the empty version."
+  },
+  {
+   "at": "Guide 6: your template, with a debug macro that disappears on the judge",
+   "type": "predict",
+   "q": "The judge compiles this **without** `-DLOCAL`. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n#ifdef LOCAL\n#define dbg(x) cerr << #x << \" = \" << (x) << '\\n'\n#else\n#define dbg(x) ((void)0)\n#endif\n\nint main() {\n    int n = 4;\n    dbg(n++);\n    cout << n;\n}",
+   "opts": [
+    "5",
+    "4",
+    "n++ = 4"
+   ],
+   "a": 1,
+   "why": "Without `LOCAL`, the whole call is replaced by `((void)0)`, and the `n++` disappears with it. At home you'd see 5. So never put code that changes something inside `dbg(...)`.",
+   "run": {}
+  },
+  {
+   "at": "Worked example: let a stress test find your bug",
+   "type": "order",
+   "title": "A brute force that can't be wrong",
+   "prompt": "Build the slow version: the largest product of two **different** positions. Declare the answer first and print it last.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() { int n; cin >> n; vector<long long> a(n); for (auto& x : a) cin >> x;",
+   "lines": [
+    "long long best = LLONG_MIN;",
+    "for (int i = 0; i < n; i++)",
+    "    for (int j = i + 1; j < n; j++)",
+    "        best = max(best, a[i] * a[j]);",
+    "cout << best << '\\n';"
+   ],
+   "extra": [
+    "long long best = 0;",
+    "    for (int j = i; j < n; j++)"
+   ],
+   "post": "}",
+   "hint": "What's the right answer for the two numbers -5 and 3? And may a number be multiplied by itself?",
+   "why": "Starting at 0 would give a wrong answer for -5 and 3, where the only product is -15. Starting `j` at `i` would let a number pair with itself. A brute force with a bug makes the whole stress test useless."
+  },
+  {
+   "at": "Worked example: let a stress test find your bug",
+   "type": "predict",
+   "q": "For this same problem, a friend's generator only makes values from 1 to 10. Their stress test ends with \"All 500 tests passed\", using the first attempt that multiplies the two largest numbers. What does that tell them?",
+   "opts": [
+    "The solution is right",
+    "The solution agrees with the brute force on small positive inputs, and that's all",
+    "The brute force must have a bug",
+    "500 rounds are too few, 5000 would find it"
+   ],
+   "a": 1,
+   "why": "With only positive numbers, the two largest always win, so more rounds change nothing. The bug needs two negative numbers, and this generator can't make them. A stress test only covers inputs its generator can produce."
+  },
+  {
+   "at": "Worked example: let a stress test find your bug",
+   "type": "trace",
+   "title": "Be the stress test",
+   "say": "Four small tests: `2 3 1`, then `-1 4 2`, then `-5 3`, then `-6 1 -4 2`. `sol` multiplies the two largest numbers. `brute` tries every pair and keeps the largest product.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<vector<int>> tests = {{2, 3, 1}, {-1, 4, 2}, {-5, 3}, {-6, 1, -4, 2}};\nvector<int> gen(int seed) { return tests[seed - 1]; }\nint sol(vector<int> a) { sort(a.begin(), a.end()); int n = a.size(); return a[n - 1] * a[n - 2]; }\nint brute(vector<int> a) { int b = INT_MIN, n = a.size(); for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) b = max(b, a[i] * a[j]); return b; }\nint main() {",
+   "code": "int ok = 0;\nfor (int seed = 1; seed <= 4; seed++) {\n    vector<int> a = gen(seed);\n    int s = sol(a);\n    int b = brute(a);\n    if (s != b) break;\n    ok++;\n}\ncout << ok;",
+   "post": "}",
+   "watch": {
+    "5": [
+     "a",
+     "s"
+    ],
+    "6": [
+     "a",
+     "s",
+     "b"
+    ],
+    "9": [
+     "ok"
+    ]
+   },
+   "ask": [
+    "s",
+    "b",
+    "ok"
+   ],
+   "why": "Three tests agree, and one of them even has a negative product. Only two negatives at once expose the wrong idea: -6 times -4 is 24. That's why the tests should be many, small and a bit nasty.",
+   "turns": [
+    {
+     "l": 5,
+     "v": {
+      "a": "2 3 1",
+      "s": "6"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "a": "2 3 1",
+      "s": "6",
+      "b": "6"
+     },
+     "ask": "b"
+    },
+    {
+     "l": 5,
+     "v": {
+      "a": "-1 4 2",
+      "s": "8"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 6,
+     "v": {
+      "a": "-1 4 2",
+      "s": "8",
+      "b": "8"
+     },
+     "ask": "b"
+    },
+    {
+     "l": 5,
+     "v": {
+      "a": "-5 3",
+      "s": "-15"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 6,
+     "v": {
+      "a": "-5 3",
+      "s": "-15",
+      "b": "-15"
+     },
+     "ask": "b"
+    },
+    {
+     "l": 5,
+     "v": {
+      "a": "-6 1 -4 2",
+      "s": "2"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 6,
+     "v": {
+      "a": "-6 1 -4 2",
+      "s": "2",
+      "b": "24"
+     },
+     "ask": "b"
+    },
+    {
+     "l": 9,
+     "v": {
+      "ok": "3"
+     },
+     "ask": "ok"
+    }
+   ],
+   "stamp": 690
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which tool do you reach for?",
+   "say": "One problem, one key. Pick the tool that answers the question fastest.",
+   "bins": [
+    "F6: check and run",
+    "Ctrl+F6: fast build",
+    "F5: debugger",
+    "Stress test"
+   ],
+   "items": [
+    [
+     "You've just finished typing. Does the sample come out right?",
+     0,
+     "F6 builds with all checks and runs on `in.txt`."
+    ],
+    [
+     "The samples pass, but the judge says Wrong answer on test 7.",
+     3,
+     "You need an input that fails, and you don't have one. Let the computer search for it."
+    ],
+    [
+     "You suspect that a loop reads `v[n]`, one past the end.",
+     0,
+     "The check build has `-D_GLIBCXX_DEBUG`, so a bad index stops the program with a message. No stepping needed."
+    ],
+    [
+     "F6 takes 4 seconds on a big input. Would the judge be that slow too?",
+     1,
+     "F6 checks every access, and that costs time. Only the fast build is comparable to the judge's."
+    ],
+    [
+     "You have a small failing input and want to see where `left` and `right` go wrong, line by line.",
+     2,
+     "Set a breakpoint and step. The debugger shows every variable as you go."
+    ],
+    [
+     "You've sped up a correct but slow solution and want to be sure you broke nothing.",
+     3,
+     "The slow version is your brute force. Compare the two on hundreds of small inputs."
+    ],
+    [
+     "You want to time your solution with n = 200000.",
+     1,
+     "Time the build that's closest to the judge's, without debug checks."
+    ]
+   ],
+   "why": "Ask what you're missing. A quick check: F6. An honest time: Ctrl+F6. A look inside: F5. A failing input: the stress test."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Safe to submit?",
+   "say": "Your solution still contains this line. The judge compiles without `-DLOCAL`, and the problem uses standard input and output.",
+   "bins": [
+    "Fine",
+    "Trouble"
+   ],
+   "items": [
+    [
+     "`dbg(x);`",
+     0,
+     "Without `LOCAL`, the macro turns into nothing."
+    ],
+    [
+     "`cout << \"here \" << x;`",
+     1,
+     "The judge compares all of `cout`, so the extra word makes the answer wrong."
+    ],
+    [
+     "`dbg(n++);`, where the rest of the code needs the bigger `n`",
+     1,
+     "The whole macro vanishes on the judge, and the `n++` goes with it. Never do real work inside a debug line."
+    ],
+    [
+     "`#include \"power.h\"`",
+     1,
+     "The judge gets one file and has no `power.h`. Paste the code in."
+    ],
+    [
+     "`freopen(\"in.txt\", \"r\", stdin);` in the first line of `main`",
+     1,
+     "There's no `in.txt` on the judge, so your program reads nothing."
+    ],
+    [
+     "The same `freopen` line between `#ifdef LOCAL` and `#endif`",
+     0,
+     "On the judge, `LOCAL` isn't defined, so the line isn't even compiled."
+    ],
+    [
+     "One single `cerr << n;` before the loop",
+     0,
+     "`cerr` isn't compared. One line costs next to nothing, but a million of them can cost you the time limit."
+    ]
+   ],
+   "why": "Two questions: does it touch `cout` or the input, and does it depend on a file that only you have? Everything under `LOCAL` is gone on the judge, for better and for worse."
+  }
+ ]
+}

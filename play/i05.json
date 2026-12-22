@@ -1,9 +1,297 @@
-{ "items": [
-  {"at":"The recipe","type":"predict","q":"The answer could be anything from 1 to a billion, and checking one candidate takes 100,000 steps. Roughly how much work is the whole search?","opts":["About 3 million steps","About 1 billion steps","About 100 trillion steps"],"a":0,"why":"Halving a billion takes about 30 checks, and 30 times 100,000 is 3 million. 100 trillion is what you'd pay for checking every candidate."},
-  {"at":"Why the check is usually greedy","type":"viz","algo":"custom","title":"How many days with capacity 10?","say":"The capacity is fixed, so there's nothing clever left to do. Just load in order and count the days.","frames":[{"note":"Someone hands us a capacity of 10. The packages must ship in this order. How many days do we need?","rows":[{"k":"arr","label":"weights","cells":[4,5,3,6,2],"st":{},"ptr":{},"idx":true}],"vars":{"day":1,"load":0}},{"note":"4 goes on, then 5. Today's load is 9.","rows":[{"k":"arr","label":"weights","cells":[4,5,3,6,2],"st":{"0":"ok","1":"ok","2":"cur"},"ptr":{"2":"next"},"idx":true}],"vars":{"day":1,"load":9},"ask":{"q":"The next package weighs 3. What now?","opts":["Skip it and look for something of weight 1","Start day 2 with it","Load it, 12 is close enough"],"a":1,"why":"9 + 3 is over 10, and the order is fixed, so we can't pick a later package instead. A new day starts."}},{"note":"Day 2 takes 3 and 6, which makes 9. The 2 doesn't fit on top of that.","rows":[{"k":"arr","label":"weights","cells":[4,5,3,6,2],"st":{"0":"dim","1":"dim","2":"ok","3":"ok","4":"cur"},"ptr":{"4":"next"},"idx":true}],"vars":{"day":2,"load":9}},{"note":"Day 3 takes the 2. So capacity 10 needs 3 days. One easy walk, and we compare 3 with the limit.","rows":[{"k":"arr","label":"weights","cells":[4,5,3,6,2],"st":{"0":"dim","1":"dim","2":"dim","3":"dim","4":"ok"},"ptr":{},"idx":true}],"vars":{"day":3,"load":2},"ask":{"q":"The limit is 2 days. What have we learned?","opts":["Only that 10 fails","10 and everything smaller fails","10 fails, but 9 might still work"],"a":1,"why":"A smaller ship never needs fewer days. One failed check throws away every capacity up to 10, and that's what lets us halve the range."}}]},
-  {"at":"Minimum versus maximum","type":"predict","q":"You cut equal pieces from some ribbons and need at least 8 pieces. You want the **longest** piece length that works. Going from short to long, what do the answers look like?","opts":["N…N Y…Y, so find the first yes","Y…Y N…N, so find the first no and step back","A mix, so binary search won't work"],"a":1,"why":"Short pieces are easy to get and long ones aren't, so the yeses come first. The answer is the last yes, which sits right before the first no."},
-  {"at":"Worked example","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int k = 5;\n    cout << (12 + k - 1) / k << \" \";\n    cout << (10 + k - 1) / k;\n}","opts":["2 2","3 3","4 2","3 2"],"a":3,"why":"12 bananas at speed 5 need a third, partly used hour: 16 / 5 is 3. 10 bananas divide evenly, and 14 / 5 is still 2. Adding `k - 1` rounds up only when there's a remainder.","run":{}},
-  {"at":"Worked example","type":"viz","algo":"bsanswer","input":{"a":[5,8,12],"h":5},"say":"New piles, 5 hours. After each speed, decide which speeds you can forget before you press on."},
-  {"at":"The template","type":"type","title":"The largest x that works","prompt":"`ok(x)` is true for small `x` and false for big ones. Find the **largest** `x` with `ok(x)` true.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nbool ok(long long x){ return x * x <= 50; }\nint main(){ long long lo = 1, hi = 100;","code":"while (lo < hi) {\n    long long mid = lo + (hi - lo) / 2;\n    if ([[!ok(mid)||ok(mid) == false||not ok(mid)]]) hi = mid;\n    else [[lo = mid + 1]];\n}\nlong long answer = [[lo - 1||hi - 1]];","post":"cout << answer; }","hint":"The loop finds the first value that fails. Where is the last one that works?","why":"It's the same loop as always with the question flipped. It lands on the first failure, and the best working value is right before it."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"Koko has piles `[3, 6, 7, 11]` and only 4 hours, so she needs speed 11. Someone sets `hi = 10`. What does the template return?","opts":["11","10","−1","Nothing, it loops forever"],"a":1,"why":"Every speed it tests fails, so `lo` climbs until it meets `hi`. The template never tests `hi` itself, so it returns 10 without any warning. That's why `hi` needs a reason."}
-] }
+{
+ "items": [
+  {
+   "at": "From indices to answers",
+   "type": "explore",
+   "scene": "koko",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "The recipe",
+   "type": "predict",
+   "q": "The answer could be anything from 1 to a billion, and checking one candidate takes 100,000 steps. Roughly how much work is the whole search?",
+   "opts": [
+    "About 3 million steps",
+    "About 1 billion steps",
+    "About 100 trillion steps"
+   ],
+   "a": 0,
+   "why": "Halving a billion takes about 30 checks, and 30 times 100,000 is 3 million. 100 trillion is what you'd pay for checking every candidate."
+  },
+  {
+   "at": "Why the check is usually greedy",
+   "type": "viz",
+   "algo": "custom",
+   "title": "How many days with capacity 10?",
+   "say": "The capacity is fixed, so there's nothing clever left to do. Just load in order and count the days.",
+   "frames": [
+    {
+     "note": "Someone hands us a capacity of 10. The packages must ship in this order. How many days do we need?",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "weights",
+       "cells": [
+        4,
+        5,
+        3,
+        6,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "day": 1,
+      "load": 0
+     }
+    },
+    {
+     "note": "4 goes on, then 5. Today's load is 9.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "weights",
+       "cells": [
+        4,
+        5,
+        3,
+        6,
+        2
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "cur"
+       },
+       "ptr": {
+        "2": "next"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "day": 1,
+      "load": 9
+     },
+     "ask": {
+      "q": "The next package weighs 3. What now?",
+      "opts": [
+       "Skip it and look for something of weight 1",
+       "Start day 2 with it",
+       "Load it, 12 is close enough"
+      ],
+      "a": 1,
+      "why": "9 + 3 is over 10, and the order is fixed, so we can't pick a later package instead. A new day starts."
+     }
+    },
+    {
+     "note": "Day 2 takes 3 and 6, which makes 9. The 2 doesn't fit on top of that.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "weights",
+       "cells": [
+        4,
+        5,
+        3,
+        6,
+        2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "ok",
+        "3": "ok",
+        "4": "cur"
+       },
+       "ptr": {
+        "4": "next"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "day": 2,
+      "load": 9
+     }
+    },
+    {
+     "note": "Day 3 takes the 2. So capacity 10 needs 3 days. One easy walk, and we compare 3 with the limit.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "weights",
+       "cells": [
+        4,
+        5,
+        3,
+        6,
+        2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "day": 3,
+      "load": 2
+     },
+     "ask": {
+      "q": "The limit is 2 days. What have we learned?",
+      "opts": [
+       "Only that 10 fails",
+       "10 and everything smaller fails",
+       "10 fails, but 9 might still work"
+      ],
+      "a": 1,
+      "why": "A smaller ship never needs fewer days. One failed check throws away every capacity up to 10, and that's what lets us halve the range."
+     }
+    }
+   ]
+  },
+  {
+   "at": "Minimum versus maximum",
+   "type": "predict",
+   "q": "You cut equal pieces from some ribbons and need at least 8 pieces. You want the **longest** piece length that works. Going from short to long, what do the answers look like?",
+   "opts": [
+    "N…N Y…Y, so find the first yes",
+    "Y…Y N…N, so find the first no and step back",
+    "A mix, so binary search won't work"
+   ],
+   "a": 1,
+   "why": "Short pieces are easy to get and long ones aren't, so the yeses come first. The answer is the last yes, which sits right before the first no."
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int k = 5;\n    cout << (12 + k - 1) / k << \" \";\n    cout << (10 + k - 1) / k;\n}",
+   "opts": [
+    "2 2",
+    "3 3",
+    "4 2",
+    "3 2"
+   ],
+   "a": 3,
+   "why": "12 bananas at speed 5 need a third, partly used hour: 16 / 5 is 3. 10 bananas divide evenly, and 14 / 5 is still 2. Adding `k - 1` rounds up only when there's a remainder.",
+   "run": {}
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "bsanswer",
+   "input": {
+    "a": [
+     5,
+     8,
+     12
+    ],
+    "h": 5
+   },
+   "say": "New piles, 5 hours. After each speed, decide which speeds you can forget before you press on."
+  },
+  {
+   "at": "Worked example",
+   "type": "lab",
+   "lab": "bsanswer",
+   "input": {
+    "a": [
+     4,
+     9,
+     12,
+     5
+    ],
+    "h": 9
+   }
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "The largest x that works",
+   "prompt": "`ok(x)` is true for small `x` and false for big ones. Find the **largest** `x` with `ok(x)` true.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nbool ok(long long x){ return x * x <= 50; }\nint main(){ long long lo = 1, hi = 100;",
+   "code": "while (lo < hi) {\n    long long mid = lo + (hi - lo) / 2;\n    if ([[!ok(mid)||ok(mid) == false||not ok(mid)]]) hi = mid;\n    else [[lo = mid + 1]];\n}\nlong long answer = [[lo - 1||hi - 1]];",
+   "post": "cout << answer; }",
+   "hint": "The loop finds the first value that fails. Where is the last one that works?",
+   "why": "It's the same loop as always with the question flipped. It lands on the first failure, and the best working value is right before it."
+  },
+  {
+   "at": "How to recognize it",
+   "type": "sort",
+   "title": "Which way do the answers go?",
+   "say": "Imagine trying every candidate from small to large. Do the noes come first, the yeses, or is there no single switch?",
+   "bins": [
+    "No…no yes…yes: smallest that works",
+    "Yes…yes no…no: largest that works",
+    "No single switch"
+   ],
+   "items": [
+    [
+     "The slowest reading speed that finishes the book in a week",
+     0,
+     "Reading faster never takes longer, so once a speed works, all faster ones do."
+    ],
+    [
+     "The biggest gap you can keep between any two of your k market stalls",
+     1,
+     "Small gaps are easy to keep, big ones aren't. You want the last yes."
+    ],
+    [
+     "Split a list into k parts so that the largest part sum is as small as possible",
+     0,
+     "Think of the candidate as a limit for each part. A higher limit is easier to respect. Don't let the word \"largest\" fool you."
+    ],
+    [
+     "The largest whole number whose square is at most n",
+     1,
+     "Small numbers pass, and from some point on they all fail."
+    ],
+    [
+     "The ticket price that brings in the most money",
+     2,
+     "Too cheap earns little, too expensive scares people off. Income goes up and then down, and there's no yes or no to check."
+    ],
+    [
+     "The highest floor from which a phone survives the drop",
+     1,
+     "If it survives floor 8, it survives floor 7. The yeses come first."
+    ],
+    [
+     "The smallest truck that can move everything in 5 trips",
+     0,
+     "A bigger truck never needs more trips."
+    ],
+    [
+     "A block length for which exactly 3 blocks of the array have a sum over 10",
+     2,
+     "Length 4 could give 3 such blocks, length 5 could give 1 and length 6 could give 3 again. \"Exactly\" breaks the pattern."
+    ]
+   ],
+   "why": "Finish the sentence \"if x works, then x + 1 works too\" or \"then x − 1 works too\". If neither is true, binary search on the answer won't help."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "Koko has piles `[3, 6, 7, 11]` and only 4 hours, so she needs speed 11. Someone sets `hi = 10`. What does the template return?",
+   "opts": [
+    "11",
+    "10",
+    "−1",
+    "Nothing, it loops forever"
+   ],
+   "a": 1,
+   "why": "Every speed it tests fails, so `lo` climbs until it meets `hi`. The template never tests `hi` itself, so it returns 10 without any warning. That's why `hi` needs a reason."
+  }
+ ]
+}

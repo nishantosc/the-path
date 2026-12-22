@@ -1,11 +1,916 @@
-{ "items": [
-  {"at":"1. Logarithms: how many times can I halve?","type":"predict","q":"An algorithm halves its input every step. You go from a million items to a billion. How many more steps does it take?","opts":["About 10 more","About twice as many","About 1000 times as many"],"a":0,"why":"A thousand times more data is about 10 more halvings, because 2¹⁰ ≈ 1000. So roughly 20 steps become 30."},
-  {"at":"3. Geometric series: the last term wins","type":"viz","algo":"dynarr","input":{"n":9},"say":"Keep an eye on the copies: 1, then 2, then 4, then 8. Compare their total with the number of pushes."},
-  {"at":"4. Harmonic series: the sieve-style loop","type":"viz","algo":"custom","title":"Three nested loops, three sums","say":"Each bar is how often the inner loop runs in one round of the outer loop. The total work is all the bars together.","frames":[{"note":"Here n is 8 and the inner loop starts at i. It runs 8 times, then 7, then 6. The bars make a triangle.","rows":[{"k":"bars","label":"inner runs per round, j from i to n","cells":[8,7,6,5,4,3,2,1],"st":{"0":"win","1":"win","2":"win","3":"win","4":"win","5":"win","6":"win","7":"win"},"ptr":{}},{"k":"text","t":"total 36, about n²/2"}]},{"note":"Now the outer loop halves i, and the inner loop runs i times.","rows":[{"k":"bars","label":"inner runs per round, i halves","cells":[8,4,2,1],"st":{"0":"cur"},"ptr":{}}],"ask":{"q":"What's the total, compared with the first bar?","opts":["Less than twice the first bar","Four times the first bar","The first bar squared"],"a":0,"why":"8 + 4 + 2 + 1 = 15, just under 16. Halving bars never add up to more than twice the biggest."}},{"note":"So this one is linear. The first bar decides everything.","rows":[{"k":"bars","label":"inner runs per round, i halves","cells":[8,4,2,1],"st":{"0":"win","1":"win","2":"win","3":"win"},"ptr":{}},{"k":"text","t":"total 15, less than 2n"}]},{"note":"Now j jumps by i. Round one does 8 steps, round two does 4, round three only 2.","rows":[{"k":"bars","label":"inner runs per round, j += i","cells":[8,4,2,2,1,1,1,1],"st":{"0":"cur","1":"cur","2":"cur"},"ptr":{}}],"ask":{"q":"Where should the total land?","opts":["Between the halving loop and the triangle","The same as the triangle","Below the halving loop"],"a":0,"why":"The bars drop fast, but there's a long tail of small ones that the halving loop doesn't have."}},{"note":"The tail adds up slowly. This is the harmonic sum, about n log n.","rows":[{"k":"bars","label":"inner runs per round, j += i","cells":[8,4,2,2,1,1,1,1],"st":{"0":"win","1":"win","2":"win","3":"win","4":"win","5":"win","6":"win","7":"win"},"ptr":{}},{"k":"text","t":"total 20"}]}]},
-  {"at":"5. Floors and ceilings","type":"type","title":"Round up without floating point","prompt":"You pack `n` items into boxes that hold `k` each. A last, partly filled box still counts. Use only integers.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main() { int n = 7, k = 2;","code":"int boxes = [[(n + k - 1) / k||(n - 1 + k) / k||(k + n - 1) / k||(n - 1) / k + 1||1 + (n - 1) / k||n / k + (n % k != 0)||n / k + (n % k > 0)]];","post":"cout << boxes; }","hint":"Add just enough before dividing that any leftover pushes you to the next box.","why":"With n = 8 and k = 2 you add 1 and still get 4. With n = 7 the same 1 tips you from 3 to 4. Adding a full `k` would be one too many for exact multiples."},
-  {"at":"6. Writing T(n) from code","type":"predict","q":"Which recurrence fits this function?","code":"int f(int n) {\n    if (n <= 1) return 1;\n    int r = f(n / 3);\n    int s = 0;\n    for (int i = 0; i < n; i++) s += i % 2;\n    return r + r + s;\n}","opts":["T(n) = 2T(n/3) + c","T(n) = T(n/3) + n","T(n) = 2T(n/3) + n"],"a":1,"why":"`r` is used twice but computed once, so there's one recursive call. The loop adds n steps of work outside it. Count calls, not how often the result appears."},
-  {"at":"8. Solving with a recursion tree","type":"viz","algo":"custom","title":"Same tree, different winner","say":"Two functions, both with two calls on half. Only the work per call differs. Add up each level.","frames":[{"note":"First function: a loop of n, then two calls on half. With n = 8, the top call does 8 steps.","rows":[{"k":"graph","h":56,"nodes":[{"id":"0_0","label":"8","x":50,"y":8,"st":"cur"},{"id":"1_0","label":"4","x":27,"y":28,"st":"dim"},{"id":"1_1","label":"4","x":73,"y":28,"st":"dim"},{"id":"2_0","label":"2","x":14,"y":48,"st":"dim"},{"id":"2_1","label":"2","x":38,"y":48,"st":"dim"},{"id":"2_2","label":"2","x":62,"y":48,"st":"dim"},{"id":"2_3","label":"2","x":86,"y":48,"st":"dim"}],"edges":[{"a":"0_0","b":"1_0"},{"a":"0_0","b":"1_1"},{"a":"1_0","b":"2_0"},{"a":"1_0","b":"2_1"},{"a":"1_1","b":"2_2"},{"a":"1_1","b":"2_3"}]},{"k":"text","t":"level 0: 8"}]},{"note":"Two calls on size 4 do 4 steps each.","rows":[{"k":"graph","h":56,"nodes":[{"id":"0_0","label":"8","x":50,"y":8,"st":"win"},{"id":"1_0","label":"4","x":27,"y":28,"st":"cur"},{"id":"1_1","label":"4","x":73,"y":28,"st":"cur"},{"id":"2_0","label":"2","x":14,"y":48,"st":"dim"},{"id":"2_1","label":"2","x":38,"y":48,"st":"dim"},{"id":"2_2","label":"2","x":62,"y":48,"st":"dim"},{"id":"2_3","label":"2","x":86,"y":48,"st":"dim"}],"edges":[{"a":"0_0","b":"1_0"},{"a":"0_0","b":"1_1"},{"a":"1_0","b":"2_0"},{"a":"1_0","b":"2_1"},{"a":"1_1","b":"2_2"},{"a":"1_1","b":"2_3"}]},{"k":"text","t":"level 0: 8 · level 1: 4 + 4 = 8"}],"ask":{"q":"What does the next level add up to?","opts":["2","4","8"],"a":2,"why":"There are four calls now, each doing 2 steps. Twice the calls, half the work each."}},{"note":"Every level costs n. So the total is n times the number of levels: n log n.","rows":[{"k":"graph","h":56,"nodes":[{"id":"0_0","label":"8","x":50,"y":8,"st":"win"},{"id":"1_0","label":"4","x":27,"y":28,"st":"win"},{"id":"1_1","label":"4","x":73,"y":28,"st":"win"},{"id":"2_0","label":"2","x":14,"y":48,"st":"cur"},{"id":"2_1","label":"2","x":38,"y":48,"st":"cur"},{"id":"2_2","label":"2","x":62,"y":48,"st":"cur"},{"id":"2_3","label":"2","x":86,"y":48,"st":"cur"}],"edges":[{"a":"0_0","b":"1_0"},{"a":"0_0","b":"1_1"},{"a":"1_0","b":"2_0"},{"a":"1_0","b":"2_1"},{"a":"1_1","b":"2_2"},{"a":"1_1","b":"2_3"}]},{"k":"text","t":"8 · 8 · 8 ... every level ties"}]},{"note":"Second function: no loop, just 1 step per call. Same tree, new labels.","rows":[{"k":"graph","h":56,"nodes":[{"id":"0_0","label":"1","x":50,"y":8,"st":"cur"},{"id":"1_0","label":"1","x":27,"y":28,"st":"dim"},{"id":"1_1","label":"1","x":73,"y":28,"st":"dim"},{"id":"2_0","label":"1","x":14,"y":48,"st":"dim"},{"id":"2_1","label":"1","x":38,"y":48,"st":"dim"},{"id":"2_2","label":"1","x":62,"y":48,"st":"dim"},{"id":"2_3","label":"1","x":86,"y":48,"st":"dim"}],"edges":[{"a":"0_0","b":"1_0"},{"a":"0_0","b":"1_1"},{"a":"1_0","b":"2_0"},{"a":"1_0","b":"2_1"},{"a":"1_1","b":"2_2"},{"a":"1_1","b":"2_3"}]},{"k":"text","t":"level 0: 1"}],"ask":{"q":"Which level does the most work now?","opts":["The top","They all tie","The bottom"],"a":2,"why":"Each call costs the same, so the level with the most calls wins, and that's the last one."}},{"note":"1, then 2, then 4. The levels double, so the bottom decides: n leaves, linear time.","rows":[{"k":"graph","h":56,"nodes":[{"id":"0_0","label":"1","x":50,"y":8,"st":"win"},{"id":"1_0","label":"1","x":27,"y":28,"st":"win"},{"id":"1_1","label":"1","x":73,"y":28,"st":"win"},{"id":"2_0","label":"1","x":14,"y":48,"st":"cur"},{"id":"2_1","label":"1","x":38,"y":48,"st":"cur"},{"id":"2_2","label":"1","x":62,"y":48,"st":"cur"},{"id":"2_3","label":"1","x":86,"y":48,"st":"cur"}],"edges":[{"a":"0_0","b":"1_0"},{"a":"0_0","b":"1_1"},{"a":"1_0","b":"2_0"},{"a":"1_0","b":"2_1"},{"a":"1_1","b":"2_2"},{"a":"1_1","b":"2_3"}]},{"k":"text","t":"1 + 2 + 4 + ... + n, less than 2n"}]}]},
-  {"at":"9. The master theorem, in plain words","type":"predict","q":"Solve T(n) = 3T(n/2) + n².","opts":["O(n^1.585)","O(n² log n)","O(n²)"],"a":2,"why":"a = 3 and b^d = 2² = 4. Since 3 < 4, each level does only 3/4 of the work above it, so the root wins and its n² decides. The exponent log₂ 3 ≈ 1.585 only matters when the leaves win."},
-  {"at":"10. When the master theorem doesn't apply","type":"predict","q":"A function loops over its n elements, then calls itself once on n − 2. How does the time grow?","opts":["O(n)","O(n log n)","O(n²)"],"a":2,"why":"It subtracts, so unroll: n + (n − 2) + (n − 4) + ... That's about n/2 terms with an average near n/2, so roughly n²/4. Shrinking by 2 instead of 1 only changes the constant."},
-  {"at":"The guide: finding the complexity of any loop or recursive function","type":"recall","q":"You see two nested loops. How do you decide whether to multiply the counts or add them up?","answer":"Ask whether the inner count depends on the outer variable. If it **doesn't**, every round costs the same, so multiply. If it **does**, write the inner count as a formula in `i` and add it over all rounds. Then see which sum it is: triangle, halving or n/i."}
-] }
+{
+ "items": [
+  {
+   "at": "1. Logarithms: how many times can I halve?",
+   "type": "explore",
+   "scene": "halving",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "1. Logarithms: how many times can I halve?",
+   "type": "predict",
+   "q": "An algorithm halves its input every step. You go from a million items to a billion. How many more steps does it take?",
+   "opts": [
+    "About 10 more",
+    "About twice as many",
+    "About 1000 times as many"
+   ],
+   "a": 0,
+   "why": "A thousand times more data is about 10 more halvings, because 2¹⁰ ≈ 1000. So roughly 20 steps become 30."
+  },
+  {
+   "at": "2. Arithmetic series: Gauss's trick",
+   "type": "explore",
+   "scene": "stairs",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "3. Geometric series: the last term wins",
+   "type": "viz",
+   "algo": "dynarr",
+   "input": {
+    "n": 9
+   },
+   "say": "Keep an eye on the copies: 1, then 2, then 4, then 8. Compare their total with the number of pushes."
+  },
+  {
+   "at": "3. Geometric series: the last term wins",
+   "type": "trace",
+   "title": "Add up a halving loop",
+   "say": "The outer loop halves `i`, the inner loop runs `i` times, and `total` counts everything. We start with n = 20. Before you begin, guess: will `total` pass 40?",
+   "code": "int total = 0;\nfor (int i = n; i > 0; i /= 2) {\n    int inner = 0;\n    for (int j = 0; j < i; j++) inner++;\n    total += inner;\n}\ncout << total;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 20;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "n",
+     "i"
+    ],
+    "5": [
+     "i",
+     "inner",
+     "total"
+    ],
+    "7": [
+     "total"
+    ]
+   },
+   "ask": [
+    "total",
+    "i"
+   ],
+   "why": "20 + 10 + 5 + 2 + 1 = 38. The first round did more than half of all the work, and the rest never catches up to another 20. That's why this nested loop is O(n), not O(n log n).",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "n": "20",
+      "i": "20"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "i": "20",
+      "inner": "20",
+      "total": "0"
+     },
+     "ask": "total"
+    },
+    {
+     "l": 3,
+     "v": {
+      "n": "20",
+      "i": "10"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 5,
+     "v": {
+      "i": "10",
+      "inner": "10",
+      "total": "20"
+     },
+     "ask": "total"
+    },
+    {
+     "l": 3,
+     "v": {
+      "n": "20",
+      "i": "5"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 5,
+     "v": {
+      "i": "5",
+      "inner": "5",
+      "total": "30"
+     },
+     "ask": "total"
+    },
+    {
+     "l": 3,
+     "v": {
+      "n": "20",
+      "i": "2"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 5,
+     "v": {
+      "i": "2",
+      "inner": "2",
+      "total": "35"
+     },
+     "ask": "total"
+    },
+    {
+     "l": 3,
+     "v": {
+      "n": "20",
+      "i": "1"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 5,
+     "v": {
+      "i": "1",
+      "inner": "1",
+      "total": "37"
+     },
+     "ask": "total"
+    },
+    {
+     "l": 7,
+     "v": {
+      "total": "38"
+     },
+     "ask": "total"
+    }
+   ],
+   "stamp": 299
+  },
+  {
+   "at": "4. Harmonic series: the sieve-style loop",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Three nested loops, three sums",
+   "say": "Each bar is how often the inner loop runs in one round of the outer loop. The total work is all the bars together.",
+   "frames": [
+    {
+     "note": "Here n is 8 and the inner loop starts at i. It runs 8 times, then 7, then 6. The bars make a triangle.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "inner runs per round, j from i to n",
+       "cells": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "win",
+        "6": "win",
+        "7": "win"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "text",
+       "t": "total 36, about n²/2"
+      }
+     ]
+    },
+    {
+     "note": "Now the outer loop halves i, and the inner loop runs i times.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "inner runs per round, i halves",
+       "cells": [
+        8,
+        4,
+        2,
+        1
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "What's the total, compared with the first bar?",
+      "opts": [
+       "Less than twice the first bar",
+       "Four times the first bar",
+       "The first bar squared"
+      ],
+      "a": 0,
+      "why": "8 + 4 + 2 + 1 = 15, just under 16. Halving bars never add up to more than twice the biggest."
+     }
+    },
+    {
+     "note": "So this one is linear. The first bar decides everything.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "inner runs per round, i halves",
+       "cells": [
+        8,
+        4,
+        2,
+        1
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "text",
+       "t": "total 15, less than 2n"
+      }
+     ]
+    },
+    {
+     "note": "Now j jumps by i. Round one does 8 steps, round two does 4, round three only 2.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "inner runs per round, j += i",
+       "cells": [
+        8,
+        4,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "cur",
+        "1": "cur",
+        "2": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "Where should the total land?",
+      "opts": [
+       "Between the halving loop and the triangle",
+       "The same as the triangle",
+       "Below the halving loop"
+      ],
+      "a": 0,
+      "why": "The bars drop fast, but there's a long tail of small ones that the halving loop doesn't have."
+     }
+    },
+    {
+     "note": "The tail adds up slowly. This is the harmonic sum, about n log n.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "inner runs per round, j += i",
+       "cells": [
+        8,
+        4,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "win",
+        "6": "win",
+        "7": "win"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "text",
+       "t": "total 20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "5. Floors and ceilings",
+   "type": "type",
+   "title": "Round up without floating point",
+   "prompt": "You pack `n` items into boxes that hold `k` each. A last, partly filled box still counts. Use only integers.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() { int n = 7, k = 2;",
+   "code": "int boxes = [[(n + k - 1) / k||(n - 1 + k) / k||(k + n - 1) / k||(n - 1) / k + 1||1 + (n - 1) / k||n / k + (n % k != 0)||n / k + (n % k > 0)]];",
+   "post": "cout << boxes; }",
+   "hint": "Add just enough before dividing that any leftover pushes you to the next box.",
+   "why": "With n = 8 and k = 2 you add 1 and still get 4. With n = 7 the same 1 tips you from 3 to 4. Adding a full `k` would be one too many for exact multiples."
+  },
+  {
+   "at": "6. Writing T(n) from code",
+   "type": "predict",
+   "q": "Which recurrence fits this function?",
+   "code": "int f(int n) {\n    if (n <= 1) return 1;\n    int r = f(n / 3);\n    int s = 0;\n    for (int i = 0; i < n; i++) s += i % 2;\n    return r + r + s;\n}",
+   "opts": [
+    "T(n) = 2T(n/3) + c",
+    "T(n) = T(n/3) + n",
+    "T(n) = 2T(n/3) + n"
+   ],
+   "a": 1,
+   "why": "`r` is used twice but computed once, so there's one recursive call. The loop adds n steps of work outside it. Count calls, not how often the result appears."
+  },
+  {
+   "at": "8. Solving with a recursion tree",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Same tree, different winner",
+   "say": "Two functions, both with two calls on half. Only the work per call differs. Add up each level.",
+   "frames": [
+    {
+     "note": "First function: a loop of n, then two calls on half. With n = 8, the top call does 8 steps.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0_0",
+         "label": "8",
+         "x": 50,
+         "y": 8,
+         "st": "cur"
+        },
+        {
+         "id": "1_0",
+         "label": "4",
+         "x": 27,
+         "y": 28,
+         "st": "dim"
+        },
+        {
+         "id": "1_1",
+         "label": "4",
+         "x": 73,
+         "y": 28,
+         "st": "dim"
+        },
+        {
+         "id": "2_0",
+         "label": "2",
+         "x": 14,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_1",
+         "label": "2",
+         "x": 38,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_2",
+         "label": "2",
+         "x": 62,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_3",
+         "label": "2",
+         "x": 86,
+         "y": 48,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0_0",
+         "b": "1_0"
+        },
+        {
+         "a": "0_0",
+         "b": "1_1"
+        },
+        {
+         "a": "1_0",
+         "b": "2_0"
+        },
+        {
+         "a": "1_0",
+         "b": "2_1"
+        },
+        {
+         "a": "1_1",
+         "b": "2_2"
+        },
+        {
+         "a": "1_1",
+         "b": "2_3"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "level 0: 8"
+      }
+     ]
+    },
+    {
+     "note": "Two calls on size 4 do 4 steps each.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0_0",
+         "label": "8",
+         "x": 50,
+         "y": 8,
+         "st": "win"
+        },
+        {
+         "id": "1_0",
+         "label": "4",
+         "x": 27,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "1_1",
+         "label": "4",
+         "x": 73,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "2_0",
+         "label": "2",
+         "x": 14,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_1",
+         "label": "2",
+         "x": 38,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_2",
+         "label": "2",
+         "x": 62,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_3",
+         "label": "2",
+         "x": 86,
+         "y": 48,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0_0",
+         "b": "1_0"
+        },
+        {
+         "a": "0_0",
+         "b": "1_1"
+        },
+        {
+         "a": "1_0",
+         "b": "2_0"
+        },
+        {
+         "a": "1_0",
+         "b": "2_1"
+        },
+        {
+         "a": "1_1",
+         "b": "2_2"
+        },
+        {
+         "a": "1_1",
+         "b": "2_3"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "level 0: 8 · level 1: 4 + 4 = 8"
+      }
+     ],
+     "ask": {
+      "q": "What does the next level add up to?",
+      "opts": [
+       "2",
+       "4",
+       "8"
+      ],
+      "a": 2,
+      "why": "There are four calls now, each doing 2 steps. Twice the calls, half the work each."
+     }
+    },
+    {
+     "note": "Every level costs n. So the total is n times the number of levels: n log n.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0_0",
+         "label": "8",
+         "x": 50,
+         "y": 8,
+         "st": "win"
+        },
+        {
+         "id": "1_0",
+         "label": "4",
+         "x": 27,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "1_1",
+         "label": "4",
+         "x": 73,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "2_0",
+         "label": "2",
+         "x": 14,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "2_1",
+         "label": "2",
+         "x": 38,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "2_2",
+         "label": "2",
+         "x": 62,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "2_3",
+         "label": "2",
+         "x": 86,
+         "y": 48,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0_0",
+         "b": "1_0"
+        },
+        {
+         "a": "0_0",
+         "b": "1_1"
+        },
+        {
+         "a": "1_0",
+         "b": "2_0"
+        },
+        {
+         "a": "1_0",
+         "b": "2_1"
+        },
+        {
+         "a": "1_1",
+         "b": "2_2"
+        },
+        {
+         "a": "1_1",
+         "b": "2_3"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "8 · 8 · 8 ... every level ties"
+      }
+     ]
+    },
+    {
+     "note": "Second function: no loop, just 1 step per call. Same tree, new labels.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0_0",
+         "label": "1",
+         "x": 50,
+         "y": 8,
+         "st": "cur"
+        },
+        {
+         "id": "1_0",
+         "label": "1",
+         "x": 27,
+         "y": 28,
+         "st": "dim"
+        },
+        {
+         "id": "1_1",
+         "label": "1",
+         "x": 73,
+         "y": 28,
+         "st": "dim"
+        },
+        {
+         "id": "2_0",
+         "label": "1",
+         "x": 14,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_1",
+         "label": "1",
+         "x": 38,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_2",
+         "label": "1",
+         "x": 62,
+         "y": 48,
+         "st": "dim"
+        },
+        {
+         "id": "2_3",
+         "label": "1",
+         "x": 86,
+         "y": 48,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0_0",
+         "b": "1_0"
+        },
+        {
+         "a": "0_0",
+         "b": "1_1"
+        },
+        {
+         "a": "1_0",
+         "b": "2_0"
+        },
+        {
+         "a": "1_0",
+         "b": "2_1"
+        },
+        {
+         "a": "1_1",
+         "b": "2_2"
+        },
+        {
+         "a": "1_1",
+         "b": "2_3"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "level 0: 1"
+      }
+     ],
+     "ask": {
+      "q": "Which level does the most work now?",
+      "opts": [
+       "The top",
+       "They all tie",
+       "The bottom"
+      ],
+      "a": 2,
+      "why": "Each call costs the same, so the level with the most calls wins, and that's the last one."
+     }
+    },
+    {
+     "note": "1, then 2, then 4. The levels double, so the bottom decides: n leaves, linear time.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "0_0",
+         "label": "1",
+         "x": 50,
+         "y": 8,
+         "st": "win"
+        },
+        {
+         "id": "1_0",
+         "label": "1",
+         "x": 27,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "1_1",
+         "label": "1",
+         "x": 73,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "2_0",
+         "label": "1",
+         "x": 14,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "2_1",
+         "label": "1",
+         "x": 38,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "2_2",
+         "label": "1",
+         "x": 62,
+         "y": 48,
+         "st": "cur"
+        },
+        {
+         "id": "2_3",
+         "label": "1",
+         "x": 86,
+         "y": 48,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0_0",
+         "b": "1_0"
+        },
+        {
+         "a": "0_0",
+         "b": "1_1"
+        },
+        {
+         "a": "1_0",
+         "b": "2_0"
+        },
+        {
+         "a": "1_0",
+         "b": "2_1"
+        },
+        {
+         "a": "1_1",
+         "b": "2_2"
+        },
+        {
+         "a": "1_1",
+         "b": "2_3"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "1 + 2 + 4 + ... + n, less than 2n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "9. The master theorem, in plain words",
+   "type": "predict",
+   "q": "Solve T(n) = 3T(n/2) + n².",
+   "opts": [
+    "O(n^1.585)",
+    "O(n² log n)",
+    "O(n²)"
+   ],
+   "a": 2,
+   "why": "a = 3 and b^d = 2² = 4. Since 3 < 4, each level does only 3/4 of the work above it, so the root wins and its n² decides. The exponent log₂ 3 ≈ 1.585 only matters when the leaves win."
+  },
+  {
+   "at": "10. When the master theorem doesn't apply",
+   "type": "predict",
+   "q": "A function loops over its n elements, then calls itself once on n − 2. How does the time grow?",
+   "opts": [
+    "O(n)",
+    "O(n log n)",
+    "O(n²)"
+   ],
+   "a": 2,
+   "why": "It subtracts, so unroll: n + (n − 2) + (n − 4) + ... That's about n/2 terms with an average near n/2, so roughly n²/4. Shrinking by 2 instead of 1 only changes the constant."
+  },
+  {
+   "at": "The guide: finding the complexity of any loop or recursive function",
+   "type": "recall",
+   "q": "You see two nested loops. How do you decide whether to multiply the counts or add them up?",
+   "answer": "Ask whether the inner count depends on the outer variable. If it **doesn't**, every round costs the same, so multiply. If it **does**, write the inner count as a formula in `i` and add it over all rounds. Then see which sum it is: triangle, halving or n/i."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Which sum is hiding in here?",
+   "say": "Loops and recurrences mixed. For loops, ask how often the inner part runs in each round. For recurrences, ask who wins: the root, the leaves, or nobody.",
+   "bins": [
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(n²)"
+   ],
+   "items": [
+    [
+     "`for (i = n; i > 0; i /= 2)` around `for (j = 0; j < i; j++)`",
+     1,
+     "n + n/2 + n/4 + ... stays below 2n. Shrinking geometric sums belong to their first term."
+    ],
+    [
+     "`for (i = 1; i < n; i *= 2)` around `for (j = 0; j < n; j++)`",
+     2,
+     "The inner loop ignores `i` and always runs n times, so here you really do multiply: n in each of log n rounds."
+    ],
+    [
+     "`for (i = 0; i < n; i++)` around `for (j = i; j < n; j++)`",
+     3,
+     "The triangle: n + (n − 1) + ... + 1, about n²/2."
+    ],
+    [
+     "`for (i = 1; i <= n; i++)` around `for (j = i; j <= n; j += i)`",
+     2,
+     "n/1 + n/2 + n/3 + ... is the harmonic sum. It looks like the triangle, but the rounds shrink much faster."
+    ],
+    [
+     "T(n) = T(n/2) + c",
+     0,
+     "One call on half, constant work. That's binary search."
+    ],
+    [
+     "T(n) = 2T(n/2) + c",
+     1,
+     "Two calls on half. The levels double, 1 + 2 + 4 + ..., so the n leaves win."
+    ],
+    [
+     "T(n) = 2T(n/2) + n",
+     2,
+     "Twice the calls, half the work each. Every level costs n, and there are about log n levels."
+    ],
+    [
+     "T(n) = T(n/2) + n",
+     1,
+     "A single chain: n + n/2 + n/4 + ... The root wins."
+    ]
+   ],
+   "why": "Halving only gives a logarithm by itself. Always look at the work per round or per level, and add it up."
+  }
+ ]
+}

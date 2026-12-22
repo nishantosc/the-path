@@ -1,10 +1,311 @@
-{ "items": [
-  { "at": "Step 2: a set (O(n) time, O(n) memory)", "type": "predict", "q": "An array holds 5 numbers, and they can be anything at all. What's the largest answer the question \"smallest missing positive\" could ever have?", "opts": ["5", "6", "One more than the largest value in the array", "There's no limit"], "a": 1, "why": "To push the answer up, the array has to contain 1, then 2, then 3, and so on. Five numbers can cover 1 to 5 at best, so the answer is 6 at most. A huge value like 10⁹ just wastes a slot." },
-  { "at": "Step 4b: the version with negative numbers: cyclic placement", "type": "viz", "algo": "missing", "input": { "a": [3, 4, -1, 1] }, "say": "Watch what comes back after each swap. We stay at the same index until the number sitting there has no seat to go to." },
-  { "at": "Step 4b: the version with negative numbers: cyclic placement", "type": "type", "title": "The swap loop", "prompt": "Keep swapping while the value at `i` is in range (written for you) and its seat doesn't already hold that same value. Each swap sends `a[i]` to its seat.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {3,4,-1,1}; int n = a.size();", "code": "for (int i = 0; i < n; i++)\n    while (a[i] >= 1 && a[i] <= n && [[a[a[i] - 1] != a[i]||a[i] != a[a[i] - 1]]])\n        swap(a[i], [[a[a[i] - 1]]]);", "post": "cout << a[0]; }", "hint": "Value `v` sits at index `v - 1`, and here `v` is `a[i]`.", "why": "We compare with what's in the target seat, not with `i + 1`. That way two equal numbers can't swap with each other forever." },
-  { "at": "Idea 2: Max subarray sum (Kadane's algorithm)", "type": "predict", "q": "Look at every subarray that ends exactly at index 4. The best of them has sum −6. Next comes `a[5] = 2`. What's the best sum of a subarray that ends exactly at index 5?", "opts": ["−4", "0", "2", "−6"], "a": 2, "why": "You have two choices: continue an old subarray, which gives −6 + 2 = −4 at best, or start again with just `[2]`. Starting again wins. And 0 would need an empty subarray, which isn't allowed." },
-  { "at": "The smaller question", "type": "viz", "algo": "kadane", "input": { "a": [-2, 1, -3, 4, -1, 2, 1, -5, 4] }, "say": "At each number, decide before the picture does: extend or restart? The sign of the sum so far is all you need." },
-  { "at": "The code", "type": "order", "title": "Kadane that remembers where", "prompt": "Put the loop together. `cur` and `best` already start at `a[0]`, and `s`, `bestL`, `bestR` start at 0.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<long long> a = {-2,1,-3,4}; int n = a.size(); long long cur = a[0], best = a[0]; int s = 0, bestL = 0, bestR = 0;", "lines": ["for (int i = 1; i < n; i++) {", "    if (a[i] > cur + a[i]) {", "        cur = a[i]; s = i;", "    } else {", "        cur += a[i];", "    }", "    if (cur > best) { best = cur; bestL = s; bestR = i; }", "}"], "extra": ["    if (a[i] > cur) {"], "post": "cout << best << bestL << bestR; }", "hint": "We restart when `a[i]` alone beats the extended sum, not when it beats the old sum.", "why": "With `cur = 4` and `a[i] = 5`, the test `a[i] > cur` would restart at 5 and throw away a sum of 9. The start `s` moves only when we truly start fresh." },
-  { "at": "The template", "type": "predict", "q": "This is the \"reset to 0\" version, but two lines are in a different order. What does it print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {-3, -1, -2};\n    int cur = 0, best = a[0];\n    for (int x : a) {\n        cur += x;\n        if (cur < 0) cur = 0;\n        best = max(best, cur);\n    }\n    cout << best;\n}", "opts": ["-1", "-3", "-6", "0"], "a": 3, "why": "The reset runs before `best` looks at `cur`, so `best` only ever sees 0, the sum of an empty subarray. Starting `best` at `a[0]` didn't save it. Update `best` first, or use the `max(a[i], cur + a[i])` form, and you get −1.", "run": {} },
-  { "at": "Common traps (and how to dodge them)", "type": "recall", "q": "Sign marking moves nothing and is easy to write. When can't you use it as it is, and what do you do instead?", "answer": "When the array may hold zeros or negatives. The minus sign is our tick mark, so an original −5 looks already ticked, and a 0 can't be ticked at all. Either change every value ≤ 0 to n + 1 first, or use **cyclic placement**, which simply ignores values outside 1 to n." }
-] }
+{
+ "items": [
+  {
+   "at": "Step 2: a set (O(n) time, O(n) memory)",
+   "type": "predict",
+   "q": "An array holds 5 numbers, and they can be anything at all. What's the largest answer the question \"smallest missing positive\" could ever have?",
+   "opts": [
+    "5",
+    "6",
+    "One more than the largest value in the array",
+    "There's no limit"
+   ],
+   "a": 1,
+   "why": "To push the answer up, the array has to contain 1, then 2, then 3, and so on. Five numbers can cover 1 to 5 at best, so the answer is 6 at most. A huge value like 10⁹ just wastes a slot."
+  },
+  {
+   "at": "Step 4b: the version with negative numbers: cyclic placement",
+   "type": "viz",
+   "algo": "missing",
+   "input": {
+    "a": [
+     3,
+     4,
+     -1,
+     1
+    ]
+   },
+   "say": "Watch what comes back after each swap. We stay at the same index until the number sitting there has no seat to go to."
+  },
+  {
+   "at": "Step 4b: the version with negative numbers: cyclic placement",
+   "type": "lab",
+   "lab": "missing"
+  },
+  {
+   "at": "Step 4b: the version with negative numbers: cyclic placement",
+   "type": "type",
+   "title": "The swap loop",
+   "prompt": "Keep swapping while the value at `i` is in range (written for you) and its seat doesn't already hold that same value. Each swap sends `a[i]` to its seat.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {3,4,-1,1}; int n = a.size();",
+   "code": "for (int i = 0; i < n; i++)\n    while (a[i] >= 1 && a[i] <= n && [[a[a[i] - 1] != a[i]||a[i] != a[a[i] - 1]]])\n        swap(a[i], [[a[a[i] - 1]]]);",
+   "post": "cout << a[0]; }",
+   "hint": "Value `v` sits at index `v - 1`, and here `v` is `a[i]`.",
+   "why": "We compare with what's in the target seat, not with `i + 1`. That way two equal numbers can't swap with each other forever."
+  },
+  {
+   "at": "Idea 2: Max subarray sum (Kadane's algorithm)",
+   "type": "predict",
+   "q": "Look at every subarray that ends exactly at index 4. The best of them has sum −6. Next comes `a[5] = 2`. What's the best sum of a subarray that ends exactly at index 5?",
+   "opts": [
+    "−4",
+    "0",
+    "2",
+    "−6"
+   ],
+   "a": 2,
+   "why": "You have two choices: continue an old subarray, which gives −6 + 2 = −4 at best, or start again with just `[2]`. Starting again wins. And 0 would need an empty subarray, which isn't allowed."
+  },
+  {
+   "at": "The smaller question",
+   "type": "viz",
+   "algo": "kadane",
+   "input": {
+    "a": [
+     -2,
+     1,
+     -3,
+     4,
+     -1,
+     2,
+     1,
+     -5,
+     4
+    ]
+   },
+   "say": "At each number, decide before the picture does: extend or restart? The sign of the sum so far is all you need."
+  },
+  {
+   "at": "The smaller question",
+   "type": "lab",
+   "lab": "kadane"
+  },
+  {
+   "at": "The code",
+   "type": "order",
+   "title": "Kadane that remembers where",
+   "prompt": "Put the loop together. `cur` and `best` already start at `a[0]`, and `s`, `bestL`, `bestR` start at 0.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<long long> a = {-2,1,-3,4}; int n = a.size(); long long cur = a[0], best = a[0]; int s = 0, bestL = 0, bestR = 0;",
+   "lines": [
+    "for (int i = 1; i < n; i++) {",
+    "    if (a[i] > cur + a[i]) {",
+    "        cur = a[i]; s = i;",
+    "    } else {",
+    "        cur += a[i];",
+    "    }",
+    "    if (cur > best) { best = cur; bestL = s; bestR = i; }",
+    "}"
+   ],
+   "extra": [
+    "    if (a[i] > cur) {"
+   ],
+   "post": "cout << best << bestL << bestR; }",
+   "hint": "We restart when `a[i]` alone beats the extended sum, not when it beats the old sum.",
+   "why": "With `cur = 4` and `a[i] = 5`, the test `a[i] > cur` would restart at 5 and throw away a sum of 9. The start `s` moves only when we truly start fresh."
+  },
+  {
+   "at": "The code",
+   "type": "trace",
+   "title": "Watch Kadane think",
+   "say": "Each stop shows the variables just before the highlighted line runs. Fill in the one marked with a question mark.",
+   "code": "int cur = 0, best = a[0];\nfor (int x : a) {\n    cur = max(cur + x, x);\n    best = max(best, cur);\n}\ncout << best;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {-2, 3, -1, 4, -5};",
+   "post": "}",
+   "watch": {
+    "3": [
+     "a",
+     "x",
+     "cur",
+     "best"
+    ],
+    "4": [
+     "a",
+     "x",
+     "cur",
+     "best"
+    ],
+    "6": [
+     "cur",
+     "best"
+    ]
+   },
+   "ask": [
+    "cur",
+    "best"
+   ],
+   "why": "`best` never goes down, while `cur` falls and recovers. That's why you need both.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "-2",
+      "cur": "0",
+      "best": "-2"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "-2",
+      "cur": "-2",
+      "best": "-2"
+     },
+     "ask": "cur"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "3",
+      "cur": "-2",
+      "best": "-2"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "3",
+      "cur": "3",
+      "best": "-2"
+     },
+     "ask": "cur"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "-1",
+      "cur": "3",
+      "best": "3"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "-1",
+      "cur": "2",
+      "best": "3"
+     },
+     "ask": "cur"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "4",
+      "cur": "2",
+      "best": "3"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "4",
+      "cur": "6",
+      "best": "3"
+     },
+     "ask": "cur"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "-5",
+      "cur": "6",
+      "best": "6"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "-2 3 -1 4 -5",
+      "x": "-5",
+      "cur": "1",
+      "best": "6"
+     },
+     "ask": "cur"
+    },
+    {
+     "l": 6,
+     "v": {
+      "cur": "1",
+      "best": "6"
+     }
+    }
+   ],
+   "stamp": 310
+  },
+  {
+   "at": "The template",
+   "type": "predict",
+   "q": "This is the \"reset to 0\" version, but two lines are in a different order. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {-3, -1, -2};\n    int cur = 0, best = a[0];\n    for (int x : a) {\n        cur += x;\n        if (cur < 0) cur = 0;\n        best = max(best, cur);\n    }\n    cout << best;\n}",
+   "opts": [
+    "-1",
+    "-3",
+    "-6",
+    "0"
+   ],
+   "a": 3,
+   "why": "The reset runs before `best` looks at `cur`, so `best` only ever sees 0, the sum of an empty subarray. Starting `best` at `a[0]` didn't save it. Update `best` first, or use the `max(a[i], cur + a[i])` form, and you get −1.",
+   "run": {}
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "Sign marking moves nothing and is easy to write. When can't you use it as it is, and what do you do instead?",
+   "answer": "When the array may hold zeros or negatives. The minus sign is our tick mark, so an original −5 looks already ticked, and a 0 can't be ticked at all. Either change every value ≤ 0 to n + 1 first, or use **cyclic placement**, which simply ignores values outside 1 to n."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Which tool for which question?",
+   "say": "Decide from the question alone.",
+   "bins": [
+    "Cyclic placement",
+    "Kadane",
+    "Neither"
+   ],
+   "items": [
+    [
+     "Find the one missing number among values 1 to n, using no extra memory",
+     0,
+     "Values 1 to n are also valid positions, so every value has a home."
+    ],
+    [
+     "The largest total of any stretch of neighbouring days",
+     1,
+     "Best contiguous sum is exactly Kadane's question."
+    ],
+    [
+     "Find a value that appears twice in an array of values 1 to n",
+     0,
+     "The second copy finds its home already taken by the same value."
+    ],
+    [
+     "The largest sum of any three values, wherever they are",
+     2,
+     "They don't have to be neighbours. Sorting or tracking the top three does it."
+    ],
+    [
+     "The stretch of a song where likes minus dislikes is highest",
+     1,
+     "Give each second a plus or minus value, then find the best contiguous sum."
+    ],
+    [
+     "The longest stretch whose sum is exactly k, with negative values allowed",
+     2,
+     "That's prefix sums plus a hash map: remember where each prefix sum first appeared."
+    ]
+   ],
+   "why": "Cyclic placement needs values that double as positions. Kadane needs a contiguous stretch and a best sum."
+  }
+ ]
+}

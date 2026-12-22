@@ -1,0 +1,130 @@
+{
+ "items": [
+  {
+   "at": "O",
+   "type": "predict",
+   "q": "Each query says: “the real l is the given l plus your previous answer”. May you sort the queries first and answer them in a better order?",
+   "opts": [
+    "Yes, the queries are all in the input file",
+    "No, this problem is online",
+    "Yes, if you put the answers back in order at the end"
+   ],
+   "a": 1,
+   "why": "All numbers are in the file, but you can't know what query 2 really asks before you've answered query 1. That makes it online. Tricks like Mo's algorithm need offline queries, which means you can read all of them before you answer any."
+  },
+  {
+   "at": "S",
+   "type": "sort",
+   "title": "Subarray, subsequence or neither?",
+   "say": "The array is 3, 1, 4, 1, 5. A subarray is one unbroken piece. A subsequence keeps the order but may skip.",
+   "bins": [
+    "Subarray",
+    "Subsequence, but not a subarray",
+    "Neither"
+   ],
+   "items": [
+    [
+     "`1 4 1`",
+     0,
+     "Positions 1, 2 and 3: one unbroken piece."
+    ],
+    [
+     "`1 5`",
+     0,
+     "Take the second 1. It stands right next to the 5."
+    ],
+    [
+     "`3 1 4 1 5`",
+     0,
+     "The whole array is a subarray of itself."
+    ],
+    [
+     "`3 4 5`",
+     1,
+     "The order is right, but the 1s in between are skipped."
+    ],
+    [
+     "`1 1`",
+     1,
+     "Both 1s are there and in order, but the 4 stands between them."
+    ],
+    [
+     "`4 3`",
+     2,
+     "The 4 comes after the 3 in the array, and even a subsequence must keep the order. It's only a subset."
+    ],
+    [
+     "`1 1 1`",
+     2,
+     "There are only two 1s, and each position can be used once."
+    ]
+   ],
+   "why": "Every subarray is also a subsequence, but not the other way round. This one word in a statement decides whether you think of a sliding window or of DP."
+  },
+  {
+   "at": "Z",
+   "type": "sort",
+   "title": "Which family does the word belong to?",
+   "say": "You see one of these words in an editorial. Which corner of the topics are you in?",
+   "bins": [
+    "Graphs",
+    "Dynamic programming",
+    "Strings",
+    "Range queries"
+   ],
+   "items": [
+    [
+     "Relaxation",
+     0,
+     "Trying to improve a distance through an edge. It's the basic step of Dijkstra and Bellman-Ford."
+    ],
+    [
+     "Condensation",
+     0,
+     "Every strongly connected component shrinks to one node, which leaves a graph without cycles."
+    ],
+    [
+     "Topological order",
+     0,
+     "An order of the nodes in which every edge points forward. DP on a DAG uses it, but the word describes a graph."
+    ],
+    [
+     "Memoization",
+     1,
+     "Recursion that writes down each result the first time. Top-down DP."
+    ],
+    [
+     "Tabulation",
+     1,
+     "Filling the table from the smallest cases up. Bottom-up DP."
+    ],
+    [
+     "Rerooting",
+     1,
+     "It happens on a tree, but it's a DP technique: the answers for one root are turned into answers for all roots."
+    ],
+    [
+     "Trie",
+     2,
+     "A tree of letters in which words with the same beginning share a path."
+    ],
+    [
+     "Z-function",
+     2,
+     "For each position, it tells how many letters agree with the start of the string."
+    ],
+    [
+     "Lazy propagation",
+     3,
+     "A segment tree leaves a note at a node and passes it on only when needed."
+    ],
+    [
+     "Sparse table",
+     3,
+     "Prepared answers for all ranges whose length is a power of two. Any range is covered by two of them."
+    ]
+   ],
+   "why": "If you can name the family, you know which lesson to open. That is already half of understanding an editorial."
+  }
+ ]
+}

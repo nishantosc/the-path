@@ -1,8 +1,251 @@
-{ "items": [
-  {"at":"Types and sizes","type":"type","title":"Back in C++: 64 bits, please","prompt":"This one is **C++**. Multiply the ints `a` and `b` without overflow, and store the result in a type that has 64 bits everywhere.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int a = 100000, b = 100000;","code":"[[long long]] p = [[1LL * a * b||(long long)a * b||a * 1LL * b||(long long) a * b]];","post":"cout << p; }","hint":"Java's `long` and `1L` both need one more L here.","why":"A C++ `long` has only 32 bits on Windows. And as in Java, the multiplication itself must start out wide."},
-  {"at":"Maps and sets","type":"type","title":"Java's version of m[k]++","prompt":"Add 1 to the count of `k`, treating a missing key as 0.","code":"m.put(k, [[m.getOrDefault(k, 0) + 1||1 + m.getOrDefault(k, 0)]]);","hint":"Ask for the value, with a fallback.","why":"C++ creates the missing key for you. In Java, a plain `get` returns `null` for a new key, and `null + 1` crashes.","lang":"java","pre":"","post":""},
-  {"at":"Sorting, min/max, math","type":"predict","q":"Java habit strikes: you sort a C++ `vector<int>` with a comparator that returns `x - y`. What goes wrong?","opts":["Nothing, it sorts ascending","It doesn't compile, C++ wants a bool","It says yes for almost every pair, so the sort is broken"],"a":2,"why":"C++ turns the number into a bool, and every nonzero number is true, negative ones included. So 3 goes before 5 and 5 goes before 3. C++ wants `x < y`."},
-  {"at":"Passing to functions","type":"predict","q":"In Java, a method that writes to its array parameter changes the caller's array. What does this **C++** program print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nvoid change(vector<int> v) { v[0] = 9; }\nint main() {\n    vector<int> a = {1, 2, 3};\n    change(a);\n    cout << a[0];\n}","opts":["9","1","0"],"a":1,"why":"A C++ vector parameter without `&` is a full copy, so the 9 goes into the copy. With `vector<int>& v` it would behave like Java.","run":{}},
-  {"at":"3. Ten bugs you'll make switching between them","type":"predict","q":"Which of these Java lines is the most dangerous, because it compiles and is then usually wrong?","opts":["`if (x = 5)` with an `int x`","`if (word == \"yes\")` with a word from the Scanner","`int n = 9.99;`"],"a":1,"why":"The other two are stopped by the compiler, so you fix them in seconds. Comparing arrows is perfectly legal Java. It just answers a question you didn't ask."},
-  {"at":"4. Exam-day checklist (Java)","type":"type","title":"Three lengths, three spellings","prompt":"`a` is an `int[]`, `s` is a `String`, `list` is an `ArrayList`. Add up their lengths, in that order.","code":"int total = [[a.length]] + [[s.length()]] + [[list.size()]];","hint":"One field and two methods.","why":"The array has a field, so no parentheses. Mixing these up is only a compile error, but it costs marks on paper.","lang":"java","pre":"","post":""}
-] }
+{
+ "items": [
+  {
+   "at": "Types and sizes",
+   "type": "type",
+   "title": "Back in C++: 64 bits, please",
+   "prompt": "This one is **C++**. Multiply the ints `a` and `b` without overflow, and store the result in a type that has 64 bits everywhere.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int a = 100000, b = 100000;",
+   "code": "[[long long]] p = [[1LL * a * b||(long long)a * b||a * 1LL * b||(long long) a * b]];",
+   "post": "cout << p; }",
+   "hint": "Java's `long` and `1L` both need one more L here.",
+   "why": "A C++ `long` has only 32 bits on Windows. And as in Java, the multiplication itself must start out wide."
+  },
+  {
+   "at": "Maps and sets",
+   "type": "type",
+   "title": "Java's version of m[k]++",
+   "prompt": "Add 1 to the count of `k`, treating a missing key as 0.",
+   "code": "m.put(k, [[m.getOrDefault(k, 0) + 1||1 + m.getOrDefault(k, 0)]]);",
+   "hint": "Ask for the value, with a fallback.",
+   "why": "C++ creates the missing key for you. In Java, a plain `get` returns `null` for a new key, and `null + 1` crashes.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "Sorting, min/max, math",
+   "type": "predict",
+   "q": "Java habit strikes: you sort a C++ `vector<int>` with a comparator that returns `x - y`. What goes wrong?",
+   "opts": [
+    "Nothing, it sorts ascending",
+    "It doesn't compile, C++ wants a bool",
+    "It says yes for almost every pair, so the sort is broken"
+   ],
+   "a": 2,
+   "why": "C++ turns the number into a bool, and every nonzero number is true, negative ones included. So 3 goes before 5 and 5 goes before 3. C++ wants `x < y`."
+  },
+  {
+   "type": "trace",
+   "lang": "java",
+   "pre": "int main() {",
+   "post": "}",
+   "at": "Division and `%`",
+   "title": "Seven lines from an exam",
+   "say": "This is Java. Take each line slowly and say what it stored.",
+   "code": "char c = 'a';\nint code = c + 1;\nString glued = \"\" + c + 1;\nString mid = \"abcdef\".substring(1, 3);\nint rem = -7 % 3;\nint half = -7 / 2;\nc += 2;\nchar up = (char) (c - 'a' + 'A');\nSystem.out.println(up);",
+   "cpp": "char c = 'a';\nint code = c + 1;\nstring glued = string(\"\") + c + to_string(1);\nstring mid = string(\"abcdef\").substr(1, 2);\nint rem = -7 % 3;\nint half = -7 / 2;\nc += 2;\nchar up = (char) (c - 'a' + 'A');\ncout << up;",
+   "watch": {
+    "2": [
+     "c"
+    ],
+    "3": [
+     "c",
+     "code"
+    ],
+    "4": [
+     "c",
+     "glued"
+    ],
+    "5": [
+     "mid"
+    ],
+    "6": [
+     "rem"
+    ],
+    "7": [
+     "half"
+    ],
+    "8": [
+     "c"
+    ],
+    "9": [
+     "c",
+     "up"
+    ]
+   },
+   "ask": [
+    "code",
+    "glued",
+    "mid",
+    "rem",
+    "half",
+    "c",
+    "up"
+   ],
+   "why": "A `char` in arithmetic is a number, next to a String it's a letter. `substring` stops before its second index. And both `/` and `%` lean toward zero, so the remainder can be negative.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "c": "a"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "c": "a",
+      "code": "98"
+     },
+     "ask": "code"
+    },
+    {
+     "l": 4,
+     "v": {
+      "c": "a",
+      "glued": "a1"
+     },
+     "ask": "glued"
+    },
+    {
+     "l": 5,
+     "v": {
+      "mid": "bc"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 6,
+     "v": {
+      "rem": "-1"
+     },
+     "ask": "rem"
+    },
+    {
+     "l": 7,
+     "v": {
+      "half": "-3"
+     },
+     "ask": "half"
+    },
+    {
+     "l": 8,
+     "v": {
+      "c": "c"
+     },
+     "ask": "c"
+    },
+    {
+     "l": 9,
+     "v": {
+      "c": "c",
+      "up": "C"
+     },
+     "ask": "up"
+    }
+   ],
+   "stamp": 571
+  },
+  {
+   "at": "Passing to functions",
+   "type": "predict",
+   "q": "In Java, a method that writes to its array parameter changes the caller's array. What does this **C++** program print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid change(vector<int> v) { v[0] = 9; }\nint main() {\n    vector<int> a = {1, 2, 3};\n    change(a);\n    cout << a[0];\n}",
+   "opts": [
+    "9",
+    "1",
+    "0"
+   ],
+   "a": 1,
+   "why": "A C++ vector parameter without `&` is a full copy, so the 9 goes into the copy. With `vector<int>& v` it would behave like Java.",
+   "run": {}
+  },
+  {
+   "at": "3. Ten bugs you'll make switching between them",
+   "type": "predict",
+   "q": "Which of these Java lines is the most dangerous, because it compiles and is then usually wrong?",
+   "opts": [
+    "`if (x = 5)` with an `int x`",
+    "`if (word == \"yes\")` with a word from the Scanner",
+    "`int n = 9.99;`"
+   ],
+   "a": 1,
+   "why": "The other two are stopped by the compiler, so you fix them in seconds. Comparing arrows is perfectly legal Java. It just answers a question you didn't ask."
+  },
+  {
+   "at": "3. Ten bugs you'll make switching between them",
+   "type": "sort",
+   "title": "Same rule, or a trap when you switch?",
+   "say": "Your habit comes from one language and you're now writing the other. Does the habit still hold?",
+   "bins": [
+    "Same in both",
+    "Different"
+   ],
+   "items": [
+    [
+     "What `-7 % 3` gives",
+     0,
+     "-1 in both. The sign follows the left number."
+    ],
+    [
+     "What `==` means between two string variables",
+     1,
+     "C++ compares the letters, Java compares the arrows."
+    ],
+    [
+     "What printing the double `5.0` shows",
+     1,
+     "Java shows `5.0`. C++'s `cout` shows `5`."
+    ],
+    [
+     "What printing `'a' + 1` shows",
+     0,
+     "98 in both, because a `char` plus an `int` is an `int`."
+    ],
+    [
+     "What `b = a` does when `a` is an `ArrayList` or a `vector`",
+     1,
+     "C++ copies every element. Java copies one arrow, and both names share the list."
+    ],
+    [
+     "The second number in `substring` and `substr`",
+     1,
+     "In Java it's the end index, in C++ it's a length."
+    ],
+    [
+     "Reading a number and then a whole line",
+     0,
+     "Both leave the newline behind, so the line comes back empty in both."
+    ],
+    [
+     "How many bits a `long` has",
+     1,
+     "Always 64 in Java. In C++ it may be only 32, for example on Windows."
+    ],
+    [
+     "What `7 / 2` gives",
+     0,
+     "3 in both. Two ints divide to an int."
+    ],
+    [
+     "What happens when you read past the end of an array",
+     1,
+     "Java stops with a clear exception. In C++ anything can happen, even nothing visible."
+    ]
+   ],
+   "why": "Plain numbers behave the same. The differences gather around objects, sizes and safety checks."
+  },
+  {
+   "at": "4. Exam-day checklist (Java)",
+   "type": "type",
+   "title": "Three lengths, three spellings",
+   "prompt": "`a` is an `int[]`, `s` is a `String`, `list` is an `ArrayList`. Add up their lengths, in that order.",
+   "code": "int total = [[a.length]] + [[s.length()]] + [[list.size()]];",
+   "hint": "One field and two methods.",
+   "why": "The array has a field, so no parentheses. Mixing these up is only a compile error, but it costs marks on paper.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  }
+ ]
+}

@@ -1,10 +1,302 @@
-{ "items": [
-  {"at":"Halving: the guessing game","type":"predict","q":"Finding a name in a sorted list of 1,000 takes at most 10 looks. The list grows to 1,000,000. How many looks now?","opts":["About 11","About 20","About 1,000","About 10,000"],"a":1,"why":"A million is a thousand times a thousand. The first 10 halvings bring it down to about 1,000, and 10 more finish the job. A thousand times more data costs only 10 extra looks."},
-  {"at":"Reframe it: find the first \"yes\"","type":"predict","q":"`a = [1, 3, 6, 6, 10, 13]`. Which question can binary search work with?","opts":["Is `a[i]` even?","Is `a[i]` more than 5?","Is `a[i]` equal to 6?"],"a":1,"why":"More than 5 gives N N Y Y Y Y, one clean switch. Even gives N N Y Y Y N and equal to 6 gives N N Y Y N N. Both switch back, so a no in the middle doesn't tell you which side to keep."},
-  {"at":"The template, discovered step by step","type":"viz","algo":"lower","input":{"a":[2,4,4,4,9,11,15],"x":4},"say":"We land on a 4 at the very first look. Watch why the search doesn't stop there."},
-  {"at":"Why it's correct, and why it always stops","type":"predict","q":"Two candidates are left: `lo = 4`, `hi = 5`. What happens in the next step?","opts":["`mid` is 4, and the range becomes one index either way","`mid` is 5, and the range may stay the same","`mid` is 4, and a yes would leave the range unchanged"],"a":0,"why":"The middle is 4 + (5 − 4) / 2, and that half rounds down, so `mid` is 4. A yes sets `hi = 4`, a no sets `lo = 5`, and both end the loop. Rounding down is what rules out a stuck loop."},
-  {"at":"The STL already does this","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 4, 4, 6, 9};\n    auto b = a.begin(), e = a.end();\n    cout << lower_bound(b, e, 5) - b << \" \";\n    cout << upper_bound(b, e, 4) - lower_bound(b, e, 4);\n}","opts":["-1 2","2 2","3 1","3 2"],"a":3,"why":"5 isn't there, and `lower_bound` doesn't complain: it gives the first value at least 5, the 6 at index 3. The gap between the two bounds is the number of 4s, which is 2.","run":{}},
-  {"at":"The template","type":"type","title":"The loop, from your fingers","prompt":"Find the first index with `a[i] > x`, or `n` if there is none.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {1,4,4,6}; int n = 4, x = 4;","code":"int lo = 0, hi = [[n||a.size()||(int)a.size()]];\nwhile ([[lo < hi||hi > lo||lo != hi]]) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] > x) [[hi = mid]];\n    else lo = mid + 1;\n}","post":"cout << lo; }","hint":"A yes at `mid` might be the first yes, so it has to stay in the range.","why":"`hi = n` leaves room for the answer nobody. `hi = mid` keeps a possible answer. And `lo < hi` stops when one candidate is left."},
-  {"at":"The template","type":"recall","q":"You want the **last** element that is at most `x`. How do you get it from a first-yes search, and which case needs care?","answer":"Search for the first index with `a[i] > x`, then step back one. If that index is 0, every element is bigger than `x`, so there's no such element and stepping back would give index −1."},
-  {"at":"How to recognize a binary search problem","type":"predict","q":"`t` is a sorted list of login times. How many logins happened from time A to time B, counting both ends?","opts":["`lower_bound(B) − lower_bound(A)`","`upper_bound(B) − upper_bound(A)`","`upper_bound(B) − lower_bound(A)`"],"a":2,"why":"Start at the first login at or after A, and stop just past the last login at B. The first option misses logins exactly at B, and the second misses logins exactly at A."}
-] }
+{
+ "items": [
+  {
+   "at": "Halving: the guessing game",
+   "type": "lab",
+   "lab": "guess",
+   "input": {
+    "n": 100,
+    "x": 73
+   },
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "Halving: the guessing game",
+   "type": "predict",
+   "q": "Finding a name in a sorted list of 1,000 takes at most 10 looks. The list grows to 1,000,000. How many looks now?",
+   "opts": [
+    "About 11",
+    "About 20",
+    "About 1,000",
+    "About 10,000"
+   ],
+   "a": 1,
+   "why": "A million is a thousand times a thousand. The first 10 halvings bring it down to about 1,000, and 10 more finish the job. A thousand times more data costs only 10 extra looks."
+  },
+  {
+   "at": "Reframe it: find the first \"yes\"",
+   "type": "predict",
+   "q": "`a = [1, 3, 6, 6, 10, 13]`. Which question can binary search work with?",
+   "opts": [
+    "Is `a[i]` even?",
+    "Is `a[i]` more than 5?",
+    "Is `a[i]` equal to 6?"
+   ],
+   "a": 1,
+   "why": "More than 5 gives N N Y Y Y Y, one clean switch. Even gives N N Y Y Y N and equal to 6 gives N N Y Y N N. Both switch back, so a no in the middle doesn't tell you which side to keep."
+  },
+  {
+   "at": "The template, discovered step by step",
+   "type": "viz",
+   "algo": "lower",
+   "input": {
+    "a": [
+     2,
+     4,
+     4,
+     4,
+     9,
+     11,
+     15
+    ],
+    "x": 4
+   },
+   "say": "We land on a 4 at the very first look. Watch why the search doesn't stop there."
+  },
+  {
+   "at": "The template, discovered step by step",
+   "type": "lab",
+   "lab": "lower",
+   "input": {
+    "a": [
+     1,
+     3,
+     5,
+     5,
+     5,
+     8,
+     12
+    ],
+    "x": 5
+   }
+  },
+  {
+   "at": "Why it's correct, and why it always stops",
+   "type": "predict",
+   "q": "Two candidates are left: `lo = 4`, `hi = 5`. What happens in the next step?",
+   "opts": [
+    "`mid` is 4, and the range becomes one index either way",
+    "`mid` is 5, and the range may stay the same",
+    "`mid` is 4, and a yes would leave the range unchanged"
+   ],
+   "a": 0,
+   "why": "The middle is 4 + (5 − 4) / 2, and that half rounds down, so `mid` is 4. A yes sets `hi = 4`, a no sets `lo = 5`, and both end the loop. Rounding down is what rules out a stuck loop."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Look for a value that isn't there",
+   "say": "We search for the first value ≥ 15, and there's no 15 in the array. Fill in each middle, then the end that moves.",
+   "code": "int lo = 0, hi = n;\nwhile (lo < hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] >= x) hi = mid;\n    else lo = mid + 1;\n}\ncout << lo;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {2, 3, 5, 8, 8, 11, 14, 17, 20, 25}; int n = a.size(), x = 15;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "a",
+     "x",
+     "lo",
+     "hi"
+    ],
+    "4": [
+     "a",
+     "x",
+     "mid"
+    ],
+    "7": [
+     "lo"
+    ]
+   },
+   "ask": [
+    "mid",
+    "lo",
+    "hi"
+   ],
+   "why": "The answer is index 7, where 17 sits. That's also where 15 would be inserted. Missing values need no special case. Only check `lo == n` before you read `a[lo]`.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "a": "2 3 5 8 8 11 14 17 20 25",
+      "x": "15",
+      "lo": "0",
+      "hi": "10"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "2 3 5 8 8 11 14 17 20 25",
+      "x": "15",
+      "mid": "5"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "2 3 5 8 8 11 14 17 20 25",
+      "x": "15",
+      "lo": "6",
+      "hi": "10"
+     },
+     "ask": "lo"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "2 3 5 8 8 11 14 17 20 25",
+      "x": "15",
+      "mid": "8"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "2 3 5 8 8 11 14 17 20 25",
+      "x": "15",
+      "lo": "6",
+      "hi": "8"
+     },
+     "ask": "hi"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "2 3 5 8 8 11 14 17 20 25",
+      "x": "15",
+      "mid": "7"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "2 3 5 8 8 11 14 17 20 25",
+      "x": "15",
+      "lo": "6",
+      "hi": "7"
+     },
+     "ask": "hi"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "2 3 5 8 8 11 14 17 20 25",
+      "x": "15",
+      "mid": "6"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 7,
+     "v": {
+      "lo": "7"
+     },
+     "ask": "lo"
+    }
+   ],
+   "stamp": 362
+  },
+  {
+   "at": "The STL already does this",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 4, 4, 6, 9};\n    auto b = a.begin(), e = a.end();\n    cout << lower_bound(b, e, 5) - b << \" \";\n    cout << upper_bound(b, e, 4) - lower_bound(b, e, 4);\n}",
+   "opts": [
+    "-1 2",
+    "2 2",
+    "3 1",
+    "3 2"
+   ],
+   "a": 3,
+   "why": "5 isn't there, and `lower_bound` doesn't complain: it gives the first value at least 5, the 6 at index 3. The gap between the two bounds is the number of 4s, which is 2.",
+   "run": {}
+  },
+  {
+   "at": "The STL already does this",
+   "type": "sort",
+   "title": "Which index answers the question?",
+   "say": "`a` is sorted. LB is the index from `lower_bound` for x, UB is the index from `upper_bound` for x.",
+   "bins": [
+    "LB",
+    "LB − 1",
+    "UB",
+    "UB − 1"
+   ],
+   "items": [
+    [
+     "The first value that's at least x",
+     0,
+     "That's the definition of `lower_bound`."
+    ],
+    [
+     "The first value that's bigger than x",
+     2,
+     "That's the definition of `upper_bound`."
+    ],
+    [
+     "The last value that's smaller than x",
+     1,
+     "Everything before the first value ≥ x is smaller than x, so step back one."
+    ],
+    [
+     "How many values are smaller than x?",
+     0,
+     "They fill the indices 0 to LB − 1, and that's LB of them. No minus one here."
+    ],
+    [
+     "The last value that's at most x",
+     3,
+     "The first bigger value sits at UB, and the one before it is at most x."
+    ],
+    [
+     "How many values are at most x?",
+     2,
+     "They fill the indices 0 to UB − 1, so there are UB of them."
+    ],
+    [
+     "x is in the array. Where is its last copy?",
+     3,
+     "Right before the first bigger value."
+    ],
+    [
+     "x is in the array. Where is its first copy?",
+     0,
+     "The first value ≥ x is x itself."
+    ]
+   ],
+   "why": "An index and a count are the same number: the first index that isn't in the group equals the size of the group. Step back one only when you want the last member of the group."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "The loop, from your fingers",
+   "prompt": "Find the first index with `a[i] > x`, or `n` if there is none.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {1,4,4,6}; int n = 4, x = 4;",
+   "code": "int lo = 0, hi = [[n||a.size()||(int)a.size()]];\nwhile ([[lo < hi||hi > lo||lo != hi]]) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] > x) [[hi = mid]];\n    else lo = mid + 1;\n}",
+   "post": "cout << lo; }",
+   "hint": "A yes at `mid` might be the first yes, so it has to stay in the range.",
+   "why": "`hi = n` leaves room for the answer nobody. `hi = mid` keeps a possible answer. And `lo < hi` stops when one candidate is left."
+  },
+  {
+   "at": "The template",
+   "type": "recall",
+   "q": "You want the **last** element that is at most `x`. How do you get it from a first-yes search, and which case needs care?",
+   "answer": "Search for the first index with `a[i] > x`, then step back one. If that index is 0, every element is bigger than `x`, so there's no such element and stepping back would give index −1."
+  },
+  {
+   "at": "How to recognize a binary search problem",
+   "type": "predict",
+   "q": "`t` is a sorted list of login times. How many logins happened from time A to time B, counting both ends?",
+   "opts": [
+    "`lower_bound(B) − lower_bound(A)`",
+    "`upper_bound(B) − upper_bound(A)`",
+    "`upper_bound(B) − lower_bound(A)`"
+   ],
+   "a": 2,
+   "why": "Start at the first login at or after A, and stop just past the last login at B. The first option misses logins exactly at B, and the second misses logins exactly at A."
+  }
+ ]
+}

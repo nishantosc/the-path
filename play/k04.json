@@ -1,0 +1,149 @@
+{
+ "items": [
+  {
+   "at": "`string`",
+   "type": "sort",
+   "title": "What does this line cost?",
+   "say": "v is a sorted vector, s is a set, m is a map, pq is a priority queue and t is a string. Each has n elements.",
+   "bins": [
+    "O(1)",
+    "O(log n)",
+    "O(n)"
+   ],
+   "items": [
+    [
+     "`pq.top()`",
+     0,
+     "The biggest element already sits at the front of the heap. Only `push` and `pop` have to repair the order."
+    ],
+    [
+     "`*s.begin()`",
+     0,
+     "A set always knows its smallest element, so there's nothing to search."
+    ],
+    [
+     "`v.back()`",
+     0,
+     "A vector can jump straight to any index, and so to the last one."
+    ],
+    [
+     "`pq.push(x)`",
+     1,
+     "The new element climbs up the heap, at most one step per level, and there are about log n levels."
+    ],
+    [
+     "`m[k]`",
+     1,
+     "A map is a balanced tree. Each step down cuts the remaining keys roughly in half."
+    ],
+    [
+     "`lower_bound(v.begin(), v.end(), x)`",
+     1,
+     "In a vector, binary search can jump to the middle at once."
+    ],
+    [
+     "`lower_bound(s.begin(), s.end(), x)`",
+     2,
+     "The same call on a set is slow, because set iterators only move one step at a time. Use the member `s.lower_bound(x)`, which is O(log n)."
+    ],
+    [
+     "`v.erase(v.begin())`",
+     2,
+     "Every later element has to move one place to the left."
+    ],
+    [
+     "`t.substr(1)`",
+     2,
+     "It builds a new string and copies n − 1 letters into it."
+    ]
+   ],
+   "why": "The name of a function doesn't tell you its price. What counts is how the container stores its elements, and whether anything has to be moved or copied."
+  },
+  {
+   "at": "The `<algorithm>` and `<numeric>` toolbox",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v = {1, 1, 2, 2, 3};\n    unique(v.begin(), v.end());\n    cout << v.size();\n}",
+   "opts": [
+    "`3`",
+    "`2`",
+    "`5`"
+   ],
+   "a": 2,
+   "why": "`unique` moves the kept values to the front and returns where they end, but it can't change the size of the vector. You need the returned position: `v.erase(unique(v.begin(), v.end()), v.end())` leaves 3 elements.",
+   "run": {}
+  },
+  {
+   "at": "Which container?",
+   "type": "sort",
+   "title": "Pick the container",
+   "say": "What do you do most often with the data? That decides it.",
+   "bins": [
+    "`vector`",
+    "`unordered_map` or `unordered_set`",
+    "`map`, `set` or `multiset`",
+    "`priority_queue`"
+   ],
+   "items": [
+    [
+     "Read a million temperatures, then look them up by day number.",
+     0,
+     "Access by index is what a vector does best."
+    ],
+    [
+     "The list never changes. Thousands of times you need the first value that is at least x.",
+     0,
+     "Sort once, then use binary search. A set could do it too, but it's bigger and slower when nothing changes."
+    ],
+    [
+     "Have I seen this username before? The order doesn't matter.",
+     1,
+     "Only “is it there?”, so a hash table answers in O(1) on average."
+    ],
+    [
+     "Count how often each word appears, then print the count of one given word.",
+     1,
+     "You look up by key and never need an order."
+    ],
+    [
+     "Count how often each word appears, then print all words alphabetically.",
+     2,
+     "The same counting, but now the order matters. A map keeps its keys sorted."
+    ],
+    [
+     "Appointments come and go. Find the next one at or after time t.",
+     2,
+     "Changing data plus “first one that is at least t” is `lower_bound` on a set or map."
+    ],
+    [
+     "Values come and go one by one. You need both the smallest **and** the largest at any time.",
+     2,
+     "A heap only shows one end and can't remove a value from the middle. A multiset can do both."
+    ],
+    [
+     "Patients arrive all the time. Always treat the most urgent one next.",
+     3,
+     "Only the best element matters, and that's exactly what a heap keeps on top."
+    ],
+    [
+     "Merge 50 sorted lists by always taking the smallest front element.",
+     3,
+     "Again only the best one counts. Use a min-heap that holds one element per list."
+    ]
+   ],
+   "why": "Start with a vector. Switch when you need lookups by key (hash), an order that survives changes (tree), or just the best element next (heap)."
+  },
+  {
+   "at": "Integer limits and which type to use",
+   "type": "predict",
+   "q": "`a` and `b` are both `int` with the value 100,000. Which line stores the correct product, 10¹⁰?",
+   "opts": [
+    "`long long x = a * b;`",
+    "`long long x = 1LL * a * b;`",
+    "`long long x = (long long)(a * b);`"
+   ],
+   "a": 1,
+   "why": "The multiplication happens before anything is stored. `a * b` is computed as an `int` and overflows, and turning the broken result into `long long` afterwards doesn't repair it. `1LL * a` makes the first operand big before the multiplication by `b`."
+  }
+ ]
+}

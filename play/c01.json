@@ -1,9 +1,486 @@
-{ "items": [
-  {"at":"What a judge actually does","type":"predict","q":"Your program first prints `Enter n: ` to be polite, then the correct answer. What verdict do you get?","opts":["Accepted, since the answer is right","Wrong answer","Runtime error","Compilation error"],"a":1,"why":"The judge compares everything you print with the expected output. To it, your friendly prompt is just extra characters that shouldn't be there."},
-  {"at":"`endl` versus `'\\n'`","type":"viz","algo":"custom","title":"Counting trips to the screen","say":"We print A, B and C on three lines, once with each style. Watch the trips, because those are the slow part.","frames":[{"note":"First with backslash n. Output goes into a buffer, a waiting area in memory.","rows":[{"k":"arr","label":"buffer","cells":["","","","","",""],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"screen","cells":["","",""],"st":{},"ptr":{},"idx":false}],"vars":{"trips":0}},{"note":"A and its newline go into the buffer. Nothing has left your program yet.","rows":[{"k":"arr","label":"buffer","cells":["A","\\n","","","",""],"st":{"0":"cur","1":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"screen","cells":["","",""],"st":{},"ptr":{},"idx":false}],"vars":{"trips":0}},{"note":"B and C join them. That's all quick, because it's just writing to memory.","rows":[{"k":"arr","label":"buffer","cells":["A","\\n","B","\\n","C","\\n"],"st":{"2":"cur","3":"cur","4":"cur","5":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"screen","cells":["","",""],"st":{},"ptr":{},"idx":false}],"vars":{"trips":0}},{"note":"The program ends, and the whole buffer goes out in one trip.","rows":[{"k":"arr","label":"buffer","cells":["","","","","",""],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"screen","cells":["A","B","C"],"st":{"0":"ok","1":"ok","2":"ok"},"ptr":{},"idx":false}],"vars":{"trips":1},"ask":{"q":"Same three lines, now with endl. How many trips?","opts":["1","2","3"],"a":2,"why":"endl adds a newline and also flushes, so every line forces its own trip."}},{"note":"Now with endl. A goes into the buffer and is sent out immediately.","rows":[{"k":"arr","label":"buffer","cells":["","","","","",""],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"screen","cells":["A","",""],"st":{"0":"cur"},"ptr":{},"idx":false}],"vars":{"trips":1}},{"note":"B gets its own trip, and so does C. Three lines, three trips. With 200,000 lines, that's 200,000 trips.","rows":[{"k":"arr","label":"buffer","cells":["","","","","",""],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"screen","cells":["A","B","C"],"st":{"1":"cur","2":"cur"},"ptr":{},"idx":false}],"vars":{"trips":3}}]},
-  {"at":"Reading the three common input shapes","type":"type","title":"Read t test cases","prompt":"The input has `t` tests. Each one is `n`, then `n` numbers. Fill the parts that repeat the loop, size the vector and read one value.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","code":"int t;\ncin >> t;\nwhile ([[t--||t-- > 0]]) {\n    int n;\n    cin >> n;\n    vector<int> a([[n]]);\n    for (int i = 0; i < n; i++) [[cin >> a[i]]];\n}","post":"}","hint":"The loop should use the old value of `t`, then lower it by one.","why":"The vector is born inside the loop with this test's `n`, so each test starts clean."},
-  {"at":"Reading the three common input shapes","type":"predict","q":"The input has two tests: the numbers `1 2`, then the single number `5`. The program should print each test's sum. What does it really print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int t, sum = 0;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        for (int i = 0; i < n; i++) { int x; cin >> x; sum += x; }\n        cout << sum << \" \";\n    }\n}","opts":["3 5","3 8","8 8","3 0"],"a":1,"why":"`sum` is created once, above the loop, so the second test starts from 3 instead of 0. Move `sum = 0` inside the loop and you get 3 5.","run":{"stdin":"2\n2\n1 2\n1\n5\n"}},
-  {"at":"Reading a statement like a contestant","type":"predict","q":"There are up to 10⁴ tests, and the sum of all `n` is at most 2·10⁵. Which line inside the test loop will get you a time limit?","opts":["`vector<int> a(n);`","`for (int i = 0; i < n; i++) cin >> a[i];`","`int best = 0;`","`vector<int> cnt(200001);`"],"a":3,"why":"That vector fills 200,001 zeros in every test, even when `n` is 3. Over 10⁴ tests that's about 2·10⁹ steps. The lines that depend on `n` are covered by the promise about the sum."},
-  {"at":"Worked example","type":"predict","q":"New rule: both parts of the melon must be **odd** and positive. For which weights does it work now?","opts":["Every even w, including 2","Every even w above 2","Every odd w above 1","Every w above 1"],"a":0,"why":"Odd plus odd is even, so w must be even. The smallest case is 1 + 1 = 2, and it's fine this time. Any bigger even w splits as 1 + (w - 1). The trap moved, which is why you test the smallest case every time."},
-  {"at":"The template","type":"order","title":"The template from memory","prompt":"Build a full `main` with fast input. For each test, read `n` and print its double.","pre":"#include <bits/stdc++.h>\nusing namespace std;\n","lines":["int main() {","    ios::sync_with_stdio(false); cin.tie(nullptr);","    int t; cin >> t;","    while (t--) {","        int n; cin >> n;","        cout << n * 2 << '\\n';","    }","    return 0;","}"],"extra":["    while (t) {"],"post":"","hint":"The speed lines come before any reading. And something has to make `t` go down.","why":"With `while (t)`, the counter never changes and the loop never ends. `t--` checks it and lowers it in one go."}
-] }
+{
+ "items": [
+  {
+   "at": "What a judge actually does",
+   "type": "predict",
+   "q": "Your program first prints `Enter n: ` to be polite, then the correct answer. What verdict do you get?",
+   "opts": [
+    "Accepted, since the answer is right",
+    "Wrong answer",
+    "Runtime error",
+    "Compilation error"
+   ],
+   "a": 1,
+   "why": "The judge compares everything you print with the expected output. To it, your friendly prompt is just extra characters that shouldn't be there."
+  },
+  {
+   "at": "What a judge actually does",
+   "type": "sort",
+   "title": "Which verdict?",
+   "say": "You submit, and something is wrong. What will the judge say?",
+   "bins": [
+    "Wrong answer",
+    "Time limit exceeded",
+    "Runtime error",
+    "Compilation error"
+   ],
+   "items": [
+    [
+     "You print `yes`, but the statement asks for `YES`",
+     0,
+     "The program ran fine. The text just doesn't match what was asked for."
+    ],
+    [
+     "A division by 0 in one of the hidden tests",
+     2,
+     "The program crashes in the middle of a test. That's a runtime error."
+    ],
+    [
+     "A missing semicolon",
+     3,
+     "The code never became a program, so not a single test was run."
+    ],
+    [
+     "`while (n > 0)`, and nothing in the loop changes `n`",
+     1,
+     "It would run forever, so the judge stops it when the time is up."
+    ],
+    [
+     "You forgot to delete `cout << \"here\";`",
+     0,
+     "To the judge, your debug text is part of the answer."
+    ],
+    [
+     "Comparing all pairs of 200,000 numbers",
+     1,
+     "That's about 20 billion pairs. The answer would be right, but it comes far too late."
+    ],
+    [
+     "A sum that gets too big for `int` and turns negative",
+     0,
+     "C++ doesn't usually crash when an `int` overflows. It quietly carries on with a wrong number."
+    ]
+   ],
+   "why": "The verdict tells you where to look. Wrong answer: the logic, the format or overflow. Time limit: the algorithm. Runtime error: indices and divisions."
+  },
+  {
+   "at": "`endl` versus `'\\n'`",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Counting trips to the screen",
+   "say": "We print A, B and C on three lines, once with each style. Watch the trips, because those are the slow part.",
+   "frames": [
+    {
+     "note": "First with backslash n. Output goes into a buffer, a waiting area in memory.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "buffer",
+       "cells": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "screen",
+       "cells": [
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "trips": 0
+     }
+    },
+    {
+     "note": "A and its newline go into the buffer. Nothing has left your program yet.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "buffer",
+       "cells": [
+        "A",
+        "\\n",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "0": "cur",
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "screen",
+       "cells": [
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "trips": 0
+     }
+    },
+    {
+     "note": "B and C join them. That's all quick, because it's just writing to memory.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "buffer",
+       "cells": [
+        "A",
+        "\\n",
+        "B",
+        "\\n",
+        "C",
+        "\\n"
+       ],
+       "st": {
+        "2": "cur",
+        "3": "cur",
+        "4": "cur",
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "screen",
+       "cells": [
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "trips": 0
+     }
+    },
+    {
+     "note": "The program ends, and the whole buffer goes out in one trip.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "buffer",
+       "cells": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "screen",
+       "cells": [
+        "A",
+        "B",
+        "C"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "trips": 1
+     },
+     "ask": {
+      "q": "Same three lines, now with endl. How many trips?",
+      "opts": [
+       "1",
+       "2",
+       "3"
+      ],
+      "a": 2,
+      "why": "endl adds a newline and also flushes, so every line forces its own trip."
+     }
+    },
+    {
+     "note": "Now with endl. A goes into the buffer and is sent out immediately.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "buffer",
+       "cells": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "screen",
+       "cells": [
+        "A",
+        "",
+        ""
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "trips": 1
+     }
+    },
+    {
+     "note": "B gets its own trip, and so does C. Three lines, three trips. With 200,000 lines, that's 200,000 trips.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "buffer",
+       "cells": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "screen",
+       "cells": [
+        "A",
+        "B",
+        "C"
+       ],
+       "st": {
+        "1": "cur",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "trips": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "Reading the three common input shapes",
+   "type": "type",
+   "title": "Read t test cases",
+   "prompt": "The input has `t` tests. Each one is `n`, then `n` numbers. Fill the parts that repeat the loop, size the vector and read one value.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "code": "int t;\ncin >> t;\nwhile ([[t--||t-- > 0]]) {\n    int n;\n    cin >> n;\n    vector<int> a([[n]]);\n    for (int i = 0; i < n; i++) [[cin >> a[i]]];\n}",
+   "post": "}",
+   "hint": "The loop should use the old value of `t`, then lower it by one.",
+   "why": "The vector is born inside the loop with this test's `n`, so each test starts clean."
+  },
+  {
+   "at": "Reading the three common input shapes",
+   "type": "predict",
+   "q": "The input has two tests: the numbers `1 2`, then the single number `5`. The program should print each test's sum. What does it really print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int t, sum = 0;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        for (int i = 0; i < n; i++) { int x; cin >> x; sum += x; }\n        cout << sum << \" \";\n    }\n}",
+   "opts": [
+    "3 5",
+    "3 8",
+    "8 8",
+    "3 0"
+   ],
+   "a": 1,
+   "why": "`sum` is created once, above the loop, so the second test starts from 3 instead of 0. Move `sum = 0` inside the loop and you get 3 5.",
+   "run": {
+    "stdin": "2\n2\n1 2\n1\n5\n"
+   }
+  },
+  {
+   "at": "Reading a statement like a contestant",
+   "type": "predict",
+   "q": "There are up to 10⁴ tests, and the sum of all `n` is at most 2·10⁵. Which line inside the test loop will get you a time limit?",
+   "opts": [
+    "`vector<int> a(n);`",
+    "`for (int i = 0; i < n; i++) cin >> a[i];`",
+    "`int best = 0;`",
+    "`vector<int> cnt(200001);`"
+   ],
+   "a": 3,
+   "why": "That vector fills 200,001 zeros in every test, even when `n` is 3. Over 10⁴ tests that's about 2·10⁹ steps. The lines that depend on `n` are covered by the promise about the sum."
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "New rule: both parts of the melon must be **odd** and positive. For which weights does it work now?",
+   "opts": [
+    "Every even w, including 2",
+    "Every even w above 2",
+    "Every odd w above 1",
+    "Every w above 1"
+   ],
+   "a": 0,
+   "why": "Odd plus odd is even, so w must be even. The smallest case is 1 + 1 = 2, and it's fine this time. Any bigger even w splits as 1 + (w - 1). The trap moved, which is why you test the smallest case every time."
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "The template from memory",
+   "prompt": "Build a full `main` with fast input. For each test, read `n` and print its double.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\n",
+   "lines": [
+    "int main() {",
+    "    ios::sync_with_stdio(false); cin.tie(nullptr);",
+    "    int t; cin >> t;",
+    "    while (t--) {",
+    "        int n; cin >> n;",
+    "        cout << n * 2 << '\\n';",
+    "    }",
+    "    return 0;",
+    "}"
+   ],
+   "extra": [
+    "    while (t) {"
+   ],
+   "post": "",
+   "hint": "The speed lines come before any reading. And something has to make `t` go down.",
+   "why": "With `while (t)`, the counter never changes and the loop never ends. `t--` checks it and lowers it in one go."
+  },
+  {
+   "at": "The template",
+   "type": "trace",
+   "title": "Many tests, one loop",
+   "say": "The input is 2 tests. The first has the 3 numbers 4 9 2, the second has the 2 numbers 1 6. We print the largest of each.",
+   "code": "int t;\ncin >> t;\nwhile (t--) {\n    int n, best = 0;\n    cin >> n;\n    while (n--) {\n        int x;\n        cin >> x;\n        best = max(best, x);\n    }\n    cout << best << '\\n';\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nistringstream cin(\"2 3 4 9 2 2 1 6\");\n",
+   "post": "}",
+   "watch": {
+    "4": [
+     "t"
+    ],
+    "9": [
+     "x",
+     "best"
+    ],
+    "11": [
+     "best"
+    ]
+   },
+   "ask": [
+    "best",
+    "t"
+   ],
+   "why": "`best` starts at 0 again in every test because it's created inside the loop. If you create it above the loop, the 9 from the first test is still there and the second answer comes out wrong.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "t": "1"
+     }
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "4",
+      "best": "0"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "9",
+      "best": "4"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "2",
+      "best": "9"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 11,
+     "v": {
+      "best": "9"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "t": "0"
+     },
+     "ask": "t"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "1",
+      "best": "0"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "6",
+      "best": "1"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 11,
+     "v": {
+      "best": "6"
+     },
+     "ask": "best"
+    }
+   ],
+   "stamp": 353
+  }
+ ]
+}

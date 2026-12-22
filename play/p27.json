@@ -1,10 +1,377 @@
-{ "items": [
-  {"at":"1. How ICPC scoring works (and why it changes everything)","type":"predict","q":"Your team solved A at minute 12, C at minute 40 after 1 wrong try, and F at minute 100 after 2 wrong tries. You also had 3 wrong tries on H and never solved it. What's your penalty?","opts":["152","212","272"],"a":1,"why":"The accept times add up to 152. The wrong tries on C and F add 3 · 20 = 60. H costs nothing, because it was never solved. If you got 272, you charged for H as well."},
-  {"at":"1. How ICPC scoring works (and why it changes everything)","type":"viz","algo":"custom","title":"Same work, different penalty","say":"Three problems need 60, 20 and 10 minutes. Each bar is the minute on the clock when a problem is accepted, and the penalty is the sum of the bars.","frames":[{"note":"One team starts with the biggest problem. It's accepted at minute 60.","rows":[{"k":"arr","label":"minutes of work","cells":[60,20,10],"st":{"0":"cur"},"ptr":{"0":"1st","1":"2nd","2":"3rd"}},{"k":"bars","label":"minute accepted","cells":[60,0,0],"st":{"0":"cur"},"ptr":{}}],"vars":{"penalty":60}},{"note":"Then the 20-minute one, and then the 10-minute one. They're accepted at 80 and 90, because both had to wait for the first.","rows":[{"k":"arr","label":"minutes of work","cells":[60,20,10],"st":{"0":"ok","1":"ok","2":"ok"},"ptr":{"0":"1st","1":"2nd","2":"3rd"}},{"k":"bars","label":"minute accepted","cells":[60,80,90],"st":{"1":"cur","2":"cur"},"ptr":{}}],"vars":{"penalty":230}},{"note":"Another team does the same work and starts with the smallest problem.","rows":[{"k":"arr","label":"minutes of work","cells":[10,20,60],"st":{"0":"cur"},"ptr":{"0":"1st","1":"2nd","2":"3rd"}},{"k":"bars","label":"minute accepted","cells":[10,0,0],"st":{"0":"cur"},"ptr":{}}],"ask":{"q":"When will this team be finished with all three?","opts":["Earlier, after about 60 minutes","At minute 90 as well"],"a":1,"why":"It's still 90 minutes of work. The order changes when each problem gets accepted, not when everything is done."}},{"note":"Accepted at 10, 30 and 90. The penalty is 130 instead of 230, a hundred minutes less for the same work.","rows":[{"k":"arr","label":"minutes of work","cells":[10,20,60],"st":{"0":"ok","1":"ok","2":"ok"},"ptr":{"0":"1st","1":"2nd","2":"3rd"}},{"k":"bars","label":"minute accepted","cells":[10,30,90],"st":{"0":"ok","1":"ok","2":"ok"},"ptr":{}}],"vars":{"penalty":130}},{"note":"The first problem you solve is on the clock for every problem after it. That's why the first 20 minutes go into finding the easy one.","rows":[{"k":"bars","label":"minute accepted","cells":[10,30,90],"st":{"0":"ok"},"ptr":{}}],"vars":{"penalty":130}}]},
-  {"at":"2. The scoreboard is a signal","type":"predict","q":"Minute 45. Your label for G says \"hard, heavy geometry\". The scoreboard shows 28 teams with G accepted. What do you do?","opts":["Leave it, you trust your label","All three drop their work and move to G","Someone who hasn't read G yet reads the statement from the start"],"a":2,"why":"28 early solves mean there's probably a simple idea, or you misread something. A new reader doesn't carry your first impression with them. But the board is only a hint, so one person checks, and the other two keep going."},
-  {"at":"4. Pairing and handoffs","type":"recall","q":"Your half-typed problem goes to a teammate, and you have thirty seconds for a note. What do you write?","answer":"Four things: the **idea**, what's already **typed**, what's **left**, and what looks **suspicious** to you. The last one is the easiest to forget, and it saves the most time, because your teammate can't see your doubts in the code."},
-  {"at":"5. When to switch, and when to give up","type":"predict","q":"At 2:30 you've been thinking about K for 45 minutes without an idea. A teammate says: \"Let's stay, we've already put so much time into it.\" What's the best move?","opts":["Write down what you tried, park K, take the next problem","Give it 30 more minutes, so the time isn't wasted","Delete K from the board for good"],"a":0,"why":"The 45 minutes are gone whether you stay or not. Only the next 30 count, and they're worth more on a problem where you have an idea. Parking isn't quitting: with your notes, you can come back later with fresh eyes."},
-  {"at":"7. Codeforces rounds are a different game","type":"predict","q":"You solved D in an Educational round with an O(n²) loop for n = 2 · 10⁵. It was accepted, and the round is over. Is your D safe?","opts":["Yes, accepted is accepted","No, it can still fail","Yes, if you solved it early"],"a":1,"why":"After Educational and Div. 3 rounds there's an open hacking phase, and then everything is judged again. Someone will send the worst case for your loop. Accepted during the contest only means it passed the tests that existed then."},
-  {"at":"Guide 3: the WA-under-pressure checklist","type":"predict","q":"The task: print the sum of each test case. This code passed a sample with one test case and then got Wrong Answer. What does it print for two test cases, `1 2` and `4 5 6`?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int t;\n    cin >> t;\n    long long sum = 0;\n    while (t--) {\n        int n;\n        cin >> n;\n        for (int i = 0; i < n; i++) {\n            int x;\n            cin >> x;\n            sum += x;\n        }\n        cout << sum << \" \";\n    }\n}","opts":["3 15","15 15","3 18"],"a":2,"why":"`sum` is created before the loop, so the second case starts with the 3 from the first. It should be reset to 0 for each case. This is line 3 of the checklist, and a sample with one test case can never show it.","run":{"stdin":"2\n2\n1 2\n3\n4 5 6\n"}},
-  {"at":"Guide 5: the debrief template","type":"recall","q":"In the debrief someone says: \"We lost because Sam was slow on C.\" How would you rewrite that so it helps in the next contest?","answer":"Talk about the problem, not the person, and name a **cause**: \"C: right idea, too slow to code, 70 minutes.\" Then add one **action with an owner**, for example: \"Sam types two problems of this kind from a paper plan this week.\" A cause can be counted over several contests, and blame can't."}
-] }
+{
+ "items": [
+  {
+   "at": "1. How ICPC scoring works (and why it changes everything)",
+   "type": "predict",
+   "q": "Your team solved A at minute 12, C at minute 40 after 1 wrong try, and F at minute 100 after 2 wrong tries. You also had 3 wrong tries on H and never solved it. What's your penalty?",
+   "opts": [
+    "152",
+    "212",
+    "272"
+   ],
+   "a": 1,
+   "why": "The accept times add up to 152. The wrong tries on C and F add 3 · 20 = 60. H costs nothing, because it was never solved. If you got 272, you charged for H as well."
+  },
+  {
+   "at": "1. How ICPC scoring works (and why it changes everything)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Same work, different penalty",
+   "say": "Three problems need 60, 20 and 10 minutes. Each bar is the minute on the clock when a problem is accepted, and the penalty is the sum of the bars.",
+   "frames": [
+    {
+     "note": "One team starts with the biggest problem. It's accepted at minute 60.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "minutes of work",
+       "cells": [
+        60,
+        20,
+        10
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {
+        "0": "1st",
+        "1": "2nd",
+        "2": "3rd"
+       }
+      },
+      {
+       "k": "bars",
+       "label": "minute accepted",
+       "cells": [
+        60,
+        0,
+        0
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "penalty": 60
+     }
+    },
+    {
+     "note": "Then the 20-minute one, and then the 10-minute one. They're accepted at 80 and 90, because both had to wait for the first.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "minutes of work",
+       "cells": [
+        60,
+        20,
+        10
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {
+        "0": "1st",
+        "1": "2nd",
+        "2": "3rd"
+       }
+      },
+      {
+       "k": "bars",
+       "label": "minute accepted",
+       "cells": [
+        60,
+        80,
+        90
+       ],
+       "st": {
+        "1": "cur",
+        "2": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "penalty": 230
+     }
+    },
+    {
+     "note": "Another team does the same work and starts with the smallest problem.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "minutes of work",
+       "cells": [
+        10,
+        20,
+        60
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {
+        "0": "1st",
+        "1": "2nd",
+        "2": "3rd"
+       }
+      },
+      {
+       "k": "bars",
+       "label": "minute accepted",
+       "cells": [
+        10,
+        0,
+        0
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "When will this team be finished with all three?",
+      "opts": [
+       "Earlier, after about 60 minutes",
+       "At minute 90 as well"
+      ],
+      "a": 1,
+      "why": "It's still 90 minutes of work. The order changes when each problem gets accepted, not when everything is done."
+     }
+    },
+    {
+     "note": "Accepted at 10, 30 and 90. The penalty is 130 instead of 230, a hundred minutes less for the same work.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "minutes of work",
+       "cells": [
+        10,
+        20,
+        60
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {
+        "0": "1st",
+        "1": "2nd",
+        "2": "3rd"
+       }
+      },
+      {
+       "k": "bars",
+       "label": "minute accepted",
+       "cells": [
+        10,
+        30,
+        90
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "penalty": 130
+     }
+    },
+    {
+     "note": "The first problem you solve is on the clock for every problem after it. That's why the first 20 minutes go into finding the easy one.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "minute accepted",
+       "cells": [
+        10,
+        30,
+        90
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "penalty": 130
+     }
+    }
+   ]
+  },
+  {
+   "at": "2. The scoreboard is a signal",
+   "type": "predict",
+   "q": "Minute 45. Your label for G says \"hard, heavy geometry\". The scoreboard shows 28 teams with G accepted. What do you do?",
+   "opts": [
+    "Leave it, you trust your label",
+    "All three drop their work and move to G",
+    "Someone who hasn't read G yet reads the statement from the start"
+   ],
+   "a": 2,
+   "why": "28 early solves mean there's probably a simple idea, or you misread something. A new reader doesn't carry your first impression with them. But the board is only a hint, so one person checks, and the other two keep going."
+  },
+  {
+   "at": "3. One computer: the keyboard is the bottleneck",
+   "type": "sort",
+   "title": "Keyboard or paper?",
+   "say": "Three people, one keyboard. Who should be sitting at it?",
+   "bins": [
+    "Take the keyboard",
+    "Stay on paper"
+   ],
+   "items": [
+    [
+     "Your idea is complete, and the outline of the code is on paper.",
+     0,
+     "This is what the keyboard is for: typing something that is already solved."
+    ],
+    [
+     "You have a promising idea and want to find out while typing whether it works.",
+     1,
+     "That's thinking at the keyboard. Try it on a small case on paper, while someone else types."
+    ],
+    [
+     "Wrong answer on F. You want to scroll through the code and look for the bug.",
+     1,
+     "Print the code and leave the seat. Reading doesn't need a keyboard."
+    ],
+    [
+     "You found F's bug on the printout. It's one line.",
+     0,
+     "A finished fix takes a minute. Agree with whoever is typing on a good moment to swap, then submit."
+    ],
+    [
+     "The main loop is clear. The formula in the middle is still a question mark.",
+     1,
+     "The question mark will stop you halfway, with the keyboard blocked. Settle it on paper first."
+    ],
+    [
+     "The brute force and the test generator for C are written down and ready to type.",
+     0,
+     "A planned stress test is typing work, and the computer does the searching afterwards."
+    ],
+    [
+     "The sample gives a wrong result, and you've been staring at the screen for ten minutes.",
+     1,
+     "Staring is reading, and reading works on paper. Someone else could have typed half a problem by now."
+    ],
+    [
+     "Minute 4. You've read the easiest problem, and its solution is a single loop.",
+     0,
+     "Easy and clear: type it right away. Early accepted problems keep the penalty low."
+    ]
+   ],
+   "why": "One question decides it: is there still something to figure out? If yes, it belongs on paper. The keyboard is only for typing what is already clear."
+  },
+  {
+   "at": "4. Pairing and handoffs",
+   "type": "recall",
+   "q": "Your half-typed problem goes to a teammate, and you have thirty seconds for a note. What do you write?",
+   "answer": "Four things: the **idea**, what's already **typed**, what's **left**, and what looks **suspicious** to you. The last one is the easiest to forget, and it saves the most time, because your teammate can't see your doubts in the code."
+  },
+  {
+   "at": "5. When to switch, and when to give up",
+   "type": "predict",
+   "q": "At 2:30 you've been thinking about K for 45 minutes without an idea. A teammate says: \"Let's stay, we've already put so much time into it.\" What's the best move?",
+   "opts": [
+    "Write down what you tried, park K, take the next problem",
+    "Give it 30 more minutes, so the time isn't wasted",
+    "Delete K from the board for good"
+   ],
+   "a": 0,
+   "why": "The 45 minutes are gone whether you stay or not. Only the next 30 count, and they're worth more on a problem where you have an idea. Parking isn't quitting: with your notes, you can come back later with fresh eyes."
+  },
+  {
+   "at": "7. Codeforces rounds are a different game",
+   "type": "predict",
+   "q": "You solved D in an Educational round with an O(n²) loop for n = 2 · 10⁵. It was accepted, and the round is over. Is your D safe?",
+   "opts": [
+    "Yes, accepted is accepted",
+    "No, it can still fail",
+    "Yes, if you solved it early"
+   ],
+   "a": 1,
+   "why": "After Educational and Div. 3 rounds there's an open hacking phase, and then everything is judged again. Someone will send the worst case for your loop. Accepted during the contest only means it passed the tests that existed then."
+  },
+  {
+   "at": "Guide 3: the WA-under-pressure checklist",
+   "type": "predict",
+   "q": "The task: print the sum of each test case. This code passed a sample with one test case and then got Wrong Answer. What does it print for two test cases, `1 2` and `4 5 6`?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int t;\n    cin >> t;\n    long long sum = 0;\n    while (t--) {\n        int n;\n        cin >> n;\n        for (int i = 0; i < n; i++) {\n            int x;\n            cin >> x;\n            sum += x;\n        }\n        cout << sum << \" \";\n    }\n}",
+   "opts": [
+    "3 15",
+    "15 15",
+    "3 18"
+   ],
+   "a": 2,
+   "why": "`sum` is created before the loop, so the second case starts with the 3 from the first. It should be reset to 0 for each case. This is line 3 of the checklist, and a sample with one test case can never show it.",
+   "run": {
+    "stdin": "2\n2\n1 2\n3\n4 5 6\n"
+   }
+  },
+  {
+   "at": "Guide 4: the last hour",
+   "type": "sort",
+   "title": "Submit, keep going or let go?",
+   "say": "Each card gives the time and the situation. The contest ends at 5:00.",
+   "bins": [
+    "Submit now",
+    "Keep working on it",
+    "Let it go for now"
+   ],
+   "items": [
+    [
+     "0:20. A is typed. The samples and your edge cases pass.",
+     0,
+     "Tested and ready, so every further minute only adds penalty."
+    ],
+    [
+     "2:00. C is typed and the samples pass. You haven't tried n = 1 or the largest values.",
+     1,
+     "Five minutes of testing cost 5. A wrong submission costs 20, plus the time to find the bug."
+    ],
+    [
+     "1:30. After 40 minutes on K you still have no idea.",
+     2,
+     "Write down what you tried and take the next problem from the board. Fresh eyes later are worth more than another hour of staring."
+    ],
+    [
+     "1:30. You've spent 15 minutes on D, and a small case has just shown you a pattern.",
+     1,
+     "You're making progress. The alarm is for time without progress, not for time alone."
+    ],
+    [
+     "4:40. G is typed and one sample fails. You know which line is wrong.",
+     1,
+     "A nearly finished problem is the best chance you have now. This is what the last minutes are for."
+    ],
+    [
+     "4:50. Someone has a beautiful new idea for J. Nothing is typed.",
+     2,
+     "After 4:45, no new code. Put the hands on whatever is close to done."
+    ],
+    [
+     "4:57. H is typed and you're unsure about one case. H isn't solved yet.",
+     0,
+     "If it's wrong it costs nothing, because H stays unsolved anyway. If it's right, you gain a whole problem."
+    ]
+   ],
+   "why": "The same code can be “test it first” at 2:00 and “submit it” at 4:57. Early on, a wrong try costs more than a short test. In the last minutes, holding back is the only thing that costs you."
+  },
+  {
+   "at": "Guide 5: the debrief template",
+   "type": "recall",
+   "q": "In the debrief someone says: \"We lost because Sam was slow on C.\" How would you rewrite that so it helps in the next contest?",
+   "answer": "Talk about the problem, not the person, and name a **cause**: \"C: right idea, too slow to code, 70 minutes.\" Then add one **action with an owner**, for example: \"Sam types two problems of this kind from a paper plan this week.\" A cause can be counted over several contests, and blame can't."
+  }
+ ]
+}

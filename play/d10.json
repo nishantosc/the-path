@@ -1,27 +1,1262 @@
-{ "items": [
-  { "at": "String immutability: the memory view", "type": "predict", "lang": "java", "q": "Java this time. What does this print?", "code": "String s = \"java\";\ns.toUpperCase();\ns.concat(\"!\");\nSystem.out.println(s);", "opts": ["JAVA!", "java", "java!", "JAVA"], "a": 1, "why": "Both methods build a new string and hand it back, and nobody keeps it. The object `s` points at never changes. To keep a result you have to store it: `s = s.toUpperCase();`" },
-  { "at": "Why `s = s + c` in a loop is O(n²)", "type": "predict", "q": "Your Java loop builds a string with `s = s + 'x'`. For 50,000 characters it takes about 1 second. Roughly how long for 200,000?", "opts": ["2 seconds", "4 seconds", "16 seconds", "200 seconds"], "a": 2, "why": "The work grows with n². Four times the characters means 4 × 4 = 16 times the copying. That's how you spot a quadratic loop with a stopwatch." },
-  { "at": "C++ strings are mutable", "type": "viz", "algo": "custom", "title": "The same three lines in Java and C++", "say": "Count the string objects. Java shares one and never changes it. C++ gives each variable its own.", "frames": [
-    { "note": "Java first. We create a. The variable holds an arrow, and the text lives in an object on the heap.", "rows": [{ "k": "mem", "label": "Java variables", "boxes": [{ "label": "a", "value": "", "to": "object 1", "st": "cur" }] }, { "k": "mem", "label": "Heap", "boxes": [{ "label": "object 1", "value": "\"hi\"", "st": "win" }] }] },
-    { "note": "Now b equals a. Only the arrow is copied, so both variables point at the same object.", "rows": [{ "k": "mem", "label": "Java variables", "boxes": [{ "label": "a", "value": "", "to": "object 1" }, { "label": "b", "value": "", "to": "object 1", "st": "cur" }] }, { "k": "mem", "label": "Heap", "boxes": [{ "label": "object 1", "value": "\"hi\"", "st": "win" }] }], "ask": { "q": "Next we run a = a + \"!\". Which string will b show afterwards?", "opts": ["hi!", "hi"], "a": 1, "why": "Object 1 can't change. Java builds a second object and moves only a's arrow." } },
-    { "note": "Java copied the text into a new object, added the exclamation mark, and moved a's arrow. b never noticed.", "rows": [{ "k": "mem", "label": "Java variables", "boxes": [{ "label": "a", "value": "", "to": "object 2", "st": "cur" }, { "label": "b", "value": "", "to": "object 1" }] }, { "k": "mem", "label": "Heap", "boxes": [{ "label": "object 1", "value": "\"hi\"" }, { "label": "object 2", "value": "\"hi!\"", "st": "ok" }] }] },
-    { "note": "The same in C++. When we write string b = a, the characters themselves are copied. We have two separate strings straight away.", "rows": [{ "k": "mem", "label": "C++ variables", "boxes": [{ "label": "a", "value": "\"hi\"", "st": "win" }, { "label": "b", "value": "\"hi\"", "st": "cur" }] }], "ask": { "q": "Now a += '!'. What has to be copied?", "opts": ["All of a, into a new string", "Usually nothing, the character goes into a's own spare room"], "a": 1, "why": "A C++ string may change in place, just like a vector with push_back. It only copies when its buffer is full." } },
-    { "note": "a grew in place, and b has its own text, so it's untouched. Same result as Java, reached in a different way.", "rows": [{ "k": "mem", "label": "C++ variables", "boxes": [{ "label": "a", "value": "\"hi!\"", "st": "ok" }, { "label": "b", "value": "\"hi\"" }] }] },
-    { "note": "But if you write a = a + '!' in C++, you ask for a new temporary string first. All of a is copied into it, just like in Java.", "rows": [{ "k": "mem", "label": "C++ variables", "boxes": [{ "label": "a", "value": "\"hi\"" }, { "label": "temporary", "value": "\"hi!\"", "st": "no" }, { "label": "b", "value": "\"hi\"", "st": "dim" }] }] }
-  ] },
-  { "at": "Revision: the string functions you'll actually use", "type": "predict", "q": "What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string s = \"programming\";\n    cout << s.substr(3, 4);\n}", "opts": ["g", "gr", "ogra", "gram"], "a": 3, "why": "In C++ the second number is a length: start at index 3 and take 4 characters. If you said `g`, you read it the Java way, where `substring(3, 4)` stops before index 4.", "run": {} },
-  { "at": "Words in a sentence", "type": "type", "title": "Split a line into words", "prompt": "Make a `stringstream` called `ss` that reads from `line`, then read words from it into `w` until there are none left.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string line = \"  I love   C++ \"; vector<string> words;", "code": "stringstream [[ss(line)||ss{line}]];\nstring w;\nwhile ([[ss >> w]])\n    words.push_back(w);", "post": "cout << words.size(); }", "hint": "Treat `ss` exactly like `cin`.", "why": "`ss >> w` skips spaces, reads one word, and turns false when nothing is left. So the loop ends by itself, however messy the spacing is." },
-  { "at": "Step 2: slide the window, keep the counts", "type": "type", "title": "One in, one out", "prompt": "The window always holds the last `n` characters of `b`, ending at index `r`. Name the character that leaves, and check the counts only when the window is full.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string a = \"abc\", b = \"cbaebabacd\"; int n = a.size(), m = b.size(), ans = 0; int need[26] = {}, win[26] = {}; for (char c : a) need[c - 'a']++;", "code": "for (int r = 0; r < m; r++) {\n    win[b[r] - 'a']++;\n    if (r >= n) { char out = [[b[r - n]]]; win[out - 'a']--; }\n    if ([[r >= n - 1||r + 1 >= n||r > n - 2||n - 1 <= r]] && equal(need, need + 26, win)) ans++;\n}", "post": "cout << ans; }", "hint": "With `n = 3`, the window ending at `r = 3` is indices 1, 2, 3. So index 0 leaves. And the first full window ends at index 2.", "why": "The two conditions differ by one: the window is already full at `r = n - 1`, but nothing has to leave until `r = n`." },
-  { "at": "Why this is correct (the invariant)", "type": "viz", "algo": "custom", "title": "Grow, then shrink", "say": "Shortest piece of dbaecab that contains a, b and c. A negative count means we hold a spare copy, so that letter can go for free.", "frames": [
-    { "note": "We still need one a, one b and one c, so missing is 3. The window is empty.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": {}, "ptr": { "0": "l" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", 1], ["b", 1], ["c", 1], ["d", 0], ["e", 0]] }], "vars": { "missing": 3, "best": "none" } },
-    { "note": "Add d, b and a. The b and the a were needed, so missing drops to 1. Nobody asked for the d, so its count goes to minus 1.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": { "0": "win", "1": "win", "2": "cur" }, "ptr": { "0": "l", "2": "r" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", 0], ["b", 0], ["c", 1], ["d", -1], ["e", 0]] }], "vars": { "missing": 1, "best": "none" } },
-    { "note": "Add e, then c. The c was the last letter we needed, so missing is 0. The window is valid with length 5, and we record it.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": { "0": "win", "1": "win", "2": "win", "3": "win", "4": "cur" }, "ptr": { "0": "l", "4": "r" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", 0], ["b", 0], ["c", 0], ["d", -1], ["e", -1]] }], "vars": { "missing": 0, "best": 5 }, "ask": { "q": "Can the d on the left go without breaking the window?", "opts": ["Yes, its count is negative", "No, every letter in the window counts"], "a": 0, "why": "Minus 1 means one spare copy. After dropping it the count is 0, and nothing is missing." } },
-    { "note": "The d is gone and the window is still valid. Length 4 is a new best.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": { "0": "dim", "1": "win", "2": "win", "3": "win", "4": "win" }, "ptr": { "1": "l", "4": "r" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", 0], ["b", 0], ["c", 0], ["d", 0], ["e", -1]] }], "vars": { "missing": 0, "best": 4 }, "ask": { "q": "We drop the b next. Its count is 0 now. What happens?", "opts": ["The window stays valid", "need of b becomes 1, so missing becomes 1"], "a": 1, "why": "We had exactly one b and we needed it. A count above zero after a removal means we lost something we need." } },
-    { "note": "The b is gone, so the window is no longer valid. Stop shrinking and go back to growing.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": { "0": "dim", "1": "no", "2": "win", "3": "win", "4": "win" }, "ptr": { "2": "l", "4": "r" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", 0], ["b", 1], ["c", 0], ["d", 0], ["e", -1]], "hot": "b" }], "vars": { "missing": 1, "best": 4 } },
-    { "note": "Add an a. We already have one, so this is a spare and missing stays at 1.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": { "0": "dim", "1": "dim", "2": "win", "3": "win", "4": "win", "5": "cur" }, "ptr": { "2": "l", "5": "r" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", -1], ["b", 1], ["c", 0], ["d", 0], ["e", -1]], "hot": "a" }], "vars": { "missing": 1, "best": 4 } },
-    { "note": "Add the b we were waiting for. The window is valid again, with length 5. That's not better, so we shrink.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": { "0": "dim", "1": "dim", "2": "win", "3": "win", "4": "win", "5": "win", "6": "cur" }, "ptr": { "2": "l", "6": "r" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", -1], ["b", 0], ["c", 0], ["d", 0], ["e", -1]], "hot": "b" }], "vars": { "missing": 0, "best": 4 } },
-    { "note": "The a and the e were both spares, so they go for free. What's left is cab, length 3, the new best.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": { "0": "dim", "1": "dim", "2": "dim", "3": "dim", "4": "ok", "5": "ok", "6": "ok" }, "ptr": { "4": "l", "6": "r" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", 0], ["b", 0], ["c", 0], ["d", 0], ["e", 0]] }], "vars": { "missing": 0, "best": 3 } },
-    { "note": "Dropping the c breaks the window, and r has reached the end. The answer is cab. Notice that l only ever moved right.", "rows": [{ "k": "arr", "label": "A", "cells": ["d", "b", "a", "e", "c", "a", "b"], "st": { "0": "dim", "1": "dim", "2": "dim", "3": "dim", "4": "no", "5": "win", "6": "win" }, "ptr": { "5": "l", "6": "r" }, "idx": true }, { "k": "map", "label": "need", "pairs": [["a", 0], ["b", 0], ["c", 1], ["d", 0], ["e", 0]], "hot": "c" }], "vars": { "missing": 1, "best": 3 } }
-  ] },
-  { "at": "Common traps (and how to dodge them)", "type": "predict", "q": "The input is `3` on the first line and `hello world` on the second. What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n;\n    string line;\n    cin >> n;\n    getline(cin, line);\n    cout << line.size();\n}", "opts": ["11", "0", "5", "10"], "a": 1, "why": "`cin >> n` stops right after the 3 and leaves the end of that line behind. `getline` reads up to it and gets an empty line. `getline(cin >> ws, line)` skips the leftover first and would give 11.", "run": { "stdin": "3\nhello world\n" } }
-] }
+{
+ "items": [
+  {
+   "at": "String immutability: the memory view",
+   "type": "predict",
+   "lang": "java",
+   "q": "Java this time. What does this print?",
+   "code": "String s = \"java\";\ns.toUpperCase();\ns.concat(\"!\");\nSystem.out.println(s);",
+   "opts": [
+    "JAVA!",
+    "java",
+    "java!",
+    "JAVA"
+   ],
+   "a": 1,
+   "why": "Both methods build a new string and hand it back, and nobody keeps it. The object `s` points at never changes. To keep a result you have to store it: `s = s.toUpperCase();`"
+  },
+  {
+   "at": "Why `s = s + c` in a loop is O(n²)",
+   "type": "predict",
+   "q": "Your Java loop builds a string with `s = s + 'x'`. For 50,000 characters it takes about 1 second. Roughly how long for 200,000?",
+   "opts": [
+    "2 seconds",
+    "4 seconds",
+    "16 seconds",
+    "200 seconds"
+   ],
+   "a": 2,
+   "why": "The work grows with n². Four times the characters means 4 × 4 = 16 times the copying. That's how you spot a quadratic loop with a stopwatch."
+  },
+  {
+   "at": "C++ strings are mutable",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The same three lines in Java and C++",
+   "say": "Count the string objects. Java shares one and never changes it. C++ gives each variable its own.",
+   "frames": [
+    {
+     "note": "Java first. We create a. The variable holds an arrow, and the text lives in an object on the heap.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "Java variables",
+       "boxes": [
+        {
+         "label": "a",
+         "value": "",
+         "to": "object 1",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "Heap",
+       "boxes": [
+        {
+         "label": "object 1",
+         "value": "\"hi\"",
+         "st": "win"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Now b equals a. Only the arrow is copied, so both variables point at the same object.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "Java variables",
+       "boxes": [
+        {
+         "label": "a",
+         "value": "",
+         "to": "object 1"
+        },
+        {
+         "label": "b",
+         "value": "",
+         "to": "object 1",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "Heap",
+       "boxes": [
+        {
+         "label": "object 1",
+         "value": "\"hi\"",
+         "st": "win"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Next we run a = a + \"!\". Which string will b show afterwards?",
+      "opts": [
+       "hi!",
+       "hi"
+      ],
+      "a": 1,
+      "why": "Object 1 can't change. Java builds a second object and moves only a's arrow."
+     }
+    },
+    {
+     "note": "Java copied the text into a new object, added the exclamation mark, and moved a's arrow. b never noticed.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "Java variables",
+       "boxes": [
+        {
+         "label": "a",
+         "value": "",
+         "to": "object 2",
+         "st": "cur"
+        },
+        {
+         "label": "b",
+         "value": "",
+         "to": "object 1"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "Heap",
+       "boxes": [
+        {
+         "label": "object 1",
+         "value": "\"hi\""
+        },
+        {
+         "label": "object 2",
+         "value": "\"hi!\"",
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The same in C++. When we write string b = a, the characters themselves are copied. We have two separate strings straight away.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "C++ variables",
+       "boxes": [
+        {
+         "label": "a",
+         "value": "\"hi\"",
+         "st": "win"
+        },
+        {
+         "label": "b",
+         "value": "\"hi\"",
+         "st": "cur"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Now a += '!'. What has to be copied?",
+      "opts": [
+       "All of a, into a new string",
+       "Usually nothing, the character goes into a's own spare room"
+      ],
+      "a": 1,
+      "why": "A C++ string may change in place, just like a vector with push_back. It only copies when its buffer is full."
+     }
+    },
+    {
+     "note": "a grew in place, and b has its own text, so it's untouched. Same result as Java, reached in a different way.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "C++ variables",
+       "boxes": [
+        {
+         "label": "a",
+         "value": "\"hi!\"",
+         "st": "ok"
+        },
+        {
+         "label": "b",
+         "value": "\"hi\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "But if you write a = a + '!' in C++, you ask for a new temporary string first. All of a is copied into it, just like in Java.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "C++ variables",
+       "boxes": [
+        {
+         "label": "a",
+         "value": "\"hi\""
+        },
+        {
+         "label": "temporary",
+         "value": "\"hi!\"",
+         "st": "no"
+        },
+        {
+         "label": "b",
+         "value": "\"hi\"",
+         "st": "dim"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Revision: the string functions you'll actually use",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string s = \"programming\";\n    cout << s.substr(3, 4);\n}",
+   "opts": [
+    "g",
+    "gr",
+    "ogra",
+    "gram"
+   ],
+   "a": 3,
+   "why": "In C++ the second number is a length: start at index 3 and take 4 characters. If you said `g`, you read it the Java way, where `substring(3, 4)` stops before index 4.",
+   "run": {}
+  },
+  {
+   "at": "Words in a sentence",
+   "type": "type",
+   "title": "Split a line into words",
+   "prompt": "Make a `stringstream` called `ss` that reads from `line`, then read words from it into `w` until there are none left.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string line = \"  I love   C++ \"; vector<string> words;",
+   "code": "stringstream [[ss(line)||ss{line}]];\nstring w;\nwhile ([[ss >> w]])\n    words.push_back(w);",
+   "post": "cout << words.size(); }",
+   "hint": "Treat `ss` exactly like `cin`.",
+   "why": "`ss >> w` skips spaces, reads one word, and turns false when nothing is left. So the loop ends by itself, however messy the spacing is."
+  },
+  {
+   "at": "Reversing a sentence word by word",
+   "type": "trace",
+   "title": "Turn it all around, then each word",
+   "say": "Watch the text change. `start` marks where the current word begins.",
+   "code": "reverse(s.begin(), s.end());\nint start = 0, n = s.size();\nfor (int i = 0; i <= n; i++) {\n    if (i == n || s[i] == ' ') {\n        reverse(s.begin() + start, s.begin() + i);\n        start = i + 1;\n    }\n}\ncout << s;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nstring s = \"go to bed\";\n",
+   "post": "}",
+   "watch": {
+    "1": [
+     "s"
+    ],
+    "2": [
+     "s"
+    ],
+    "5": [
+     "s",
+     "start",
+     "i"
+    ],
+    "6": [
+     "s"
+    ],
+    "9": [
+     "s"
+    ]
+   },
+   "ask": [
+    "s",
+    "start"
+   ],
+   "why": "The first reverse puts the words in the right order but spells them backwards. The small ones repair the spelling. The check `i == n` matters, because no space comes after the last word.",
+   "turns": [
+    {
+     "l": 1,
+     "v": {
+      "s": "go to bed"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "s": "deb ot og"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 5,
+     "v": {
+      "s": "deb ot og",
+      "start": "0",
+      "i": "3"
+     },
+     "ask": "start"
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "bed ot og"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 5,
+     "v": {
+      "s": "bed ot og",
+      "start": "4",
+      "i": "6"
+     },
+     "ask": "start"
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "bed to og"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 5,
+     "v": {
+      "s": "bed to og",
+      "start": "7",
+      "i": "9"
+     },
+     "ask": "start"
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "bed to go"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 9,
+     "v": {
+      "s": "bed to go"
+     }
+    }
+   ],
+   "stamp": 391
+  },
+  {
+   "at": "Windows over a string",
+   "type": "trace",
+   "title": "Count inside a sliding window",
+   "say": "How many times does the letter a appear in the best window of 3 letters? The word is `aabaca`.",
+   "code": "int cnt = 0, best = 0;\nfor (int r = 0; r < (int)s.size(); r++) {\n    if (s[r] == 'a') cnt++;\n    if (r >= 3 && s[r - 3] == 'a') cnt--;\n    best = max(best, cnt);\n}\ncout << best;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nstring s = \"aabaca\";\n",
+   "post": "}",
+   "watch": {
+    "4": [
+     "r",
+     "s[r]",
+     "cnt"
+    ],
+    "5": [
+     "r",
+     "cnt",
+     "best"
+    ],
+    "7": [
+     "best"
+    ]
+   },
+   "ask": [
+    "cnt",
+    "best"
+   ],
+   "why": "One letter enters and at most one leaves, so each step costs the same however long the window is. The answer is 2. Without line 4, `cnt` would count the whole word so far.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "r": "0",
+      "s[r]": "a",
+      "cnt": "1"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "0",
+      "cnt": "1",
+      "best": "0"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "1",
+      "s[r]": "a",
+      "cnt": "2"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "1",
+      "cnt": "2",
+      "best": "1"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "2",
+      "s[r]": "b",
+      "cnt": "2"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "2",
+      "cnt": "2",
+      "best": "2"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "3",
+      "s[r]": "a",
+      "cnt": "3"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "3",
+      "cnt": "2",
+      "best": "2"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "4",
+      "s[r]": "c",
+      "cnt": "2"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "4",
+      "cnt": "1",
+      "best": "2"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 4,
+     "v": {
+      "r": "5",
+      "s[r]": "a",
+      "cnt": "2"
+     },
+     "ask": "cnt"
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "5",
+      "cnt": "2",
+      "best": "2"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "best": "2"
+     }
+    }
+   ],
+   "stamp": 346
+  },
+  {
+   "at": "Step 2: slide the window, keep the counts",
+   "type": "type",
+   "title": "One in, one out",
+   "prompt": "The window always holds the last `n` characters of `b`, ending at index `r`. Name the character that leaves, and check the counts only when the window is full.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string a = \"abc\", b = \"cbaebabacd\"; int n = a.size(), m = b.size(), ans = 0; int need[26] = {}, win[26] = {}; for (char c : a) need[c - 'a']++;",
+   "code": "for (int r = 0; r < m; r++) {\n    win[b[r] - 'a']++;\n    if (r >= n) { char out = [[b[r - n]]]; win[out - 'a']--; }\n    if ([[r >= n - 1||r + 1 >= n||r > n - 2||n - 1 <= r]] && equal(need, need + 26, win)) ans++;\n}",
+   "post": "cout << ans; }",
+   "hint": "With `n = 3`, the window ending at `r = 3` is indices 1, 2, 3. So index 0 leaves. And the first full window ends at index 2.",
+   "why": "The two conditions differ by one: the window is already full at `r = n - 1`, but nothing has to leave until `r = n`."
+  },
+  {
+   "at": "Why this is correct (the invariant)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Grow, then shrink",
+   "say": "Shortest piece of dbaecab that contains a, b and c. A negative count means we hold a spare copy, so that letter can go for free.",
+   "frames": [
+    {
+     "note": "We still need one a, one b and one c, so missing is 3. The window is empty.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {},
+       "ptr": {
+        "0": "l"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         1
+        ],
+        [
+         "b",
+         1
+        ],
+        [
+         "c",
+         1
+        ],
+        [
+         "d",
+         0
+        ],
+        [
+         "e",
+         0
+        ]
+       ]
+      }
+     ],
+     "vars": {
+      "missing": 3,
+      "best": "none"
+     }
+    },
+    {
+     "note": "Add d, b and a. The b and the a were needed, so missing drops to 1. Nobody asked for the d, so its count goes to minus 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "cur"
+       },
+       "ptr": {
+        "0": "l",
+        "2": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         0
+        ],
+        [
+         "b",
+         0
+        ],
+        [
+         "c",
+         1
+        ],
+        [
+         "d",
+         -1
+        ],
+        [
+         "e",
+         0
+        ]
+       ]
+      }
+     ],
+     "vars": {
+      "missing": 1,
+      "best": "none"
+     }
+    },
+    {
+     "note": "Add e, then c. The c was the last letter we needed, so missing is 0. The window is valid with length 5, and we record it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "cur"
+       },
+       "ptr": {
+        "0": "l",
+        "4": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         0
+        ],
+        [
+         "b",
+         0
+        ],
+        [
+         "c",
+         0
+        ],
+        [
+         "d",
+         -1
+        ],
+        [
+         "e",
+         -1
+        ]
+       ]
+      }
+     ],
+     "vars": {
+      "missing": 0,
+      "best": 5
+     },
+     "ask": {
+      "q": "Can the d on the left go without breaking the window?",
+      "opts": [
+       "Yes, its count is negative",
+       "No, every letter in the window counts"
+      ],
+      "a": 0,
+      "why": "Minus 1 means one spare copy. After dropping it the count is 0, and nothing is missing."
+     }
+    },
+    {
+     "note": "The d is gone and the window is still valid. Length 4 is a new best.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "win"
+       },
+       "ptr": {
+        "1": "l",
+        "4": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         0
+        ],
+        [
+         "b",
+         0
+        ],
+        [
+         "c",
+         0
+        ],
+        [
+         "d",
+         0
+        ],
+        [
+         "e",
+         -1
+        ]
+       ]
+      }
+     ],
+     "vars": {
+      "missing": 0,
+      "best": 4
+     },
+     "ask": {
+      "q": "We drop the b next. Its count is 0 now. What happens?",
+      "opts": [
+       "The window stays valid",
+       "need of b becomes 1, so missing becomes 1"
+      ],
+      "a": 1,
+      "why": "We had exactly one b and we needed it. A count above zero after a removal means we lost something we need."
+     }
+    },
+    {
+     "note": "The b is gone, so the window is no longer valid. Stop shrinking and go back to growing.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "no",
+        "2": "win",
+        "3": "win",
+        "4": "win"
+       },
+       "ptr": {
+        "2": "l",
+        "4": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         0
+        ],
+        [
+         "b",
+         1
+        ],
+        [
+         "c",
+         0
+        ],
+        [
+         "d",
+         0
+        ],
+        [
+         "e",
+         -1
+        ]
+       ],
+       "hot": "b"
+      }
+     ],
+     "vars": {
+      "missing": 1,
+      "best": 4
+     }
+    },
+    {
+     "note": "Add an a. We already have one, so this is a spare and missing stays at 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "cur"
+       },
+       "ptr": {
+        "2": "l",
+        "5": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         -1
+        ],
+        [
+         "b",
+         1
+        ],
+        [
+         "c",
+         0
+        ],
+        [
+         "d",
+         0
+        ],
+        [
+         "e",
+         -1
+        ]
+       ],
+       "hot": "a"
+      }
+     ],
+     "vars": {
+      "missing": 1,
+      "best": 4
+     }
+    },
+    {
+     "note": "Add the b we were waiting for. The window is valid again, with length 5. That's not better, so we shrink.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "win",
+        "6": "cur"
+       },
+       "ptr": {
+        "2": "l",
+        "6": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         -1
+        ],
+        [
+         "b",
+         0
+        ],
+        [
+         "c",
+         0
+        ],
+        [
+         "d",
+         0
+        ],
+        [
+         "e",
+         -1
+        ]
+       ],
+       "hot": "b"
+      }
+     ],
+     "vars": {
+      "missing": 0,
+      "best": 4
+     }
+    },
+    {
+     "note": "The a and the e were both spares, so they go for free. What's left is cab, length 3, the new best.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok"
+       },
+       "ptr": {
+        "4": "l",
+        "6": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         0
+        ],
+        [
+         "b",
+         0
+        ],
+        [
+         "c",
+         0
+        ],
+        [
+         "d",
+         0
+        ],
+        [
+         "e",
+         0
+        ]
+       ]
+      }
+     ],
+     "vars": {
+      "missing": 0,
+      "best": 3
+     }
+    },
+    {
+     "note": "Dropping the c breaks the window, and r has reached the end. The answer is cab. Notice that l only ever moved right.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        "d",
+        "b",
+        "a",
+        "e",
+        "c",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "no",
+        "5": "win",
+        "6": "win"
+       },
+       "ptr": {
+        "5": "l",
+        "6": "r"
+       },
+       "idx": true
+      },
+      {
+       "k": "map",
+       "label": "need",
+       "pairs": [
+        [
+         "a",
+         0
+        ],
+        [
+         "b",
+         0
+        ],
+        [
+         "c",
+         1
+        ],
+        [
+         "d",
+         0
+        ],
+        [
+         "e",
+         0
+        ]
+       ],
+       "hot": "c"
+      }
+     ],
+     "vars": {
+      "missing": 1,
+      "best": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "The code",
+   "type": "trace",
+   "title": "Grow and shrink by hand",
+   "say": "We look for the shortest piece of `caabb` that contains an a and a b. A negative `need` means we hold a spare copy.",
+   "code": "for (int r = 0; r < (int)a.size(); r++) {\n    if (need[a[r]] > 0) missing--;\n    need[a[r]]--;\n    while (missing == 0) {\n        best = min(best, r - l + 1);\n        need[a[l]]++;\n        if (need[a[l]] > 0) missing++;\n        l++;\n    }\n}\ncout << best;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nstring a = \"caabb\";\nint need[256] = {};\nneed['a'] = need['b'] = 1;\nint missing = 2, l = 0, best = 99;\n",
+   "post": "}",
+   "watch": {
+    "2": [
+     "r",
+     "l",
+     "missing",
+     "best"
+    ],
+    "5": [
+     "r",
+     "l",
+     "missing",
+     "need['a']",
+     "best"
+    ],
+    "11": [
+     "best"
+    ]
+   },
+   "ask": [
+    "missing",
+    "best",
+    "l"
+   ],
+   "why": "The c and the first a leave for free, because the window doesn't need them. It breaks only when the last a goes. After that, the second b can't help, because there's no a left.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "r": "0",
+      "l": "0",
+      "missing": "2",
+      "best": "99"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "r": "1",
+      "l": "0",
+      "missing": "2",
+      "best": "99"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "r": "2",
+      "l": "0",
+      "missing": "1",
+      "best": "99"
+     },
+     "ask": "missing"
+    },
+    {
+     "l": 2,
+     "v": {
+      "r": "3",
+      "l": "0",
+      "missing": "1",
+      "best": "99"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "3",
+      "l": "0",
+      "missing": "0",
+      "need['a']": "-1",
+      "best": "99"
+     },
+     "ask": "missing"
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "3",
+      "l": "1",
+      "missing": "0",
+      "need['a']": "-1",
+      "best": "4"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 5,
+     "v": {
+      "r": "3",
+      "l": "2",
+      "missing": "0",
+      "need['a']": "0",
+      "best": "3"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 2,
+     "v": {
+      "r": "4",
+      "l": "3",
+      "missing": "1",
+      "best": "2"
+     },
+     "ask": "missing"
+    },
+    {
+     "l": 11,
+     "v": {
+      "best": "2"
+     }
+    }
+   ],
+   "stamp": 540
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Fixed, variable, or no window?",
+   "say": "Is the length given, or is it what you're looking for?",
+   "bins": [
+    "Fixed window",
+    "Variable window",
+    "No window"
+   ],
+   "items": [
+    [
+     "The most vowels in any 10 letters in a row",
+     0,
+     "The length is given: 10."
+    ],
+    [
+     "The shortest piece of a text that contains all five vowels",
+     1,
+     "\"Shortest\" means the length is the answer, so the window has to grow and shrink."
+    ],
+    [
+     "The longest stretch with at most 2 different letters",
+     1,
+     "Grow until there's a third letter, then shrink until it's gone."
+    ],
+    [
+     "How many places in a long text hold the letters of `listen` in any order?",
+     0,
+     "It doesn't mention a length, but each such place has exactly 6 letters."
+    ],
+    [
+     "Do two words have exactly the same letters?",
+     2,
+     "Count the letters of each word once and compare. Nothing slides."
+    ],
+    [
+     "The longest word in a sentence",
+     2,
+     "One counter that starts again at every space does it."
+    ],
+    [
+     "Is there a block of 8 letters without a repeat?",
+     0,
+     "Slide a window of 8 and keep the counts."
+    ]
+   ],
+   "why": "A given length means a fixed window. \"Shortest\" or \"longest\" with a condition means a variable one. If the letters don't have to be next to each other, a window won't help."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "The input is `3` on the first line and `hello world` on the second. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n;\n    string line;\n    cin >> n;\n    getline(cin, line);\n    cout << line.size();\n}",
+   "opts": [
+    "11",
+    "0",
+    "5",
+    "10"
+   ],
+   "a": 1,
+   "why": "`cin >> n` stops right after the 3 and leaves the end of that line behind. `getline` reads up to it and gets an empty line. `getline(cin >> ws, line)` skips the leftover first and would give 11.",
+   "run": {
+    "stdin": "3\nhello world\n"
+   }
+  }
+ ]
+}

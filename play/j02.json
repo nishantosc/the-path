@@ -1,9 +1,729 @@
-{ "items": [
-  {"at":"2. Integer overflow and when to use `long`","type":"viz","algo":"custom","title":"The long that arrives too late","say":"Watch where the multiplication happens, and what type it happens in.","frames":[{"note":"Both a and b are ints holding one billion. We want their product in a long.","rows":[{"k":"grid","label":"code","cells":[["long wrong = a * b;"],["long right = (long) a * b;"]],"st":{"0,0":"cur"}},{"k":"mem","label":"variables","boxes":[{"label":"int a","value":"1000000000"},{"label":"int b","value":"1000000000"}]}]},{"note":"Java works out the right side first. It sees int times int, so it uses only thirty-two bits.","rows":[{"k":"grid","label":"code","cells":[["long wrong = a * b;"],["long right = (long) a * b;"]],"st":{"0,0":"cur"}},{"k":"mem","label":"variables","boxes":[{"label":"int a","value":"1000000000","st":"cur"},{"label":"int b","value":"1000000000","st":"cur"},{"label":"a * b (int)","value":"?"}]}],"ask":{"q":"The true answer is 10¹⁸. What happens in an `int`?","opts":["Java switches to `long` by itself","It wraps around to a wrong number","The program stops with an error"],"a":1,"why":"An `int` stops near 2.1 billion. Past that, Java silently wraps, with no error at all."}},{"note":"The product has wrapped to a strange negative number. The long on the left hasn't been involved yet.","rows":[{"k":"mem","label":"variables","boxes":[{"label":"int a","value":"1000000000"},{"label":"int b","value":"1000000000"},{"label":"a * b (int)","value":"-1486618624","st":"no"}]}]},{"note":"Now the long receives it. It has plenty of room, and it carefully stores the wrong number.","rows":[{"k":"mem","label":"variables","boxes":[{"label":"a * b (int)","value":"-1486618624","st":"no"},{"label":"long wrong","value":"-1486618624","st":"no"}]}]},{"note":"In the second line the cast turns a into a long first. Now it's long times int, so Java multiplies with sixty-four bits.","rows":[{"k":"grid","label":"code","cells":[["long wrong = a * b;"],["long right = (long) a * b;"]],"st":{"1,0":"cur"}},{"k":"mem","label":"variables","boxes":[{"label":"(long) a","value":"1000000000","st":"win"},{"label":"int b","value":"1000000000"},{"label":"long right","value":"1000000000000000000","st":"ok"}]}]}]},
-  {"at":"3. Casting, widening, and char ↔ int","type":"predict","q":"What does this print?","code":"char c = 'C';\nSystem.out.println(c + 1);\nSystem.out.println((char) (c + 1));","lang":"java","opts":["`D`, then `D`","`68`, then `D`","`C1`, then `D`","`68`, then `68`"],"a":1,"why":"`'C'` is 67, and a `char` plus an `int` is an `int`, so the first line shows a number. The cast turns 68 back into a letter. `C1` would need a String in there."},
-  {"at":"The leftover-newline trap","type":"viz","algo":"custom","title":"Where the reading stops","say":"Keep an eye on the pointer. It shows the next character that hasn't been read.","frames":[{"note":"The user typed twenty, pressed Enter, typed Ali, and pressed Enter again. Nothing has been read yet.","rows":[{"k":"grid","label":"code","cells":[["int age = sc.nextInt();"],["String name = sc.nextLine();"]],"st":{}},{"k":"arr","label":"input","cells":["2","0","\\n","A","l","i","\\n"],"st":{},"ptr":{"0":"next"},"idx":false}]},{"note":"Next int takes the two digits and stops right before the newline.","rows":[{"k":"grid","label":"code","cells":[["int age = sc.nextInt();"],["String name = sc.nextLine();"]],"st":{"0,0":"cur"}},{"k":"arr","label":"input","cells":["2","0","\\n","A","l","i","\\n"],"st":{"0":"dim","1":"dim","2":"cur"},"ptr":{"2":"next"},"idx":false},{"k":"mem","label":"variables","boxes":[{"label":"age","value":"20","st":"ok"}]}],"ask":{"q":"`nextLine()` reads up to the end of the current line. What does `name` get?","opts":["`Ali`","An empty string","`20`"],"a":1,"why":"The current line is still the one with 20 on it, and only its newline is left. So there are no characters before the end of the line."}},{"note":"Next line finds the newline at once. It returns empty text, and Ali is still waiting.","rows":[{"k":"grid","label":"code","cells":[["int age = sc.nextInt();"],["String name = sc.nextLine();"]],"st":{"1,0":"cur"}},{"k":"arr","label":"input","cells":["2","0","\\n","A","l","i","\\n"],"st":{"0":"dim","1":"dim","2":"dim"},"ptr":{"3":"next"},"idx":false},{"k":"mem","label":"variables","boxes":[{"label":"age","value":"20"},{"label":"name","value":"\"\"","st":"no"}]}]},{"note":"Here's the repair. One extra next line, whose result we ignore, eats that newline.","rows":[{"k":"grid","label":"code","cells":[["int age = sc.nextInt();"],["sc.nextLine();"],["String name = sc.nextLine();"]],"st":{"1,0":"cur"}},{"k":"arr","label":"input","cells":["2","0","\\n","A","l","i","\\n"],"st":{"0":"dim","1":"dim","2":"win"},"ptr":{"3":"next"},"idx":false},{"k":"mem","label":"variables","boxes":[{"label":"age","value":"20"}]}]},{"note":"Now the real next line starts on a fresh line, and the name arrives.","rows":[{"k":"grid","label":"code","cells":[["int age = sc.nextInt();"],["sc.nextLine();"],["String name = sc.nextLine();"]],"st":{"2,0":"cur"}},{"k":"arr","label":"input","cells":["2","0","\\n","A","l","i","\\n"],"st":{"0":"dim","1":"dim","2":"dim","3":"ok","4":"ok","5":"ok","6":"dim"},"ptr":{},"idx":false},{"k":"mem","label":"variables","boxes":[{"label":"age","value":"20"},{"label":"name","value":"\"Ali\"","st":"ok"}]}]}]},
-  {"at":"5. Arithmetic operators","type":"predict","q":"What does this print?","code":"int x = -9;\nSystem.out.println(x / 2 + \" \" + x % 2);","lang":"java","opts":["`-5 1`","`-4 1`","`-4.5 -1`","`-4 -1`"],"a":3,"why":"Division drops the decimals, moving toward zero, so -4.5 becomes -4. The remainder takes the sign of the left number: -9 minus -8 is -1."},
-  {"at":"5. Arithmetic operators","type":"type","title":"An average that keeps its decimals","prompt":"`sum` is a `long` and `n` is an `int`. Compute the exact average with a cast.","code":"double avg = [[(double) sum / n||sum / (double) n||((double) sum) / n||1.0 * sum / n||sum * 1.0 / n]];","hint":"The conversion has to happen before the division, not after.","why":"With one `double` in the division, Java does real division. `(double) (sum / n)` would cast a result that has already lost its decimals.","lang":"java","pre":"","post":""},
-  {"at":"6. `++`/`--` and compound assignment","type":"predict","q":"What happens here?","code":"int n = 7;\nn *= 1.5;\nSystem.out.println(n);","lang":"java","opts":["It doesn't compile","It prints `10.5`","It prints `10`","It prints `11`"],"a":2,"why":"7 times 1.5 is 10.5, and `*=` quietly casts back to `int`, which chops instead of rounding. The long form `n = n * 1.5` is the one that doesn't compile."},
-  {"at":"7. Relational and logical operators","type":"predict","q":"`d` is 0 and `n` is 10. What does this line do?","code":"if (n / d > 2 && d != 0) System.out.println(\"big\");","lang":"java","opts":["Crashes with an `ArithmeticException`","Prints nothing, the check on `d` protects us","Prints `big`"],"a":0,"why":"`&&` looks at the left side first, and the left side divides by zero. A safety check only protects what stands to its right."}
-] }
+{
+ "items": [
+  {
+   "at": "2. Integer overflow and when to use `long`",
+   "type": "explore",
+   "scene": "signed",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "2. Integer overflow and when to use `long`",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The long that arrives too late",
+   "say": "Watch where the multiplication happens, and what type it happens in.",
+   "frames": [
+    {
+     "note": "Both a and b are ints holding one billion. We want their product in a long.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "long wrong = a * b;"
+        ],
+        [
+         "long right = (long) a * b;"
+        ]
+       ],
+       "st": {
+        "0,0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "int a",
+         "value": "1000000000"
+        },
+        {
+         "label": "int b",
+         "value": "1000000000"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Java works out the right side first. It sees int times int, so it uses only thirty-two bits.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "long wrong = a * b;"
+        ],
+        [
+         "long right = (long) a * b;"
+        ]
+       ],
+       "st": {
+        "0,0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "int a",
+         "value": "1000000000",
+         "st": "cur"
+        },
+        {
+         "label": "int b",
+         "value": "1000000000",
+         "st": "cur"
+        },
+        {
+         "label": "a * b (int)",
+         "value": "?"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "The true answer is 10¹⁸. What happens in an `int`?",
+      "opts": [
+       "Java switches to `long` by itself",
+       "It wraps around to a wrong number",
+       "The program stops with an error"
+      ],
+      "a": 1,
+      "why": "An `int` stops near 2.1 billion. Past that, Java silently wraps, with no error at all."
+     }
+    },
+    {
+     "note": "The product has wrapped to a strange negative number. The long on the left hasn't been involved yet.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "int a",
+         "value": "1000000000"
+        },
+        {
+         "label": "int b",
+         "value": "1000000000"
+        },
+        {
+         "label": "a * b (int)",
+         "value": "-1486618624",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Now the long receives it. It has plenty of room, and it carefully stores the wrong number.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "a * b (int)",
+         "value": "-1486618624",
+         "st": "no"
+        },
+        {
+         "label": "long wrong",
+         "value": "-1486618624",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "In the second line the cast turns a into a long first. Now it's long times int, so Java multiplies with sixty-four bits.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "long wrong = a * b;"
+        ],
+        [
+         "long right = (long) a * b;"
+        ]
+       ],
+       "st": {
+        "1,0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "(long) a",
+         "value": "1000000000",
+         "st": "win"
+        },
+        {
+         "label": "int b",
+         "value": "1000000000"
+        },
+        {
+         "label": "long right",
+         "value": "1000000000000000000",
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. Casting, widening, and char ↔ int",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "char c = 'C';\nSystem.out.println(c + 1);\nSystem.out.println((char) (c + 1));",
+   "lang": "java",
+   "opts": [
+    "`D`, then `D`",
+    "`68`, then `D`",
+    "`C1`, then `D`",
+    "`68`, then `68`"
+   ],
+   "a": 1,
+   "why": "`'C'` is 67, and a `char` plus an `int` is an `int`, so the first line shows a number. The cast turns 68 back into a letter. `C1` would need a String in there."
+  },
+  {
+   "at": "The leftover-newline trap",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Where the reading stops",
+   "say": "Keep an eye on the pointer. It shows the next character that hasn't been read.",
+   "frames": [
+    {
+     "note": "The user typed twenty, pressed Enter, typed Ali, and pressed Enter again. Nothing has been read yet.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "int age = sc.nextInt();"
+        ],
+        [
+         "String name = sc.nextLine();"
+        ]
+       ],
+       "st": {}
+      },
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "0",
+        "\\n",
+        "A",
+        "l",
+        "i",
+        "\\n"
+       ],
+       "st": {},
+       "ptr": {
+        "0": "next"
+       },
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Next int takes the two digits and stops right before the newline.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "int age = sc.nextInt();"
+        ],
+        [
+         "String name = sc.nextLine();"
+        ]
+       ],
+       "st": {
+        "0,0": "cur"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "0",
+        "\\n",
+        "A",
+        "l",
+        "i",
+        "\\n"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "cur"
+       },
+       "ptr": {
+        "2": "next"
+       },
+       "idx": false
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "age",
+         "value": "20",
+         "st": "ok"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "`nextLine()` reads up to the end of the current line. What does `name` get?",
+      "opts": [
+       "`Ali`",
+       "An empty string",
+       "`20`"
+      ],
+      "a": 1,
+      "why": "The current line is still the one with 20 on it, and only its newline is left. So there are no characters before the end of the line."
+     }
+    },
+    {
+     "note": "Next line finds the newline at once. It returns empty text, and Ali is still waiting.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "int age = sc.nextInt();"
+        ],
+        [
+         "String name = sc.nextLine();"
+        ]
+       ],
+       "st": {
+        "1,0": "cur"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "0",
+        "\\n",
+        "A",
+        "l",
+        "i",
+        "\\n"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "ptr": {
+        "3": "next"
+       },
+       "idx": false
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "age",
+         "value": "20"
+        },
+        {
+         "label": "name",
+         "value": "\"\"",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Here's the repair. One extra next line, whose result we ignore, eats that newline.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "int age = sc.nextInt();"
+        ],
+        [
+         "sc.nextLine();"
+        ],
+        [
+         "String name = sc.nextLine();"
+        ]
+       ],
+       "st": {
+        "1,0": "cur"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "0",
+        "\\n",
+        "A",
+        "l",
+        "i",
+        "\\n"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "win"
+       },
+       "ptr": {
+        "3": "next"
+       },
+       "idx": false
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "age",
+         "value": "20"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Now the real next line starts on a fresh line, and the name arrives.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "code",
+       "cells": [
+        [
+         "int age = sc.nextInt();"
+        ],
+        [
+         "sc.nextLine();"
+        ],
+        [
+         "String name = sc.nextLine();"
+        ]
+       ],
+       "st": {
+        "2,0": "cur"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "input",
+       "cells": [
+        "2",
+        "0",
+        "\\n",
+        "A",
+        "l",
+        "i",
+        "\\n"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "age",
+         "value": "20"
+        },
+        {
+         "label": "name",
+         "value": "\"Ali\"",
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "5. Arithmetic operators",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "int x = -9;\nSystem.out.println(x / 2 + \" \" + x % 2);",
+   "lang": "java",
+   "opts": [
+    "`-5 1`",
+    "`-4 1`",
+    "`-4.5 -1`",
+    "`-4 -1`"
+   ],
+   "a": 3,
+   "why": "Division drops the decimals, moving toward zero, so -4.5 becomes -4. The remainder takes the sign of the left number: -9 minus -8 is -1."
+  },
+  {
+   "at": "5. Arithmetic operators",
+   "type": "type",
+   "title": "An average that keeps its decimals",
+   "prompt": "`sum` is a `long` and `n` is an `int`. Compute the exact average with a cast.",
+   "code": "double avg = [[(double) sum / n||sum / (double) n||((double) sum) / n||1.0 * sum / n||sum * 1.0 / n]];",
+   "hint": "The conversion has to happen before the division, not after.",
+   "why": "With one `double` in the division, Java does real division. `(double) (sum / n)` would cast a result that has already lost its decimals.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "5. Arithmetic operators",
+   "type": "lab",
+   "lab": "modring",
+   "input": {
+    "m": 5,
+    "q": [
+     [
+      4,
+      3
+     ],
+     [
+      1,
+      -3
+     ],
+     [
+      0,
+      -7
+     ]
+    ]
+   },
+   "say": "Walking backwards round a circle is where Java's `%` goes negative. Find the spot by hand first, then remember `((a % m) + m) % m`, which gets there in code."
+  },
+  {
+   "at": "6. `++`/`--` and compound assignment",
+   "type": "predict",
+   "q": "What happens here?",
+   "code": "int n = 7;\nn *= 1.5;\nSystem.out.println(n);",
+   "lang": "java",
+   "opts": [
+    "It doesn't compile",
+    "It prints `10.5`",
+    "It prints `10`",
+    "It prints `11`"
+   ],
+   "a": 2,
+   "why": "7 times 1.5 is 10.5, and `*=` quietly casts back to `int`, which chops instead of rounding. The long form `n = n * 1.5` is the one that doesn't compile."
+  },
+  {
+   "type": "trace",
+   "lang": "java",
+   "pre": "int main() {",
+   "post": "}",
+   "at": "6. `++`/`--` and compound assignment",
+   "title": "Use it, then add?",
+   "say": "Go one line at a time. For every `++` or `--`, ask which value gets handed over, the old one or the new one.",
+   "code": "int x = 5;\nint a = x++;\nint b = ++x;\nint c = x-- * 2;\nx += 2.7;\nx %= 5;\nint d = -x / 2;\nint r = -x % 2;\nSystem.out.println(d + \" \" + r);",
+   "cpp": "int x = 5;\nint a = x++;\nint b = ++x;\nint c = x-- * 2;\nx += 2.7;\nx %= 5;\nint d = -x / 2;\nint r = -x % 2;\ncout << d << \" \" << r;",
+   "watch": {
+    "2": [
+     "x"
+    ],
+    "3": [
+     "a"
+    ],
+    "4": [
+     "x",
+     "b"
+    ],
+    "5": [
+     "c"
+    ],
+    "6": [
+     "x"
+    ],
+    "7": [
+     "x"
+    ],
+    "8": [
+     "x",
+     "d"
+    ],
+    "9": [
+     "d",
+     "r"
+    ]
+   },
+   "ask": [
+    "a",
+    "b",
+    "x",
+    "c",
+    "d",
+    "r"
+   ],
+   "why": "`x--` handed over 7 before dropping to 6, `x += 2.7` quietly cut 8.7 down to 8, and dividing a negative moved toward zero while the remainder kept the minus sign.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "x": "5"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "5"
+     },
+     "ask": "a"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "7",
+      "b": "7"
+     },
+     "ask": "b"
+    },
+    {
+     "l": 5,
+     "v": {
+      "c": "14"
+     },
+     "ask": "c"
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "8"
+     },
+     "ask": "x"
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "3"
+     },
+     "ask": "x"
+    },
+    {
+     "l": 8,
+     "v": {
+      "x": "3",
+      "d": "-1"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 9,
+     "v": {
+      "d": "-1",
+      "r": "-1"
+     },
+     "ask": "r"
+    }
+   ],
+   "stamp": 402
+  },
+  {
+   "at": "7. Relational and logical operators",
+   "type": "predict",
+   "q": "`d` is 0 and `n` is 10. What does this line do?",
+   "code": "if (n / d > 2 && d != 0) System.out.println(\"big\");",
+   "lang": "java",
+   "opts": [
+    "Crashes with an `ArithmeticException`",
+    "Prints nothing, the check on `d` protects us",
+    "Prints `big`"
+   ],
+   "a": 0,
+   "why": "`&&` looks at the left side first, and the left side divides by zero. A safety check only protects what stands to its right."
+  },
+  {
+   "at": "⚠️ Exam & interview traps",
+   "type": "sort",
+   "title": "Does it hold the right number?",
+   "say": "Judge each line twice: does Java accept it, and does the variable end up with the true mathematical value?",
+   "bins": [
+    "Doesn't compile",
+    "Compiles, wrong value",
+    "Compiles, right value"
+   ],
+   "items": [
+    [
+     "Ten billion: `long r = 100000 * 100000;`",
+     1,
+     "Both literals are `int`, so the product wraps before the `long` ever sees it."
+    ],
+    [
+     "Ten billion: `long r = 100000L * 100000;`",
+     2,
+     "One `long` operand is enough to make the whole multiplication 64-bit."
+    ],
+    [
+     "Three billion: `long t = 3000000000;`",
+     0,
+     "The literal itself is read as an `int` and doesn't fit. It needs an `L` at the end."
+    ],
+    [
+     "Two to the tenth: `int p = Math.pow(2, 10);`",
+     0,
+     "`Math.pow` returns a `double`, and Java won't squeeze a `double` into an `int` without a cast."
+    ],
+    [
+     "The average of 3 and 4: `double m = 7 / 2;`",
+     1,
+     "Two ints divide to 3, and only then does 3 become 3.0."
+    ],
+    [
+     "The average of 3 and 4: `double m = 7 / 2.0;`",
+     2,
+     "One `double` turns it into real division, giving 3.5."
+    ],
+    [
+     "The letter after a: `char c = 'a'; c = c + 1;`",
+     0,
+     "`c + 1` is an `int`, and storing it in a `char` needs a cast."
+    ],
+    [
+     "The letter after a: `char c = 'a'; c += 1;`",
+     2,
+     "The compound form has the cast built in, so `c` becomes `'b'`."
+    ]
+   ],
+   "why": "Look at the right side on its own first. Its type is decided by its operands, never by the variable waiting on the left."
+  }
+ ]
+}

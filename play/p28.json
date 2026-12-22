@@ -1,10 +1,2001 @@
-{ "items": [
-  {"at":"Getting rid of the odd/even split","type":"predict","q":"In `t`, the string with the `#`s, the biggest radius is `d[9] = 6`. Which piece of `s` is the longest palindrome?","opts":["Length 6, starting at 4","Length 5, starting at 2","Length 11, starting at 4"],"a":1,"why":"The length in `s` is `d − 1 = 5`, and the start is `(9 − 6 + 1) / 2 = 2`. The 11 and the 4 are measured in `t`, which is about twice as long, because every other character there is a `#`."},
-  {"at":"The mirror rule","type":"viz","algo":"custom","title":"Copy, but not past the edge","say":"To keep the picture small, we use a plain string and only odd palindromes, so there are no hash signs. Watch where a copied value stops being safe.","frames":[{"note":"Around the c at index 3 we've found the palindrome from 0 to 6. That's our box.","rows":[{"k":"arr","label":"s","cells":["b","a","b","c","b","a","b","c","b","a","c"],"st":{"0":"win","1":"win","2":"win","3":"ok","4":"win","5":"win","6":"win"},"ptr":{"3":"centre"},"idx":true},{"k":"arr","label":"radius d","cells":[1,2,1,4,"","","","","","",""],"st":{},"ptr":{},"idx":true}]},{"note":"Index 4 lies inside the box. Its mirror on the other side of the centre is index 2, with radius 1.","rows":[{"k":"arr","label":"s","cells":["b","a","b","c","b","a","b","c","b","a","c"],"st":{"0":"win","1":"win","2":"ok","3":"win","4":"cur","5":"win","6":"win"},"ptr":{"2":"mirror","4":"i"},"idx":true},{"k":"arr","label":"radius d","cells":[1,2,1,4,"","","","","","",""],"st":{},"ptr":{},"idx":true}],"ask":{"q":"What do we know about index 4 without comparing anything?","opts":["Nothing yet","Its radius is 1, like its mirror's"],"a":1,"why":"The mirror's palindrome sits well inside the box, together with the letters that stopped it. Index 4 sees the same letters in reverse."}},{"note":"Index 5 has mirror 1 with radius 2. That reaches the edge of the box exactly, so we start from 2 and compare further.","rows":[{"k":"arr","label":"s","cells":["b","a","b","c","b","a","b","c","b","a","c"],"st":{"0":"win","1":"ok","2":"win","3":"win","4":"win","5":"cur","6":"win"},"ptr":{"1":"mirror","5":"i"},"idx":true},{"k":"arr","label":"radius d","cells":[1,2,1,4,1,"","","","","",""],"st":{},"ptr":{},"idx":true}]},{"note":"It keeps matching: c with c, b with b, a with a. The radius grows to 5, and the box now covers 1 to 9.","rows":[{"k":"arr","label":"s","cells":["b","a","b","c","b","a","b","c","b","a","c"],"st":{"1":"win","2":"win","3":"win","4":"win","5":"ok","6":"win","7":"win","8":"win","9":"win"},"ptr":{"5":"centre"},"idx":true},{"k":"arr","label":"radius d","cells":[1,2,1,4,1,5,"","","","",""],"st":{},"ptr":{},"idx":true}]},{"note":"Index 6 copies 1 from its mirror, index 4. Now index 7: its mirror is 3, with radius 4. But only 3 cells are left up to the edge of the box, counting index 7 itself.","rows":[{"k":"arr","label":"s","cells":["b","a","b","c","b","a","b","c","b","a","c"],"st":{"1":"win","2":"win","3":"ok","4":"win","5":"win","6":"win","7":"cur","8":"win","9":"win","10":"no"},"ptr":{"3":"mirror","7":"i"},"idx":true},{"k":"arr","label":"radius d","cells":[1,2,1,4,1,5,1,"","","",""],"st":{},"ptr":{},"idx":true}],"ask":{"q":"Which radius do we start from?","opts":["4, the mirror's value","3, up to the edge","1, to be safe"],"a":1,"why":"Beyond the edge we've checked nothing. Starting at 1 would be correct but would redo work, and that's what costs us the linear time."}},{"note":"Start from 3, then compare index 4 with index 10: b against c. No match, so the radius is 3. Copying the 4 would have been wrong.","rows":[{"k":"arr","label":"s","cells":["b","a","b","c","b","a","b","c","b","a","c"],"st":{"4":"no","5":"win","6":"win","7":"ok","8":"win","9":"win","10":"no"},"ptr":{"7":"i"},"idx":true},{"k":"arr","label":"radius d","cells":[1,2,1,4,1,5,1,3,"","",""],"st":{},"ptr":{},"idx":true}]}]},
-  {"at":"A full trace","type":"type","title":"The free start","prompt":"`[l, r)` is the box. Inside it, start from the mirror's radius, capped at the edge. After expanding, the box moves if this palindrome reaches further right.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string t = \"#a#b#a#\"; int m = t.size(); vector<int> d(m);\nfor (int i = 0, l = 0, r = 0; i < m; i++) {","code":"int k = 1;\nif (i < r)\n    k = min([[r - i]], [[d[l + r - 1 - i]||d[r + l - 1 - i]||d[l + r - i - 1]||d[r - 1 - i + l]]]);\nwhile (i - k >= 0 && i + k < m && t[i - k] == t[i + k]) k++;\nd[i] = k;\nif ([[i + k > r||r < i + k||i + k >= r]]) { l = i - k + 1; r = i + k; }","post":"} cout << d[3]; }","hint":"`l` and `r − 1` are mirrors of each other. So are `i` and which index?","why":"`l` plus `r − 1` is the same sum as `i` plus its mirror. The `min` keeps the copy inside the part you've really compared."},
-  {"at":"2. The KMP automaton: the prefix function as a machine","type":"type","title":"Borrow the answer","prompt":"Fill one cell of the table: `q` letters are matched and we read letter `c`. Extend if it fits. Otherwise look up the state we'd fall back to, and use its answer.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string p = \"AAB\"; vector<int> pi = {0,1,0}; vector<array<int,26>> go(3); for (auto& x : go) x.fill(0);\nfor (int q = 0; q < 3; q++) for (int c = 0; c < 26; c++) {","code":"if (p[q] - 'A' == c) go[q][c] = [[q + 1||1 + q]];\nelse if (q == 0)     go[q][c] = 0;\nelse {\n    int back = [[pi[q - 1]]];\n    go[q][c] = [[go[back][c]]];\n}","post":"} cout << go[2][0]; }","hint":"With `q` letters matched, the last matched letter is at index `q − 1`.","why":"The row for `back` is smaller, so it's already filled in. One lookup replaces the whole fallback loop."},
-  {"at":"3. String DP: counting strings by automaton state","type":"viz","algo":"custom","title":"Count strings that avoid AAB","say":"The alphabet is just A and B. A node says how much of the pattern we have so far. Self loops aren't drawn: B at the start and A at A A stay where they are.","frames":[{"note":"Here's the machine for A A B. Every string is a walk that starts at 0.","rows":[{"k":"graph","h":40,"nodes":[{"id":"0","label":"0","x":10,"y":18,"st":"cur"},{"id":"1","label":"A","x":36,"y":18},{"id":"2","label":"AA","x":62,"y":18},{"id":"3","label":"AAB","x":88,"y":18,"st":"no"}],"edges":[{"a":"0","b":"1","w":"A","dir":true,"bend":true},{"a":"1","b":"2","w":"A","dir":true,"bend":true},{"a":"2","b":"3","w":"B","dir":true,"bend":true},{"a":"1","b":"0","w":"B","dir":true,"bend":true}]}],"ask":{"q":"You're at AA and read another A. Where are you now?","opts":["Back at 0","Back at A","Still at AA"],"a":2,"why":"The last two letters are still A A, so you've lost nothing. Falling back to 0 is the typical mistake here."}},{"note":"The empty string sits at state 0. So for length 0 we have one string there.","rows":[{"k":"graph","h":40,"nodes":[{"id":"0","label":"0","x":10,"y":18,"st":"ok"},{"id":"1","label":"A","x":36,"y":18},{"id":"2","label":"AA","x":62,"y":18},{"id":"3","label":"AAB","x":88,"y":18,"st":"no"}],"edges":[{"a":"0","b":"1","w":"A","dir":true,"bend":true},{"a":"1","b":"2","w":"A","dir":true,"bend":true},{"a":"2","b":"3","w":"B","dir":true,"bend":true},{"a":"1","b":"0","w":"B","dir":true,"bend":true}]},{"k":"grid","label":"strings that avoid AAB","cells":[[1,0,0,1]],"st":{},"rows":["len 0"],"cols":["at 0","at A","at AA","sum"]}]},{"note":"Length 1: the string A moves to state A, and the string B stays at 0.","rows":[{"k":"graph","h":40,"nodes":[{"id":"0","label":"0","x":10,"y":18,"st":"ok"},{"id":"1","label":"A","x":36,"y":18,"st":"ok"},{"id":"2","label":"AA","x":62,"y":18},{"id":"3","label":"AAB","x":88,"y":18,"st":"no"}],"edges":[{"a":"0","b":"1","w":"A","dir":true,"bend":true,"st":"cur"},{"a":"1","b":"2","w":"A","dir":true,"bend":true},{"a":"2","b":"3","w":"B","dir":true,"bend":true},{"a":"1","b":"0","w":"B","dir":true,"bend":true}]},{"k":"grid","label":"strings that avoid AAB","cells":[[1,0,0,1],[1,1,0,2]],"st":{"1,0":"ok","1,1":"ok"},"rows":["len 0","len 1"],"cols":["at 0","at A","at AA","sum"]}]},{"note":"Length 2: all four strings are still safe. Two at 0, one at A, one at A A.","rows":[{"k":"graph","h":40,"nodes":[{"id":"0","label":"0","x":10,"y":18,"st":"ok"},{"id":"1","label":"A","x":36,"y":18,"st":"ok"},{"id":"2","label":"AA","x":62,"y":18,"st":"ok"},{"id":"3","label":"AAB","x":88,"y":18,"st":"no"}],"edges":[{"a":"0","b":"1","w":"A","dir":true,"bend":true},{"a":"1","b":"2","w":"A","dir":true,"bend":true},{"a":"2","b":"3","w":"B","dir":true,"bend":true},{"a":"1","b":"0","w":"B","dir":true,"bend":true}]},{"k":"grid","label":"strings that avoid AAB","cells":[[1,0,0,1],[1,1,0,2],[2,1,1,4]],"st":{"2,0":"ok","2,1":"ok","2,2":"ok"},"rows":["len 0","len 1","len 2"],"cols":["at 0","at A","at AA","sum"]}]},{"note":"For length 3, one string at A A reads a B and falls into the final state.","rows":[{"k":"graph","h":40,"nodes":[{"id":"0","label":"0","x":10,"y":18},{"id":"1","label":"A","x":36,"y":18},{"id":"2","label":"AA","x":62,"y":18,"st":"cur"},{"id":"3","label":"AAB","x":88,"y":18,"st":"no"}],"edges":[{"a":"0","b":"1","w":"A","dir":true,"bend":true},{"a":"1","b":"2","w":"A","dir":true,"bend":true},{"a":"2","b":"3","w":"B","dir":true,"bend":true,"st":"no"},{"a":"1","b":"0","w":"B","dir":true,"bend":true}]},{"k":"grid","label":"strings that avoid AAB","cells":[[1,0,0,1],[1,1,0,2],[2,1,1,4]],"st":{"2,2":"cur"},"rows":["len 0","len 1","len 2"],"cols":["at 0","at A","at AA","sum"]}],"ask":{"q":"What do we do with that string?","opts":["Drop it from the count","Move it back to state 0","Count it once at the end of each step"],"a":0,"why":"We're counting the strings that avoid the pattern. Once it contains AAB it can never avoid it again, so it leaves the table for good."}},{"note":"7 of the 8 strings of length 3 are safe. At length 4 it's 12 of 16.","rows":[{"k":"grid","label":"strings that avoid AAB","cells":[[1,0,0,1],[1,1,0,2],[2,1,1,4],[3,2,2,7],[5,3,4,12]],"st":{"4,3":"ok"},"rows":["len 0","len 1","len 2","len 3","len 4"],"cols":["at 0","at A","at AA","sum"]}],"vars":{"contain AAB":"16 − 12 = 4"}}]},
-  {"at":"4. Aho–Corasick: the same machine for many patterns","type":"viz","algo":"custom","title":"Three words, one walk","say":"The words are he, she and hers. Watch what a jump along a suffix link keeps, and which word is easy to miss.","frames":[{"note":"One trie holds all three words. We read the text ushers. The letter u leads nowhere, so we stay at the root.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"·","x":8,"y":28,"st":"cur"},{"id":"h","label":"h","x":28,"y":12},{"id":"he","label":"he","x":48,"y":12,"st":"win"},{"id":"her","label":"her","x":68,"y":12},{"id":"hers","label":"hers","x":88,"y":12,"st":"win"},{"id":"s","label":"s","x":28,"y":44},{"id":"sh","label":"sh","x":48,"y":44},{"id":"she","label":"she","x":68,"y":44,"st":"win"}],"edges":[{"a":"r","b":"h","dir":true},{"a":"h","b":"he","dir":true},{"a":"he","b":"her","dir":true},{"a":"her","b":"hers","dir":true},{"a":"r","b":"s","dir":true},{"a":"s","b":"sh","dir":true},{"a":"sh","b":"she","dir":true}]},{"k":"arr","label":"text","cells":["u","s","h","e","r","s"],"st":{"0":"cur"},"ptr":{},"idx":true}]},{"note":"s, h, e: we walk down to the node she. One word found.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"·","x":8,"y":28},{"id":"h","label":"h","x":28,"y":12},{"id":"he","label":"he","x":48,"y":12},{"id":"her","label":"her","x":68,"y":12},{"id":"hers","label":"hers","x":88,"y":12},{"id":"s","label":"s","x":28,"y":44},{"id":"sh","label":"sh","x":48,"y":44},{"id":"she","label":"she","x":68,"y":44,"st":"cur"}],"edges":[{"a":"r","b":"h","dir":true},{"a":"h","b":"he","dir":true},{"a":"he","b":"her","dir":true},{"a":"her","b":"hers","dir":true},{"a":"r","b":"s","dir":true,"st":"ok"},{"a":"s","b":"sh","dir":true,"st":"ok"},{"a":"sh","b":"she","dir":true,"st":"ok"}]},{"k":"arr","label":"text","cells":["u","s","h","e","r","s"],"st":{"3":"cur"},"ptr":{},"idx":true}],"ask":{"q":"Which other word ends at this same e?","opts":["None","he","hers"],"a":1,"why":"she ends in he. We're not standing on that node, so without extra care we'd miss it."}},{"note":"The suffix link of she points to he: the longest ending of she that's also in the trie. In the same way, s h links to h.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"·","x":8,"y":28},{"id":"h","label":"h","x":28,"y":12},{"id":"he","label":"he","x":48,"y":12,"st":"ok"},{"id":"her","label":"her","x":68,"y":12},{"id":"hers","label":"hers","x":88,"y":12},{"id":"s","label":"s","x":28,"y":44},{"id":"sh","label":"sh","x":48,"y":44},{"id":"she","label":"she","x":68,"y":44,"st":"cur"}],"edges":[{"a":"r","b":"h","dir":true},{"a":"h","b":"he","dir":true},{"a":"he","b":"her","dir":true},{"a":"her","b":"hers","dir":true},{"a":"r","b":"s","dir":true},{"a":"s","b":"sh","dir":true},{"a":"sh","b":"she","dir":true},{"a":"sh","b":"h","dir":true,"st":"win"},{"a":"she","b":"he","dir":true,"st":"cur"}]},{"k":"arr","label":"text","cells":["u","s","h","e","r","s"],"st":{"3":"cur"},"ptr":{},"idx":true}]},{"note":"Next letter: r. The node she has no child r.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"·","x":8,"y":28},{"id":"h","label":"h","x":28,"y":12},{"id":"he","label":"he","x":48,"y":12},{"id":"her","label":"her","x":68,"y":12},{"id":"hers","label":"hers","x":88,"y":12},{"id":"s","label":"s","x":28,"y":44},{"id":"sh","label":"sh","x":48,"y":44},{"id":"she","label":"she","x":68,"y":44,"st":"cur"}],"edges":[{"a":"r","b":"h","dir":true},{"a":"h","b":"he","dir":true},{"a":"he","b":"her","dir":true},{"a":"her","b":"hers","dir":true},{"a":"r","b":"s","dir":true},{"a":"s","b":"sh","dir":true},{"a":"sh","b":"she","dir":true},{"a":"sh","b":"h","dir":true},{"a":"she","b":"he","dir":true,"st":"win"}]},{"k":"arr","label":"text","cells":["u","s","h","e","r","s"],"st":{"4":"cur"},"ptr":{},"idx":true}],"ask":{"q":"Where do we go?","opts":["Back to the root","To her, by way of he","We start reading the text again"],"a":1,"why":"The link keeps the part that's still useful. From he, the letter r leads to her, and we never step back in the text."}},{"note":"The last letter, s, leads to hers. Second word found on our walk.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"·","x":8,"y":28},{"id":"h","label":"h","x":28,"y":12},{"id":"he","label":"he","x":48,"y":12},{"id":"her","label":"her","x":68,"y":12},{"id":"hers","label":"hers","x":88,"y":12,"st":"cur"},{"id":"s","label":"s","x":28,"y":44},{"id":"sh","label":"sh","x":48,"y":44},{"id":"she","label":"she","x":68,"y":44}],"edges":[{"a":"r","b":"h","dir":true},{"a":"h","b":"he","dir":true},{"a":"he","b":"her","dir":true,"st":"ok"},{"a":"her","b":"hers","dir":true,"st":"ok"},{"a":"r","b":"s","dir":true},{"a":"s","b":"sh","dir":true},{"a":"sh","b":"she","dir":true},{"a":"sh","b":"h","dir":true},{"a":"she","b":"he","dir":true}]},{"k":"arr","label":"text","cells":["u","s","h","e","r","s"],"st":{"5":"cur"},"ptr":{},"idx":true}]},{"note":"While walking we counted the visits: s, sh, she, her and hers have 1 each. The node he has 0, although he occurs in the text.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"·","x":8,"y":28},{"id":"h","label":"h","x":28,"y":12,"sub":"0"},{"id":"he","label":"he","x":48,"y":12,"st":"no","sub":"0"},{"id":"her","label":"her","x":68,"y":12,"sub":"1"},{"id":"hers","label":"hers","x":88,"y":12,"sub":"1"},{"id":"s","label":"s","x":28,"y":44,"sub":"1"},{"id":"sh","label":"sh","x":48,"y":44,"sub":"1"},{"id":"she","label":"she","x":68,"y":44,"sub":"1"}],"edges":[{"a":"r","b":"h","dir":true},{"a":"h","b":"he","dir":true},{"a":"he","b":"her","dir":true},{"a":"her","b":"hers","dir":true},{"a":"r","b":"s","dir":true},{"a":"s","b":"sh","dir":true},{"a":"sh","b":"she","dir":true}]}]},{"note":"So at the end every node passes its count along its link, deepest nodes first. she gives 1 to he, and now all three words have the right count.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"·","x":8,"y":28},{"id":"h","label":"h","x":28,"y":12},{"id":"he","label":"he","x":48,"y":12,"st":"ok","sub":"1"},{"id":"her","label":"her","x":68,"y":12},{"id":"hers","label":"hers","x":88,"y":12,"st":"ok","sub":"1"},{"id":"s","label":"s","x":28,"y":44},{"id":"sh","label":"sh","x":48,"y":44},{"id":"she","label":"she","x":68,"y":44,"st":"ok","sub":"1"}],"edges":[{"a":"r","b":"h","dir":true},{"a":"h","b":"he","dir":true},{"a":"he","b":"her","dir":true},{"a":"her","b":"hers","dir":true},{"a":"r","b":"s","dir":true},{"a":"s","b":"sh","dir":true},{"a":"sh","b":"she","dir":true},{"a":"sh","b":"h","dir":true},{"a":"she","b":"he","dir":true,"st":"cur"}]}]}]},
-  {"at":"5. Minimal rotation in O(n)","type":"predict","q":"Two candidate starts are `i = 2` and `j = 7`. Their rotations agree on `k = 3` letters, and then rotation `i` has the bigger letter. What's the new `i`?","opts":["3","5","6"],"a":2,"why":"Start 2 loses to start 7. Start 3 loses to start 8, because they agree on 2 letters and then hit the same bad pair. The same goes for 4 and 5. So we skip starts 2 to 5, which is `k + 1` of them, and land on 6."},
-  {"at":"Which string tool? A decision table","type":"predict","q":"You get 20 forbidden words. How many strings of length 500 contain none of them? What do you reach for?","opts":["Hash the words and test every string","Aho–Corasick states plus DP over the length","A suffix array of the 20 words"],"a":1,"why":"There's no text to search, so you count over all strings at once, and that calls for DP over states. With several words, the states come from one Aho–Corasick machine. There are 26⁵⁰⁰ strings, so testing them one by one is out."}
-] }
+{
+ "items": [
+  {
+   "at": "1. Manacher: expanding around centres without repeating yourself",
+   "type": "lab",
+   "lab": "palin",
+   "say": "First the plain way: pick a centre and grow. Manacher does the same steps, but skips the ones it already knows."
+  },
+  {
+   "at": "Getting rid of the odd/even split",
+   "type": "predict",
+   "q": "In `t`, the string with the `#`s, the biggest radius is `d[9] = 6`. Which piece of `s` is the longest palindrome?",
+   "opts": [
+    "Length 6, starting at 4",
+    "Length 5, starting at 2",
+    "Length 11, starting at 4"
+   ],
+   "a": 1,
+   "why": "The length in `s` is `d − 1 = 5`, and the start is `(9 − 6 + 1) / 2 = 2`. The 11 and the 4 are measured in `t`, which is about twice as long, because every other character there is a `#`."
+  },
+  {
+   "at": "The mirror rule",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Copy, but not past the edge",
+   "say": "To keep the picture small, we use a plain string and only odd palindromes, so there are no hash signs. Watch where a copied value stops being safe.",
+   "frames": [
+    {
+     "note": "Around the c at index 3 we've found the palindrome from 0 to 6. That's our box.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "ok",
+        "4": "win",
+        "5": "win",
+        "6": "win"
+       },
+       "ptr": {
+        "3": "centre"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "radius d",
+       "cells": [
+        1,
+        2,
+        1,
+        4,
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Index 4 lies inside the box. Its mirror on the other side of the centre is index 2, with radius 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "ok",
+        "3": "win",
+        "4": "cur",
+        "5": "win",
+        "6": "win"
+       },
+       "ptr": {
+        "2": "mirror",
+        "4": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "radius d",
+       "cells": [
+        1,
+        2,
+        1,
+        4,
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "What do we know about index 4 without comparing anything?",
+      "opts": [
+       "Nothing yet",
+       "Its radius is 1, like its mirror's"
+      ],
+      "a": 1,
+      "why": "The mirror's palindrome sits well inside the box, together with the letters that stopped it. Index 4 sees the same letters in reverse."
+     }
+    },
+    {
+     "note": "Index 5 has mirror 1 with radius 2. That reaches the edge of the box exactly, so we start from 2 and compare further.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c"
+       ],
+       "st": {
+        "0": "win",
+        "1": "ok",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "cur",
+        "6": "win"
+       },
+       "ptr": {
+        "1": "mirror",
+        "5": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "radius d",
+       "cells": [
+        1,
+        2,
+        1,
+        4,
+        1,
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "It keeps matching: c with c, b with b, a with a. The radius grows to 5, and the box now covers 1 to 9.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c"
+       ],
+       "st": {
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "ok",
+        "6": "win",
+        "7": "win",
+        "8": "win",
+        "9": "win"
+       },
+       "ptr": {
+        "5": "centre"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "radius d",
+       "cells": [
+        1,
+        2,
+        1,
+        4,
+        1,
+        5,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Index 6 copies 1 from its mirror, index 4. Now index 7: its mirror is 3, with radius 4. But only 3 cells are left up to the edge of the box, counting index 7 itself.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c"
+       ],
+       "st": {
+        "1": "win",
+        "2": "win",
+        "3": "ok",
+        "4": "win",
+        "5": "win",
+        "6": "win",
+        "7": "cur",
+        "8": "win",
+        "9": "win",
+        "10": "no"
+       },
+       "ptr": {
+        "3": "mirror",
+        "7": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "radius d",
+       "cells": [
+        1,
+        2,
+        1,
+        4,
+        1,
+        5,
+        1,
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Which radius do we start from?",
+      "opts": [
+       "4, the mirror's value",
+       "3, up to the edge",
+       "1, to be safe"
+      ],
+      "a": 1,
+      "why": "Beyond the edge we've checked nothing. Starting at 1 would be correct but would redo work, and that's what costs us the linear time."
+     }
+    },
+    {
+     "note": "Start from 3, then compare index 4 with index 10: b against c. No match, so the radius is 3. Copying the 4 would have been wrong.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c"
+       ],
+       "st": {
+        "4": "no",
+        "5": "win",
+        "6": "win",
+        "7": "ok",
+        "8": "win",
+        "9": "win",
+        "10": "no"
+       },
+       "ptr": {
+        "7": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "radius d",
+       "cells": [
+        1,
+        2,
+        1,
+        4,
+        1,
+        5,
+        1,
+        3,
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "A full trace",
+   "type": "type",
+   "title": "The free start",
+   "prompt": "`[l, r)` is the box. Inside it, start from the mirror's radius, capped at the edge. After expanding, the box moves if this palindrome reaches further right.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string t = \"#a#b#a#\"; int m = t.size(); vector<int> d(m);\nfor (int i = 0, l = 0, r = 0; i < m; i++) {",
+   "code": "int k = 1;\nif (i < r)\n    k = min([[r - i]], [[d[l + r - 1 - i]||d[r + l - 1 - i]||d[l + r - i - 1]||d[r - 1 - i + l]]]);\nwhile (i - k >= 0 && i + k < m && t[i - k] == t[i + k]) k++;\nd[i] = k;\nif ([[i + k > r||r < i + k||i + k >= r]]) { l = i - k + 1; r = i + k; }",
+   "post": "} cout << d[3]; }",
+   "hint": "`l` and `r − 1` are mirrors of each other. So are `i` and which index?",
+   "why": "`l` plus `r − 1` is the same sum as `i` plus its mirror. The `min` keeps the copy inside the part you've really compared."
+  },
+  {
+   "at": "2. The KMP automaton: the prefix function as a machine",
+   "type": "type",
+   "title": "Borrow the answer",
+   "prompt": "Fill one cell of the table: `q` letters are matched and we read letter `c`. Extend if it fits. Otherwise look up the state we'd fall back to, and use its answer.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string p = \"AAB\"; vector<int> pi = {0,1,0}; vector<array<int,26>> go(3); for (auto& x : go) x.fill(0);\nfor (int q = 0; q < 3; q++) for (int c = 0; c < 26; c++) {",
+   "code": "if (p[q] - 'A' == c) go[q][c] = [[q + 1||1 + q]];\nelse if (q == 0)     go[q][c] = 0;\nelse {\n    int back = [[pi[q - 1]]];\n    go[q][c] = [[go[back][c]]];\n}",
+   "post": "} cout << go[2][0]; }",
+   "hint": "With `q` letters matched, the last matched letter is at index `q − 1`.",
+   "why": "The row for `back` is smaller, so it's already filled in. One lookup replaces the whole fallback loop."
+  },
+  {
+   "at": "3. String DP: counting strings by automaton state",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Count strings that avoid AAB",
+   "say": "The alphabet is just A and B. A node says how much of the pattern we have so far. Self loops aren't drawn: B at the start and A at A A stay where they are.",
+   "frames": [
+    {
+     "note": "Here's the machine for A A B. Every string is a walk that starts at 0.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 40,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 10,
+         "y": 18,
+         "st": "cur"
+        },
+        {
+         "id": "1",
+         "label": "A",
+         "x": 36,
+         "y": 18
+        },
+        {
+         "id": "2",
+         "label": "AA",
+         "x": 62,
+         "y": 18
+        },
+        {
+         "id": "3",
+         "label": "AAB",
+         "x": 88,
+         "y": 18,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "0",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "You're at AA and read another A. Where are you now?",
+      "opts": [
+       "Back at 0",
+       "Back at A",
+       "Still at AA"
+      ],
+      "a": 2,
+      "why": "The last two letters are still A A, so you've lost nothing. Falling back to 0 is the typical mistake here."
+     }
+    },
+    {
+     "note": "The empty string sits at state 0. So for length 0 we have one string there.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 40,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 10,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "A",
+         "x": 36,
+         "y": 18
+        },
+        {
+         "id": "2",
+         "label": "AA",
+         "x": 62,
+         "y": 18
+        },
+        {
+         "id": "3",
+         "label": "AAB",
+         "x": 88,
+         "y": 18,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "0",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "strings that avoid AAB",
+       "cells": [
+        [
+         1,
+         0,
+         0,
+         1
+        ]
+       ],
+       "st": {},
+       "rows": [
+        "len 0"
+       ],
+       "cols": [
+        "at 0",
+        "at A",
+        "at AA",
+        "sum"
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Length 1: the string A moves to state A, and the string B stays at 0.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 40,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 10,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "A",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "AA",
+         "x": 62,
+         "y": 18
+        },
+        {
+         "id": "3",
+         "label": "AAB",
+         "x": 88,
+         "y": 18,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "w": "A",
+         "dir": true,
+         "bend": true,
+         "st": "cur"
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "0",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "strings that avoid AAB",
+       "cells": [
+        [
+         1,
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         1,
+         0,
+         2
+        ]
+       ],
+       "st": {
+        "1,0": "ok",
+        "1,1": "ok"
+       },
+       "rows": [
+        "len 0",
+        "len 1"
+       ],
+       "cols": [
+        "at 0",
+        "at A",
+        "at AA",
+        "sum"
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Length 2: all four strings are still safe. Two at 0, one at A, one at A A.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 40,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 10,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "A",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "AA",
+         "x": 62,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "AAB",
+         "x": 88,
+         "y": 18,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "0",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "strings that avoid AAB",
+       "cells": [
+        [
+         1,
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         1,
+         0,
+         2
+        ],
+        [
+         2,
+         1,
+         1,
+         4
+        ]
+       ],
+       "st": {
+        "2,0": "ok",
+        "2,1": "ok",
+        "2,2": "ok"
+       },
+       "rows": [
+        "len 0",
+        "len 1",
+        "len 2"
+       ],
+       "cols": [
+        "at 0",
+        "at A",
+        "at AA",
+        "sum"
+       ]
+      }
+     ]
+    },
+    {
+     "note": "For length 3, one string at A A reads a B and falls into the final state.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 40,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 10,
+         "y": 18
+        },
+        {
+         "id": "1",
+         "label": "A",
+         "x": 36,
+         "y": 18
+        },
+        {
+         "id": "2",
+         "label": "AA",
+         "x": 62,
+         "y": 18,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "AAB",
+         "x": 88,
+         "y": 18,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "w": "A",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "w": "B",
+         "dir": true,
+         "bend": true,
+         "st": "no"
+        },
+        {
+         "a": "1",
+         "b": "0",
+         "w": "B",
+         "dir": true,
+         "bend": true
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "strings that avoid AAB",
+       "cells": [
+        [
+         1,
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         1,
+         0,
+         2
+        ],
+        [
+         2,
+         1,
+         1,
+         4
+        ]
+       ],
+       "st": {
+        "2,2": "cur"
+       },
+       "rows": [
+        "len 0",
+        "len 1",
+        "len 2"
+       ],
+       "cols": [
+        "at 0",
+        "at A",
+        "at AA",
+        "sum"
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What do we do with that string?",
+      "opts": [
+       "Drop it from the count",
+       "Move it back to state 0",
+       "Count it once at the end of each step"
+      ],
+      "a": 0,
+      "why": "We're counting the strings that avoid the pattern. Once it contains AAB it can never avoid it again, so it leaves the table for good."
+     }
+    },
+    {
+     "note": "7 of the 8 strings of length 3 are safe. At length 4 it's 12 of 16.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "strings that avoid AAB",
+       "cells": [
+        [
+         1,
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         1,
+         0,
+         2
+        ],
+        [
+         2,
+         1,
+         1,
+         4
+        ],
+        [
+         3,
+         2,
+         2,
+         7
+        ],
+        [
+         5,
+         3,
+         4,
+         12
+        ]
+       ],
+       "st": {
+        "4,3": "ok"
+       },
+       "rows": [
+        "len 0",
+        "len 1",
+        "len 2",
+        "len 3",
+        "len 4"
+       ],
+       "cols": [
+        "at 0",
+        "at A",
+        "at AA",
+        "sum"
+       ]
+      }
+     ],
+     "vars": {
+      "contain AAB": "16 − 12 = 4"
+     }
+    }
+   ]
+  },
+  {
+   "at": "4. Aho–Corasick: the same machine for many patterns",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Three words, one walk",
+   "say": "The words are he, she and hers. Watch what a jump along a suffix link keeps, and which word is easy to miss.",
+   "frames": [
+    {
+     "note": "One trie holds all three words. We read the text ushers. The letter u leads nowhere, so we stay at the root.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "·",
+         "x": 8,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "h",
+         "label": "h",
+         "x": 28,
+         "y": 12
+        },
+        {
+         "id": "he",
+         "label": "he",
+         "x": 48,
+         "y": 12,
+         "st": "win"
+        },
+        {
+         "id": "her",
+         "label": "her",
+         "x": 68,
+         "y": 12
+        },
+        {
+         "id": "hers",
+         "label": "hers",
+         "x": 88,
+         "y": 12,
+         "st": "win"
+        },
+        {
+         "id": "s",
+         "label": "s",
+         "x": 28,
+         "y": 44
+        },
+        {
+         "id": "sh",
+         "label": "sh",
+         "x": 48,
+         "y": 44
+        },
+        {
+         "id": "she",
+         "label": "she",
+         "x": 68,
+         "y": 44,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "h",
+         "b": "he",
+         "dir": true
+        },
+        {
+         "a": "he",
+         "b": "her",
+         "dir": true
+        },
+        {
+         "a": "her",
+         "b": "hers",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "s",
+         "dir": true
+        },
+        {
+         "a": "s",
+         "b": "sh",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "she",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "text",
+       "cells": [
+        "u",
+        "s",
+        "h",
+        "e",
+        "r",
+        "s"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "s, h, e: we walk down to the node she. One word found.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "·",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "h",
+         "label": "h",
+         "x": 28,
+         "y": 12
+        },
+        {
+         "id": "he",
+         "label": "he",
+         "x": 48,
+         "y": 12
+        },
+        {
+         "id": "her",
+         "label": "her",
+         "x": 68,
+         "y": 12
+        },
+        {
+         "id": "hers",
+         "label": "hers",
+         "x": 88,
+         "y": 12
+        },
+        {
+         "id": "s",
+         "label": "s",
+         "x": 28,
+         "y": 44
+        },
+        {
+         "id": "sh",
+         "label": "sh",
+         "x": 48,
+         "y": 44
+        },
+        {
+         "id": "she",
+         "label": "she",
+         "x": 68,
+         "y": 44,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "h",
+         "b": "he",
+         "dir": true
+        },
+        {
+         "a": "he",
+         "b": "her",
+         "dir": true
+        },
+        {
+         "a": "her",
+         "b": "hers",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "s",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "s",
+         "b": "sh",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "sh",
+         "b": "she",
+         "dir": true,
+         "st": "ok"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "text",
+       "cells": [
+        "u",
+        "s",
+        "h",
+        "e",
+        "r",
+        "s"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Which other word ends at this same e?",
+      "opts": [
+       "None",
+       "he",
+       "hers"
+      ],
+      "a": 1,
+      "why": "she ends in he. We're not standing on that node, so without extra care we'd miss it."
+     }
+    },
+    {
+     "note": "The suffix link of she points to he: the longest ending of she that's also in the trie. In the same way, s h links to h.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "·",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "h",
+         "label": "h",
+         "x": 28,
+         "y": 12
+        },
+        {
+         "id": "he",
+         "label": "he",
+         "x": 48,
+         "y": 12,
+         "st": "ok"
+        },
+        {
+         "id": "her",
+         "label": "her",
+         "x": 68,
+         "y": 12
+        },
+        {
+         "id": "hers",
+         "label": "hers",
+         "x": 88,
+         "y": 12
+        },
+        {
+         "id": "s",
+         "label": "s",
+         "x": 28,
+         "y": 44
+        },
+        {
+         "id": "sh",
+         "label": "sh",
+         "x": 48,
+         "y": 44
+        },
+        {
+         "id": "she",
+         "label": "she",
+         "x": 68,
+         "y": 44,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "h",
+         "b": "he",
+         "dir": true
+        },
+        {
+         "a": "he",
+         "b": "her",
+         "dir": true
+        },
+        {
+         "a": "her",
+         "b": "hers",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "s",
+         "dir": true
+        },
+        {
+         "a": "s",
+         "b": "sh",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "she",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "h",
+         "dir": true,
+         "st": "win"
+        },
+        {
+         "a": "she",
+         "b": "he",
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "text",
+       "cells": [
+        "u",
+        "s",
+        "h",
+        "e",
+        "r",
+        "s"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Next letter: r. The node she has no child r.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "·",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "h",
+         "label": "h",
+         "x": 28,
+         "y": 12
+        },
+        {
+         "id": "he",
+         "label": "he",
+         "x": 48,
+         "y": 12
+        },
+        {
+         "id": "her",
+         "label": "her",
+         "x": 68,
+         "y": 12
+        },
+        {
+         "id": "hers",
+         "label": "hers",
+         "x": 88,
+         "y": 12
+        },
+        {
+         "id": "s",
+         "label": "s",
+         "x": 28,
+         "y": 44
+        },
+        {
+         "id": "sh",
+         "label": "sh",
+         "x": 48,
+         "y": 44
+        },
+        {
+         "id": "she",
+         "label": "she",
+         "x": 68,
+         "y": 44,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "h",
+         "b": "he",
+         "dir": true
+        },
+        {
+         "a": "he",
+         "b": "her",
+         "dir": true
+        },
+        {
+         "a": "her",
+         "b": "hers",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "s",
+         "dir": true
+        },
+        {
+         "a": "s",
+         "b": "sh",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "she",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "she",
+         "b": "he",
+         "dir": true,
+         "st": "win"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "text",
+       "cells": [
+        "u",
+        "s",
+        "h",
+        "e",
+        "r",
+        "s"
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Where do we go?",
+      "opts": [
+       "Back to the root",
+       "To her, by way of he",
+       "We start reading the text again"
+      ],
+      "a": 1,
+      "why": "The link keeps the part that's still useful. From he, the letter r leads to her, and we never step back in the text."
+     }
+    },
+    {
+     "note": "The last letter, s, leads to hers. Second word found on our walk.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "·",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "h",
+         "label": "h",
+         "x": 28,
+         "y": 12
+        },
+        {
+         "id": "he",
+         "label": "he",
+         "x": 48,
+         "y": 12
+        },
+        {
+         "id": "her",
+         "label": "her",
+         "x": 68,
+         "y": 12
+        },
+        {
+         "id": "hers",
+         "label": "hers",
+         "x": 88,
+         "y": 12,
+         "st": "cur"
+        },
+        {
+         "id": "s",
+         "label": "s",
+         "x": 28,
+         "y": 44
+        },
+        {
+         "id": "sh",
+         "label": "sh",
+         "x": 48,
+         "y": 44
+        },
+        {
+         "id": "she",
+         "label": "she",
+         "x": 68,
+         "y": 44
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "h",
+         "b": "he",
+         "dir": true
+        },
+        {
+         "a": "he",
+         "b": "her",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "her",
+         "b": "hers",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "r",
+         "b": "s",
+         "dir": true
+        },
+        {
+         "a": "s",
+         "b": "sh",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "she",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "she",
+         "b": "he",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "text",
+       "cells": [
+        "u",
+        "s",
+        "h",
+        "e",
+        "r",
+        "s"
+       ],
+       "st": {
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "While walking we counted the visits: s, sh, she, her and hers have 1 each. The node he has 0, although he occurs in the text.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "·",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "h",
+         "label": "h",
+         "x": 28,
+         "y": 12,
+         "sub": "0"
+        },
+        {
+         "id": "he",
+         "label": "he",
+         "x": 48,
+         "y": 12,
+         "st": "no",
+         "sub": "0"
+        },
+        {
+         "id": "her",
+         "label": "her",
+         "x": 68,
+         "y": 12,
+         "sub": "1"
+        },
+        {
+         "id": "hers",
+         "label": "hers",
+         "x": 88,
+         "y": 12,
+         "sub": "1"
+        },
+        {
+         "id": "s",
+         "label": "s",
+         "x": 28,
+         "y": 44,
+         "sub": "1"
+        },
+        {
+         "id": "sh",
+         "label": "sh",
+         "x": 48,
+         "y": 44,
+         "sub": "1"
+        },
+        {
+         "id": "she",
+         "label": "she",
+         "x": 68,
+         "y": 44,
+         "sub": "1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "h",
+         "b": "he",
+         "dir": true
+        },
+        {
+         "a": "he",
+         "b": "her",
+         "dir": true
+        },
+        {
+         "a": "her",
+         "b": "hers",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "s",
+         "dir": true
+        },
+        {
+         "a": "s",
+         "b": "sh",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "she",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "So at the end every node passes its count along its link, deepest nodes first. she gives 1 to he, and now all three words have the right count.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "·",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "h",
+         "label": "h",
+         "x": 28,
+         "y": 12
+        },
+        {
+         "id": "he",
+         "label": "he",
+         "x": 48,
+         "y": 12,
+         "st": "ok",
+         "sub": "1"
+        },
+        {
+         "id": "her",
+         "label": "her",
+         "x": 68,
+         "y": 12
+        },
+        {
+         "id": "hers",
+         "label": "hers",
+         "x": 88,
+         "y": 12,
+         "st": "ok",
+         "sub": "1"
+        },
+        {
+         "id": "s",
+         "label": "s",
+         "x": 28,
+         "y": 44
+        },
+        {
+         "id": "sh",
+         "label": "sh",
+         "x": 48,
+         "y": 44
+        },
+        {
+         "id": "she",
+         "label": "she",
+         "x": 68,
+         "y": 44,
+         "st": "ok",
+         "sub": "1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "h",
+         "b": "he",
+         "dir": true
+        },
+        {
+         "a": "he",
+         "b": "her",
+         "dir": true
+        },
+        {
+         "a": "her",
+         "b": "hers",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "s",
+         "dir": true
+        },
+        {
+         "a": "s",
+         "b": "sh",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "she",
+         "dir": true
+        },
+        {
+         "a": "sh",
+         "b": "h",
+         "dir": true
+        },
+        {
+         "a": "she",
+         "b": "he",
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "5. Minimal rotation in O(n)",
+   "type": "predict",
+   "q": "Two candidate starts are `i = 2` and `j = 7`. Their rotations agree on `k = 3` letters, and then rotation `i` has the bigger letter. What's the new `i`?",
+   "opts": [
+    "3",
+    "5",
+    "6"
+   ],
+   "a": 2,
+   "why": "Start 2 loses to start 7. Start 3 loses to start 8, because they agree on 2 letters and then hit the same bad pair. The same goes for 4 and 5. So we skip starts 2 to 5, which is `k + 1` of them, and land on 6."
+  },
+  {
+   "at": "5. Minimal rotation in O(n)",
+   "type": "trace",
+   "title": "Two candidates race",
+   "say": "The word is cabab. i and j are two possible starts, and k counts how many letters they agree on.",
+   "code": "int i = 0, j = 1, k = 0;\nwhile (i < n && j < n && k < n) {\n    char x = s[(i + k) % n], y = s[(j + k) % n];\n    if (x == y) { k++; continue; }\n    if (x > y) { i += k + 1; }\n    else { j += k + 1; }\n    if (i == j) { j++; }\n    k = 0;\n}\ncout << min(i, j);",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string s = \"cabab\";\n    int n = s.size();\n",
+   "post": "}\n",
+   "watch": {
+    "4": [
+     "i",
+     "j",
+     "k",
+     "x",
+     "y"
+    ],
+    "10": [
+     "i",
+     "j"
+    ]
+   },
+   "ask": [
+    "i",
+    "j",
+    "k"
+   ],
+   "why": "Start 1 wins, so the smallest rotation is ababc. In the last round the two agreed on 2 letters before j lost, so j jumped 3 places at once. Starts 3 and 4 are both beaten by that one comparison. Those jumps keep the whole thing O(n).",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "i": "0",
+      "j": "1",
+      "k": "0",
+      "x": "c",
+      "y": "a"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "i": "1",
+      "j": "2",
+      "k": "0",
+      "x": "a",
+      "y": "b"
+     },
+     "ask": "i"
+    },
+    {
+     "l": 4,
+     "v": {
+      "i": "1",
+      "j": "3",
+      "k": "0",
+      "x": "a",
+      "y": "a"
+     },
+     "ask": "j"
+    },
+    {
+     "l": 4,
+     "v": {
+      "i": "1",
+      "j": "3",
+      "k": "1",
+      "x": "b",
+      "y": "b"
+     },
+     "ask": "k"
+    },
+    {
+     "l": 4,
+     "v": {
+      "i": "1",
+      "j": "3",
+      "k": "2",
+      "x": "a",
+      "y": "c"
+     },
+     "ask": "k"
+    },
+    {
+     "l": 10,
+     "v": {
+      "i": "1",
+      "j": "6"
+     },
+     "ask": "j"
+    }
+   ],
+   "stamp": 437
+  },
+  {
+   "at": "Which string tool? A decision table",
+   "type": "predict",
+   "q": "You get 20 forbidden words. How many strings of length 500 contain none of them? What do you reach for?",
+   "opts": [
+    "Hash the words and test every string",
+    "Aho–Corasick states plus DP over the length",
+    "A suffix array of the 20 words"
+   ],
+   "a": 1,
+   "why": "There's no text to search, so you count over all strings at once, and that calls for DP over states. With several words, the states come from one Aho–Corasick machine. There are 26⁵⁰⁰ strings, so testing them one by one is out."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which string machine?",
+   "say": "One pattern, many patterns, palindromes, or all substrings at once?",
+   "bins": [
+    "Manacher",
+    "KMP automaton with DP",
+    "Aho–Corasick",
+    "Suffix array with LCP"
+   ],
+   "items": [
+    [
+     "The longest palindrome inside a text of a million letters.",
+     0,
+     "Growing from every centre can take n² steps. Manacher gives the radius at every centre in O(n)."
+    ],
+    [
+     "How many substrings of a million-letter text are palindromes?",
+     0,
+     "Each centre contributes as many palindromes as its radius allows. Add up the radii Manacher gives you."
+    ],
+    [
+     "How many strings of 1,000 letters never contain abab?",
+     1,
+     "You're counting strings, not searching one. The state is how much of abab the end currently matches."
+    ],
+    [
+     "A monkey types 500 random letters. What's the chance that the word code appears?",
+     1,
+     "The same state machine, but you push probabilities through it instead of counts."
+    ],
+    [
+     "Which of 100,000 dictionary words appear in this long text?",
+     2,
+     "Many patterns, one text: one machine for all words, and one walk over the text."
+    ],
+    [
+     "A chat filter reads letter by letter and must react the moment any blocked word is complete.",
+     2,
+     "Many words at once, and you never step back in the text. That's the trie with suffix links."
+    ],
+    [
+     "How many different substrings does a text have?",
+     3,
+     "A question about all substrings at once. Sort the suffixes and subtract the LCP values."
+    ],
+    [
+     "Put all the different substrings in alphabetical order. Which one is number 1,000?",
+     3,
+     "Sorted suffixes list all substrings in order. In each row, skip the first LCP many, because those were counted already."
+    ]
+   ],
+   "why": "Say what the input is: one string and its mirror images (Manacher), strings yet to be built that avoid or contain one pattern (KMP with DP), a set of patterns (Aho–Corasick), or every substring at once (suffix array)."
+  }
+ ]
+}

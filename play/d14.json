@@ -1,11 +1,461 @@
-{ "items": [
-  {"at":"Two ways to store a sequence","type":"predict","q":"A chain holds a million items. You already hold an arrow to a node in the middle. What does it cost to insert a new node right after it?","opts":["Shift the half million items behind it","Set two arrows","Walk from the front first"],"a":1,"why":"The new node points at the rest, and your node points at the new one. Nobody moves. The walk only costs you when you **don't** have that arrow yet, and shifting is a block's problem."},
-  {"at":"Array-based stack","type":"predict","q":"A friend writes push as `a[top++] = x;`. An empty stack has `top = -1`. What happens on the very first push?","opts":["It works, `top` becomes 0","It writes to `a[-1]`, outside the array","It writes to `a[1]` and skips slot 0"],"a":1,"why":"`top++` hands over the **old** value, −1, and only then moves up. We want to move first and then write, which is `a[++top] = x`. The nasty part is that writing to `a[-1]` often doesn't crash right away."},
-  {"at":"Circular queue with a count (Fix A)","type":"viz","algo":"queue","input":{"ops":[10,20,30,0,0,40,50,60],"cap":4},"say":"The same steps as the table, with four slots. Watch where 50 and 60 land after two people have left."},
-  {"at":"Circular queue with a count (Fix A)","type":"type","title":"The two wrap-arounds","prompt":"Find the first free slot from `front` and `count`. When the oldest leaves, move `front` one step around the ring.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint a[4], cap = 4, front_ = 0, cnt = 0;\n#define front front_\n#define count cnt\n","code":"void enqueue(int x) {\n    int rear = [[(front + count) % cap||(count + front) % cap]];\n    a[rear] = x;  count++;\n}\nvoid dequeue() {\n    front = [[(front + 1) % cap||(1 + front) % cap]];  count--;\n}","post":"int main() { enqueue(5); dequeue(); }","hint":"Every index that moves gets a `% cap`.","why":"The brackets matter. `front + count % cap` only wraps `count`, so it can still run off the end of the array."},
-  {"at":"Insert at a position","type":"viz","algo":"custom","title":"Put 25 between 20 and 30","say":"Two arrows have to change. Watch what each one keeps alive.","frames":[{"note":"We hold prev, the node before the gap. The new node 25 points at nothing yet.","rows":[{"k":"graph","h":56,"nodes":[{"id":"a","label":"10","x":12,"y":14},{"id":"b","label":"20","x":37,"y":14,"st":"win","sub":"prev"},{"id":"c","label":"30","x":75,"y":14},{"id":"n","label":"25","x":56,"y":44,"st":"cur","sub":"node"}],"edges":[{"a":"a","b":"b","dir":true},{"a":"b","b":"c","dir":true}]}],"ask":{"q":"Which arrow do we set first?","opts":["20 to 25","25 to 30"],"a":1,"why":"The arrow from 20 is our only road to 30. If we move it first, 30 and everything after it is lost."}},{"note":"First, the new node grabs the rest of the list. Now two arrows lead to 30.","rows":[{"k":"graph","h":56,"nodes":[{"id":"a","label":"10","x":12,"y":14},{"id":"b","label":"20","x":37,"y":14,"st":"win","sub":"prev"},{"id":"c","label":"30","x":75,"y":14},{"id":"n","label":"25","x":56,"y":44,"st":"cur","sub":"node"}],"edges":[{"a":"a","b":"b","dir":true},{"a":"b","b":"c","dir":true},{"a":"n","b":"c","dir":true,"st":"cur"}]},{"k":"text","t":"node->next = prev->next"}]},{"note":"Now 20 can safely let go of 30 and point at 25.","rows":[{"k":"graph","h":56,"nodes":[{"id":"a","label":"10","x":12,"y":14,"st":"ok"},{"id":"b","label":"20","x":37,"y":14,"st":"ok","sub":"prev"},{"id":"c","label":"30","x":75,"y":14,"st":"ok"},{"id":"n","label":"25","x":56,"y":44,"st":"ok","sub":"node"}],"edges":[{"a":"a","b":"b","dir":true},{"a":"b","b":"n","dir":true,"st":"cur"},{"a":"n","b":"c","dir":true}]},{"k":"text","t":"prev->next = node"}]},{"note":"Here's the wrong order. 20 points at 25 first, and nobody knows where 30 is.","rows":[{"k":"graph","h":56,"nodes":[{"id":"a","label":"10","x":12,"y":14},{"id":"b","label":"20","x":37,"y":14,"st":"win","sub":"prev"},{"id":"c","label":"30","x":75,"y":14,"st":"no"},{"id":"n","label":"25","x":56,"y":44,"st":"cur","sub":"node"}],"edges":[{"a":"a","b":"b","dir":true},{"a":"b","b":"n","dir":true,"st":"cur"}]},{"k":"text","t":"prev->next = node came first"}],"ask":{"q":"Now we run node->next = prev->next. Where does 25 point?","opts":["At 30","At itself","At 10"],"a":1,"why":"prev's next is 25 by now. So 25 points at 25, and a print would never stop."}}]},
-  {"at":"Reverse","type":"viz","algo":"llrev","input":{"a":[10,20,30]},"say":"Three fingers: the reversed part, the node in your hand, and the saved rest. Say each step before it happens."},
-  {"at":"Reverse","type":"order","title":"Reverse it from memory","prompt":"Put `reverse` together. Save, flip, step, step.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int val; Node* next; Node(int v) : val(v), next(nullptr) {} };\nNode* head = nullptr;\nvoid reverseList() {","lines":["Node *prev = nullptr, *cur = head;","while (cur != nullptr) {","    Node* nxt = cur->next;","    cur->next = prev;","    prev = cur;","    cur = nxt;","}","head = prev;"],"extra":["    cur = cur->next;"],"post":"}\nint main() { reverseList(); }","hint":"After the flip, `cur->next` points backwards. What do you need to have saved?","why":"The extra line looks natural, but after the flip `cur->next` leads back to where you came from. That's the whole reason `nxt` exists."},
-  {"at":"Guide: writing any linked-list operation on paper without bugs","type":"predict","q":"You want to delete the **last** node of a singly linked list with at least two nodes. Which loop condition stops the finger in the right place?","opts":["`cur != nullptr`","`cur->next != nullptr`","`cur->next->next != nullptr`"],"a":2,"why":"The arrow that changes belongs to the second to last node, so that's where you must stop. The middle option stops **on** the last node, one step too late: you can't get back."},
-  {"at":"Delete a node","type":"type","title":"Unlink from both sides","prompt":"Remove `node` from a doubly linked list. Each neighbour skips over it. If a neighbour is missing, `head` or `tail` moves instead.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct DNode { int val; DNode* prev; DNode* next; };\nDNode *head = nullptr, *tail = nullptr;\nvoid removeNode(DNode* node) {","code":"if (node->prev) node->prev->next = [[node->next]];\nelse head = node->next;\nif (node->next) [[node->next->prev]] = node->prev;\nelse [[tail = node->prev]];\ndelete node;","post":"}\nint main() {}","hint":"The second half is the mirror image of the first.","why":"A forgotten `prev` arrow is invisible when you print forwards. That's why you always print a doubly linked list both ways."}
-] }
+{
+ "items": [
+  {
+   "at": "Two ways to store a sequence",
+   "type": "predict",
+   "q": "A chain holds a million items. You already hold an arrow to a node in the middle. What does it cost to insert a new node right after it?",
+   "opts": [
+    "Shift the half million items behind it",
+    "Set two arrows",
+    "Walk from the front first"
+   ],
+   "a": 1,
+   "why": "The new node points at the rest, and your node points at the new one. Nobody moves. The walk only costs you when you **don't** have that arrow yet, and shifting is a block's problem."
+  },
+  {
+   "at": "What each operation costs, and why",
+   "type": "explore",
+   "scene": "amort"
+  },
+  {
+   "at": "Array-based stack",
+   "type": "predict",
+   "q": "A friend writes push as `a[top++] = x;`. An empty stack has `top = -1`. What happens on the very first push?",
+   "opts": [
+    "It works, `top` becomes 0",
+    "It writes to `a[-1]`, outside the array",
+    "It writes to `a[1]` and skips slot 0"
+   ],
+   "a": 1,
+   "why": "`top++` hands over the **old** value, −1, and only then moves up. We want to move first and then write, which is `a[++top] = x`. The nasty part is that writing to `a[-1]` often doesn't crash right away."
+  },
+  {
+   "at": "Circular queue with a count (Fix A)",
+   "type": "viz",
+   "algo": "queue",
+   "input": {
+    "ops": [
+     10,
+     20,
+     30,
+     0,
+     0,
+     40,
+     50,
+     60
+    ],
+    "cap": 4
+   },
+   "say": "The same steps as the table, with four slots. Watch where 50 and 60 land after two people have left."
+  },
+  {
+   "at": "Circular queue with a count (Fix A)",
+   "type": "lab",
+   "lab": "ringq",
+   "input": {
+    "cap": 4,
+    "ops": [
+     4,
+     7,
+     9,
+     0,
+     0,
+     5,
+     8,
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "at": "Circular queue with a count (Fix A)",
+   "type": "type",
+   "title": "The two wrap-arounds",
+   "prompt": "Find the first free slot from `front` and `count`. When the oldest leaves, move `front` one step around the ring.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint a[4], cap = 4, front_ = 0, cnt = 0;\n#define front front_\n#define count cnt\n",
+   "code": "void enqueue(int x) {\n    int rear = [[(front + count) % cap||(count + front) % cap]];\n    a[rear] = x;  count++;\n}\nvoid dequeue() {\n    front = [[(front + 1) % cap||(1 + front) % cap]];  count--;\n}",
+   "post": "int main() { enqueue(5); dequeue(); }",
+   "hint": "Every index that moves gets a `% cap`.",
+   "why": "The brackets matter. `front + count % cap` only wraps `count`, so it can still run off the end of the array."
+  },
+  {
+   "at": "Insert at a position",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Put 25 between 20 and 30",
+   "say": "Two arrows have to change. Watch what each one keeps alive.",
+   "frames": [
+    {
+     "note": "We hold prev, the node before the gap. The new node 25 points at nothing yet.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "10",
+         "x": 12,
+         "y": 14
+        },
+        {
+         "id": "b",
+         "label": "20",
+         "x": 37,
+         "y": 14,
+         "st": "win",
+         "sub": "prev"
+        },
+        {
+         "id": "c",
+         "label": "30",
+         "x": 75,
+         "y": 14
+        },
+        {
+         "id": "n",
+         "label": "25",
+         "x": 56,
+         "y": 44,
+         "st": "cur",
+         "sub": "node"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b",
+         "dir": true
+        },
+        {
+         "a": "b",
+         "b": "c",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Which arrow do we set first?",
+      "opts": [
+       "20 to 25",
+       "25 to 30"
+      ],
+      "a": 1,
+      "why": "The arrow from 20 is our only road to 30. If we move it first, 30 and everything after it is lost."
+     }
+    },
+    {
+     "note": "First, the new node grabs the rest of the list. Now two arrows lead to 30.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "10",
+         "x": 12,
+         "y": 14
+        },
+        {
+         "id": "b",
+         "label": "20",
+         "x": 37,
+         "y": 14,
+         "st": "win",
+         "sub": "prev"
+        },
+        {
+         "id": "c",
+         "label": "30",
+         "x": 75,
+         "y": 14
+        },
+        {
+         "id": "n",
+         "label": "25",
+         "x": 56,
+         "y": 44,
+         "st": "cur",
+         "sub": "node"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b",
+         "dir": true
+        },
+        {
+         "a": "b",
+         "b": "c",
+         "dir": true
+        },
+        {
+         "a": "n",
+         "b": "c",
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "node->next = prev->next"
+      }
+     ]
+    },
+    {
+     "note": "Now 20 can safely let go of 30 and point at 25.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "10",
+         "x": 12,
+         "y": 14,
+         "st": "ok"
+        },
+        {
+         "id": "b",
+         "label": "20",
+         "x": 37,
+         "y": 14,
+         "st": "ok",
+         "sub": "prev"
+        },
+        {
+         "id": "c",
+         "label": "30",
+         "x": 75,
+         "y": 14,
+         "st": "ok"
+        },
+        {
+         "id": "n",
+         "label": "25",
+         "x": 56,
+         "y": 44,
+         "st": "ok",
+         "sub": "node"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b",
+         "dir": true
+        },
+        {
+         "a": "b",
+         "b": "n",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "n",
+         "b": "c",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "prev->next = node"
+      }
+     ]
+    },
+    {
+     "note": "Here's the wrong order. 20 points at 25 first, and nobody knows where 30 is.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "10",
+         "x": 12,
+         "y": 14
+        },
+        {
+         "id": "b",
+         "label": "20",
+         "x": 37,
+         "y": 14,
+         "st": "win",
+         "sub": "prev"
+        },
+        {
+         "id": "c",
+         "label": "30",
+         "x": 75,
+         "y": 14,
+         "st": "no"
+        },
+        {
+         "id": "n",
+         "label": "25",
+         "x": 56,
+         "y": 44,
+         "st": "cur",
+         "sub": "node"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b",
+         "dir": true
+        },
+        {
+         "a": "b",
+         "b": "n",
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "prev->next = node came first"
+      }
+     ],
+     "ask": {
+      "q": "Now we run node->next = prev->next. Where does 25 point?",
+      "opts": [
+       "At 30",
+       "At itself",
+       "At 10"
+      ],
+      "a": 1,
+      "why": "prev's next is 25 by now. So 25 points at 25, and a print would never stop."
+     }
+    }
+   ]
+  },
+  {
+   "at": "Reverse",
+   "type": "viz",
+   "algo": "llrev",
+   "input": {
+    "a": [
+     10,
+     20,
+     30
+    ]
+   },
+   "say": "Three fingers: the reversed part, the node in your hand, and the saved rest. Say each step before it happens."
+  },
+  {
+   "at": "Reverse",
+   "type": "lab",
+   "lab": "llrev"
+  },
+  {
+   "at": "Reverse",
+   "type": "order",
+   "title": "Reverse it from memory",
+   "prompt": "Put `reverse` together. Save, flip, step, step.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int val; Node* next; Node(int v) : val(v), next(nullptr) {} };\nNode* head = nullptr;\nvoid reverseList() {",
+   "lines": [
+    "Node *prev = nullptr, *cur = head;",
+    "while (cur != nullptr) {",
+    "    Node* nxt = cur->next;",
+    "    cur->next = prev;",
+    "    prev = cur;",
+    "    cur = nxt;",
+    "}",
+    "head = prev;"
+   ],
+   "extra": [
+    "    cur = cur->next;"
+   ],
+   "post": "}\nint main() { reverseList(); }",
+   "hint": "After the flip, `cur->next` points backwards. What do you need to have saved?",
+   "why": "The extra line looks natural, but after the flip `cur->next` leads back to where you came from. That's the whole reason `nxt` exists."
+  },
+  {
+   "at": "Guide: writing any linked-list operation on paper without bugs",
+   "type": "predict",
+   "q": "You want to delete the **last** node of a singly linked list with at least two nodes. Which loop condition stops the finger in the right place?",
+   "opts": [
+    "`cur != nullptr`",
+    "`cur->next != nullptr`",
+    "`cur->next->next != nullptr`"
+   ],
+   "a": 2,
+   "why": "The arrow that changes belongs to the second to last node, so that's where you must stop. The middle option stops **on** the last node, one step too late: you can't get back."
+  },
+  {
+   "at": "Delete a node",
+   "type": "type",
+   "title": "Unlink from both sides",
+   "prompt": "Remove `node` from a doubly linked list. Each neighbour skips over it. If a neighbour is missing, `head` or `tail` moves instead.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct DNode { int val; DNode* prev; DNode* next; };\nDNode *head = nullptr, *tail = nullptr;\nvoid removeNode(DNode* node) {",
+   "code": "if (node->prev) node->prev->next = [[node->next]];\nelse head = node->next;\nif (node->next) [[node->next->prev]] = node->prev;\nelse [[tail = node->prev]];\ndelete node;",
+   "post": "}\nint main() {}",
+   "hint": "The second half is the mirror image of the first.",
+   "why": "A forgotten `prev` arrow is invisible when you print forwards. That's why you always print a doubly linked list both ways."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which structure would you build?",
+   "say": "Read what has to be fast, then choose. Ignore everything the task doesn't mention.",
+   "bins": [
+    "Dynamic array",
+    "Stack",
+    "Queue",
+    "Doubly linked list"
+   ],
+   "items": [
+    [
+     "Undo: take back the most recent change, then the one before it",
+     1,
+     "Last in, first out. Only one end is ever touched."
+    ],
+    [
+     "A printer that handles documents in the order they were sent",
+     2,
+     "First in, first out."
+    ],
+    [
+     "Millions of scores, read by position in random order, new ones added at the end",
+     0,
+     "Jumping to position i in O(1) needs a block. Adding at the end is amortized O(1)."
+    ],
+    [
+     "You already hold a pointer to an item in the middle and must remove it instantly",
+     3,
+     "It knows both neighbours, so unlinking takes O(1). A block would have to shift everything behind it."
+    ],
+    [
+     "Keep only the last 100 sensor readings: a new one comes in, the oldest goes out",
+     2,
+     "It says \"last\", but the one that leaves is the oldest. That's a queue, and a circular one with 100 slots fits perfectly."
+    ],
+    [
+     "A browser's Back button: return to the page you left most recently",
+     1,
+     "The most recent page comes back first."
+    ],
+    [
+     "Items get added and removed at both ends, and sometimes a known item leaves from the middle",
+     3,
+     "A stack or a queue gives you only fixed ends. With `prev` and `next` all three jobs are O(1)."
+    ],
+    [
+     "Look up the i-th day of a year of temperatures, again and again",
+     0,
+     "Pure index access. A chain would have to walk there every time."
+    ]
+   ],
+   "why": "Ask where things come in, where they go out, and whether you need to jump. Position access means a block; removing from the middle with a pointer in hand means a chain."
+  }
+ ]
+}

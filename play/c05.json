@@ -1,10 +1,322 @@
-{ "items": [
-  {"at":"The counting trick, and its dark side","type":"viz","algo":"freq","input":{"a":[900,-5,900,42,-5,900]},"title":"Counting values no array could index","say":"There's a negative number in here. Watch when a key gets its slot, and where it lands among the others."},
-  {"at":"The counting trick, and its dark side","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    map<string, int> m;\n    m[\"ana\"] = 3;\n    if (m[\"bob\"] == 0) cout << \"new \";\n    if (m.count(\"cy\") == 0) cout << \"new \";\n    cout << m.size();\n}","opts":["new new 1","new new 2","new new 3","new 2"],"a":1,"why":"Both checks say new, but they're not equal. `m[\"bob\"]` had to create bob with a 0 before it could compare. `count` only looked, so cy never got in.","run":{}},
-  {"at":"A map keeps itself sorted","type":"predict","q":"The keys are strings this time. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    map<string, int> m;\n    m[\"9\"]++; m[\"10\"]++; m[\"2\"]++;\n    for (auto [key, c] : m) cout << key << \" \";\n}","opts":["2 9 10","9 10 2","10 2 9"],"a":2,"why":"String keys sort in dictionary order, so only the first characters matter here: `1`, then `2`, then `9`. If you want number order, use `int` keys.","run":{}},
-  {"at":"set: just the keys","type":"type","title":"Find the first repeat","prompt":"Read numbers one by one and stop at the first one you've already seen. Check the set first, then remember the number.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","code":"set<int> seen;\nint x;\nwhile (cin >> x) {\n    if ([[seen.count(x)||seen.count(x) > 0||seen.count(x) == 1||seen.count(x) != 0||seen.find(x) != seen.end()]]) { cout << x; break; }\n    [[seen.insert(x)]];\n}","post":"}","hint":"One call asks whether `x` is in the set, the other puts it in.","why":"The order matters. If you inserted first, every number would find itself and look like a repeat."},
-  {"at":"unordered_map and unordered_set: faster, no order","type":"viz","algo":"hash","input":{"a":[12,7,30,41,17,9],"m":5},"say":"Five hooks, and the hook number is the key's remainder. Watch how a key finds its place without being compared to all the others."},
-  {"at":"Which one?","type":"predict","q":"You get the ages (0 to 120) of a million people and want to know how many there are of each age. What's the best fit?","opts":["`vector<int> cnt(121)`","`map<int, int>`","`unordered_map<int, int>`","`set<int>`"],"a":0,"why":"The keys are small and not negative, so an age can be the index itself. The maps would work but do extra steps for each person. A set would forget how many times each age came up."},
-  {"at":"The template","type":"order","title":"Words that appear more than once","prompt":"Read words until the input ends. Then print every word that appeared at least twice, with its count, in alphabetical order.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","lines":["map<string, int> cnt; string w;","while (cin >> w)","    cnt[w]++;","for (auto [word, c] : cnt)","    if (c > 1)","        cout << word << ' ' << c << '\\n';"],"extra":["unordered_map<string, int> cnt; string w;"],"post":"}","hint":"Count everything before you print anything. And which container hands the words back in order?","why":"A word's count isn't final until the input is over, so printing waits for a second loop. `map` gives the alphabetical order for free, and `unordered_map` doesn't."},
-  {"at":"Common traps (and how to dodge them)","type":"recall","q":"You want to remove every key with count 1 from a map. Why shouldn't you erase inside `for (auto [k, c] : cnt)`, and what do you do instead?","answer":"The loop is standing on the entry you erase, and it needs that entry to find the next one. After the erase it steps from memory that's gone. Collect the keys in a `vector` first, then erase them in a second loop."}
-] }
+{
+ "items": [
+  {
+   "at": "The counting trick, and its dark side",
+   "type": "viz",
+   "algo": "freq",
+   "input": {
+    "a": [
+     900,
+     -5,
+     900,
+     42,
+     -5,
+     900
+    ]
+   },
+   "title": "Counting values no array could index",
+   "say": "There's a negative number in here. Watch when a key gets its slot, and where it lands among the others."
+  },
+  {
+   "at": "The counting trick, and its dark side",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    map<string, int> m;\n    m[\"ana\"] = 3;\n    if (m[\"bob\"] == 0) cout << \"new \";\n    if (m.count(\"cy\") == 0) cout << \"new \";\n    cout << m.size();\n}",
+   "opts": [
+    "new new 1",
+    "new new 2",
+    "new new 3",
+    "new 2"
+   ],
+   "a": 1,
+   "why": "Both checks say new, but they're not equal. `m[\"bob\"]` had to create bob with a 0 before it could compare. `count` only looked, so cy never got in.",
+   "run": {}
+  },
+  {
+   "at": "A map keeps itself sorted",
+   "type": "predict",
+   "q": "The keys are strings this time. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    map<string, int> m;\n    m[\"9\"]++; m[\"10\"]++; m[\"2\"]++;\n    for (auto [key, c] : m) cout << key << \" \";\n}",
+   "opts": [
+    "2 9 10",
+    "9 10 2",
+    "10 2 9"
+   ],
+   "a": 2,
+   "why": "String keys sort in dictionary order, so only the first characters matter here: `1`, then `2`, then `9`. If you want number order, use `int` keys.",
+   "run": {}
+  },
+  {
+   "at": "set: just the keys",
+   "type": "type",
+   "title": "Find the first repeat",
+   "prompt": "Read numbers one by one and stop at the first one you've already seen. Check the set first, then remember the number.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "code": "set<int> seen;\nint x;\nwhile (cin >> x) {\n    if ([[seen.count(x)||seen.count(x) > 0||seen.count(x) == 1||seen.count(x) != 0||seen.find(x) != seen.end()]]) { cout << x; break; }\n    [[seen.insert(x)]];\n}",
+   "post": "}",
+   "hint": "One call asks whether `x` is in the set, the other puts it in.",
+   "why": "The order matters. If you inserted first, every number would find itself and look like a repeat."
+  },
+  {
+   "at": "unordered_map and unordered_set: faster, no order",
+   "pos": "start",
+   "type": "explore",
+   "scene": "chains",
+   "first": true
+  },
+  {
+   "at": "unordered_map and unordered_set: faster, no order",
+   "type": "viz",
+   "algo": "hash",
+   "input": {
+    "a": [
+     12,
+     7,
+     30,
+     41,
+     17,
+     9
+    ],
+    "m": 5
+   },
+   "say": "Five hooks, and the hook number is the key's remainder. Watch how a key finds its place without being compared to all the others."
+  },
+  {
+   "at": "unordered_map and unordered_set: faster, no order",
+   "type": "lab",
+   "lab": "hash",
+   "say": "Your turn to put the keys away. Work out each remainder yourself."
+  },
+  {
+   "at": "Which one?",
+   "type": "predict",
+   "q": "You get the ages (0 to 120) of a million people and want to know how many there are of each age. What's the best fit?",
+   "opts": [
+    "`vector<int> cnt(121)`",
+    "`map<int, int>`",
+    "`unordered_map<int, int>`",
+    "`set<int>`"
+   ],
+   "a": 0,
+   "why": "The keys are small and not negative, so an age can be the index itself. The maps would work but do extra steps for each person. A set would forget how many times each age came up."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Who is in front?",
+   "say": "We count and keep the current leader in one pass. Look closely at what happens when two values are level.",
+   "code": "map<int, int> cnt;\nint best = a[0];\nfor (int x : a) {\n    cnt[x]++;\n    if (cnt[x] > cnt[best]) {\n        best = x;\n    }\n}\ncout << best;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nvector<int> a = {4, 7, 7, 4, 4, 2};\n",
+   "post": "}",
+   "watch": {
+    "4": [
+     "x",
+     "best"
+    ],
+    "5": [
+     "x",
+     "cnt",
+     "best",
+     "cnt[x] > cnt[best]"
+    ],
+    "9": [
+     "best"
+    ]
+   },
+   "ask": [
+    "cnt[x] > cnt[best]",
+    "best"
+   ],
+   "why": "Only the value you just counted can overtake the leader, so one comparison per step is enough. With `>`, a tie changes nothing. With `>=`, the newcomer would take over at every tie.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "x": "4",
+      "best": "4"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "4",
+      "cnt": "4:1",
+      "best": "4",
+      "cnt[x] > cnt[best]": "false"
+     },
+     "ask": "cnt[x] > cnt[best]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "7",
+      "best": "4"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "7",
+      "cnt": "4:1, 7:1",
+      "best": "4",
+      "cnt[x] > cnt[best]": "false"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "7",
+      "best": "4"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "7",
+      "cnt": "4:1, 7:2",
+      "best": "4",
+      "cnt[x] > cnt[best]": "true"
+     },
+     "ask": "cnt[x] > cnt[best]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "4",
+      "best": "7"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "4",
+      "cnt": "4:2, 7:2",
+      "best": "7",
+      "cnt[x] > cnt[best]": "false"
+     },
+     "ask": "cnt[x] > cnt[best]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "4",
+      "best": "7"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "4",
+      "cnt": "4:3, 7:2",
+      "best": "7",
+      "cnt[x] > cnt[best]": "true"
+     },
+     "ask": "cnt[x] > cnt[best]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "2",
+      "best": "4"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "2",
+      "cnt": "2:1, 4:3, 7:2",
+      "best": "4",
+      "cnt[x] > cnt[best]": "false"
+     },
+     "ask": "cnt[x] > cnt[best]"
+    },
+    {
+     "l": 9,
+     "v": {
+      "best": "4"
+     }
+    }
+   ],
+   "stamp": 336
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "Words that appear more than once",
+   "prompt": "Read words until the input ends. Then print every word that appeared at least twice, with its count, in alphabetical order.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "lines": [
+    "map<string, int> cnt; string w;",
+    "while (cin >> w)",
+    "    cnt[w]++;",
+    "for (auto [word, c] : cnt)",
+    "    if (c > 1)",
+    "        cout << word << ' ' << c << '\\n';"
+   ],
+   "extra": [
+    "unordered_map<string, int> cnt; string w;"
+   ],
+   "post": "}",
+   "hint": "Count everything before you print anything. And which container hands the words back in order?",
+   "why": "A word's count isn't final until the input is over, so printing waits for a second loop. `map` gives the alphabetical order for free, and `unordered_map` doesn't."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "You want to remove every key with count 1 from a map. Why shouldn't you erase inside `for (auto [k, c] : cnt)`, and what do you do instead?",
+   "answer": "The loop is standing on the entry you erase, and it needs that entry to find the next one. After the erase it steps from memory that's gone. Collect the keys in a `vector` first, then erase them in a second loop."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Which container?",
+   "say": "Pick the simplest one that does the whole job.",
+   "bins": [
+    "Array of counters",
+    "`map`",
+    "`unordered_map`",
+    "`set`"
+   ],
+   "items": [
+    [
+     "Count each letter in a text of lowercase letters",
+     0,
+     "There are 26 possible keys, and `c - 'a'` gives you the index."
+    ],
+    [
+     "Count the votes, then print every name in alphabetical order with its votes",
+     1,
+     "You need a number for each name, and you need the names sorted."
+    ],
+    [
+     "Print every different value once, from smallest to largest",
+     3,
+     "You don't need any counts. A `set` drops the repeats and keeps the order."
+    ],
+    [
+     "Millions of order numbers up to 10¹⁸, each with its customer. You only look up single orders, and speed matters",
+     2,
+     "The numbers are far too big for an index, and nobody asks for an order. A fast lookup is all you need."
+    ],
+    [
+     "Count how often each score from 0 to 100 appears",
+     0,
+     "Small keys that aren't negative can be the index themselves."
+    ],
+    [
+     "Count values between −10⁹ and 10⁹, then print each with its count, smallest first",
+     1,
+     "Negative and huge keys don't work as an index, and the output has to be sorted."
+    ],
+    [
+     "Keep the names on a guest list, each one once, and print them from A to Z",
+     3,
+     "Only the keys matter here, and they should come out in order."
+    ]
+   ],
+   "why": "Ask three things. Are the keys small numbers? Then use an array. Do you need the keys in order? Then `map` or `set`. Do you need something stored with each key? Then a map, otherwise a set."
+  }
+ ]
+}

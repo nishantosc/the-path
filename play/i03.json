@@ -1,10 +1,523 @@
-{ "items": [
-  {"at":"Two pointers that only move right","type":"viz","algo":"winvar","say":"Longest stretch with a sum of at most 6. Follow the left edge: does it ever step back?"},
-  {"at":"When does it work? Validity must be monotone","pos":"start","type":"predict","q":"The numbers are never negative, and a window is fine when its sum is at most 10. You just found that `[4, 3, 2]` is fine. Which other windows are surely fine, without adding anything up?","opts":["Every window that contains it","Every window inside it","Every window of length 3"],"a":1,"why":"Taking non-negative numbers away can't raise the sum, so smaller pieces stay fine. A bigger window might go over 10, and another window of length 3 holds different numbers."},
-  {"at":"When does it work? Validity must be monotone","type":"predict","q":"Three of these conditions suit the longest-window template. Which one doesn't?","opts":["No letter appears more than twice","At most 3 vowels","The average is at least 5","Biggest minus smallest is at most 4"],"a":2,"why":"Shrink `[2, 9]` (average 5.5) to `[2]` and the average drops to 2, so a fine window can hold a broken one. For the other three, removing elements never adds a letter, adds a vowel or widens the spread."},
-  {"at":"Two shapes: longest and shortest","type":"viz","algo":"custom","title":"Shortest window with sum at least 8","say":"Here a valid window is a chance to do better. Watch when we write the length down.","frames":[{"note":"All numbers are positive. We want the shortest window whose sum is at least 8. We start with just the 1.","rows":[{"k":"arr","label":"a","cells":[1,4,4,2],"st":{"0":"win"},"ptr":{"0":"l r"},"idx":true}],"vars":{"sum":1,"best":"none"}},{"note":"Take in 4. The sum is 5, not enough yet.","rows":[{"k":"arr","label":"a","cells":[1,4,4,2],"st":{"0":"win","1":"win"},"ptr":{"0":"l","1":"r"},"idx":true}],"vars":{"sum":5,"best":"none"}},{"note":"Take in the next 4. The sum is 9, so this window is valid.","rows":[{"k":"arr","label":"a","cells":[1,4,4,2],"st":{"0":"ok","1":"ok","2":"ok"},"ptr":{"0":"l","2":"r"},"idx":true}],"vars":{"sum":9,"best":"none"},"ask":{"q":"What do we do first?","opts":["Move r and take in the 2","Drop the 1 from the left","Write down length 3"],"a":2,"why":"Record before you drop anything. After a drop the window may be broken, and then its length would be lost."}},{"note":"Best is 3. Now drop the 1 and see if we can do better.","rows":[{"k":"arr","label":"a","cells":[1,4,4,2],"st":{"1":"ok","2":"ok"},"ptr":{"1":"l","2":"r"},"idx":true}],"vars":{"sum":8,"best":3},"ask":{"q":"The sum is exactly 8. Now what?","opts":["Still valid: record 2 and keep shrinking","Stop shrinking and move r"],"a":0,"why":"At least 8 includes 8 itself. We squeeze for as long as the window is valid."}},{"note":"Best is 2. Drop a 4 and the sum falls to 4. No longer valid, so we stop shrinking.","rows":[{"k":"arr","label":"a","cells":[1,4,4,2],"st":{"2":"win"},"ptr":{"2":"l r"},"idx":true}],"vars":{"sum":4,"best":2}},{"note":"Take in 2. The sum is 6, still short of 8, and the array ends. The answer is 2.","rows":[{"k":"arr","label":"a","cells":[1,4,4,2],"st":{"2":"win","3":"win"},"ptr":{"2":"l","3":"r"},"idx":true}],"vars":{"sum":6,"best":2}}]},
-  {"at":"Why it can't miss the answer","type":"recall","q":"In the **shortest** shape we move `l` past a start and never come back to it. Why can't that start still give a better window later?","answer":"We only leave a start right after recording a valid window that begins there. Any later window with the same start reaches further right, so it's **longer** than the one already recorded. Nothing better is lost."},
-  {"at":"Worked example","type":"viz","algo":"uniq","input":{"s":"abcdbeaf"},"say":"A longer word. When a letter repeats, see how far the left edge must go before the window is clean again."},
-  {"at":"The template","type":"type","title":"At most k zeros","prompt":"`a` holds only 0s and 1s. Find the length of the longest stretch with at most `k` zeros.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {1,0,1,0,0,1}; int n = 6, k = 1, l = 0, zeros = 0, best = 0;","code":"for (int r = 0; r < n; r++) {\n    if (a[r] == 0) zeros++;\n    while ([[zeros > k||k < zeros||zeros >= k + 1]]) {\n        if (a[l] == 0) [[zeros--||--zeros||zeros -= 1||zeros = zeros - 1]];\n        l++;\n    }\n    best = max(best, [[r - l + 1||r + 1 - l]]);\n}","post":"cout << best; }","hint":"Shrink while the window is broken. Dropping an element must undo exactly what adding it did.","why":"Same skeleton, new state. The count goes up on the right, down on the left, and we measure only once the window is fine again."},
-  {"at":"The \"at most K distinct\" state","type":"predict","q":"The window takes in `a`, `a`, `b`, then drops one `a`. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    map<char, int> cnt;\n    int distinct = 0;\n    for (char c : string(\"aab\"))\n        if (cnt[c]++ == 0) distinct++;\n    if (--cnt['a'] == 0) distinct--;\n    cout << distinct;\n}","opts":["1","2","3"],"a":1,"why":"The second `a` isn't new, so three letters give 2 distinct ones. Dropping one `a` still leaves another inside, so its count goes from 2 to 1 and `distinct` stays put.","run":{}}
-] }
+{
+ "items": [
+  {
+   "at": "Start with the slow way, and watch where the waste is",
+   "type": "explore",
+   "scene": "train",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "Two pointers that only move right",
+   "type": "viz",
+   "algo": "winvar",
+   "say": "Longest stretch with a sum of at most 6. Follow the left edge: does it ever step back?"
+  },
+  {
+   "at": "Two pointers that only move right",
+   "type": "lab",
+   "lab": "winvar",
+   "input": {
+    "a": [
+     3,
+     1,
+     2,
+     4,
+     1,
+     1,
+     2
+    ],
+    "lim": 7
+   }
+  },
+  {
+   "at": "When does it work? Validity must be monotone",
+   "pos": "start",
+   "type": "predict",
+   "q": "The numbers are never negative, and a window is fine when its sum is at most 10. You just found that `[4, 3, 2]` is fine. Which other windows are surely fine, without adding anything up?",
+   "opts": [
+    "Every window that contains it",
+    "Every window inside it",
+    "Every window of length 3"
+   ],
+   "a": 1,
+   "why": "Taking non-negative numbers away can't raise the sum, so smaller pieces stay fine. A bigger window might go over 10, and another window of length 3 holds different numbers."
+  },
+  {
+   "at": "When does it work? Validity must be monotone",
+   "type": "predict",
+   "q": "Three of these conditions suit the longest-window template. Which one doesn't?",
+   "opts": [
+    "No letter appears more than twice",
+    "At most 3 vowels",
+    "The average is at least 5",
+    "Biggest minus smallest is at most 4"
+   ],
+   "a": 2,
+   "why": "Shrink `[2, 9]` (average 5.5) to `[2]` and the average drops to 2, so a fine window can hold a broken one. For the other three, removing elements never adds a letter, adds a vowel or widens the spread."
+  },
+  {
+   "at": "Two shapes: longest and shortest",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Shortest window with sum at least 8",
+   "say": "Here a valid window is a chance to do better. Watch when we write the length down.",
+   "frames": [
+    {
+     "note": "All numbers are positive. We want the shortest window whose sum is at least 8. We start with just the 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        4,
+        4,
+        2
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {
+        "0": "l r"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "sum": 1,
+      "best": "none"
+     }
+    },
+    {
+     "note": "Take in 4. The sum is 5, not enough yet.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        4,
+        4,
+        2
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {
+        "0": "l",
+        "1": "r"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "sum": 5,
+      "best": "none"
+     }
+    },
+    {
+     "note": "Take in the next 4. The sum is 9, so this window is valid.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        4,
+        4,
+        2
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {
+        "0": "l",
+        "2": "r"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "sum": 9,
+      "best": "none"
+     },
+     "ask": {
+      "q": "What do we do first?",
+      "opts": [
+       "Move r and take in the 2",
+       "Drop the 1 from the left",
+       "Write down length 3"
+      ],
+      "a": 2,
+      "why": "Record before you drop anything. After a drop the window may be broken, and then its length would be lost."
+     }
+    },
+    {
+     "note": "Best is 3. Now drop the 1 and see if we can do better.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        4,
+        4,
+        2
+       ],
+       "st": {
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {
+        "1": "l",
+        "2": "r"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "sum": 8,
+      "best": 3
+     },
+     "ask": {
+      "q": "The sum is exactly 8. Now what?",
+      "opts": [
+       "Still valid: record 2 and keep shrinking",
+       "Stop shrinking and move r"
+      ],
+      "a": 0,
+      "why": "At least 8 includes 8 itself. We squeeze for as long as the window is valid."
+     }
+    },
+    {
+     "note": "Best is 2. Drop a 4 and the sum falls to 4. No longer valid, so we stop shrinking.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        4,
+        4,
+        2
+       ],
+       "st": {
+        "2": "win"
+       },
+       "ptr": {
+        "2": "l r"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "sum": 4,
+      "best": 2
+     }
+    },
+    {
+     "note": "Take in 2. The sum is 6, still short of 8, and the array ends. The answer is 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        1,
+        4,
+        4,
+        2
+       ],
+       "st": {
+        "2": "win",
+        "3": "win"
+       },
+       "ptr": {
+        "2": "l",
+        "3": "r"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "sum": 6,
+      "best": 2
+     }
+    }
+   ]
+  },
+  {
+   "at": "Why it can't miss the answer",
+   "type": "recall",
+   "q": "In the **shortest** shape we move `l` past a start and never come back to it. Why can't that start still give a better window later?",
+   "answer": "We only leave a start right after recording a valid window that begins there. Any later window with the same start reaches further right, so it's **longer** than the one already recorded. Nothing better is lost."
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "uniq",
+   "input": {
+    "s": "abcdbeaf"
+   },
+   "say": "A longer word. When a letter repeats, see how far the left edge must go before the window is clean again."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "At most k zeros",
+   "prompt": "`a` holds only 0s and 1s. Find the length of the longest stretch with at most `k` zeros.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {1,0,1,0,0,1}; int n = 6, k = 1, l = 0, zeros = 0, best = 0;",
+   "code": "for (int r = 0; r < n; r++) {\n    if (a[r] == 0) zeros++;\n    while ([[zeros > k||k < zeros||zeros >= k + 1]]) {\n        if (a[l] == 0) [[zeros--||--zeros||zeros -= 1||zeros = zeros - 1]];\n        l++;\n    }\n    best = max(best, [[r - l + 1||r + 1 - l]]);\n}",
+   "post": "cout << best; }",
+   "hint": "Shrink while the window is broken. Dropping an element must undo exactly what adding it did.",
+   "why": "Same skeleton, new state. The count goes up on the right, down on the left, and we measure only once the window is fine again."
+  },
+  {
+   "at": "The \"at most K distinct\" state",
+   "type": "predict",
+   "q": "The window takes in `a`, `a`, `b`, then drops one `a`. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    map<char, int> cnt;\n    int distinct = 0;\n    for (char c : string(\"aab\"))\n        if (cnt[c]++ == 0) distinct++;\n    if (--cnt['a'] == 0) distinct--;\n    cout << distinct;\n}",
+   "opts": [
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 1,
+   "why": "The second `a` isn't new, so three letters give 2 distinct ones. Dropping one `a` still leaves another inside, so its count goes from 2 to 1 and `distinct` stays put.",
+   "run": {}
+  },
+  {
+   "at": "The \"at most K distinct\" state",
+   "type": "trace",
+   "title": "At most two different letters",
+   "say": "We look for the longest piece of `s` with at most 2 different letters. Watch when `distinct` goes up, and how far `l` has to move to bring it down again.",
+   "code": "for (int r = 0; r < (int)s.size(); r++) {\n    if (cnt[s[r]]++ == 0) distinct++;\n    while (distinct > 2) {\n        if (--cnt[s[l]] == 0) distinct--;\n        l++;\n    }\n    best = max(best, r - l + 1);\n}\ncout << best;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string s = \"abaccca\"; map<char, int> cnt; int l = 0, distinct = 0, best = 0;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "s",
+     "r",
+     "l",
+     "distinct"
+    ],
+    "7": [
+     "s",
+     "r",
+     "l",
+     "best"
+    ],
+    "9": [
+     "best"
+    ]
+   },
+   "ask": [
+    "distinct",
+    "l",
+    "best"
+   ],
+   "why": "When the `c` arrived, dropping the first `a` didn't help, because another `a` was still inside. Only dropping the `b` brought `distinct` back to 2. That's why `l` jumped by two.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "s": "abaccca",
+      "r": "0",
+      "l": "0",
+      "distinct": "1"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "s": "abaccca",
+      "r": "0",
+      "l": "0",
+      "best": "0"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 3,
+     "v": {
+      "s": "abaccca",
+      "r": "1",
+      "l": "0",
+      "distinct": "2"
+     },
+     "ask": "distinct"
+    },
+    {
+     "l": 7,
+     "v": {
+      "s": "abaccca",
+      "r": "1",
+      "l": "0",
+      "best": "1"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 3,
+     "v": {
+      "s": "abaccca",
+      "r": "2",
+      "l": "0",
+      "distinct": "2"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "s": "abaccca",
+      "r": "2",
+      "l": "0",
+      "best": "2"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 3,
+     "v": {
+      "s": "abaccca",
+      "r": "3",
+      "l": "0",
+      "distinct": "3"
+     },
+     "ask": "distinct"
+    },
+    {
+     "l": 7,
+     "v": {
+      "s": "abaccca",
+      "r": "3",
+      "l": "2",
+      "best": "3"
+     },
+     "ask": "l"
+    },
+    {
+     "l": 3,
+     "v": {
+      "s": "abaccca",
+      "r": "4",
+      "l": "2",
+      "distinct": "2"
+     },
+     "ask": "distinct"
+    },
+    {
+     "l": 7,
+     "v": {
+      "s": "abaccca",
+      "r": "4",
+      "l": "2",
+      "best": "3"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "s": "abaccca",
+      "r": "5",
+      "l": "2",
+      "distinct": "2"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "s": "abaccca",
+      "r": "5",
+      "l": "2",
+      "best": "3"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "s": "abaccca",
+      "r": "6",
+      "l": "2",
+      "distinct": "2"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "s": "abaccca",
+      "r": "6",
+      "l": "2",
+      "best": "4"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 9,
+     "v": {
+      "best": "5"
+     },
+     "ask": "best"
+    }
+   ],
+   "stamp": 453
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Longest, shortest, or no window at all?",
+   "say": "Ask two things. Is the answer one contiguous piece? And if a window is fine, what does that say about smaller or bigger ones?",
+   "bins": [
+    "Longest shape",
+    "Shortest shape",
+    "Not a window"
+   ],
+   "items": [
+    [
+     "The longest stretch of days with at most 40 mm of rain in total",
+     0,
+     "Rain is never negative, so shorter stretches stay under the limit. Shrink when it breaks, record after."
+    ],
+    [
+     "You earn something every day. The fewest days in a row to earn at least 500",
+     1,
+     "More days means more money. Once it's enough, shrink to do better."
+    ],
+    [
+     "The longest stretch whose sum is exactly 10, with negative numbers allowed",
+     2,
+     "Growing can raise or lower the sum, so you never know which end to move. That's prefix sums and a map."
+    ],
+    [
+     "The shortest piece of a text that contains all five vowels",
+     1,
+     "Adding letters never loses a vowel. Once all five are in, squeeze from the left."
+    ],
+    [
+     "The longest increasing sequence when you may skip elements",
+     2,
+     "Skipping means it isn't contiguous. A window can't leave holes."
+    ],
+    [
+     "The longest stretch where the hottest and coldest day differ by at most 4 degrees",
+     0,
+     "Dropping days can't widen the spread, so every piece of a fine window is fine."
+    ],
+    [
+     "The shortest stretch with sum at least 6, with negative numbers allowed",
+     2,
+     "It looks like the standard example, but dropping a negative number raises the sum. The rule for shrinking is gone."
+    ],
+    [
+     "The longest piece of a word with no letter used more than twice",
+     0,
+     "Removing letters can't create a third copy."
+    ]
+   ],
+   "why": "Fine windows stay fine when they shrink: longest shape. Fine windows stay fine when they grow: shortest shape. Neither, or holes allowed: a different tool."
+  }
+ ]
+}

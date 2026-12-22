@@ -1,10 +1,828 @@
-{ "items": [
-  {"at":"Digit DP, part 2: writing x left to right","type":"viz","algo":"custom","title":"One tight path, many free ones","say":"We count all numbers from 0 to 352 digit by digit. We know the answer is 353, so watch how the free branches add up to it.","frames":[{"note":"The first digit can be 0, 1, 2 or 3.","rows":[{"k":"arr","label":"N","cells":[3,5,2],"st":{"0":"cur"},"ptr":{}},{"k":"arr","label":"x","cells":["0-3","",""],"st":{"0":"cur"},"ptr":{}}],"vars":{"counted":0},"ask":{"q":"We write a 1 first. What may the other two digits be?","opts":["At most 5, then at most 2","Anything from 0 to 9"],"a":1,"why":"Any number that starts with 1 is already below 352, whatever follows."}},{"note":"With 0, 1 or 2 in front we are free: 3 choices times 100 endings gives 300 numbers. Only the 3 keeps us tight.","rows":[{"k":"arr","label":"N","cells":[3,5,2],"st":{},"ptr":{}},{"k":"arr","label":"x","cells":["0-2","free","free"],"st":{"0":"cur","1":"ok","2":"ok"},"ptr":{}}],"vars":{"counted":300}},{"note":"Now the tight path, with a 3 in front. The second digit is at most 5.","rows":[{"k":"arr","label":"N","cells":[3,5,2],"st":{"1":"cur"},"ptr":{}},{"k":"arr","label":"x","cells":[3,"0-5",""],"st":{"0":"win","1":"cur"},"ptr":{}}],"vars":{"counted":300},"ask":{"q":"Which second digit keeps us tight?","opts":["Only 5","Any from 0 to 5","Only 9"],"a":0,"why":"We stay tight only while we copy the digits of N exactly."}},{"note":"0 to 4 are smaller than 5, so the last digit is free: 5 times 10 gives 50 more numbers.","rows":[{"k":"arr","label":"N","cells":[3,5,2],"st":{},"ptr":{}},{"k":"arr","label":"x","cells":[3,"0-4","free"],"st":{"0":"win","1":"cur","2":"ok"},"ptr":{}}],"vars":{"counted":350}},{"note":"With 3 and 5 written we are still tight, so the last digit can be 0, 1 or 2. That's 3 more, and we have 353.","rows":[{"k":"arr","label":"N","cells":[3,5,2],"st":{"2":"cur"},"ptr":{}},{"k":"arr","label":"x","cells":[3,5,"0-2"],"st":{"0":"win","1":"win","2":"cur"},"ptr":{}}],"vars":{"counted":353}}]},
-  {"at":"Digit DP, part 3: remember only what the property needs","type":"predict","q":"You count the numbers that are divisible by 7 **and** contain the digit 3 at least once. Besides `pos` and `tight`, what must the state hold?","opts":["The whole number so far","The remainder mod 7","The digit sum and the last digit","The remainder mod 7, and whether a 3 has appeared"],"a":3,"why":"At the end you have to decide both conditions, so each needs its own summary: 7 remainders times yes or no is only 14 combinations. The remainder alone can't tell you whether a 3 was there, and the digit sum says nothing about divisibility by 7."},
-  {"at":"Interval DP: what happens last?","type":"viz","algo":"custom","title":"Merging the piles 3 1 2 5","say":"The table fills diagonal by diagonal. For each cell we try every place for the last cut.","frames":[{"note":"One pile needs no merging, so the diagonal is 0.","rows":[{"k":"arr","label":"piles","cells":[3,1,2,5],"st":{},"ptr":{},"idx":true},{"k":"grid","label":"dp[l][r]","cells":[[0,"","",""],["",0,"",""],["","",0,""],["","","",0]],"st":{"0,0":"ok","1,1":"ok","2,2":"ok","3,3":"ok"},"rows":["l=0","l=1","l=2","l=3"],"cols":["r=0","r=1","r=2","r=3"]}]},{"note":"Two piles can only be merged in one way. The cost is their sum.","rows":[{"k":"arr","label":"piles","cells":[3,1,2,5],"st":{},"ptr":{},"idx":true},{"k":"grid","label":"dp[l][r]","cells":[[0,4,"",""],["",0,3,""],["","",0,7],["","","",0]],"st":{"0,1":"cur","1,2":"cur","2,3":"cur"},"rows":["l=0","l=1","l=2","l=3"],"cols":["r=0","r=1","r=2","r=3"]}],"ask":{"q":"Now the piles 3, 1 and 2. What does the last merge cost, wherever we cut?","opts":["6","3","It depends on the cut"],"a":0,"why":"The last merge always makes the pile of everything, and 3 plus 1 plus 2 is 6."}},{"note":"Before that last merge, we either build 1 and 2 for 3, or 3 and 1 for 4. 3 is cheaper, so the cell gets 3 plus 6, which is 9.","rows":[{"k":"arr","label":"piles","cells":[3,1,2,5],"st":{"0":"cur","1":"win","2":"win"},"ptr":{},"idx":true},{"k":"grid","label":"dp[l][r]","cells":[[0,4,9,""],["",0,3,""],["","",0,7],["","","",0]],"st":{"0,2":"cur","0,0":"win","1,2":"win"},"rows":["l=0","l=1","l=2","l=3"],"cols":["r=0","r=1","r=2","r=3"]}]},{"note":"In the same way, 1, 2 and 5 cost 3 plus 8, which is 11. Every shorter interval is finished now.","rows":[{"k":"arr","label":"piles","cells":[3,1,2,5],"st":{"1":"win","2":"win","3":"cur"},"ptr":{},"idx":true},{"k":"grid","label":"dp[l][r]","cells":[[0,4,9,""],["",0,3,11],["","",0,7],["","","",0]],"st":{"1,3":"cur","1,2":"win","3,3":"win"},"rows":["l=0","l=1","l=2","l=3"],"cols":["r=0","r=1","r=2","r=3"]}],"ask":{"q":"All four piles sum to 11. The cuts give 0 + 11, 4 + 7 and 9 + 0. What goes in the corner?","opts":["22","20","9"],"a":1,"why":"The best cut costs 9, and the last merge adds 11."}},{"note":"The answer is 20. The last merge joins the first three piles with the 5, so the 5 is paid for only once.","rows":[{"k":"arr","label":"piles","cells":[3,1,2,5],"st":{"0":"win","1":"win","2":"win","3":"cur"},"ptr":{},"idx":true},{"k":"grid","label":"dp[l][r]","cells":[[0,4,9,20],["",0,3,11],["","",0,7],["","","",0]],"st":{"0,3":"ok","0,2":"win","3,3":"win"},"rows":["l=0","l=1","l=2","l=3"],"cols":["r=0","r=1","r=2","r=3"]}]}]},
-  {"at":"Interval DP: what happens last?","type":"predict","q":"Why not simply merge the cheapest neighbours each time? For the piles 6 4 4 6 that costs 8 + 14 + 20 = 42. Is that the best?","opts":["Yes, cheap merges first is always best","No, 40 is possible","No, 38 is possible"],"a":1,"why":"Merge 6 4 and 4 6 first: 10 + 10 + 20 = 40. The cheap 8 in the middle has to be paid again in both later merges. Greedy only sees the price of the next step, so we have to try every last cut."},
-  {"at":"Part A: digit DP","type":"type","title":"The heart of digit DP","prompt":"Find the largest digit allowed here, then pass on whether we're still tight after placing `d`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstring D = \"132\"; int S = 4;\nlong long go(int pos, int sum, bool tight) { if (pos == (int)D.size()) return sum == S; long long r = 0;","code":"int lim = [[tight ? D[pos] - '0' : 9||!tight ? 9 : D[pos] - '0']];\nfor (int d = 0; d <= lim; d++)\n    r += go(pos + 1, sum + d, [[tight && d == lim||tight && d == D[pos] - '0'||d == lim && tight]]);","post":"return r; }\nint main(){ cout << go(0, 0, true); }","hint":"Without tight, `lim` is 9. Would `d == lim` alone be enough?","why":"If you only check `d == lim`, a free number that writes a 9 suddenly counts as tight again. Tight can be lost, but never won back."},
-  {"at":"Part A: digit DP","type":"recall","q":"The memo is indexed by `pos`, `sum` and `tight`. Why must you still clear it between count(B) and count(A - 1)?","answer":"Because N isn't part of the key. Tight entries depend on the digits of N, and `pos` counts from the left, so with a number of a different length \"position 2\" leaves a different number of digits to fill. The old entries would answer the wrong question without any error message."},
-  {"at":"Part B: interval DP","type":"order","title":"Fill by length","prompt":"`pre` holds prefix sums and `dp[i][i]` is 0. For each interval, find the cheapest cut, then add the cost of the last merge.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 4; vector<long long> pre = {0,1,5,9,10}; vector<vector<long long>> dp(n, vector<long long>(n, 0));","lines":["for (int len = 2; len <= n; len++)","    for (int l = 0; l + len <= n; l++) {","        int r = l + len - 1; dp[l][r] = LLONG_MAX;","        for (int k = l; k < r; k++)","            dp[l][r] = min(dp[l][r], dp[l][k] + dp[k + 1][r]);","        dp[l][r] += pre[r + 1] - pre[l];","    }"],"extra":["        for (int k = l; k <= r; k++)"],"post":"cout << dp[0][3]; }","hint":"The right block starts at k + 1, and it needs at least one pile.","why":"Length is the outer loop, so every shorter interval is final before it's read. With `k <= r`, the cell would read itself and an empty block."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"You pad 7 as 007. For which property do the fake zeros give a wrong answer, so that you need the `started` flag?","opts":["The digit sum is divisible by 3","The number contains the digit 0","The number is divisible by 7","At most 3 digits are nonzero"],"a":1,"why":"007 seems to contain a 0, but 7 doesn't. Zeros in front change neither the digit sum, nor the value, nor the number of nonzero digits, so the other three are safe. Always ask: would my summary change if I put a 0 in front?"}
-] }
+{
+ "items": [
+  {
+   "at": "Digit DP, part 2: writing x left to right",
+   "type": "viz",
+   "algo": "custom",
+   "title": "One tight path, many free ones",
+   "say": "We count all numbers from 0 to 352 digit by digit. We know the answer is 353, so watch how the free branches add up to it.",
+   "frames": [
+    {
+     "note": "The first digit can be 0, 1, 2 or 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "N",
+       "cells": [
+        3,
+        5,
+        2
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "x",
+       "cells": [
+        "0-3",
+        "",
+        ""
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "counted": 0
+     },
+     "ask": {
+      "q": "We write a 1 first. What may the other two digits be?",
+      "opts": [
+       "At most 5, then at most 2",
+       "Anything from 0 to 9"
+      ],
+      "a": 1,
+      "why": "Any number that starts with 1 is already below 352, whatever follows."
+     }
+    },
+    {
+     "note": "With 0, 1 or 2 in front we are free: 3 choices times 100 endings gives 300 numbers. Only the 3 keeps us tight.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "N",
+       "cells": [
+        3,
+        5,
+        2
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "x",
+       "cells": [
+        "0-2",
+        "free",
+        "free"
+       ],
+       "st": {
+        "0": "cur",
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "counted": 300
+     }
+    },
+    {
+     "note": "Now the tight path, with a 3 in front. The second digit is at most 5.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "N",
+       "cells": [
+        3,
+        5,
+        2
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "x",
+       "cells": [
+        3,
+        "0-5",
+        ""
+       ],
+       "st": {
+        "0": "win",
+        "1": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "counted": 300
+     },
+     "ask": {
+      "q": "Which second digit keeps us tight?",
+      "opts": [
+       "Only 5",
+       "Any from 0 to 5",
+       "Only 9"
+      ],
+      "a": 0,
+      "why": "We stay tight only while we copy the digits of N exactly."
+     }
+    },
+    {
+     "note": "0 to 4 are smaller than 5, so the last digit is free: 5 times 10 gives 50 more numbers.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "N",
+       "cells": [
+        3,
+        5,
+        2
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "x",
+       "cells": [
+        3,
+        "0-4",
+        "free"
+       ],
+       "st": {
+        "0": "win",
+        "1": "cur",
+        "2": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "counted": 350
+     }
+    },
+    {
+     "note": "With 3 and 5 written we are still tight, so the last digit can be 0, 1 or 2. That's 3 more, and we have 353.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "N",
+       "cells": [
+        3,
+        5,
+        2
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "x",
+       "cells": [
+        3,
+        5,
+        "0-2"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "counted": 353
+     }
+    }
+   ]
+  },
+  {
+   "at": "Digit DP, part 3: remember only what the property needs",
+   "type": "predict",
+   "q": "You count the numbers that are divisible by 7 **and** contain the digit 3 at least once. Besides `pos` and `tight`, what must the state hold?",
+   "opts": [
+    "The whole number so far",
+    "The remainder mod 7",
+    "The digit sum and the last digit",
+    "The remainder mod 7, and whether a 3 has appeared"
+   ],
+   "a": 3,
+   "why": "At the end you have to decide both conditions, so each needs its own summary: 7 remainders times yes or no is only 14 combinations. The remainder alone can't tell you whether a 3 was there, and the digit sum says nothing about divisibility by 7."
+  },
+  {
+   "at": "Digit DP, part 3: remember only what the property needs",
+   "type": "sort",
+   "title": "What does the state remember?",
+   "say": "You write the number from left to right. Pick the smallest thing you must carry along, besides `pos` and `tight`.",
+   "bins": [
+    "The sum so far",
+    "The last digit",
+    "A remainder",
+    "Yes or no"
+   ],
+   "items": [
+    [
+     "The digits add up to exactly 30",
+     0,
+     "At the end you compare the full sum with 30."
+    ],
+    [
+     "No two neighbouring digits are equal",
+     1,
+     "The next digit only has to differ from the one before it."
+    ],
+    [
+     "The number is divisible by 13",
+     2,
+     "Writing d turns the remainder r into (10r + d) mod 13. The number itself isn't needed."
+    ],
+    [
+     "The digit 7 appears somewhere",
+     3,
+     "Only one thing matters: has a 7 been written yet?"
+    ],
+    [
+     "The digits never go down from left to right",
+     1,
+     "If each step is fine, the whole number is. For the next step you only need the last digit."
+    ],
+    [
+     "The number leaves remainder 3 when divided by 8",
+     2,
+     "Same as divisibility, only the accepting value at the end is 3 instead of 0."
+    ],
+    [
+     "At least one digit is even",
+     3,
+     "Once an even digit has appeared, nothing can undo it."
+    ]
+   ],
+   "why": "Imagine someone takes over from you in the middle of the number. What would they have to ask you? That's your state."
+  },
+  {
+   "at": "Interval DP: what happens last?",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Merging the piles 3 1 2 5",
+   "say": "The table fills diagonal by diagonal. For each cell we try every place for the last cut.",
+   "frames": [
+    {
+     "note": "One pile needs no merging, so the diagonal is 0.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "piles",
+       "cells": [
+        3,
+        1,
+        2,
+        5
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "grid",
+       "label": "dp[l][r]",
+       "cells": [
+        [
+         0,
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         0,
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         0,
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         0
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "1,1": "ok",
+        "2,2": "ok",
+        "3,3": "ok"
+       },
+       "rows": [
+        "l=0",
+        "l=1",
+        "l=2",
+        "l=3"
+       ],
+       "cols": [
+        "r=0",
+        "r=1",
+        "r=2",
+        "r=3"
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Two piles can only be merged in one way. The cost is their sum.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "piles",
+       "cells": [
+        3,
+        1,
+        2,
+        5
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "grid",
+       "label": "dp[l][r]",
+       "cells": [
+        [
+         0,
+         4,
+         "",
+         ""
+        ],
+        [
+         "",
+         0,
+         3,
+         ""
+        ],
+        [
+         "",
+         "",
+         0,
+         7
+        ],
+        [
+         "",
+         "",
+         "",
+         0
+        ]
+       ],
+       "st": {
+        "0,1": "cur",
+        "1,2": "cur",
+        "2,3": "cur"
+       },
+       "rows": [
+        "l=0",
+        "l=1",
+        "l=2",
+        "l=3"
+       ],
+       "cols": [
+        "r=0",
+        "r=1",
+        "r=2",
+        "r=3"
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Now the piles 3, 1 and 2. What does the last merge cost, wherever we cut?",
+      "opts": [
+       "6",
+       "3",
+       "It depends on the cut"
+      ],
+      "a": 0,
+      "why": "The last merge always makes the pile of everything, and 3 plus 1 plus 2 is 6."
+     }
+    },
+    {
+     "note": "Before that last merge, we either build 1 and 2 for 3, or 3 and 1 for 4. 3 is cheaper, so the cell gets 3 plus 6, which is 9.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "piles",
+       "cells": [
+        3,
+        1,
+        2,
+        5
+       ],
+       "st": {
+        "0": "cur",
+        "1": "win",
+        "2": "win"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "grid",
+       "label": "dp[l][r]",
+       "cells": [
+        [
+         0,
+         4,
+         9,
+         ""
+        ],
+        [
+         "",
+         0,
+         3,
+         ""
+        ],
+        [
+         "",
+         "",
+         0,
+         7
+        ],
+        [
+         "",
+         "",
+         "",
+         0
+        ]
+       ],
+       "st": {
+        "0,2": "cur",
+        "0,0": "win",
+        "1,2": "win"
+       },
+       "rows": [
+        "l=0",
+        "l=1",
+        "l=2",
+        "l=3"
+       ],
+       "cols": [
+        "r=0",
+        "r=1",
+        "r=2",
+        "r=3"
+       ]
+      }
+     ]
+    },
+    {
+     "note": "In the same way, 1, 2 and 5 cost 3 plus 8, which is 11. Every shorter interval is finished now.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "piles",
+       "cells": [
+        3,
+        1,
+        2,
+        5
+       ],
+       "st": {
+        "1": "win",
+        "2": "win",
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "grid",
+       "label": "dp[l][r]",
+       "cells": [
+        [
+         0,
+         4,
+         9,
+         ""
+        ],
+        [
+         "",
+         0,
+         3,
+         11
+        ],
+        [
+         "",
+         "",
+         0,
+         7
+        ],
+        [
+         "",
+         "",
+         "",
+         0
+        ]
+       ],
+       "st": {
+        "1,3": "cur",
+        "1,2": "win",
+        "3,3": "win"
+       },
+       "rows": [
+        "l=0",
+        "l=1",
+        "l=2",
+        "l=3"
+       ],
+       "cols": [
+        "r=0",
+        "r=1",
+        "r=2",
+        "r=3"
+       ]
+      }
+     ],
+     "ask": {
+      "q": "All four piles sum to 11. The cuts give 0 + 11, 4 + 7 and 9 + 0. What goes in the corner?",
+      "opts": [
+       "22",
+       "20",
+       "9"
+      ],
+      "a": 1,
+      "why": "The best cut costs 9, and the last merge adds 11."
+     }
+    },
+    {
+     "note": "The answer is 20. The last merge joins the first three piles with the 5, so the 5 is paid for only once.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "piles",
+       "cells": [
+        3,
+        1,
+        2,
+        5
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "grid",
+       "label": "dp[l][r]",
+       "cells": [
+        [
+         0,
+         4,
+         9,
+         20
+        ],
+        [
+         "",
+         0,
+         3,
+         11
+        ],
+        [
+         "",
+         "",
+         0,
+         7
+        ],
+        [
+         "",
+         "",
+         "",
+         0
+        ]
+       ],
+       "st": {
+        "0,3": "ok",
+        "0,2": "win",
+        "3,3": "win"
+       },
+       "rows": [
+        "l=0",
+        "l=1",
+        "l=2",
+        "l=3"
+       ],
+       "cols": [
+        "r=0",
+        "r=1",
+        "r=2",
+        "r=3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Interval DP: what happens last?",
+   "type": "lab",
+   "lab": "intervaldp",
+   "say": "Cutting a stick is merging played backwards. The first cut of a piece does the job of the last merge: it splits the rest into two independent parts."
+  },
+  {
+   "at": "Interval DP: what happens last?",
+   "type": "predict",
+   "q": "Why not simply merge the cheapest neighbours each time? For the piles 6 4 4 6 that costs 8 + 14 + 20 = 42. Is that the best?",
+   "opts": [
+    "Yes, cheap merges first is always best",
+    "No, 40 is possible",
+    "No, 38 is possible"
+   ],
+   "a": 1,
+   "why": "Merge 6 4 and 4 6 first: 10 + 10 + 20 = 40. The cheap 8 in the middle has to be paid again in both later merges. Greedy only sees the price of the next step, so we have to try every last cut."
+  },
+  {
+   "at": "Part A: digit DP",
+   "type": "type",
+   "title": "The heart of digit DP",
+   "prompt": "Find the largest digit allowed here, then pass on whether we're still tight after placing `d`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstring D = \"132\"; int S = 4;\nlong long go(int pos, int sum, bool tight) { if (pos == (int)D.size()) return sum == S; long long r = 0;",
+   "code": "int lim = [[tight ? D[pos] - '0' : 9||!tight ? 9 : D[pos] - '0']];\nfor (int d = 0; d <= lim; d++)\n    r += go(pos + 1, sum + d, [[tight && d == lim||tight && d == D[pos] - '0'||d == lim && tight]]);",
+   "post": "return r; }\nint main(){ cout << go(0, 0, true); }",
+   "hint": "Without tight, `lim` is 9. Would `d == lim` alone be enough?",
+   "why": "If you only check `d == lim`, a free number that writes a 9 suddenly counts as tight again. Tight can be lost, but never won back."
+  },
+  {
+   "at": "Part A: digit DP",
+   "type": "recall",
+   "q": "The memo is indexed by `pos`, `sum` and `tight`. Why must you still clear it between count(B) and count(A - 1)?",
+   "answer": "Because N isn't part of the key. Tight entries depend on the digits of N, and `pos` counts from the left, so with a number of a different length \"position 2\" leaves a different number of digits to fill. The old entries would answer the wrong question without any error message."
+  },
+  {
+   "at": "Part A: digit DP",
+   "type": "trace",
+   "title": "Follow the tight flag",
+   "say": "We count the numbers from 0 to 112 with digit sum 2. There's no memo here, so look out for a state that comes up twice.",
+   "code": "int go(int pos, int sum, bool tight) {\n    if (sum > S) return 0;\n    if (pos == (int)D.size()) return sum == S;\n    int lim = tight ? D[pos] - '0' : 9;\n    int ways = 0;\n    for (int d = 0; d <= lim; d++)\n        ways += go(pos + 1, sum + d, tight && d == lim);\n    return ways;\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstring D = \"112\"; int S = 2;",
+   "post": "int main() { cout << go(0, 0, true); }",
+   "watch": {
+    "5": [
+     "D",
+     "S",
+     "pos",
+     "sum",
+     "tight",
+     "lim"
+    ]
+   },
+   "ask": [
+    "lim",
+    "sum",
+    "tight"
+   ],
+   "why": "The state with pos 2, sum 1 and not tight came up twice, once from 01 and once from 10. A memo answers the second visit at once, and with 18 digits that saves almost all the work. The count here is 5: 2, 11, 20, 101 and 110.",
+   "turns": [
+    {
+     "l": 5,
+     "v": {
+      "D": "112",
+      "S": "2",
+      "pos": "0",
+      "sum": "0",
+      "tight": "true",
+      "lim": "1"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "D": "112",
+      "S": "2",
+      "pos": "1",
+      "sum": "0",
+      "tight": "false",
+      "lim": "9"
+     },
+     "ask": "lim"
+    },
+    {
+     "l": 5,
+     "v": {
+      "D": "112",
+      "S": "2",
+      "pos": "2",
+      "sum": "0",
+      "tight": "false",
+      "lim": "9"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "D": "112",
+      "S": "2",
+      "pos": "2",
+      "sum": "1",
+      "tight": "false",
+      "lim": "9"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 5,
+     "v": {
+      "D": "112",
+      "S": "2",
+      "pos": "2",
+      "sum": "2",
+      "tight": "false",
+      "lim": "9"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 5,
+     "v": {
+      "D": "112",
+      "S": "2",
+      "pos": "1",
+      "sum": "1",
+      "tight": "true",
+      "lim": "1"
+     },
+     "ask": "lim"
+    },
+    {
+     "l": 5,
+     "v": {
+      "D": "112",
+      "S": "2",
+      "pos": "2",
+      "sum": "1",
+      "tight": "false",
+      "lim": "9"
+     },
+     "ask": "lim"
+    },
+    {
+     "l": 5,
+     "v": {
+      "D": "112",
+      "S": "2",
+      "pos": "2",
+      "sum": "2",
+      "tight": "true",
+      "lim": "2"
+     },
+     "ask": "lim"
+    }
+   ],
+   "stamp": 462
+  },
+  {
+   "at": "Part B: interval DP",
+   "type": "order",
+   "title": "Fill by length",
+   "prompt": "`pre` holds prefix sums and `dp[i][i]` is 0. For each interval, find the cheapest cut, then add the cost of the last merge.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 4; vector<long long> pre = {0,1,5,9,10}; vector<vector<long long>> dp(n, vector<long long>(n, 0));",
+   "lines": [
+    "for (int len = 2; len <= n; len++)",
+    "    for (int l = 0; l + len <= n; l++) {",
+    "        int r = l + len - 1; dp[l][r] = LLONG_MAX;",
+    "        for (int k = l; k < r; k++)",
+    "            dp[l][r] = min(dp[l][r], dp[l][k] + dp[k + 1][r]);",
+    "        dp[l][r] += pre[r + 1] - pre[l];",
+    "    }"
+   ],
+   "extra": [
+    "        for (int k = l; k <= r; k++)"
+   ],
+   "post": "cout << dp[0][3]; }",
+   "hint": "The right block starts at k + 1, and it needs at least one pile.",
+   "why": "Length is the outer loop, so every shorter interval is final before it's read. With `k <= r`, the cell would read itself and an empty block."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "You pad 7 as 007. For which property do the fake zeros give a wrong answer, so that you need the `started` flag?",
+   "opts": [
+    "The digit sum is divisible by 3",
+    "The number contains the digit 0",
+    "The number is divisible by 7",
+    "At most 3 digits are nonzero"
+   ],
+   "a": 1,
+   "why": "007 seems to contain a 0, but 7 doesn't. Zeros in front change neither the digit sum, nor the value, nor the number of nonzero digits, so the other three are safe. Always ask: would my summary change if I put a 0 in front?"
+  }
+ ]
+}

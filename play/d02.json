@@ -1,24 +1,591 @@
-{ "items": [
-  { "at": "The importance of constraints", "type": "predict", "q": "The statement says n ≤ 3000 and 1 second. Your idea compares every pair of elements. What now?", "opts": ["Look for an O(n log n) idea first, double loops get TLE", "Code it, it's about 9 million steps", "Code it and hope, it's about a billion steps"], "a": 1, "why": "3000² is 9 · 10⁶, far below 10⁸. A double loop isn't slow by itself. It's slow when n is large, so work out the number before you throw a simple idea away." },
-  { "at": "The importance of constraints", "type": "predict", "q": "There are up to 10⁴ tests, and the sum of n over all tests is at most 2 · 10⁵. For **each test** you create a fresh `vector<int> cnt(1000001)`, then do one O(n) loop. What happens?", "opts": ["Fine, the loops add up to only 2 · 10⁵ steps", "Memory limit, 10⁴ big vectors at once", "TLE, the vectors cost about 10¹⁰ steps"], "a": 2, "why": "Creating the vector writes a million zeros, and you do that 10⁴ times. The promise about the sum of n only protects work that depends on n. Memory is fine, because each vector is freed before the next test." },
-  { "at": "Space complexity", "type": "predict", "q": "n ≤ 10,000 and the memory limit is 256 MB. You want an n × n table of `int`, but each cell only stores yes or no. What fixes it?", "opts": ["Nothing to fix, it takes 100 MB", "Make the table global", "Store one byte per cell (`char`)"], "a": 2, "why": "10⁸ cells at 4 bytes each is 400 MB. One byte each brings it to 100 MB. Moving the table to a global changes where it lives, not how big it is, and the memory limit counts everything." },
-  { "at": "Memory management: stack and heap", "type": "viz", "algo": "custom", "title": "Where do your variables live?", "say": "Follow the vector. Its name is on the stack, but its elements are somewhere else.", "frames": [
-    { "note": "The program starts. main gets a frame on the stack, with its local variable n inside.", "rows": [ { "k": "stack", "label": "stack", "cells": ["main: n"], "st": { "0": "cur" } }, { "k": "arr", "label": "heap", "cells": [""], "st": {}, "ptr": {} } ] },
-    { "note": "main creates a vector v with four elements. The small handle v sits in main's frame. The elements go on the heap.", "rows": [ { "k": "stack", "label": "stack", "cells": ["main: n, v"], "st": { "0": "cur" } }, { "k": "mem", "label": "inside main", "boxes": [ { "label": "v", "value": "size 4", "to": "heap block", "st": "cur" } ] }, { "k": "arr", "label": "heap", "cells": [0, 0, 0, 0], "st": { "0": "ok", "1": "ok", "2": "ok", "3": "ok" }, "ptr": { "0": "v" } } ], "ask": { "q": "Suppose v had 10 million elements. What would happen to main's frame?", "opts": ["It would grow by 40 MB", "It would stay the same size", "It would move to the heap"], "a": 1, "why": "The frame only holds the handle: where the block is and how big it is. All the elements are on the heap." } },
-    { "note": "main calls solve. A new frame lands on top, holding solve's own variables, including a small vector t.", "rows": [ { "k": "stack", "label": "stack", "cells": ["main: n, v", "solve: x, t"], "st": { "1": "cur" } }, { "k": "arr", "label": "heap", "cells": [0, 0, 0, 0, 7, 7], "st": { "4": "win", "5": "win" }, "ptr": { "0": "v", "4": "t" } } ], "ask": { "q": "solve returns. What happens to the elements of t on the heap?", "opts": ["They stay until the program ends", "They're freed automatically", "You must free them by hand"], "a": 1, "why": "When t goes out of scope, the vector gives its block back by itself. That's why you rarely free memory in everyday C++." } },
-    { "note": "solve returned. Its frame is gone, and t gave its heap block back. v is untouched, because main is still running.", "rows": [ { "k": "stack", "label": "stack", "cells": ["main: n, v"], "st": { "0": "cur" } }, { "k": "arr", "label": "heap", "cells": [0, 0, 0, 0], "st": {}, "ptr": { "0": "v" } } ] },
-    { "note": "Now a function with a plain local array of 10 million ints. All 40 megabytes must fit inside its frame, and the stack has only a few. This can crash straight away.", "rows": [ { "k": "stack", "label": "stack (1 to 8 MB)", "cells": ["main: n, v", "big: int a[10000000]"], "st": { "1": "no" } }, { "k": "text", "t": "40 MB doesn't fit: stack overflow" } ] },
-    { "note": "Same size, but as a vector. The frame stays tiny and the heap has plenty of room.", "rows": [ { "k": "stack", "label": "stack (1 to 8 MB)", "cells": ["main: n, v", "big: vector a"], "st": { "1": "ok" } }, { "k": "text", "t": "heap: 40 MB for a's elements, well under a 256 MB limit" } ] }
-  ] },
-  { "at": "Worked example", "type": "viz", "algo": "custom", "title": "Voting when the wrong value leads", "say": "Here 5 is the majority, but 7 gets a head start. Watch how the lead gets cancelled.", "frames": [
-    { "note": "Seven voters. 5 appears four times, so it's the majority. The room starts empty.", "rows": [ { "k": "arr", "label": "a", "cells": [7, 7, 5, 8, 5, 5, 5], "st": {}, "ptr": {}, "idx": true } ], "vars": { "candidate": "none", "count": 0 } },
-    { "note": "7 walks into the empty room and becomes the candidate. The next 7 joins it.", "rows": [ { "k": "arr", "label": "a", "cells": [7, 7, 5, 8, 5, 5, 5], "st": { "0": "win", "1": "cur" }, "ptr": { "1": "x" }, "idx": true } ], "vars": { "candidate": 7, "count": 2 }, "ask": { "q": "x is 5 next. What happens?", "opts": ["5 becomes the candidate", "count drops to 1, candidate stays 7", "count goes up to 3"], "a": 1, "why": "The room isn't empty, so 5 can't take over. It cancels one 7 and both leave." } },
-    { "note": "5 cancels one 7. The count drops to 1.", "rows": [ { "k": "arr", "label": "a", "cells": [7, 7, 5, 8, 5, 5, 5], "st": { "0": "win", "1": "no", "2": "no" }, "ptr": { "2": "x" }, "idx": true } ], "vars": { "candidate": 7, "count": 1 } },
-    { "note": "8 cancels the other 7. Even a voter who is neither of the two big groups helps. The room is empty.", "rows": [ { "k": "arr", "label": "a", "cells": [7, 7, 5, 8, 5, 5, 5], "st": { "0": "no", "1": "no", "2": "no", "3": "no" }, "ptr": { "3": "x" }, "idx": true } ], "vars": { "candidate": 7, "count": 0 }, "ask": { "q": "x is 5 again. What happens now?", "opts": ["count becomes -1", "5 becomes the candidate with count 1", "Nothing, 7 is still the candidate"], "a": 1, "why": "Count is 0, so nobody is left in the room to defend 7. The newcomer takes over." } },
-    { "note": "5 walks into the empty room and becomes the candidate.", "rows": [ { "k": "arr", "label": "a", "cells": [7, 7, 5, 8, 5, 5, 5], "st": { "0": "dim", "1": "dim", "2": "dim", "3": "dim", "4": "cur" }, "ptr": { "4": "x" }, "idx": true } ], "vars": { "candidate": 5, "count": 1 } },
-    { "note": "The last two 5s join. We finish with candidate 5, and we only ever remembered two numbers.", "rows": [ { "k": "arr", "label": "a", "cells": [7, 7, 5, 8, 5, 5, 5], "st": { "0": "dim", "1": "dim", "2": "dim", "3": "dim", "4": "ok", "5": "ok", "6": "ok" }, "ptr": {}, "idx": true } ], "vars": { "candidate": 5, "count": 3 } }
-  ] },
-  { "at": "Worked example", "type": "recall", "q": "An interviewer asks: \"Why can't the majority element get cancelled out completely?\" What do you say?", "answer": "Every cancelled pair holds two **different** values, so each pair removes at most one majority vote, and that takes at least one non-majority vote with it. There are fewer non-majority votes than majority votes, so they run out first. At least one majority vote is left at the end." },
-  { "at": "The template", "type": "type", "title": "The vote in three lines", "prompt": "An empty room gets a new candidate, a matching vote adds one, a different vote removes one. Fill in the two tests and the last action.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {2,2,1,1,1,2,2}; int candidate = 0, count = 0;", "code": "for (int x : a) {\n    if ([[count == 0||0 == count||!count]]) { candidate = x; count = 1; }\n    else if ([[x == candidate||candidate == x]]) count++;\n    else [[count--||--count||count -= 1||count = count - 1]];\n}", "post": "cout << candidate; }", "hint": "What must be true about the room before a newcomer can take over?", "why": "Without the takeover at 0, a different vote would push the count below zero and the old candidate would never be replaced." },
-  { "at": "Common traps (and how to dodge them)", "type": "predict", "q": "No value here is a majority. What does the vote print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {4, 4, 6, 6, 9};\n    int candidate = 0, count = 0;\n    for (int x : a) {\n        if (count == 0) { candidate = x; count = 1; }\n        else if (x == candidate) count++;\n        else count--;\n    }\n    cout << candidate;\n}", "opts": ["4", "6", "0", "9"], "a": 3, "why": "The two 6s cancel the two 4s, then 9 walks into an empty room. It appears only once, so it's not even the most common value. Without a guaranteed majority, count the candidate in a second pass.", "run": {} }
-] }
+{
+ "items": [
+  {
+   "at": "The importance of constraints",
+   "type": "predict",
+   "q": "The statement says n ≤ 3000 and 1 second. Your idea compares every pair of elements. What now?",
+   "opts": [
+    "Look for an O(n log n) idea first, double loops get TLE",
+    "Code it, it's about 9 million steps",
+    "Code it and hope, it's about a billion steps"
+   ],
+   "a": 1,
+   "why": "3000² is 9 · 10⁶, far below 10⁸. A double loop isn't slow by itself. It's slow when n is large, so work out the number before you throw a simple idea away."
+  },
+  {
+   "at": "The importance of constraints",
+   "type": "predict",
+   "q": "There are up to 10⁴ tests, and the sum of n over all tests is at most 2 · 10⁵. For **each test** you create a fresh `vector<int> cnt(1000001)`, then do one O(n) loop. What happens?",
+   "opts": [
+    "Fine, the loops add up to only 2 · 10⁵ steps",
+    "Memory limit, 10⁴ big vectors at once",
+    "TLE, the vectors cost about 10¹⁰ steps"
+   ],
+   "a": 2,
+   "why": "Creating the vector writes a million zeros, and you do that 10⁴ times. The promise about the sum of n only protects work that depends on n. Memory is fine, because each vector is freed before the next test."
+  },
+  {
+   "at": "Space complexity",
+   "type": "predict",
+   "q": "n ≤ 10,000 and the memory limit is 256 MB. You want an n × n table of `int`, but each cell only stores yes or no. What fixes it?",
+   "opts": [
+    "Nothing to fix, it takes 100 MB",
+    "Make the table global",
+    "Store one byte per cell (`char`)"
+   ],
+   "a": 2,
+   "why": "10⁸ cells at 4 bytes each is 400 MB. One byte each brings it to 100 MB. Moving the table to a global changes where it lives, not how big it is, and the memory limit counts everything."
+  },
+  {
+   "at": "Memory management: stack and heap",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Where do your variables live?",
+   "say": "Follow the vector. Its name is on the stack, but its elements are somewhere else.",
+   "frames": [
+    {
+     "note": "The program starts. main gets a frame on the stack, with its local variable n inside.",
+     "rows": [
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [
+        "main: n"
+       ],
+       "st": {
+        "0": "cur"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "heap",
+       "cells": [
+        ""
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "main creates a vector v with four elements. The small handle v sits in main's frame. The elements go on the heap.",
+     "rows": [
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [
+        "main: n, v"
+       ],
+       "st": {
+        "0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "inside main",
+       "boxes": [
+        {
+         "label": "v",
+         "value": "size 4",
+         "to": "heap block",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "heap",
+       "cells": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {
+        "0": "v"
+       }
+      }
+     ],
+     "ask": {
+      "q": "Suppose v had 10 million elements. What would happen to main's frame?",
+      "opts": [
+       "It would grow by 40 MB",
+       "It would stay the same size",
+       "It would move to the heap"
+      ],
+      "a": 1,
+      "why": "The frame only holds the handle: where the block is and how big it is. All the elements are on the heap."
+     }
+    },
+    {
+     "note": "main calls solve. A new frame lands on top, holding solve's own variables, including a small vector t.",
+     "rows": [
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [
+        "main: n, v",
+        "solve: x, t"
+       ],
+       "st": {
+        "1": "cur"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "heap",
+       "cells": [
+        0,
+        0,
+        0,
+        0,
+        7,
+        7
+       ],
+       "st": {
+        "4": "win",
+        "5": "win"
+       },
+       "ptr": {
+        "0": "v",
+        "4": "t"
+       }
+      }
+     ],
+     "ask": {
+      "q": "solve returns. What happens to the elements of t on the heap?",
+      "opts": [
+       "They stay until the program ends",
+       "They're freed automatically",
+       "You must free them by hand"
+      ],
+      "a": 1,
+      "why": "When t goes out of scope, the vector gives its block back by itself. That's why you rarely free memory in everyday C++."
+     }
+    },
+    {
+     "note": "solve returned. Its frame is gone, and t gave its heap block back. v is untouched, because main is still running.",
+     "rows": [
+      {
+       "k": "stack",
+       "label": "stack",
+       "cells": [
+        "main: n, v"
+       ],
+       "st": {
+        "0": "cur"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "heap",
+       "cells": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {},
+       "ptr": {
+        "0": "v"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Now a function with a plain local array of 10 million ints. All 40 megabytes must fit inside its frame, and the stack has only a few. This can crash straight away.",
+     "rows": [
+      {
+       "k": "stack",
+       "label": "stack (1 to 8 MB)",
+       "cells": [
+        "main: n, v",
+        "big: int a[10000000]"
+       ],
+       "st": {
+        "1": "no"
+       }
+      },
+      {
+       "k": "text",
+       "t": "40 MB doesn't fit: stack overflow"
+      }
+     ]
+    },
+    {
+     "note": "Same size, but as a vector. The frame stays tiny and the heap has plenty of room.",
+     "rows": [
+      {
+       "k": "stack",
+       "label": "stack (1 to 8 MB)",
+       "cells": [
+        "main: n, v",
+        "big: vector a"
+       ],
+       "st": {
+        "1": "ok"
+       }
+      },
+      {
+       "k": "text",
+       "t": "heap: 40 MB for a's elements, well under a 256 MB limit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Memory management: stack and heap",
+   "type": "sort",
+   "title": "Where does it live?",
+   "say": "Every value sits somewhere in memory. Where do these go?",
+   "bins": [
+    "Stack",
+    "Heap",
+    "Globals"
+   ],
+   "items": [
+    [
+     "`int x = 5;` inside `main`",
+     0,
+     "A local variable lives in the frame of its function."
+    ],
+    [
+     "The million elements of `vector<int> v(1000000);` inside `main`",
+     1,
+     "The vector asks the heap for room. That's why it can be so big."
+    ],
+    [
+     "`int a[1000000];` written above `main`",
+     2,
+     "It's outside every function, so it's not in any frame."
+    ],
+    [
+     "`int b[100];` inside a function",
+     0,
+     "A plain local array sits right in the frame. 100 elements are no problem, ten million are."
+    ],
+    [
+     "The array made by `new int[n]`",
+     1,
+     "`new` always gives you memory from the heap."
+    ],
+    [
+     "The pointer `p` itself in `int* p = new int[n];` inside `main`",
+     0,
+     "The array is on the heap, but the arrow to it is an ordinary local variable."
+    ],
+    [
+     "The parameters of a recursive call",
+     0,
+     "Every call gets its own frame. That's why very deep recursion can run out of stack."
+    ]
+   ],
+   "why": "The stack is small and tidies itself up. Big things belong on the heap, and the easiest way to get there is a `vector`."
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Voting when the wrong value leads",
+   "say": "Here 5 is the majority, but 7 gets a head start. Watch how the lead gets cancelled.",
+   "frames": [
+    {
+     "note": "Seven voters. 5 appears four times, so it's the majority. The room starts empty.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        7,
+        7,
+        5,
+        8,
+        5,
+        5,
+        5
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "candidate": "none",
+      "count": 0
+     }
+    },
+    {
+     "note": "7 walks into the empty room and becomes the candidate. The next 7 joins it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        7,
+        7,
+        5,
+        8,
+        5,
+        5,
+        5
+       ],
+       "st": {
+        "0": "win",
+        "1": "cur"
+       },
+       "ptr": {
+        "1": "x"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "candidate": 7,
+      "count": 2
+     },
+     "ask": {
+      "q": "x is 5 next. What happens?",
+      "opts": [
+       "5 becomes the candidate",
+       "count drops to 1, candidate stays 7",
+       "count goes up to 3"
+      ],
+      "a": 1,
+      "why": "The room isn't empty, so 5 can't take over. It cancels one 7 and both leave."
+     }
+    },
+    {
+     "note": "5 cancels one 7. The count drops to 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        7,
+        7,
+        5,
+        8,
+        5,
+        5,
+        5
+       ],
+       "st": {
+        "0": "win",
+        "1": "no",
+        "2": "no"
+       },
+       "ptr": {
+        "2": "x"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "candidate": 7,
+      "count": 1
+     }
+    },
+    {
+     "note": "8 cancels the other 7. Even a voter who is neither of the two big groups helps. The room is empty.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        7,
+        7,
+        5,
+        8,
+        5,
+        5,
+        5
+       ],
+       "st": {
+        "0": "no",
+        "1": "no",
+        "2": "no",
+        "3": "no"
+       },
+       "ptr": {
+        "3": "x"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "candidate": 7,
+      "count": 0
+     },
+     "ask": {
+      "q": "x is 5 again. What happens now?",
+      "opts": [
+       "count becomes -1",
+       "5 becomes the candidate with count 1",
+       "Nothing, 7 is still the candidate"
+      ],
+      "a": 1,
+      "why": "Count is 0, so nobody is left in the room to defend 7. The newcomer takes over."
+     }
+    },
+    {
+     "note": "5 walks into the empty room and becomes the candidate.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        7,
+        7,
+        5,
+        8,
+        5,
+        5,
+        5
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "cur"
+       },
+       "ptr": {
+        "4": "x"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "candidate": 5,
+      "count": 1
+     }
+    },
+    {
+     "note": "The last two 5s join. We finish with candidate 5, and we only ever remembered two numbers.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        7,
+        7,
+        5,
+        8,
+        5,
+        5,
+        5
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "candidate": 5,
+      "count": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "recall",
+   "q": "An interviewer asks: \"Why can't the majority element get cancelled out completely?\" What do you say?",
+   "answer": "Every cancelled pair holds two **different** values, so each pair removes at most one majority vote, and that takes at least one non-majority vote with it. There are fewer non-majority votes than majority votes, so they run out first. At least one majority vote is left at the end."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "The vote in three lines",
+   "prompt": "An empty room gets a new candidate, a matching vote adds one, a different vote removes one. Fill in the two tests and the last action.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {2,2,1,1,1,2,2}; int candidate = 0, count = 0;",
+   "code": "for (int x : a) {\n    if ([[count == 0||0 == count||!count]]) { candidate = x; count = 1; }\n    else if ([[x == candidate||candidate == x]]) count++;\n    else [[count--||--count||count -= 1||count = count - 1]];\n}",
+   "post": "cout << candidate; }",
+   "hint": "What must be true about the room before a newcomer can take over?",
+   "why": "Without the takeover at 0, a different vote would push the count below zero and the old candidate would never be replaced."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "No value here is a majority. What does the vote print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {4, 4, 6, 6, 9};\n    int candidate = 0, count = 0;\n    for (int x : a) {\n        if (count == 0) { candidate = x; count = 1; }\n        else if (x == candidate) count++;\n        else count--;\n    }\n    cout << candidate;\n}",
+   "opts": [
+    "4",
+    "6",
+    "0",
+    "9"
+   ],
+   "a": 3,
+   "why": "The two 6s cancel the two 4s, then 9 walks into an empty room. It appears only once, so it's not even the most common value. Without a guaranteed majority, count the candidate in a second pass.",
+   "run": {}
+  },
+  {
+   "at": "Common questions",
+   "type": "sort",
+   "title": "Does it fit in one second?",
+   "say": "Count on roughly 10⁸ simple steps per second. Put the number in and decide.",
+   "bins": [
+    "Fits",
+    "Too slow"
+   ],
+   "items": [
+    [
+     "n = 5,000 with an O(n²) algorithm",
+     0,
+     "25 million steps. That's fine."
+    ],
+    [
+     "n = 100,000 with an O(n²) algorithm",
+     1,
+     "10 billion steps. That's about 100 seconds."
+    ],
+    [
+     "n = 20 with an O(2ⁿ) algorithm",
+     0,
+     "2²⁰ is only about a million. Exponential is fine if n is tiny."
+    ],
+    [
+     "n = 40 with an O(2ⁿ) algorithm",
+     1,
+     "About 10¹² steps. Twenty more in n made it a million times slower."
+    ],
+    [
+     "n = 1,000,000 with an O(n log n) algorithm",
+     0,
+     "About 20 million steps, because log₂ of a million is about 20."
+    ],
+    [
+     "n = 1,000 with an O(n³) algorithm",
+     1,
+     "A thousand sounds small, but cubed it's a billion."
+    ],
+    [
+     "n = 200 with an O(n³) algorithm",
+     0,
+     "8 million steps."
+    ],
+    [
+     "n = 10¹⁸ with an O(√n) algorithm",
+     1,
+     "√n is still a billion. For numbers like this you need something like O(log n)."
+    ]
+   ],
+   "why": "The name of the complexity decides nothing by itself. Always put the largest n from the statement into it."
+  }
+ ]
+}

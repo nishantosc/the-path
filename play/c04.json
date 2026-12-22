@@ -1,10 +1,472 @@
-{ "items": [
-  {"at":"Ranges: where the algorithm starts and stops","type":"predict","q":"`sort` puts a range in ascending order. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v = {9, 8, 7, 6, 5};\n    sort(v.begin() + 1, v.begin() + 3);\n    for (int x : v) cout << x << \" \";\n}","opts":["9 6 7 8 5","7 8 9 6 5","9 5 6 7 8","9 7 8 6 5"],"a":3,"why":"The range starts at index 1 and stops before index 3, so only 8 and 7 are sorted. The end position is never included.","run":{}},
-  {"at":"pair: two values glued together","type":"predict","q":"`max` uses the same comparison as `sort`. Which name does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    pair<int, string> a = {90, \"al\"}, b = {90, \"bo\"}, c = {70, \"zoe\"};\n    cout << max(max(a, b), c).second;\n}","opts":["al","bo","zoe"],"a":1,"why":"90 beats 70, so zoe is out, whatever the name. The two 90s tie on `first`, so `second` decides, and \"bo\" is bigger than \"al\" in dictionary order.","run":{}},
-  {"at":"Why it must be \"strictly\" before","type":"predict","q":"Four comparators for `int`s. Which one can crash your program?","opts":["`return a > b;`","`return abs(a) < abs(b);`","`return a >= b;`","`return a % 10 < b % 10;`"],"a":2,"why":"Test each one with two equal numbers. `a >= b` says yes, so 5 would have to come before itself. The last one looks odd, but it answers no for ties, so it's a perfectly good rule."},
-  {"at":"Two keys: the shape you'll write a hundred times","type":"type","title":"Short words first","prompt":"Sort words by length, shortest first. Words of the same length go in alphabetical order.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<string> w = {\"pear\",\"fig\",\"kiwi\",\"date\"};","code":"sort(w.begin(), w.end(), [](const string &a, const string &b) {\n    if (a.size() != b.size()) return [[a.size() < b.size()||b.size() > a.size()]];\n    return [[a < b||b > a]];\n});","post":"cout << w[0]; }","hint":"Each line answers one question: must `a` come before `b`?","why":"Length decides when it can. Only for equal lengths do we reach the second line."},
-  {"at":"The `0LL` trap, explained","type":"predict","q":"Three halves should make 1.5. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<double> v = {0.5, 0.5, 0.5};\n    cout << accumulate(v.begin(), v.end(), 0);\n}","opts":["0","1.5","1","2"],"a":0,"why":"The start value `0` is an `int`, so the running total is an `int` too. Each time, 0 + 0.5 is cut back to 0. It's the same trap as the overflow. Start with `0.0` for decimals.","run":{}},
-  {"at":"unique: removing duplicates (after sorting)","type":"viz","algo":"custom","title":"What unique really does","say":"Follow two positions: one reads every value, the other marks where the next kept value goes.","frames":[{"note":"The vector is sorted, so equal values are neighbours. The first value always stays.","rows":[{"k":"arr","label":"v","cells":[2,2,5,5,5,8],"st":{"0":"ok"},"ptr":{"1":"read"},"idx":true}],"vars":{"kept":1},"ask":{"q":"read is on the second 2. What happens to it?","opts":["It's skipped","It's kept in slot 1"],"a":0,"why":"It equals the last value we kept."}},{"note":"The second 2 is skipped. Next comes a 5, which is different from the last kept value.","rows":[{"k":"arr","label":"v","cells":[2,2,5,5,5,8],"st":{"0":"ok","1":"dim"},"ptr":{"2":"read"},"idx":true}],"vars":{"kept":1}},{"note":"The 5 is written into slot 1, right behind the kept 2.","rows":[{"k":"arr","label":"v","cells":[2,5,5,5,5,8],"st":{"0":"ok","1":"ok"},"ptr":{"2":"read"},"idx":true}],"vars":{"kept":2}},{"note":"The other two 5s equal the last kept value, so they're skipped. read arrives at the 8.","rows":[{"k":"arr","label":"v","cells":[2,5,5,5,5,8],"st":{"0":"ok","1":"ok"},"ptr":{"5":"read"},"idx":true}],"vars":{"kept":2}},{"note":"The 8 goes into slot 2. unique is finished and returns position 3, just past the kept part.","rows":[{"k":"arr","label":"v","cells":[2,5,8,"?","?","?"],"st":{"0":"ok","1":"ok","2":"ok","3":"dim","4":"dim","5":"dim"},"ptr":{"3":"returned"},"idx":true}],"vars":{"kept":3},"ask":{"q":"What is v.size() right now?","opts":["3","4","6"],"a":2,"why":"unique only moves values around. It can't change the size."}},{"note":"Still 6, with leftovers at the end that you shouldn't use. Now erase cuts from position 3 to the end.","rows":[{"k":"arr","label":"v","cells":[2,5,8],"st":{"0":"ok","1":"ok","2":"ok"},"ptr":{},"idx":true}],"vars":{"v.size()":3}}]},
-  {"at":"A first look at lower_bound","type":"viz","algo":"lower","input":{"a":[1,3,3,3,7,9],"x":5},"title":"Looking for a value that isn't there","say":"There is no 5 in this list. Watch where the search ends up anyway, and what that position tells you."},
-  {"at":"A first look at lower_bound","type":"type","title":"How many marks from lo to hi?","prompt":"`v` is sorted. Count the values between `lo` and `hi`, both included. Type the name of the right function in each gap.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> v = {50,60,60,75,80,91}; int lo = 60, hi = 80;","code":"int howMany = [[upper_bound]](v.begin(), v.end(), hi)\n            - [[lower_bound]](v.begin(), v.end(), lo);","post":"cout << howMany; }","hint":"You want the first position past every `hi`, minus the first position that holds `lo` or more.","why":"The end of a range is one past the last element you want, and that's what `upper_bound` gives. `lower_bound` gives the start."}
-] }
+{
+ "items": [
+  {
+   "at": "Ranges: where the algorithm starts and stops",
+   "type": "predict",
+   "q": "`sort` puts a range in ascending order. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v = {9, 8, 7, 6, 5};\n    sort(v.begin() + 1, v.begin() + 3);\n    for (int x : v) cout << x << \" \";\n}",
+   "opts": [
+    "9 6 7 8 5",
+    "7 8 9 6 5",
+    "9 5 6 7 8",
+    "9 7 8 6 5"
+   ],
+   "a": 3,
+   "why": "The range starts at index 1 and stops before index 3, so only 8 and 7 are sorted. The end position is never included.",
+   "run": {}
+  },
+  {
+   "at": "pair: two values glued together",
+   "type": "predict",
+   "q": "`max` uses the same comparison as `sort`. Which name does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    pair<int, string> a = {90, \"al\"}, b = {90, \"bo\"}, c = {70, \"zoe\"};\n    cout << max(max(a, b), c).second;\n}",
+   "opts": [
+    "al",
+    "bo",
+    "zoe"
+   ],
+   "a": 1,
+   "why": "90 beats 70, so zoe is out, whatever the name. The two 90s tie on `first`, so `second` decides, and \"bo\" is bigger than \"al\" in dictionary order.",
+   "run": {}
+  },
+  {
+   "at": "Why it must be \"strictly\" before",
+   "type": "predict",
+   "q": "Four comparators for `int`s. Which one can crash your program?",
+   "opts": [
+    "`return a > b;`",
+    "`return abs(a) < abs(b);`",
+    "`return a >= b;`",
+    "`return a % 10 < b % 10;`"
+   ],
+   "a": 2,
+   "why": "Test each one with two equal numbers. `a >= b` says yes, so 5 would have to come before itself. The last one looks odd, but it answers no for ties, so it's a perfectly good rule."
+  },
+  {
+   "at": "Two keys: the shape you'll write a hundred times",
+   "type": "type",
+   "title": "Short words first",
+   "prompt": "Sort words by length, shortest first. Words of the same length go in alphabetical order.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<string> w = {\"pear\",\"fig\",\"kiwi\",\"date\"};",
+   "code": "sort(w.begin(), w.end(), [](const string &a, const string &b) {\n    if (a.size() != b.size()) return [[a.size() < b.size()||b.size() > a.size()]];\n    return [[a < b||b > a]];\n});",
+   "post": "cout << w[0]; }",
+   "hint": "Each line answers one question: must `a` come before `b`?",
+   "why": "Length decides when it can. Only for equal lengths do we reach the second line."
+  },
+  {
+   "at": "The `0LL` trap, explained",
+   "type": "predict",
+   "q": "Three halves should make 1.5. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<double> v = {0.5, 0.5, 0.5};\n    cout << accumulate(v.begin(), v.end(), 0);\n}",
+   "opts": [
+    "0",
+    "1.5",
+    "1",
+    "2"
+   ],
+   "a": 0,
+   "why": "The start value `0` is an `int`, so the running total is an `int` too. Each time, 0 + 0.5 is cut back to 0. It's the same trap as the overflow. Start with `0.0` for decimals.",
+   "run": {}
+  },
+  {
+   "at": "unique: removing duplicates (after sorting)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "What unique really does",
+   "say": "Follow two positions: one reads every value, the other marks where the next kept value goes.",
+   "frames": [
+    {
+     "note": "The vector is sorted, so equal values are neighbours. The first value always stays.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "v",
+       "cells": [
+        2,
+        2,
+        5,
+        5,
+        5,
+        8
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {
+        "1": "read"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "kept": 1
+     },
+     "ask": {
+      "q": "read is on the second 2. What happens to it?",
+      "opts": [
+       "It's skipped",
+       "It's kept in slot 1"
+      ],
+      "a": 0,
+      "why": "It equals the last value we kept."
+     }
+    },
+    {
+     "note": "The second 2 is skipped. Next comes a 5, which is different from the last kept value.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "v",
+       "cells": [
+        2,
+        2,
+        5,
+        5,
+        5,
+        8
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim"
+       },
+       "ptr": {
+        "2": "read"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "kept": 1
+     }
+    },
+    {
+     "note": "The 5 is written into slot 1, right behind the kept 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "v",
+       "cells": [
+        2,
+        5,
+        5,
+        5,
+        5,
+        8
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok"
+       },
+       "ptr": {
+        "2": "read"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "kept": 2
+     }
+    },
+    {
+     "note": "The other two 5s equal the last kept value, so they're skipped. read arrives at the 8.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "v",
+       "cells": [
+        2,
+        5,
+        5,
+        5,
+        5,
+        8
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok"
+       },
+       "ptr": {
+        "5": "read"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "kept": 2
+     }
+    },
+    {
+     "note": "The 8 goes into slot 2. unique is finished and returns position 3, just past the kept part.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "v",
+       "cells": [
+        2,
+        5,
+        8,
+        "?",
+        "?",
+        "?"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "3": "returned"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "kept": 3
+     },
+     "ask": {
+      "q": "What is v.size() right now?",
+      "opts": [
+       "3",
+       "4",
+       "6"
+      ],
+      "a": 2,
+      "why": "unique only moves values around. It can't change the size."
+     }
+    },
+    {
+     "note": "Still 6, with leftovers at the end that you shouldn't use. Now erase cuts from position 3 to the end.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "v",
+       "cells": [
+        2,
+        5,
+        8
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "v.size()": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "A first look at lower_bound",
+   "type": "viz",
+   "algo": "lower",
+   "input": {
+    "a": [
+     1,
+     3,
+     3,
+     3,
+     7,
+     9
+    ],
+    "x": 5
+   },
+   "title": "Looking for a value that isn't there",
+   "say": "There is no 5 in this list. Watch where the search ends up anyway, and what that position tells you."
+  },
+  {
+   "at": "A first look at lower_bound",
+   "type": "lab",
+   "lab": "lower",
+   "say": "You're `lower_bound` now. When you find a value that's big enough, don't stop yet. There may be an earlier one."
+  },
+  {
+   "at": "A first look at lower_bound",
+   "type": "type",
+   "title": "How many marks from lo to hi?",
+   "prompt": "`v` is sorted. Count the values between `lo` and `hi`, both included. Type the name of the right function in each gap.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> v = {50,60,60,75,80,91}; int lo = 60, hi = 80;",
+   "code": "int howMany = [[upper_bound]](v.begin(), v.end(), hi)\n            - [[lower_bound]](v.begin(), v.end(), lo);",
+   "post": "cout << howMany; }",
+   "hint": "You want the first position past every `hi`, minus the first position that holds `lo` or more.",
+   "why": "The end of a range is one past the last element you want, and that's what `upper_bound` gives. `lower_bound` gives the start."
+  },
+  {
+   "at": "The template",
+   "type": "trace",
+   "title": "The two closest values",
+   "say": "After sorting, the closest pair must be neighbours. So one pass is enough.",
+   "code": "vector<int> v = {20, 3, 14, 9, 12};\nsort(v.begin(), v.end());\nint best = v[1] - v[0];\nfor (int i = 2; i < (int)v.size(); i++) {\n    int gap = v[i] - v[i - 1];\n    best = min(best, gap);\n}\ncout << best;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n",
+   "post": "}",
+   "watch": {
+    "2": [
+     "v"
+    ],
+    "3": [
+     "v"
+    ],
+    "5": [
+     "v",
+     "i",
+     "best"
+    ],
+    "6": [
+     "v",
+     "i",
+     "gap",
+     "best"
+    ],
+    "8": [
+     "best"
+    ]
+   },
+   "ask": [
+    "gap",
+    "best",
+    "v"
+   ],
+   "why": "In a sorted list, any value that isn't your neighbour is at least as far away as your neighbour is. That's why sorting turns all the pairs into one short walk.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "v": "20 3 14 9 12"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "v": "3 9 12 14 20"
+     },
+     "ask": "v"
+    },
+    {
+     "l": 5,
+     "v": {
+      "v": "3 9 12 14 20",
+      "i": "2",
+      "best": "6"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 6,
+     "v": {
+      "v": "3 9 12 14 20",
+      "i": "2",
+      "gap": "3",
+      "best": "6"
+     },
+     "ask": "gap"
+    },
+    {
+     "l": 5,
+     "v": {
+      "v": "3 9 12 14 20",
+      "i": "3",
+      "best": "3"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 6,
+     "v": {
+      "v": "3 9 12 14 20",
+      "i": "3",
+      "gap": "2",
+      "best": "3"
+     },
+     "ask": "gap"
+    },
+    {
+     "l": 5,
+     "v": {
+      "v": "3 9 12 14 20",
+      "i": "4",
+      "best": "2"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 6,
+     "v": {
+      "v": "3 9 12 14 20",
+      "i": "4",
+      "gap": "6",
+      "best": "2"
+     },
+     "ask": "gap"
+    },
+    {
+     "l": 8,
+     "v": {
+      "best": "2"
+     }
+    }
+   ],
+   "stamp": 369
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "What do you get back?",
+   "say": "You call the function. What does it hand you?",
+   "bins": [
+    "A position (an iterator)",
+    "A value",
+    "Nothing, it only changes the data"
+   ],
+   "items": [
+    [
+     "`max_element(v.begin(), v.end())`",
+     0,
+     "It points at the largest element. Put a `*` in front to get the value."
+    ],
+    [
+     "`count(v.begin(), v.end(), 5)`",
+     1,
+     "The number of fives."
+    ],
+    [
+     "`accumulate(v.begin(), v.end(), 0LL)`",
+     1,
+     "The sum itself, as a `long long` because of the `0LL`."
+    ],
+    [
+     "`reverse(v.begin(), v.end())`",
+     2,
+     "It turns the vector around in place. There's nothing to store."
+    ],
+    [
+     "`sort(v.begin(), v.end())`",
+     2,
+     "The vector itself is sorted. `x = sort(...)` doesn't even compile."
+    ],
+    [
+     "`unique(v.begin(), v.end())`",
+     0,
+     "It moves the values together and tells you where the useful part ends. That's why you need `erase` afterwards."
+    ],
+    [
+     "`lower_bound(v.begin(), v.end(), 5)`",
+     0,
+     "It points at the first element that is at least 5. Subtract `v.begin()` to get the index."
+    ],
+    [
+     "`min(a, b)`",
+     1,
+     "The smaller of the two values, not where it sits."
+    ]
+   ],
+   "why": "Functions that look for a place give you a position. Before you use `*` on it, check that it isn't `v.end()`."
+  }
+ ]
+}

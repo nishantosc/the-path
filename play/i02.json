@@ -1,9 +1,446 @@
-{ "items": [
-  {"at":"1. Opposite ends: each step throws away one candidate","pos":"start","type":"predict","q":"The array `1 3 4 6 8 11` is sorted and you want two numbers that add to 10. You try the two ends: 1 + 11 = 12, too big. What can you rule out right now?","opts":["Only the pair 1 and 11","The 11, with every possible partner","The 1, with every possible partner","Nothing yet, one sum isn't enough"],"a":1,"why":"1 is the smallest partner 11 could ever get, and even that was too big. So one check removes 11 for good. The 1 is still alive: a smaller partner might suit it."},
-  {"at":"1. Opposite ends: each step throws away one candidate","type":"viz","algo":"pairsum","input":{"a":[1,2,5,7,9,12],"t":12},"say":"New numbers, target 12. Before each move, say which end is useless and why."},
-  {"at":"2. Same direction: read pointer and write pointer","type":"viz","algo":"custom","title":"Move the zeros to the end","say":"Same two pointers, a new job. Watch w: it only moves when we keep something.","frames":[{"note":"We want to keep the non-zero values in order, and push the zeros to the end. Both pointers start at the front.","rows":[{"k":"arr","label":"a","cells":[0,4,0,7],"st":{"0":"cur"},"ptr":{"0":"r w"},"idx":true}]},{"note":"r reads a zero. We don't keep it, so only r moves.","rows":[{"k":"arr","label":"a","cells":[0,4,0,7],"st":{"1":"cur"},"ptr":{"0":"w","1":"r"},"idx":true}],"ask":{"q":"r is now on 4. What happens?","opts":["4 is copied to index 0, then w moves","4 stays at index 1, because it's already in the array","4 is copied to index 0, and w stays"],"a":0,"why":"We keep 4, and w marks the next free place in the clean part. Once it's filled, w has to move on, or the next kept value would overwrite it."}},{"note":"4 goes to index 0 and w steps to 1. The old 4 at index 1 is junk now, and that's fine.","rows":[{"k":"arr","label":"a","cells":[4,4,0,7],"st":{"0":"ok","2":"cur"},"ptr":{"1":"w","2":"r"},"idx":true}]},{"note":"Another zero. Skip it, and r moves on.","rows":[{"k":"arr","label":"a","cells":[4,4,0,7],"st":{"0":"ok","3":"cur"},"ptr":{"1":"w","3":"r"},"idx":true}]},{"note":"7 is kept. It goes to index 1, and w becomes 2.","rows":[{"k":"arr","label":"a","cells":[4,7,0,7],"st":{"0":"ok","1":"ok"},"ptr":{"2":"w"},"idx":true}],"ask":{"q":"r has finished. What does w = 2 tell us?","opts":["The index of the last kept value","How many values we kept","How many zeros there were at the front"],"a":1,"why":"w always sits one past the clean part, so it's also the size of the clean part. Everything from index 2 on is leftovers."}},{"note":"Fill everything from w on with zeros. Done, with no second array.","rows":[{"k":"arr","label":"a","cells":[4,7,0,0],"st":{"0":"ok","1":"ok","2":"win","3":"win"},"ptr":{"2":"w"},"idx":true}]}]},
-  {"at":"4. How to recognize a two-pointer problem","type":"predict","q":"The prices are **not** sorted. You need the original positions of two prices that add to a gift card's value, in O(n). What fits?","opts":["Two pointers from the ends, straight away","Sort, run two pointers, return `l` and `r`","A hash map of prices already seen","A read pointer and a write pointer"],"a":2,"why":"Without sorted order, a too-big sum proves nothing about either end. Sorting costs O(n log n), and afterwards `l` and `r` are positions in the sorted copy, not the original ones."},
-  {"at":"Worked example","type":"order","title":"Close in from both ends","prompt":"`a` is sorted. Return the **1-based** positions of the two different elements that add to `target`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nvector<int> f(vector<int> a, int target){ int n = a.size();","lines":["int l = 0, r = n - 1;","while (l < r) {","    int sum = a[l] + a[r];","    if (sum == target) return {l + 1, r + 1};","    if (sum > target) r--;","    else l++;","}"],"extra":["while (l <= r) {","    if (sum > target) l++;"],"post":"return {}; }\nint main(){ cout << f({1,3,4,6}, 7).size(); }","hint":"Can one element be its own partner? And which end do you give up when the sum is too big?","why":"`l < r` keeps the two elements different. A sum that's too big can only shrink by moving `r` left."},
-  {"at":"The template","type":"type","title":"Filter in place","prompt":"Remove every copy of `x` from `a`, keeping the other values in order. Return how many are left.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint f(vector<int>& a, int x){ int n = a.size();","code":"int w = 0;\nfor (int r = 0; r < n; r++)\n    if ([[a[r] != x||x != a[r]||!(a[r] == x)]])\n        [[a[w++] = a[r]]];\nreturn [[w]];","post":"}\nint main(){ vector<int> a = {3,1,3}; cout << f(a, 3); }","hint":"Write where `w` points, then step it forward, all in one short expression.","why":"Only the keep condition changes from problem to problem. `w` ends one past the last kept value, which is exactly the count."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"3 + 8 = 11, so a pair does exist. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {3, 9, 8, 1};\n    int l = 0, r = 3, target = 11;\n    while (l < r) {\n        int sum = a[l] + a[r];\n        if (sum == target) {\n            cout << a[l] << \" \" << a[r];\n            return 0;\n        }\n        if (sum > target) r--;\n        else l++;\n    }\n    cout << \"no pair\";\n}","opts":["3 8","8 3","no pair","9 1"],"a":2,"why":"The first sum is 3 + 1 = 4, too small, so 3 is thrown away. That's only safe if 1 were the biggest value left, and it isn't. The array was never sorted, so the walk drops half of the answer.","run":{}}
-] }
+{
+ "items": [
+  {
+   "at": "The idea",
+   "type": "explore",
+   "scene": "tank",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "1. Opposite ends: each step throws away one candidate",
+   "pos": "start",
+   "type": "predict",
+   "q": "The array `1 3 4 6 8 11` is sorted and you want two numbers that add to 10. You try the two ends: 1 + 11 = 12, too big. What can you rule out right now?",
+   "opts": [
+    "Only the pair 1 and 11",
+    "The 11, with every possible partner",
+    "The 1, with every possible partner",
+    "Nothing yet, one sum isn't enough"
+   ],
+   "a": 1,
+   "why": "1 is the smallest partner 11 could ever get, and even that was too big. So one check removes 11 for good. The 1 is still alive: a smaller partner might suit it."
+  },
+  {
+   "at": "1. Opposite ends: each step throws away one candidate",
+   "type": "viz",
+   "algo": "pairsum",
+   "input": {
+    "a": [
+     1,
+     2,
+     5,
+     7,
+     9,
+     12
+    ],
+    "t": 12
+   },
+   "say": "New numbers, target 12. Before each move, say which end is useless and why."
+  },
+  {
+   "at": "1. Opposite ends: each step throws away one candidate",
+   "type": "lab",
+   "lab": "pairsum",
+   "input": {
+    "a": [
+     2,
+     3,
+     6,
+     8,
+     10,
+     15
+    ],
+    "t": 14
+   }
+  },
+  {
+   "at": "2. Same direction: read pointer and write pointer",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Move the zeros to the end",
+   "say": "Same two pointers, a new job. Watch w: it only moves when we keep something.",
+   "frames": [
+    {
+     "note": "We want to keep the non-zero values in order, and push the zeros to the end. Both pointers start at the front.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        0,
+        4,
+        0,
+        7
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {
+        "0": "r w"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "r reads a zero. We don't keep it, so only r moves.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        0,
+        4,
+        0,
+        7
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {
+        "0": "w",
+        "1": "r"
+       },
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "r is now on 4. What happens?",
+      "opts": [
+       "4 is copied to index 0, then w moves",
+       "4 stays at index 1, because it's already in the array",
+       "4 is copied to index 0, and w stays"
+      ],
+      "a": 0,
+      "why": "We keep 4, and w marks the next free place in the clean part. Once it's filled, w has to move on, or the next kept value would overwrite it."
+     }
+    },
+    {
+     "note": "4 goes to index 0 and w steps to 1. The old 4 at index 1 is junk now, and that's fine.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        4,
+        4,
+        0,
+        7
+       ],
+       "st": {
+        "0": "ok",
+        "2": "cur"
+       },
+       "ptr": {
+        "1": "w",
+        "2": "r"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Another zero. Skip it, and r moves on.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        4,
+        4,
+        0,
+        7
+       ],
+       "st": {
+        "0": "ok",
+        "3": "cur"
+       },
+       "ptr": {
+        "1": "w",
+        "3": "r"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "7 is kept. It goes to index 1, and w becomes 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        4,
+        7,
+        0,
+        7
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok"
+       },
+       "ptr": {
+        "2": "w"
+       },
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "r has finished. What does w = 2 tell us?",
+      "opts": [
+       "The index of the last kept value",
+       "How many values we kept",
+       "How many zeros there were at the front"
+      ],
+      "a": 1,
+      "why": "w always sits one past the clean part, so it's also the size of the clean part. Everything from index 2 on is leftovers."
+     }
+    },
+    {
+     "note": "Fill everything from w on with zeros. Done, with no second array.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        4,
+        7,
+        0,
+        0
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "win",
+        "3": "win"
+       },
+       "ptr": {
+        "2": "w"
+       },
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "4. How to recognize a two-pointer problem",
+   "type": "predict",
+   "q": "The prices are **not** sorted. You need the original positions of two prices that add to a gift card's value, in O(n). What fits?",
+   "opts": [
+    "Two pointers from the ends, straight away",
+    "Sort, run two pointers, return `l` and `r`",
+    "A hash map of prices already seen",
+    "A read pointer and a write pointer"
+   ],
+   "a": 2,
+   "why": "Without sorted order, a too-big sum proves nothing about either end. Sorting costs O(n log n), and afterwards `l` and `r` are positions in the sorted copy, not the original ones."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Close in from both ends",
+   "prompt": "`a` is sorted. Return the **1-based** positions of the two different elements that add to `target`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> f(vector<int> a, int target){ int n = a.size();",
+   "lines": [
+    "int l = 0, r = n - 1;",
+    "while (l < r) {",
+    "    int sum = a[l] + a[r];",
+    "    if (sum == target) return {l + 1, r + 1};",
+    "    if (sum > target) r--;",
+    "    else l++;",
+    "}"
+   ],
+   "extra": [
+    "while (l <= r) {",
+    "    if (sum > target) l++;"
+   ],
+   "post": "return {}; }\nint main(){ cout << f({1,3,4,6}, 7).size(); }",
+   "hint": "Can one element be its own partner? And which end do you give up when the sum is too big?",
+   "why": "`l < r` keeps the two elements different. A sum that's too big can only shrink by moving `r` left."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "Filter in place",
+   "prompt": "Remove every copy of `x` from `a`, keeping the other values in order. Return how many are left.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint f(vector<int>& a, int x){ int n = a.size();",
+   "code": "int w = 0;\nfor (int r = 0; r < n; r++)\n    if ([[a[r] != x||x != a[r]||!(a[r] == x)]])\n        [[a[w++] = a[r]]];\nreturn [[w]];",
+   "post": "}\nint main(){ vector<int> a = {3,1,3}; cout << f(a, 3); }",
+   "hint": "Write where `w` points, then step it forward, all in one short expression.",
+   "why": "Only the keep condition changes from problem to problem. `w` ends one past the last kept value, which is exactly the count."
+  },
+  {
+   "at": "The template",
+   "type": "trace",
+   "title": "Count many pairs with one check",
+   "say": "How many pairs have a sum **below** `t`? The array is sorted. When the two ends are small enough, `l` works with every index from `l + 1` to `r`, so we count them all at once.",
+   "code": "int l = 0, r = n - 1, pairs = 0;\nwhile (l < r) {\n    if (a[l] + a[r] < t) {\n        pairs += r - l;\n        l++;\n    } else {\n        r--;\n    }\n}\ncout << pairs;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 3, 4, 6, 8, 11}; int n = a.size(), t = 10;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "a",
+     "t",
+     "l",
+     "r"
+    ],
+    "5": [
+     "l",
+     "r",
+     "pairs"
+    ],
+    "10": [
+     "pairs"
+    ]
+   },
+   "ask": [
+    "pairs",
+    "l",
+    "r"
+   ],
+   "why": "Six pairs, found in five checks. A sum that's too big rules out `r` for good. A sum that fits settles `l` for good, because every smaller partner fits too.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "a": "1 3 4 6 8 11",
+      "t": "10",
+      "l": "0",
+      "r": "5"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "1 3 4 6 8 11",
+      "t": "10",
+      "l": "0",
+      "r": "4"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "0",
+      "r": "4",
+      "pairs": "4"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "1 3 4 6 8 11",
+      "t": "10",
+      "l": "1",
+      "r": "4"
+     },
+     "ask": "l"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "1 3 4 6 8 11",
+      "t": "10",
+      "l": "1",
+      "r": "3"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "1",
+      "r": "3",
+      "pairs": "6"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 3,
+     "v": {
+      "a": "1 3 4 6 8 11",
+      "t": "10",
+      "l": "2",
+      "r": "3"
+     },
+     "ask": "l"
+    },
+    {
+     "l": 10,
+     "v": {
+      "pairs": "6"
+     }
+    }
+   ],
+   "stamp": 375
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "3 + 8 = 11, so a pair does exist. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {3, 9, 8, 1};\n    int l = 0, r = 3, target = 11;\n    while (l < r) {\n        int sum = a[l] + a[r];\n        if (sum == target) {\n            cout << a[l] << \" \" << a[r];\n            return 0;\n        }\n        if (sum > target) r--;\n        else l++;\n    }\n    cout << \"no pair\";\n}",
+   "opts": [
+    "3 8",
+    "8 3",
+    "no pair",
+    "9 1"
+   ],
+   "a": 2,
+   "why": "The first sum is 3 + 1 = 4, too small, so 3 is thrown away. That's only safe if 1 were the biggest value left, and it isn't. The array was never sorted, so the walk drops half of the answer.",
+   "run": {}
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Which kind of pointers, or none?",
+   "say": "Sorted or not? In place or not? Positions needed or not?",
+   "bins": [
+    "Opposite ends",
+    "Read and write",
+    "Hash map or set"
+   ],
+   "items": [
+    [
+     "A sorted list of prices: find two that add up to exactly 50, with O(1) extra memory",
+     0,
+     "Sorted plus a pair. One comparison rules out one end."
+    ],
+    [
+     "Delete every −1 from an array, keep the rest in order, no second array",
+     1,
+     "You keep some elements and drop others: `w` marks where the next kept one goes."
+    ],
+    [
+     "Unsorted prices: give the original positions of two that add up to 50, in O(n)",
+     2,
+     "Sorting would cost more than O(n) and scramble the positions."
+    ],
+    [
+     "Is this word the same forwards and backwards?",
+     0,
+     "Compare the first and last letters, then step inward."
+    ],
+    [
+     "A sorted array has repeats. Shrink it to one copy of each value, in place",
+     1,
+     "\"Sorted\" tempts you to start from both ends, but nothing is being paired. You're filtering."
+    ],
+    [
+     "Unsorted, and you may reorder it. Do any two values add up to 50? O(1) extra memory please",
+     0,
+     "Nobody asks for positions, so sort first and then close in from both ends. A map would need O(n) memory."
+    ],
+    [
+     "Does an unsorted list contain any value twice? O(n), and memory is no problem",
+     2,
+     "Have I seen this value before? That's a set."
+    ]
+   ],
+   "why": "Opposite ends need a reason to throw an end away, usually sorted order. Read and write is for filtering in place. A map trades memory for speed when there's no order to use."
+  }
+ ]
+}

@@ -1,16 +1,490 @@
-{ "items": [
-  { "at": "Encapsulation: protecting the rules", "type": "type", "title": "Guard the balance", "prompt": "Refuse amounts that aren't positive, then refuse amounts bigger than the balance. Also promise that reading the balance changes nothing.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nclass Account { long long balance = 0; public:", "code": "bool withdraw(long long amt) {\n    if ([[amt <= 0||amt < 1||0 >= amt]]) return false;\n    if ([[amt > balance||balance < amt||balance - amt < 0]]) return false;\n    balance -= amt;\n    return true;\n}\nlong long getBalance() [[const]] { return balance; }", "post": "};\nint main(){ Account a; cout << a.withdraw(5) << a.getBalance(); }", "hint": "Withdrawing a negative amount would quietly add money.", "why": "Both rules live in one function, so no other code can break them. The `const` lets the compiler check that a read really is only a read." },
-  { "at": "Inheritance: \"is-a\"", "type": "predict", "q": "Someone writes `class Stack : public vector<int>` and adds `push` and `pop`. What's the real problem?", "opts": ["It won't compile", "Anyone can still insert or erase in the middle", "`vector` is too slow for a stack"], "a": 1, "why": "With public inheritance, the stack offers everything a vector can do, so the rule \"only touch the top\" isn't protected. A stack isn't a vector, it **has** one inside. Make the vector a private member." },
-  { "at": "Polymorphism: one call, the right behaviour", "type": "predict", "q": "Only one of the two functions is `virtual`. What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Shape {\n    string name() const { return \"shape\"; }\n    virtual int sides() const { return 0; }\n    virtual ~Shape() {}\n};\nstruct Square : Shape {\n    string name() const { return \"square\"; }\n    int sides() const override { return 4; }\n};\nint main() {\n    Square sq;\n    Shape* p = &sq;\n    cout << p->name() << \" \" << p->sides();\n}", "opts": ["square 4", "shape 0", "shape 4", "square 0"], "a": 2, "why": "`name` isn't virtual, so the compiler decides from the pointer's type, which is `Shape*`. `sides` is virtual, so the real object decides, and that's a `Square`. Same pointer, two different rules.", "run": {} },
-  { "at": "OS: what to know", "type": "viz", "algo": "custom", "title": "How an increment gets lost", "say": "Two threads both run count++ on the same counter. Each one really does three things: read, add, write. Watch the order in which those steps happen.", "frames": [
-    { "note": "The counter is 5. Two threads will each add 1, so we expect 7.", "rows": [{"k":"mem","label":"shared memory","boxes":[{"label":"count","value":5,"st":"cur"}]},{"k":"mem","label":"each thread's own copy","boxes":[{"label":"thread A","value":"–"},{"label":"thread B","value":"–"}]}] },
-    { "note": "Thread A reads 5. Before it can write anything back, the system switches to thread B.", "rows": [{"k":"mem","label":"shared memory","boxes":[{"label":"count","value":5}]},{"k":"mem","label":"each thread's own copy","boxes":[{"label":"thread A","value":5,"st":"cur"},{"label":"thread B","value":"–"}]}], "ask": {"q":"What does thread B read now?","opts":["5","6","It has to wait for A"],"a":0,"why":"A hasn't written yet, and without a lock nothing makes B wait."} },
-    { "note": "B also reads 5. Both threads now hold the same old value.", "rows": [{"k":"mem","label":"shared memory","boxes":[{"label":"count","value":5}]},{"k":"mem","label":"each thread's own copy","boxes":[{"label":"thread A","value":5,"st":"win"},{"label":"thread B","value":5,"st":"cur"}]}] },
-    { "note": "B adds 1 and writes 6. So far, that looks fine.", "rows": [{"k":"mem","label":"shared memory","boxes":[{"label":"count","value":6,"st":"cur"}]},{"k":"mem","label":"each thread's own copy","boxes":[{"label":"thread A","value":5,"st":"win"},{"label":"thread B","value":6,"st":"ok"}]}], "ask": {"q":"A continues with its old copy. What ends up in count?","opts":["7","6","5"],"a":1,"why":"A adds 1 to the 5 it read earlier. It never looks at count again."} },
-    { "note": "A also writes 6. Two increments ran, but the counter only went up by one. A lock would make each read, add and write happen as one piece.", "rows": [{"k":"mem","label":"shared memory","boxes":[{"label":"count","value":6,"st":"no"}]},{"k":"mem","label":"each thread's own copy","boxes":[{"label":"thread A","value":6,"st":"cur"},{"label":"thread B","value":6,"st":"dim"}]}] }
-  ] },
-  { "at": "OS: what to know", "type": "predict", "q": "Moving money locks both accounts. Asha sends to Ben while Ben sends to Asha, and each transfer locks the sender first. Sometimes both freeze. What fixes it?", "opts": ["Always lock the account with the smaller id first", "Always lock the receiver first", "Hold the locks for a shorter time"], "a": 0, "why": "With one fixed order, both transfers want the same lock first, so one simply waits and then goes. Locking the receiver first only mirrors the problem. Shorter locks make the freeze rarer, not impossible." },
-  { "at": "DBMS: what to know", "type": "predict", "q": "Three customers: Ana has 2 orders, Ben has none, Cal has 1. How many rows does `customers LEFT JOIN orders` return?", "opts": ["3", "9", "2", "4"], "a": 3, "why": "Ana gets 2 rows, one per order. Cal gets 1. Ben still gets 1, with NULLs for the order. That's 4. A LEFT JOIN keeps every customer, but that doesn't mean one row per customer. An INNER JOIN would give 3." },
-  { "at": "Networks: what to know", "type": "predict", "q": "Your DNS server is down. You open a site you've never visited, by name. How far does the browser get?", "opts": ["It connects, but the page arrives without images", "It connects, but without encryption", "It can't even open a connection"], "a": 2, "why": "TCP connects to an IP address, and the browser only has a name. Without the lookup it doesn't know where to send the first packet. Sites you visited recently may still open, because their address is cached." },
-  { "at": "The template", "type": "recall", "q": "An interviewer asks: \"What's a race condition?\" Answer in three beats: what it is, a tiny example, and how to fix it.", "answer": "**What:** the result depends on the timing of threads that share data. **Example:** two threads both run `count++`, both read 5, both write 6, and one increment is lost. **Fix:** make the read, add and write one indivisible step, with a mutex or an atomic variable. Then stop talking and let them ask more." }
-] }
+{
+ "items": [
+  {
+   "at": "Encapsulation: protecting the rules",
+   "type": "type",
+   "title": "Guard the balance",
+   "prompt": "Refuse amounts that aren't positive, then refuse amounts bigger than the balance. Also promise that reading the balance changes nothing.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nclass Account { long long balance = 0; public:",
+   "code": "bool withdraw(long long amt) {\n    if ([[amt <= 0||amt < 1||0 >= amt]]) return false;\n    if ([[amt > balance||balance < amt||balance - amt < 0]]) return false;\n    balance -= amt;\n    return true;\n}\nlong long getBalance() [[const]] { return balance; }",
+   "post": "};\nint main(){ Account a; cout << a.withdraw(5) << a.getBalance(); }",
+   "hint": "Withdrawing a negative amount would quietly add money.",
+   "why": "Both rules live in one function, so no other code can break them. The `const` lets the compiler check that a read really is only a read."
+  },
+  {
+   "at": "Encapsulation: protecting the rules",
+   "type": "trace",
+   "title": "One balance, many requests",
+   "say": "This is the `Account` from the lesson, with its two rules inside. Some of these requests get a no.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nclass Account {\n    long long balance = 0;\npublic:\n    bool withdraw(long long amt) { if (amt <= 0 || amt > balance) return false; balance -= amt; return true; }\n    void deposit(long long amt) { if (amt > 0) balance += amt; }\n    long long getBalance() const { return balance; }\n};\nint main() {",
+   "code": "Account acc;\nbool ok = true;\nacc.deposit(100);\nok = acc.withdraw(30);\nok = acc.withdraw(-50);\nacc.deposit(-5);\nok = acc.withdraw(70);\nok = acc.withdraw(1);\nacc.deposit(20);\ncout << acc.getBalance();",
+   "post": "}",
+   "watch": {
+    "3": [
+     "acc.getBalance()",
+     "ok"
+    ],
+    "4": [
+     "acc.getBalance()",
+     "ok"
+    ],
+    "5": [
+     "acc.getBalance()",
+     "ok"
+    ],
+    "6": [
+     "acc.getBalance()",
+     "ok"
+    ],
+    "7": [
+     "acc.getBalance()",
+     "ok"
+    ],
+    "8": [
+     "acc.getBalance()",
+     "ok"
+    ],
+    "9": [
+     "acc.getBalance()",
+     "ok"
+    ],
+    "10": [
+     "acc.getBalance()",
+     "ok"
+    ]
+   },
+   "ask": [
+    "acc.getBalance()",
+    "ok"
+   ],
+   "why": "Taking out exactly 70 empties the account, and that's allowed. Taking out -50 or one coin too many isn't. Whatever the caller tries, the balance never goes below zero, because the rule stands in one place and nobody can walk around it.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "acc.getBalance()": "0",
+      "ok": "true"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "acc.getBalance()": "100",
+      "ok": "true"
+     },
+     "ask": "acc.getBalance()"
+    },
+    {
+     "l": 5,
+     "v": {
+      "acc.getBalance()": "70",
+      "ok": "true"
+     },
+     "ask": "acc.getBalance()"
+    },
+    {
+     "l": 6,
+     "v": {
+      "acc.getBalance()": "70",
+      "ok": "false"
+     },
+     "ask": "ok"
+    },
+    {
+     "l": 7,
+     "v": {
+      "acc.getBalance()": "70",
+      "ok": "false"
+     }
+    },
+    {
+     "l": 8,
+     "v": {
+      "acc.getBalance()": "0",
+      "ok": "true"
+     },
+     "ask": "acc.getBalance()"
+    },
+    {
+     "l": 9,
+     "v": {
+      "acc.getBalance()": "0",
+      "ok": "false"
+     },
+     "ask": "ok"
+    },
+    {
+     "l": 10,
+     "v": {
+      "acc.getBalance()": "20",
+      "ok": "false"
+     },
+     "ask": "acc.getBalance()"
+    }
+   ],
+   "stamp": 816
+  },
+  {
+   "at": "Inheritance: \"is-a\"",
+   "type": "predict",
+   "q": "Someone writes `class Stack : public vector<int>` and adds `push` and `pop`. What's the real problem?",
+   "opts": [
+    "It won't compile",
+    "Anyone can still insert or erase in the middle",
+    "`vector` is too slow for a stack"
+   ],
+   "a": 1,
+   "why": "With public inheritance, the stack offers everything a vector can do, so the rule \"only touch the top\" isn't protected. A stack isn't a vector, it **has** one inside. Make the vector a private member."
+  },
+  {
+   "at": "Polymorphism: one call, the right behaviour",
+   "type": "predict",
+   "q": "Only one of the two functions is `virtual`. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Shape {\n    string name() const { return \"shape\"; }\n    virtual int sides() const { return 0; }\n    virtual ~Shape() {}\n};\nstruct Square : Shape {\n    string name() const { return \"square\"; }\n    int sides() const override { return 4; }\n};\nint main() {\n    Square sq;\n    Shape* p = &sq;\n    cout << p->name() << \" \" << p->sides();\n}",
+   "opts": [
+    "square 4",
+    "shape 0",
+    "shape 4",
+    "square 0"
+   ],
+   "a": 2,
+   "why": "`name` isn't virtual, so the compiler decides from the pointer's type, which is `Shape*`. `sides` is virtual, so the real object decides, and that's a `Square`. Same pointer, two different rules.",
+   "run": {}
+  },
+  {
+   "at": "Abstract classes: a promise without an implementation",
+   "type": "sort",
+   "title": "Will the compiler allow it?",
+   "say": "`Shape` has `virtual double area() const = 0;`. `Circle` provides `area`. `Square` is written as `struct Square : Shape {};` and provides nothing.",
+   "bins": [
+    "Compiles",
+    "Error"
+   ],
+   "items": [
+    [
+     "`Shape s;`",
+     1,
+     "A bare shape has no area, so you can't create one."
+    ],
+    [
+     "`Shape* p = new Circle(1);`",
+     0,
+     "The object is a complete circle. Only the pointer is of type `Shape*`."
+    ],
+    [
+     "The line `struct Square : Shape {};` alone",
+     0,
+     "The class may exist. It inherits the open promise and is abstract itself."
+    ],
+    [
+     "`Square q;`",
+     1,
+     "Now you want an object, and `area` is still missing."
+    ],
+    [
+     "`vector<Shape> v(3);`",
+     1,
+     "That would be three bare shapes."
+    ],
+    [
+     "`vector<unique_ptr<Shape>> v;`",
+     0,
+     "Pointers to shapes are fine. Each one can hold a different real type."
+    ],
+    [
+     "`void draw(const Shape& s) { }`",
+     0,
+     "A reference creates no new object. It's another name for whatever you pass in."
+    ],
+    [
+     "`double aera() const override { return 1; }` inside a class derived from `Shape`",
+     1,
+     "`override` promises that the base has this function. It has no `aera`, so the typo is caught."
+    ]
+   ],
+   "why": "The line that fails is always one that would create an incomplete object, or one that makes a false promise. Pointers and references to an abstract class are welcome."
+  },
+  {
+   "at": "OS: what to know",
+   "type": "viz",
+   "algo": "custom",
+   "title": "How an increment gets lost",
+   "say": "Two threads both run count++ on the same counter. Each one really does three things: read, add, write. Watch the order in which those steps happen.",
+   "frames": [
+    {
+     "note": "The counter is 5. Two threads will each add 1, so we expect 7.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "shared memory",
+       "boxes": [
+        {
+         "label": "count",
+         "value": 5,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "each thread's own copy",
+       "boxes": [
+        {
+         "label": "thread A",
+         "value": "–"
+        },
+        {
+         "label": "thread B",
+         "value": "–"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Thread A reads 5. Before it can write anything back, the system switches to thread B.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "shared memory",
+       "boxes": [
+        {
+         "label": "count",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "each thread's own copy",
+       "boxes": [
+        {
+         "label": "thread A",
+         "value": 5,
+         "st": "cur"
+        },
+        {
+         "label": "thread B",
+         "value": "–"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What does thread B read now?",
+      "opts": [
+       "5",
+       "6",
+       "It has to wait for A"
+      ],
+      "a": 0,
+      "why": "A hasn't written yet, and without a lock nothing makes B wait."
+     }
+    },
+    {
+     "note": "B also reads 5. Both threads now hold the same old value.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "shared memory",
+       "boxes": [
+        {
+         "label": "count",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "each thread's own copy",
+       "boxes": [
+        {
+         "label": "thread A",
+         "value": 5,
+         "st": "win"
+        },
+        {
+         "label": "thread B",
+         "value": 5,
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "B adds 1 and writes 6. So far, that looks fine.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "shared memory",
+       "boxes": [
+        {
+         "label": "count",
+         "value": 6,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "each thread's own copy",
+       "boxes": [
+        {
+         "label": "thread A",
+         "value": 5,
+         "st": "win"
+        },
+        {
+         "label": "thread B",
+         "value": 6,
+         "st": "ok"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "A continues with its old copy. What ends up in count?",
+      "opts": [
+       "7",
+       "6",
+       "5"
+      ],
+      "a": 1,
+      "why": "A adds 1 to the 5 it read earlier. It never looks at count again."
+     }
+    },
+    {
+     "note": "A also writes 6. Two increments ran, but the counter only went up by one. A lock would make each read, add and write happen as one piece.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "shared memory",
+       "boxes": [
+        {
+         "label": "count",
+         "value": 6,
+         "st": "no"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "each thread's own copy",
+       "boxes": [
+        {
+         "label": "thread A",
+         "value": 6,
+         "st": "cur"
+        },
+        {
+         "label": "thread B",
+         "value": 6,
+         "st": "dim"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "OS: what to know",
+   "type": "predict",
+   "q": "Moving money locks both accounts. Asha sends to Ben while Ben sends to Asha, and each transfer locks the sender first. Sometimes both freeze. What fixes it?",
+   "opts": [
+    "Always lock the account with the smaller id first",
+    "Always lock the receiver first",
+    "Hold the locks for a shorter time"
+   ],
+   "a": 0,
+   "why": "With one fixed order, both transfers want the same lock first, so one simply waits and then goes. Locking the receiver first only mirrors the problem. Shorter locks make the freeze rarer, not impossible."
+  },
+  {
+   "at": "DBMS: what to know",
+   "type": "predict",
+   "q": "Three customers: Ana has 2 orders, Ben has none, Cal has 1. How many rows does `customers LEFT JOIN orders` return?",
+   "opts": [
+    "3",
+    "9",
+    "2",
+    "4"
+   ],
+   "a": 3,
+   "why": "Ana gets 2 rows, one per order. Cal gets 1. Ben still gets 1, with NULLs for the order. That's 4. A LEFT JOIN keeps every customer, but that doesn't mean one row per customer. An INNER JOIN would give 3."
+  },
+  {
+   "at": "Networks: what to know",
+   "type": "predict",
+   "q": "Your DNS server is down. You open a site you've never visited, by name. How far does the browser get?",
+   "opts": [
+    "It connects, but the page arrives without images",
+    "It connects, but without encryption",
+    "It can't even open a connection"
+   ],
+   "a": 2,
+   "why": "TCP connects to an IP address, and the browser only has a name. Without the lookup it doesn't know where to send the first packet. Sites you visited recently may still open, because their address is cached."
+  },
+  {
+   "at": "Networks: what to know",
+   "type": "sort",
+   "title": "Which layer does the job?",
+   "say": "Four layers, from the program at the top down to a single hop.",
+   "bins": [
+    "Application",
+    "Transport",
+    "Internet",
+    "Link"
+   ],
+   "items": [
+    [
+     "The browser asks for a page with `GET /`",
+     0,
+     "HTTP is the conversation between two programs."
+    ],
+    [
+     "A lost packet is sent again",
+     1,
+     "That's TCP's promise: everything arrives, even if it has to be sent twice."
+    ],
+    [
+     "A router picks the next network on the way to 142.250.1.1",
+     2,
+     "Finding a way by IP address is the internet layer's work."
+    ],
+    [
+     "Your laptop sends a frame over Wi-Fi to the router in the room",
+     3,
+     "One hop on the local network. The next hop may use a cable."
+    ],
+    [
+     "A name is turned into an IP address",
+     0,
+     "The answer is an IP address, but DNS itself is a service that programs talk to, like HTTP."
+    ],
+    [
+     "Port 443 decides which program on the machine gets the data",
+     1,
+     "The IP address finds the machine. The port finds the program on it."
+    ],
+    [
+     "The server answers with 404",
+     0,
+     "The status code is part of HTTP. Every layer below did its job perfectly."
+    ],
+    [
+     "A video call sends packets and doesn't wait for a reply",
+     1,
+     "That's UDP. It's unreliable on purpose, but it's still transport."
+    ]
+   ],
+   "why": "Ask who is talking to whom. Two programs: application. Program to program across the network, with ports: transport. Machine to machine: internet. One hop: link."
+  },
+  {
+   "at": "The template",
+   "type": "recall",
+   "q": "An interviewer asks: \"What's a race condition?\" Answer in three beats: what it is, a tiny example, and how to fix it.",
+   "answer": "**What:** the result depends on the timing of threads that share data. **Example:** two threads both run `count++`, both read 5, both write 6, and one increment is lost. **Fix:** make the read, add and write one indivisible step, with a mutex or an atomic variable. Then stop talking and let them ask more."
+  }
+ ]
+}

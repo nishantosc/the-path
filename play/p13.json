@@ -1,11 +1,1021 @@
-{ "items": [
-  {"at":"1. Euler's totient φ(n)","type":"predict","q":"90 = 2 · 3² · 5. What is φ(90)?","opts":["16","24","45","72"],"a":1,"why":"Each **distinct** prime counts once: 90 · 1/2 · 2/3 · 4/5 = 24. If you got 16, you used the 3 twice. Being divisible by 3 already covers being divisible by 9, so a repeated prime excludes nobody new."},
-  {"at":"1. Euler's totient φ(n)","type":"type","title":"φ without fractions","prompt":"`r` starts as `n`. For every prime that divides `n`, take away its share, and don't forget the prime that may be left over.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nlong long phi(long long n) { long long r = n;","code":"for (long long p = 2; p * p <= n; p++)\n    if (n % p == 0) {\n        while (n % p == 0) n /= p;\n        r -= [[r / p]];\n    }\nif ([[n > 1||n != 1]]) r -= [[r / n]];","post":"return r; }\nint main(){ cout << phi(12); }","hint":"Keeping the part (1 − 1/p) means removing one p-th of `r`.","why":"After the loop, `n` has at most one prime left, the one above the square root. Without the last line, φ(7) would come out as 7."},
-  {"at":"Euler's theorem: shrinking giant exponents","type":"predict","q":"What is 2¹⁰⁰ mod 7?","opts":["1","2","4"],"a":1,"why":"Exponents repeat with φ(7) = 6, not with 7. 100 mod 6 is 4, and 2⁴ = 16, which leaves 2. If you picked 4, you probably took 100 mod 7 = 2 and computed 2²."},
-  {"at":"2. The Chinese Remainder Theorem (CRT)","type":"viz","algo":"custom","title":"Two clocks, one table","say":"We write each number x into row x mod 4 and column x mod 5. Watch how the numbers fill the table.","frames":[{"note":"Start with 0 to 4. Every step goes one row down and one column right, and wraps around at the edges.","rows":[{"k":"grid","label":"mod 4 down, mod 5 across","rows":true,"cols":true,"cells":[[0,"","","",4],["",1,"","",""],["","",2,"",""],["","","",3,""]],"st":{"0,0":"win","1,1":"win","2,2":"win","3,3":"win","0,4":"win"}}]},{"note":"Keep going to 9. No cell has been used twice.","rows":[{"k":"grid","label":"mod 4 down, mod 5 across","rows":true,"cols":true,"cells":[[0,"","",8,4],[5,1,"","",9],["",6,2,"",""],["","",7,3,""]],"st":{}}]},{"note":"After 0 to 19 all twenty cells are full, one number in each.","rows":[{"k":"grid","label":"mod 4 down, mod 5 across","rows":true,"cols":true,"cells":[[0,16,12,8,4],[5,1,17,13,9],[10,6,2,18,14],[15,11,7,3,19]],"st":{}}],"ask":{"q":"Which x leaves 3 mod 4 and 1 mod 5?","opts":["11","16","7"],"a":0,"why":"Row 3, column 1 holds 11. There is exactly one number in that cell, and the next one with the same remainders is 20 later."}},{"note":"That is the theorem in one picture. With coprime moduli, every pair of remainders belongs to exactly one x below the product.","rows":[{"k":"grid","label":"mod 4 down, mod 5 across","rows":true,"cols":true,"cells":[[0,16,12,8,4],[5,1,17,13,9],[10,6,2,18,14],[15,11,7,3,19]],"st":{"3,1":"ok"}}]},{"note":"Now 4 and 6, which share the factor 2. After 12 numbers we are back in the corner, and half the cells are still empty.","rows":[{"k":"grid","label":"mod 4 down, mod 6 across","rows":true,"cols":true,"cells":[[0,"",8,"",4,""],["",1,"",9,"",5],[6,"",2,"",10,""],["",7,"",3,"",11]],"st":{}}],"ask":{"q":"What about x with 1 mod 4 and 2 mod 6?","opts":["It exists, but it is larger than 24","It doesn't exist"],"a":1,"why":"1 mod 4 means odd, 2 mod 6 means even. From 12 on, the same path repeats, so an empty cell stays empty forever."}},{"note":"The filled cells are exactly those where both remainders agree mod 2. There is one answer modulo 12, the least common multiple, or none at all.","rows":[{"k":"grid","label":"mod 4 down, mod 6 across","rows":true,"cols":true,"cells":[[0,"",8,"",4,""],["",1,"",9,"",5],[6,"",2,"",10,""],["",7,"",3,"",11]],"st":{"1,2":"no"}}]}]},
-  {"at":"3. Matrices turn a recurrence into a power","type":"viz","algo":"fastpow","input":{"b":2,"e":13},"title":"The loop we are about to reuse","say":"These are plain numbers. While you watch, imagine a matrix in place of the 2: not one step of the loop changes."},
-  {"at":"Building the matrix for any linear recurrence","type":"predict","q":"For f(n) = 2·f(n−1) + 5·f(n−3), the state is (f(n), f(n−1), f(n−2)). What is the first row of the matrix?","opts":["(2, 5, 0)","(2, 0, 5)","(5, 0, 2)"],"a":1,"why":"The first row builds f(n+1) = 2·f(n) + 0·f(n−1) + 5·f(n−2). The middle value isn't used, but it still needs its 0. It stays in the state because one step later it becomes the oldest value."},
-  {"at":"4. Counting walks with matrix powers","type":"viz","algo":"custom","title":"Walks hide in the matrix","say":"Row is where you start, column is where you end. Watch what one multiplication adds up.","frames":[{"note":"Four edges. In the matrix, a 1 means there is an edge from the row's vertex to the column's vertex. That counts the walks of length 1.","rows":[{"k":"graph","h":50,"nodes":[{"id":"1","label":"1","x":20,"y":10},{"id":"2","label":"2","x":78,"y":10},{"id":"3","label":"3","x":49,"y":42}],"edges":[{"a":"1","b":"2","dir":true},{"a":"1","b":"3","dir":true,"bend":1},{"a":"2","b":"3","dir":true},{"a":"3","b":"1","dir":true,"bend":1}]},{"k":"grid","label":"A","rows":["from 1","from 2","from 3"],"cols":["1","2","3"],"cells":[[0,1,1],[0,0,1],[1,0,0]],"st":{}}]},{"note":"Now walks of length 2 from 1 to 3. The first step goes to some middle vertex, and the second step must end in 3.","rows":[{"k":"graph","h":50,"nodes":[{"id":"1","label":"1","x":20,"y":10,"st":"cur"},{"id":"2","label":"2","x":78,"y":10},{"id":"3","label":"3","x":49,"y":42,"st":"win"}],"edges":[{"a":"1","b":"2","dir":true},{"a":"1","b":"3","dir":true,"bend":1},{"a":"2","b":"3","dir":true},{"a":"3","b":"1","dir":true,"bend":1}]},{"k":"grid","label":"A","rows":["from 1","from 2","from 3"],"cols":["1","2","3"],"cells":[[0,1,1],[0,0,1],[1,0,0]],"st":{"0,1":"cur","0,2":"cur"}}],"ask":{"q":"How many walks of exactly 2 edges go from 1 to 3?","opts":["0","1","2"],"a":1,"why":"From 1 you can step to 2 or straight to 3. From 2 there is an edge to 3, but from 3 there is none back to itself. So only 1, 2, 3 works."}},{"note":"For each middle vertex, multiply the ways to get there by the edges from there to 3. Only vertex 2 gives something. That sum is exactly one entry of A times A.","rows":[{"k":"graph","h":50,"nodes":[{"id":"1","label":"1","x":20,"y":10,"st":"ok"},{"id":"2","label":"2","x":78,"y":10,"st":"cur"},{"id":"3","label":"3","x":49,"y":42,"st":"ok"}],"edges":[{"a":"1","b":"2","dir":true,"st":"ok"},{"a":"1","b":"3","dir":true,"bend":1},{"a":"2","b":"3","dir":true,"st":"ok"},{"a":"3","b":"1","dir":true,"bend":1}]},{"k":"grid","label":"A","rows":["from 1","from 2","from 3"],"cols":["1","2","3"],"cells":[[0,1,1],[0,0,1],[1,0,0]],"st":{"0,1":"cur","1,2":"cur"}}],"vars":{"over 1":"0*1 = 0","over 2":"1*1 = 1","over 3":"1*0 = 0"}},{"note":"Do that for every pair and you get A squared, all walks of length 2.","rows":[{"k":"graph","h":50,"nodes":[{"id":"1","label":"1","x":20,"y":10},{"id":"2","label":"2","x":78,"y":10},{"id":"3","label":"3","x":49,"y":42}],"edges":[{"a":"1","b":"2","dir":true},{"a":"1","b":"3","dir":true,"bend":1},{"a":"2","b":"3","dir":true},{"a":"3","b":"1","dir":true,"bend":1}]},{"k":"grid","label":"A^2","rows":["from 1","from 2","from 3"],"cols":["1","2","3"],"cells":[[1,0,1],[1,0,0],[0,1,1]],"st":{"0,2":"ok"}}]},{"note":"Multiply by A once more for length 3. From 1 to 3 there is one walk: 1, 3, 1, 3. It may repeat vertices, so these are walks, not paths.","rows":[{"k":"graph","h":50,"nodes":[{"id":"1","label":"1","x":20,"y":10},{"id":"2","label":"2","x":78,"y":10},{"id":"3","label":"3","x":49,"y":42}],"edges":[{"a":"1","b":"2","dir":true},{"a":"1","b":"3","dir":true,"bend":1,"st":"ok"},{"a":"2","b":"3","dir":true},{"a":"3","b":"1","dir":true,"bend":1,"st":"ok"}]},{"k":"grid","label":"A^3","rows":["from 1","from 2","from 3"],"cols":["1","2","3"],"cells":[[1,1,1],[0,1,1],[1,0,1]],"st":{"0,2":"ok"}}]}]},
-  {"at":"The template","type":"type","title":"Square and multiply, with matrices","prompt":"`R` starts as the identity. Finish the loop that leaves the `e`-th power of `A` in `R`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\ntypedef vector<vector<long long>> Mat;\nMat mul(const Mat& A, const Mat& B) { int n = A.size(); Mat C(n, vector<long long>(n, 0)); for (int i = 0; i < n; i++) for (int k = 0; k < n; k++) for (int j = 0; j < n; j++) C[i][j] += A[i][k] * B[k][j]; return C; }\nint main(){ Mat A = {{1, 1}, {1, 0}}, R = {{1, 0}, {0, 1}}; long long e = 10;","code":"while (e > 0) {\n    if (e & 1) R = [[mul(R, A)||mul(A, R)]];\n    A = [[mul(A, A)]];\n    e >>= 1;\n}","post":"cout << R[0][1]; }","hint":"It is fast power from p01, with `mul` in place of `*`.","why":"Usually the order in a matrix product matters. Here `R` and `A` are both powers of the same matrix, so either order gives the same result."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"A recurrence with two terms: your start vector is (f(4), f(3)), and you want f(n). Which power of M do you need?","opts":["Mⁿ","Mⁿ⁻³","Mⁿ⁻⁴","Mⁿ⁻⁵"],"a":2,"why":"The top entry starts at index 4, and each multiplication moves it one step on. From 4 to n that's n − 4 steps. Check with n = 4: zero steps, and the answer is already on top."}
-] }
+{
+ "items": [
+  {
+   "at": "1. Euler's totient φ(n)",
+   "type": "predict",
+   "q": "90 = 2 · 3² · 5. What is φ(90)?",
+   "opts": [
+    "16",
+    "24",
+    "45",
+    "72"
+   ],
+   "a": 1,
+   "why": "Each **distinct** prime counts once: 90 · 1/2 · 2/3 · 4/5 = 24. If you got 16, you used the 3 twice. Being divisible by 3 already covers being divisible by 9, so a repeated prime excludes nobody new."
+  },
+  {
+   "at": "1. Euler's totient φ(n)",
+   "type": "type",
+   "title": "φ without fractions",
+   "prompt": "`r` starts as `n`. For every prime that divides `n`, take away its share, and don't forget the prime that may be left over.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nlong long phi(long long n) { long long r = n;",
+   "code": "for (long long p = 2; p * p <= n; p++)\n    if (n % p == 0) {\n        while (n % p == 0) n /= p;\n        r -= [[r / p]];\n    }\nif ([[n > 1||n != 1]]) r -= [[r / n]];",
+   "post": "return r; }\nint main(){ cout << phi(12); }",
+   "hint": "Keeping the part (1 − 1/p) means removing one p-th of `r`.",
+   "why": "After the loop, `n` has at most one prime left, the one above the square root. Without the last line, φ(7) would come out as 7."
+  },
+  {
+   "at": "1. Euler's totient φ(n)",
+   "type": "trace",
+   "title": "φ of 60, prime by prime",
+   "say": "We start with all 60 numbers. For each prime that divides n, we throw out the ones that share it.",
+   "code": "int r = n;\nfor (int p = 2; p * p <= n; p++) {\n    if (n % p) continue;\n    while (n % p == 0) {\n        n /= p;\n    }\n    r -= r / p;\n}\nif (n > 1) {\n    r -= r / n;\n}\ncout << r;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 60;\n",
+   "post": "}\n",
+   "watch": {
+    "3": [
+     "p",
+     "n",
+     "r"
+    ],
+    "7": [
+     "p",
+     "n",
+     "r"
+    ],
+    "9": [
+     "n",
+     "r"
+    ],
+    "12": [
+     "r"
+    ]
+   },
+   "ask": [
+    "n",
+    "r"
+   ],
+   "why": "60 = 2² · 3 · 5, so r goes 60, 30, 20, 16. Dividing out 2 twice still costs only one step on r, because φ cares which primes appear, not how often. The 5 is caught after the loop: whatever is left above 1 is one last prime.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "p": "2",
+      "n": "60",
+      "r": "60"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "p": "2",
+      "n": "15",
+      "r": "60"
+     },
+     "ask": "n"
+    },
+    {
+     "l": 3,
+     "v": {
+      "p": "3",
+      "n": "15",
+      "r": "30"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 7,
+     "v": {
+      "p": "3",
+      "n": "5",
+      "r": "30"
+     },
+     "ask": "n"
+    },
+    {
+     "l": 9,
+     "v": {
+      "n": "5",
+      "r": "20"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 12,
+     "v": {
+      "r": "16"
+     },
+     "ask": "r"
+    }
+   ],
+   "stamp": 348
+  },
+  {
+   "at": "Euler's theorem: shrinking giant exponents",
+   "type": "predict",
+   "q": "What is 2¹⁰⁰ mod 7?",
+   "opts": [
+    "1",
+    "2",
+    "4"
+   ],
+   "a": 1,
+   "why": "Exponents repeat with φ(7) = 6, not with 7. 100 mod 6 is 4, and 2⁴ = 16, which leaves 2. If you picked 4, you probably took 100 mod 7 = 2 and computed 2²."
+  },
+  {
+   "at": "2. The Chinese Remainder Theorem (CRT)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Two clocks, one table",
+   "say": "We write each number x into row x mod 4 and column x mod 5. Watch how the numbers fill the table.",
+   "frames": [
+    {
+     "note": "Start with 0 to 4. Every step goes one row down and one column right, and wraps around at the edges.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "mod 4 down, mod 5 across",
+       "rows": true,
+       "cols": true,
+       "cells": [
+        [
+         0,
+         "",
+         "",
+         "",
+         4
+        ],
+        [
+         "",
+         1,
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         2,
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         3,
+         ""
+        ]
+       ],
+       "st": {
+        "0,0": "win",
+        "1,1": "win",
+        "2,2": "win",
+        "3,3": "win",
+        "0,4": "win"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Keep going to 9. No cell has been used twice.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "mod 4 down, mod 5 across",
+       "rows": true,
+       "cols": true,
+       "cells": [
+        [
+         0,
+         "",
+         "",
+         8,
+         4
+        ],
+        [
+         5,
+         1,
+         "",
+         "",
+         9
+        ],
+        [
+         "",
+         6,
+         2,
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         7,
+         3,
+         ""
+        ]
+       ],
+       "st": {}
+      }
+     ]
+    },
+    {
+     "note": "After 0 to 19 all twenty cells are full, one number in each.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "mod 4 down, mod 5 across",
+       "rows": true,
+       "cols": true,
+       "cells": [
+        [
+         0,
+         16,
+         12,
+         8,
+         4
+        ],
+        [
+         5,
+         1,
+         17,
+         13,
+         9
+        ],
+        [
+         10,
+         6,
+         2,
+         18,
+         14
+        ],
+        [
+         15,
+         11,
+         7,
+         3,
+         19
+        ]
+       ],
+       "st": {}
+      }
+     ],
+     "ask": {
+      "q": "Which x leaves 3 mod 4 and 1 mod 5?",
+      "opts": [
+       "11",
+       "16",
+       "7"
+      ],
+      "a": 0,
+      "why": "Row 3, column 1 holds 11. There is exactly one number in that cell, and the next one with the same remainders is 20 later."
+     }
+    },
+    {
+     "note": "That is the theorem in one picture. With coprime moduli, every pair of remainders belongs to exactly one x below the product.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "mod 4 down, mod 5 across",
+       "rows": true,
+       "cols": true,
+       "cells": [
+        [
+         0,
+         16,
+         12,
+         8,
+         4
+        ],
+        [
+         5,
+         1,
+         17,
+         13,
+         9
+        ],
+        [
+         10,
+         6,
+         2,
+         18,
+         14
+        ],
+        [
+         15,
+         11,
+         7,
+         3,
+         19
+        ]
+       ],
+       "st": {
+        "3,1": "ok"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Now 4 and 6, which share the factor 2. After 12 numbers we are back in the corner, and half the cells are still empty.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "mod 4 down, mod 6 across",
+       "rows": true,
+       "cols": true,
+       "cells": [
+        [
+         0,
+         "",
+         8,
+         "",
+         4,
+         ""
+        ],
+        [
+         "",
+         1,
+         "",
+         9,
+         "",
+         5
+        ],
+        [
+         6,
+         "",
+         2,
+         "",
+         10,
+         ""
+        ],
+        [
+         "",
+         7,
+         "",
+         3,
+         "",
+         11
+        ]
+       ],
+       "st": {}
+      }
+     ],
+     "ask": {
+      "q": "What about x with 1 mod 4 and 2 mod 6?",
+      "opts": [
+       "It exists, but it is larger than 24",
+       "It doesn't exist"
+      ],
+      "a": 1,
+      "why": "1 mod 4 means odd, 2 mod 6 means even. From 12 on, the same path repeats, so an empty cell stays empty forever."
+     }
+    },
+    {
+     "note": "The filled cells are exactly those where both remainders agree mod 2. There is one answer modulo 12, the least common multiple, or none at all.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "mod 4 down, mod 6 across",
+       "rows": true,
+       "cols": true,
+       "cells": [
+        [
+         0,
+         "",
+         8,
+         "",
+         4,
+         ""
+        ],
+        [
+         "",
+         1,
+         "",
+         9,
+         "",
+         5
+        ],
+        [
+         6,
+         "",
+         2,
+         "",
+         10,
+         ""
+        ],
+        [
+         "",
+         7,
+         "",
+         3,
+         "",
+         11
+        ]
+       ],
+       "st": {
+        "1,2": "no"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. Matrices turn a recurrence into a power",
+   "type": "viz",
+   "algo": "fastpow",
+   "input": {
+    "b": 2,
+    "e": 13
+   },
+   "title": "The loop we are about to reuse",
+   "say": "These are plain numbers. While you watch, imagine a matrix in place of the 2: not one step of the loop changes."
+  },
+  {
+   "at": "3. Matrices turn a recurrence into a power",
+   "type": "lab",
+   "lab": "matmul",
+   "input": {
+    "a": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "b": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "say": "This is the Fibonacci matrix times itself. Fill in the four cells and look for Fibonacci numbers in the result."
+  },
+  {
+   "at": "Building the matrix for any linear recurrence",
+   "type": "predict",
+   "q": "For f(n) = 2·f(n−1) + 5·f(n−3), the state is (f(n), f(n−1), f(n−2)). What is the first row of the matrix?",
+   "opts": [
+    "(2, 5, 0)",
+    "(2, 0, 5)",
+    "(5, 0, 2)"
+   ],
+   "a": 1,
+   "why": "The first row builds f(n+1) = 2·f(n) + 0·f(n−1) + 5·f(n−2). The middle value isn't used, but it still needs its 0. It stays in the state because one step later it becomes the oldest value."
+  },
+  {
+   "at": "4. Counting walks with matrix powers",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Walks hide in the matrix",
+   "say": "Row is where you start, column is where you end. Watch what one multiplication adds up.",
+   "frames": [
+    {
+     "note": "Four edges. In the matrix, a 1 means there is an edge from the row's vertex to the column's vertex. That counts the walks of length 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 20,
+         "y": 10
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 10
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 49,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "A",
+       "rows": [
+        "from 1",
+        "from 2",
+        "from 3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ],
+       "st": {}
+      }
+     ]
+    },
+    {
+     "note": "Now walks of length 2 from 1 to 3. The first step goes to some middle vertex, and the second step must end in 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 20,
+         "y": 10,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 10
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 49,
+         "y": 42,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "A",
+       "rows": [
+        "from 1",
+        "from 2",
+        "from 3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ],
+       "st": {
+        "0,1": "cur",
+        "0,2": "cur"
+       }
+      }
+     ],
+     "ask": {
+      "q": "How many walks of exactly 2 edges go from 1 to 3?",
+      "opts": [
+       "0",
+       "1",
+       "2"
+      ],
+      "a": 1,
+      "why": "From 1 you can step to 2 or straight to 3. From 2 there is an edge to 3, but from 3 there is none back to itself. So only 1, 2, 3 works."
+     }
+    },
+    {
+     "note": "For each middle vertex, multiply the ways to get there by the edges from there to 3. Only vertex 2 gives something. That sum is exactly one entry of A times A.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 20,
+         "y": 10,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 10,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 49,
+         "y": 42,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "A",
+       "rows": [
+        "from 1",
+        "from 2",
+        "from 3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ],
+       "st": {
+        "0,1": "cur",
+        "1,2": "cur"
+       }
+      }
+     ],
+     "vars": {
+      "over 1": "0*1 = 0",
+      "over 2": "1*1 = 1",
+      "over 3": "1*0 = 0"
+     }
+    },
+    {
+     "note": "Do that for every pair and you get A squared, all walks of length 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 20,
+         "y": 10
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 10
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 49,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true,
+         "bend": 1
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true,
+         "bend": 1
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "A^2",
+       "rows": [
+        "from 1",
+        "from 2",
+        "from 3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         1,
+         0,
+         1
+        ],
+        [
+         1,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         1
+        ]
+       ],
+       "st": {
+        "0,2": "ok"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Multiply by A once more for length 3. From 1 to 3 there is one walk: 1, 3, 1, 3. It may repeat vertices, so these are walks, not paths.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 20,
+         "y": 10
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 78,
+         "y": 10
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 49,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true,
+         "bend": 1,
+         "st": "ok"
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "1",
+         "dir": true,
+         "bend": 1,
+         "st": "ok"
+        }
+       ]
+      },
+      {
+       "k": "grid",
+       "label": "A^3",
+       "rows": [
+        "from 1",
+        "from 2",
+        "from 3"
+       ],
+       "cols": [
+        "1",
+        "2",
+        "3"
+       ],
+       "cells": [
+        [
+         1,
+         1,
+         1
+        ],
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         1,
+         0,
+         1
+        ]
+       ],
+       "st": {
+        "0,2": "ok"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "Square and multiply, with matrices",
+   "prompt": "`R` starts as the identity. Finish the loop that leaves the `e`-th power of `A` in `R`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\ntypedef vector<vector<long long>> Mat;\nMat mul(const Mat& A, const Mat& B) { int n = A.size(); Mat C(n, vector<long long>(n, 0)); for (int i = 0; i < n; i++) for (int k = 0; k < n; k++) for (int j = 0; j < n; j++) C[i][j] += A[i][k] * B[k][j]; return C; }\nint main(){ Mat A = {{1, 1}, {1, 0}}, R = {{1, 0}, {0, 1}}; long long e = 10;",
+   "code": "while (e > 0) {\n    if (e & 1) R = [[mul(R, A)||mul(A, R)]];\n    A = [[mul(A, A)]];\n    e >>= 1;\n}",
+   "post": "cout << R[0][1]; }",
+   "hint": "It is fast power from p01, with `mul` in place of `*`.",
+   "why": "Usually the order in a matrix product matters. Here `R` and `A` are both powers of the same matrix, so either order gives the same result."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "A recurrence with two terms: your start vector is (f(4), f(3)), and you want f(n). Which power of M do you need?",
+   "opts": [
+    "Mⁿ",
+    "Mⁿ⁻³",
+    "Mⁿ⁻⁴",
+    "Mⁿ⁻⁵"
+   ],
+   "a": 2,
+   "why": "The top entry starts at index 4, and each multiplication moves it one step on. From 4 to n that's n − 4 steps. Check with n = 4: zero steps, and the answer is already on top."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Totient, CRT or matrix?",
+   "say": "One card at a time. Look for the clue that decides which tool you need.",
+   "bins": [
+    "Totient φ",
+    "CRT",
+    "Matrix power"
+   ],
+   "items": [
+    [
+     "How many of the fractions 1/90, 2/90, …, 90/90 can't be simplified?",
+     0,
+     "A fraction k/90 can't be simplified when k shares no factor with 90. Counting those k is exactly φ(90)."
+    ],
+    [
+     "Compute a to the power (b to the power c), modulo 10⁹ + 7. All three go up to 10⁹.",
+     0,
+     "The exponent bᶜ is far too big to write down. Euler's theorem lets you reduce it modulo φ(10⁹ + 7) = 10⁹ + 6 first."
+    ],
+    [
+     "The smallest number that leaves 2 when divided by 3, and 3 when divided by 5.",
+     1,
+     "One unknown number, several remainders with different divisors: that is what CRT merges."
+    ],
+    [
+     "One bus comes every 12 minutes, another every 35, each with its own first arrival. When do they arrive together?",
+     1,
+     "The time t has one known remainder modulo 12 and another modulo 35. No remainder is mentioned in the story, but that's all it says."
+    ],
+    [
+     "You know an answer modulo 7, modulo 11 and modulo 13. You want it modulo 1001.",
+     1,
+     "7 · 11 · 13 = 1001 and they share no factors, so the three remainders fix exactly one value modulo 1001."
+    ],
+    [
+     "f(n) = f(n−1) + f(n−3), with n up to 10¹⁸.",
+     2,
+     "A fixed linear recurrence with a huge n. A loop would need 10¹⁸ steps, a matrix power needs about 60 squarings."
+    ],
+    [
+     "Routes of exactly 10⁹ steps between two towns, on a map with 50 towns. You may visit towns again.",
+     2,
+     "Entry (i, j) of the adjacency matrix to the power k counts walks with exactly k edges. 50 towns is small enough to cube."
+    ],
+    [
+     "Ways to tile a 2 × n strip with dominoes, with n up to 10¹⁸.",
+     2,
+     "It looks like a counting puzzle, but the last column gives f(n) = f(n−1) + f(n−2). So it's a recurrence with a huge n again."
+    ]
+   ],
+   "why": "Three questions decide it. Counting numbers that share no factor, or shrinking a giant exponent? Totient. Several remainders of one number? CRT. The same small step repeated an enormous number of times? Matrix power."
+  }
+ ]
+}

@@ -1,8 +1,453 @@
-{ "items": [
-  {"at":"Paths: absolute and relative","type":"predict","q":"You're standing in `~/cp/contest`. Which path leads to `~/notes.txt`?","opts":["`../notes.txt`","`../../notes.txt`","`/notes.txt`"],"a":1,"why":"The first `..` takes you to `cp`, the second one home. A path that starts with `/` begins at the root, no matter where you stand."},
-  {"at":"Redirection and pipes: plumbing for programs","type":"predict","q":"Three commands write to the same file. What does the last line show?","code":"echo 1 > log.txt\necho 2 >> log.txt\necho 3 > log.txt\ncat log.txt","lang":"java","opts":["1, 2 and 3","2 and 3","Only 3"],"a":2,"why":"A single `>` empties the file before it writes, so the third command wipes out the first two. One missing arrow is enough to lose a log."},
-  {"at":"Three places your work lives","type":"viz","algo":"custom","title":"Which version gets committed?","say":"One file, three places. Watch what add copies, and when.","frames":[{"note":"The last commit holds version 1 of a.cpp, and so do the other two places.","rows":[{"k":"map","label":"a.cpp","pairs":[["your folder","v1"],["staging area","v1"],["last commit","v1"]]}]},{"note":"You edit the file and save. Only your folder changes.","rows":[{"k":"map","label":"a.cpp","pairs":[["your folder","v2"],["staging area","v1"],["last commit","v1"]],"hot":"your folder"}]},{"note":"Git add copies the file, as it is right now, into the staging area.","rows":[{"k":"map","label":"a.cpp","pairs":[["your folder","v2"],["staging area","v2"],["last commit","v1"]],"hot":"staging area"},{"k":"text","t":"git add a.cpp"}]},{"note":"Then you spot a typo and edit the file once more. You don't add it again.","rows":[{"k":"map","label":"a.cpp","pairs":[["your folder","v3"],["staging area","v2"],["last commit","v1"]],"hot":"your folder"}],"ask":{"q":"You run git commit now. Which version is saved?","opts":["v1","v2","v3"],"a":1,"why":"Commit seals the box, and the box holds what you put in with the last add. It never looks at your folder."}},{"note":"Version 2 is in the history. Your typo fix still sits in the folder, and git status will tell you so.","rows":[{"k":"map","label":"a.cpp","pairs":[["your folder","v3"],["staging area","v2"],["last commit","v2"]],"hot":"last commit"},{"k":"text","t":"git status: modified: a.cpp"}]}]},
-  {"at":"The daily loop","type":"type","title":"Add, look, commit","prompt":"Stage only `b.cpp`, look at exactly what is about to be committed, then commit it with a message.","code":"git [[add]] b.cpp\ngit [[diff --staged||diff --cached]]\ngit [[commit -m]] \"Solve 1A Theatre Square\"","hint":"The middle one is a diff, but of the staging area.","why":"After `add`, a plain `git diff` no longer shows `b.cpp`. The look in the middle takes five seconds and catches the forgotten debug print.","lang":"java","pre":"","post":""},
-  {"at":"Branches: a safe place to experiment","type":"order","title":"An experiment that worked","prompt":"You're on `main` and want to try something in `template.cpp`. Make a branch, commit there, bring the result back to `main`, and tidy up.","lines":["git switch -c fast-io","# edit template.cpp","git commit -am \"Add fast I/O to template\"","git switch main","git merge fast-io","git branch -d fast-io"],"extra":["git merge main"],"hint":"Stand on the branch that should receive the changes.","why":"Merge always brings the named branch to where you stand. So first go back to `main`, then name `fast-io`.","lang":"java","pre":"","post":""},
-  {"at":"Undoing things safely","type":"predict","q":"You just committed, and notice you forgot to include `helper.h`. Nothing is pushed yet. What puts it right with the least risk?","opts":["`git reset --soft HEAD~1`, add the file, commit again","`git reset --hard HEAD~1`, then start over","`git revert HEAD`, then commit everything again"],"a":0,"why":"`--soft` only takes the commit apart and leaves your work staged. `--hard` would throw the work out of your files too. `revert` is safe, but it's meant for commits that others already have."}
-] }
+{
+ "items": [
+  {
+   "at": "Paths: absolute and relative",
+   "type": "predict",
+   "q": "You're standing in `~/cp/contest`. Which path leads to `~/notes.txt`?",
+   "opts": [
+    "`../notes.txt`",
+    "`../../notes.txt`",
+    "`/notes.txt`"
+   ],
+   "a": 1,
+   "why": "The first `..` takes you to `cp`, the second one home. A path that starts with `/` begins at the root, no matter where you stand."
+  },
+  {
+   "at": "Paths: absolute and relative",
+   "type": "trace",
+   "title": "Where are you standing now?",
+   "say": "Home holds a folder `cp` and a file `notes.txt`. Inside `cp` there's `a.cpp` and a folder `contest`. We start at home. After each `cd`, type what `pwd` would show, written with `~`.",
+   "lang": "java",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstring pwd = \"~\";\nvoid cd(string p) {\n    if (p[0] == '~') { pwd = p; return; }\n    stringstream ss(p); string part;\n    while (getline(ss, part, '/')) {\n        if (part == \"..\") pwd = pwd.substr(0, pwd.rfind('/'));\n        else pwd += \"/\" + part;\n    }\n}\nint main() {",
+   "code": "cd ~/cp/contest\ncd ..\ncd ../cp/contest\ncd ../..\ncd cp\ncat ../notes.txt",
+   "cpp": "cd(\"~/cp/contest\");\ncd(\"..\");\ncd(\"../cp/contest\");\ncd(\"../..\");\ncd(\"cp\");\ncout << \"notes\";",
+   "post": "}",
+   "watch": {
+    "1": [
+     "pwd"
+    ],
+    "2": [
+     "pwd"
+    ],
+    "3": [
+     "pwd"
+    ],
+    "4": [
+     "pwd"
+    ],
+    "5": [
+     "pwd"
+    ],
+    "6": [
+     "pwd"
+    ]
+   },
+   "ask": [
+    "pwd"
+   ],
+   "why": "Read a relative path one step at a time: each `..` climbs, each name goes down. The third command climbs home first and then comes back, a detour that's perfectly legal. From `cp`, one `..` reaches the folder with `notes.txt`, so the last command finds it.",
+   "turns": [
+    {
+     "l": 1,
+     "v": {
+      "pwd": "~"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "pwd": "~/cp/contest"
+     },
+     "ask": "pwd"
+    },
+    {
+     "l": 3,
+     "v": {
+      "pwd": "~/cp"
+     },
+     "ask": "pwd"
+    },
+    {
+     "l": 4,
+     "v": {
+      "pwd": "~/cp/contest"
+     },
+     "ask": "pwd"
+    },
+    {
+     "l": 5,
+     "v": {
+      "pwd": "~"
+     },
+     "ask": "pwd"
+    },
+    {
+     "l": 6,
+     "v": {
+      "pwd": "~/cp"
+     },
+     "ask": "pwd"
+    }
+   ],
+   "stamp": 602
+  },
+  {
+   "at": "Redirection and pipes: plumbing for programs",
+   "type": "predict",
+   "q": "Three commands write to the same file. What does the last line show?",
+   "code": "echo 1 > log.txt\necho 2 >> log.txt\necho 3 > log.txt\ncat log.txt",
+   "lang": "java",
+   "opts": [
+    "1, 2 and 3",
+    "2 and 3",
+    "Only 3"
+   ],
+   "a": 2,
+   "why": "A single `>` empties the file before it writes, so the third command wipes out the first two. One missing arrow is enough to lose a log."
+  },
+  {
+   "at": "Redirection and pipes: plumbing for programs",
+   "type": "sort",
+   "title": "Where does the text end up?",
+   "say": "Program `a` prints its answer with `cout` and its debug lines with `cerr`. We're in Git Bash, and nothing else is redirected.",
+   "bins": [
+    "On the screen",
+    "In out.txt",
+    "In the next program"
+   ],
+   "items": [
+    [
+     "The answer, after `./a < in.txt`",
+     0,
+     "`<` only changes where the input comes from. The output still goes to the screen."
+    ],
+    [
+     "The answer, after `./a < in.txt > out.txt`",
+     1,
+     "`>` sends standard output into the file."
+    ],
+    [
+     "The debug lines, after `./a > out.txt`",
+     0,
+     "`cerr` is a separate stream, and `>` doesn't touch it. That's why you still see it."
+    ],
+    [
+     "The answer, after `./a | head -5`",
+     2,
+     "The pipe hands it to `head`, which then prints five lines of its own."
+    ],
+    [
+     "The debug lines, after `./a | head -5`",
+     0,
+     "The pipe carries only `cout`. The debug lines walk past it, straight to the screen."
+    ],
+    [
+     "The answer, after `./a >> out.txt`",
+     1,
+     "Same file, but added at the end and not written over."
+    ],
+    [
+     "What `head` prints, after `./a | head -5`",
+     0,
+     "Nobody redirected `head`, so its output goes to the screen as usual."
+    ]
+   ],
+   "why": "`>` and `|` catch `cout` and nothing else. `<` is about input only. Keep those two facts and you can read any chain of commands."
+  },
+  {
+   "at": "Three places your work lives",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Which version gets committed?",
+   "say": "One file, three places. Watch what add copies, and when.",
+   "frames": [
+    {
+     "note": "The last commit holds version 1 of a.cpp, and so do the other two places.",
+     "rows": [
+      {
+       "k": "map",
+       "label": "a.cpp",
+       "pairs": [
+        [
+         "your folder",
+         "v1"
+        ],
+        [
+         "staging area",
+         "v1"
+        ],
+        [
+         "last commit",
+         "v1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "note": "You edit the file and save. Only your folder changes.",
+     "rows": [
+      {
+       "k": "map",
+       "label": "a.cpp",
+       "pairs": [
+        [
+         "your folder",
+         "v2"
+        ],
+        [
+         "staging area",
+         "v1"
+        ],
+        [
+         "last commit",
+         "v1"
+        ]
+       ],
+       "hot": "your folder"
+      }
+     ]
+    },
+    {
+     "note": "Git add copies the file, as it is right now, into the staging area.",
+     "rows": [
+      {
+       "k": "map",
+       "label": "a.cpp",
+       "pairs": [
+        [
+         "your folder",
+         "v2"
+        ],
+        [
+         "staging area",
+         "v2"
+        ],
+        [
+         "last commit",
+         "v1"
+        ]
+       ],
+       "hot": "staging area"
+      },
+      {
+       "k": "text",
+       "t": "git add a.cpp"
+      }
+     ]
+    },
+    {
+     "note": "Then you spot a typo and edit the file once more. You don't add it again.",
+     "rows": [
+      {
+       "k": "map",
+       "label": "a.cpp",
+       "pairs": [
+        [
+         "your folder",
+         "v3"
+        ],
+        [
+         "staging area",
+         "v2"
+        ],
+        [
+         "last commit",
+         "v1"
+        ]
+       ],
+       "hot": "your folder"
+      }
+     ],
+     "ask": {
+      "q": "You run git commit now. Which version is saved?",
+      "opts": [
+       "v1",
+       "v2",
+       "v3"
+      ],
+      "a": 1,
+      "why": "Commit seals the box, and the box holds what you put in with the last add. It never looks at your folder."
+     }
+    },
+    {
+     "note": "Version 2 is in the history. Your typo fix still sits in the folder, and git status will tell you so.",
+     "rows": [
+      {
+       "k": "map",
+       "label": "a.cpp",
+       "pairs": [
+        [
+         "your folder",
+         "v3"
+        ],
+        [
+         "staging area",
+         "v2"
+        ],
+        [
+         "last commit",
+         "v2"
+        ]
+       ],
+       "hot": "last commit"
+      },
+      {
+       "k": "text",
+       "t": "git status: modified: a.cpp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Step 3: tell Git what to ignore",
+   "type": "sort",
+   "title": "Commit it or ignore it?",
+   "say": "This is your repo of contest solutions. What belongs in the history?",
+   "bins": [
+    "Commit",
+    "Ignore"
+   ],
+   "items": [
+    [
+     "`a.cpp`",
+     0,
+     "The source is what you wrote. It's the reason the repo exists."
+    ],
+    [
+     "`a.exe`",
+     1,
+     "Anyone can build it again from `a.cpp`. It's large, and Git can't show useful differences for it."
+    ],
+    [
+     "`.gitignore`",
+     0,
+     "It looks like a private setting, but everyone who clones the repo needs the same rules."
+    ],
+    [
+     "`README.md`",
+     0,
+     "It's the first thing a visitor reads."
+    ],
+    [
+     "`main.o`",
+     1,
+     "It's a half-finished product of the compiler. The next build makes a new one."
+    ],
+    [
+     "`in.txt`, where you paste whatever sample you're testing",
+     1,
+     "It changes every ten minutes and means nothing tomorrow."
+    ],
+    [
+     "`token.txt` with the password for an API",
+     1,
+     "A secret in the history stays there, even if you delete the file in a later commit."
+    ],
+    [
+     "`stress.sh`, your script for random tests",
+     0,
+     "You wrote it by hand and you'll want it again. That makes it source, like a `.cpp`."
+    ]
+   ],
+   "why": "One question settles nearly all of them: did a person write it, or can the computer make it again? Secrets are the exception. They never go in."
+  },
+  {
+   "at": "The daily loop",
+   "type": "type",
+   "title": "Add, look, commit",
+   "prompt": "Stage only `b.cpp`, look at exactly what is about to be committed, then commit it with a message.",
+   "code": "git [[add]] b.cpp\ngit [[diff --staged||diff --cached]]\ngit [[commit -m]] \"Solve 1A Theatre Square\"",
+   "hint": "The middle one is a diff, but of the staging area.",
+   "why": "After `add`, a plain `git diff` no longer shows `b.cpp`. The look in the middle takes five seconds and catches the forgotten debug print.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "Branches: a safe place to experiment",
+   "type": "order",
+   "title": "An experiment that worked",
+   "prompt": "You're on `main` and want to try something in `template.cpp`. Make a branch, commit there, bring the result back to `main`, and tidy up.",
+   "lines": [
+    "git switch -c fast-io",
+    "# edit template.cpp",
+    "git commit -am \"Add fast I/O to template\"",
+    "git switch main",
+    "git merge fast-io",
+    "git branch -d fast-io"
+   ],
+   "extra": [
+    "git merge main"
+   ],
+   "hint": "Stand on the branch that should receive the changes.",
+   "why": "Merge always brings the named branch to where you stand. So first go back to `main`, then name `fast-io`.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "Undoing things safely",
+   "type": "predict",
+   "q": "You just committed, and notice you forgot to include `helper.h`. Nothing is pushed yet. What puts it right with the least risk?",
+   "opts": [
+    "`git reset --soft HEAD~1`, add the file, commit again",
+    "`git reset --hard HEAD~1`, then start over",
+    "`git revert HEAD`, then commit everything again"
+   ],
+   "a": 0,
+   "why": "`--soft` only takes the commit apart and leaves your work staged. `--hard` would throw the work out of your files too. `revert` is safe, but it's meant for commits that others already have."
+  },
+  {
+   "at": "Undoing things safely",
+   "type": "sort",
+   "title": "Which undo fits?",
+   "say": "Ask how far the mistake has travelled, then pick the tool.",
+   "bins": [
+    "git restore",
+    "git reset --soft",
+    "git revert",
+    "git reflog"
+   ],
+   "items": [
+    [
+     "You broke `a.cpp` in the last ten minutes. Nothing is staged, and you want the committed version.",
+     0,
+     "The mistake is only in your files. `git restore a.cpp` brings back the last version."
+    ],
+    [
+     "You ran `rm a.cpp` by accident. It was committed yesterday.",
+     0,
+     "A deleted file is just another uncommitted change, so the same command brings it back."
+    ],
+    [
+     "Your last commit has a silly message. It isn't pushed.",
+     1,
+     "The branch goes back one commit, your changes stay staged, and you commit again."
+    ],
+    [
+     "You committed two unrelated things together, not pushed, and want two commits.",
+     1,
+     "Undo the commit but keep the changes. Then stage and commit them one part at a time."
+    ],
+    [
+     "The bad commit is on GitHub, and your teammate has already pulled it.",
+     2,
+     "A new commit undoes the old one. Nobody's history changes under their feet."
+    ],
+    [
+     "You reset too far, and yesterday's commit has vanished from `git log`.",
+     3,
+     "The commit still exists. The reflog shows its id, and then you can go back to it."
+    ],
+    [
+     "Three commits ago you pushed a change that breaks the build. The two after it are fine.",
+     2,
+     "`git revert` can undo one commit from the middle and leave the later ones in place."
+    ]
+   ],
+   "why": "In your files: restore. In a commit that only you have: reset. In a commit others have: revert. And if a commit seems lost, look in the reflog before you panic."
+  }
+ ]
+}

@@ -1,9 +1,642 @@
-{ "items": [
-  {"at":"3a. Primitives: the method can't change the caller's variable","type":"predict","q":"What does this print?","code":"static int addTen(int x) { return x + 10; }\n\n// in main:\nint n = 5;\naddTen(n);\nSystem.out.println(n);","lang":"java","opts":["`15`","`5`","It doesn't compile, the result isn't used"],"a":1,"why":"The method hands back 15, but nobody stores it. Returning a value doesn't write it anywhere; `n = addTen(n)` does."},
-  {"at":"3b. Arrays: contents CAN change, but reassigning the parameter does not","type":"viz","algo":"custom","title":"Through the arrow, or the arrow itself?","say":"For each line, ask yourself: does it follow the arrow, or move it?","frames":[{"note":"Main has an array holding one and two. The variable a stores only an arrow to it.","rows":[{"k":"grid","label":"method","cells":[["static void g(int[] arr) {"],["    arr[1] = 8;"],["    arr = new int[]{0, 0};"],["    arr[1] = 5;"],["}"]],"st":{}},{"k":"mem","label":"variables","boxes":[{"label":"a (main)","value":"arrow","to":"array 1"}]},{"k":"arr","label":"array 1","cells":[1,2],"st":{},"ptr":{},"idx":true}]},{"note":"We call g with a. The parameter arr gets a copy of the arrow, so both point to the same array.","rows":[{"k":"grid","label":"method","cells":[["static void g(int[] arr) {"],["    arr[1] = 8;"],["    arr = new int[]{0, 0};"],["    arr[1] = 5;"],["}"]],"st":{"0,0":"cur"}},{"k":"mem","label":"variables","boxes":[{"label":"a (main)","value":"arrow","to":"array 1"},{"label":"arr (g)","value":"arrow","to":"array 1","st":"cur"}]},{"k":"arr","label":"array 1","cells":[1,2],"st":{},"ptr":{},"idx":true}]},{"note":"This line follows the arrow and writes eight into slot one. There's only one array, so main sees it too.","rows":[{"k":"grid","label":"method","cells":[["static void g(int[] arr) {"],["    arr[1] = 8;"],["    arr = new int[]{0, 0};"],["    arr[1] = 5;"],["}"]],"st":{"1,0":"cur"}},{"k":"mem","label":"variables","boxes":[{"label":"a (main)","value":"arrow","to":"array 1"},{"label":"arr (g)","value":"arrow","to":"array 1"}]},{"k":"arr","label":"array 1","cells":[1,8],"st":{"1":"ok"},"ptr":{},"idx":true}],"ask":{"q":"Next comes `arr = new int[]{0, 0};`. What does main's `a` point to afterwards?","opts":["The new array of zeros","Still array 1","Nothing"],"a":1,"why":"`arr` is its own variable holding its own copy of the arrow. Giving it a new arrow doesn't touch `a`."}},{"note":"Only the arrow inside g moved. Now the two variables point to different arrays.","rows":[{"k":"grid","label":"method","cells":[["static void g(int[] arr) {"],["    arr[1] = 8;"],["    arr = new int[]{0, 0};"],["    arr[1] = 5;"],["}"]],"st":{"2,0":"cur"}},{"k":"mem","label":"variables","boxes":[{"label":"a (main)","value":"arrow","to":"array 1"},{"label":"arr (g)","value":"arrow","to":"array 2","st":"cur"}]},{"k":"arr","label":"array 1","cells":[1,8],"st":{},"ptr":{},"idx":true},{"k":"arr","label":"array 2","cells":[0,0],"st":{"0":"cur","1":"cur"},"ptr":{},"idx":true}]},{"note":"The five follows the new arrow, so it lands in the new array.","rows":[{"k":"grid","label":"method","cells":[["static void g(int[] arr) {"],["    arr[1] = 8;"],["    arr = new int[]{0, 0};"],["    arr[1] = 5;"],["}"]],"st":{"3,0":"cur"}},{"k":"mem","label":"variables","boxes":[{"label":"a (main)","value":"arrow","to":"array 1"},{"label":"arr (g)","value":"arrow","to":"array 2"}]},{"k":"arr","label":"array 1","cells":[1,8],"st":{},"ptr":{},"idx":true},{"k":"arr","label":"array 2","cells":[0,5],"st":{"1":"cur"},"ptr":{},"idx":true}]},{"note":"The method ends and arr is gone, along with the array only it knew. Main is left with one and eight.","rows":[{"k":"mem","label":"variables","boxes":[{"label":"a (main)","value":"arrow","to":"array 1"}]},{"k":"arr","label":"array 1","cells":[1,8],"st":{"1":"ok"},"ptr":{},"idx":true}]}]},
-  {"at":"4. Method overloading","type":"predict","q":"Two versions exist. What does this call print?","code":"static int add(int a, int b)          { return a + b; }\nstatic double add(double a, double b) { return a + b; }\n\n// in main:\nSystem.out.println(add('a', 1));","lang":"java","opts":["It doesn't compile, no version takes a `char`","`a1`","`98.0`","`98`"],"a":3,"why":"A `char` widens to `int` by itself, giving 97, so the `int` version fits. The `double` version would fit too, but Java picks the closest match."},
-  {"at":"6b. Tracing the call stack","type":"viz","algo":"callstack","input":{"n":4},"say":"Watch the calls pile up first. Nothing gets multiplied until the smallest call has answered."},
-  {"at":"6c. Print 1..N and N..1: where you print matters","type":"predict","q":"The print now sits between two calls. What does `g(3)` print?","code":"static void g(int n) {\n    if (n == 0) return;\n    g(n - 1);\n    System.out.print(n + \" \");\n    g(n - 1);\n}","lang":"java","opts":["`3 2 1 1 2 3`","`1 2 3 2 1`","`1 2 1 3 1 2 1`","`1 2 3 1 2 3`"],"a":2,"why":"Build it from the bottom. `g(1)` prints `1`. `g(2)` puts a 2 between two copies of that: `1 2 1`. `g(3)` puts a 3 between two copies of that."},
-  {"at":"6f. Fast power: aⁿ in O(log n), with mod","type":"type","title":"The two lines that make it fast","prompt":"Compute the half power once, then fix the result when `n` is odd.","code":"long half = [[power(a, n / 2)]];\nlong result = half * half % MOD;\nif ([[n % 2 == 1||n % 2 != 0||(n & 1) == 1||(n & 1) != 0]])\n    result = result * (a % MOD) % MOD;\nreturn result;","hint":"For an odd `n`, `n / 2` rounds down, so one factor of `a` goes missing.","why":"Storing `half` is the whole trick. Calling `power` twice would do the same work again at every level.","lang":"java","pre":"","post":""},
-  {"at":"6i. How much does a recursive method cost?","type":"predict","q":"How do time and extra space grow for this method?","code":"static int f(int n) {\n    if (n <= 1) return 1;\n    return f(n / 2) + f(n / 2);\n}","lang":"java","opts":["O(log n) time, O(log n) space","O(n) time, O(log n) space","O(n) time, O(n) space"],"a":1,"why":"There are about log n levels, but each level has twice as many calls as the one above, which adds up to about 2n calls. Only one path is alive at a time, though, so the stack is just log n deep."}
-] }
+{
+ "items": [
+  {
+   "at": "3a. Primitives: the method can't change the caller's variable",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "static int addTen(int x) { return x + 10; }\n\n// in main:\nint n = 5;\naddTen(n);\nSystem.out.println(n);",
+   "lang": "java",
+   "opts": [
+    "`15`",
+    "`5`",
+    "It doesn't compile, the result isn't used"
+   ],
+   "a": 1,
+   "why": "The method hands back 15, but nobody stores it. Returning a value doesn't write it anywhere; `n = addTen(n)` does."
+  },
+  {
+   "at": "3b. Arrays: contents CAN change, but reassigning the parameter does not",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Through the arrow, or the arrow itself?",
+   "say": "For each line, ask yourself: does it follow the arrow, or move it?",
+   "frames": [
+    {
+     "note": "Main has an array holding one and two. The variable a stores only an arrow to it.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "method",
+       "cells": [
+        [
+         "static void g(int[] arr) {"
+        ],
+        [
+         "    arr[1] = 8;"
+        ],
+        [
+         "    arr = new int[]{0, 0};"
+        ],
+        [
+         "    arr[1] = 5;"
+        ],
+        [
+         "}"
+        ]
+       ],
+       "st": {}
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "a (main)",
+         "value": "arrow",
+         "to": "array 1"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array 1",
+       "cells": [
+        1,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "We call g with a. The parameter arr gets a copy of the arrow, so both point to the same array.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "method",
+       "cells": [
+        [
+         "static void g(int[] arr) {"
+        ],
+        [
+         "    arr[1] = 8;"
+        ],
+        [
+         "    arr = new int[]{0, 0};"
+        ],
+        [
+         "    arr[1] = 5;"
+        ],
+        [
+         "}"
+        ]
+       ],
+       "st": {
+        "0,0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "a (main)",
+         "value": "arrow",
+         "to": "array 1"
+        },
+        {
+         "label": "arr (g)",
+         "value": "arrow",
+         "to": "array 1",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array 1",
+       "cells": [
+        1,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "This line follows the arrow and writes eight into slot one. There's only one array, so main sees it too.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "method",
+       "cells": [
+        [
+         "static void g(int[] arr) {"
+        ],
+        [
+         "    arr[1] = 8;"
+        ],
+        [
+         "    arr = new int[]{0, 0};"
+        ],
+        [
+         "    arr[1] = 5;"
+        ],
+        [
+         "}"
+        ]
+       ],
+       "st": {
+        "1,0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "a (main)",
+         "value": "arrow",
+         "to": "array 1"
+        },
+        {
+         "label": "arr (g)",
+         "value": "arrow",
+         "to": "array 1"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array 1",
+       "cells": [
+        1,
+        8
+       ],
+       "st": {
+        "1": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Next comes `arr = new int[]{0, 0};`. What does main's `a` point to afterwards?",
+      "opts": [
+       "The new array of zeros",
+       "Still array 1",
+       "Nothing"
+      ],
+      "a": 1,
+      "why": "`arr` is its own variable holding its own copy of the arrow. Giving it a new arrow doesn't touch `a`."
+     }
+    },
+    {
+     "note": "Only the arrow inside g moved. Now the two variables point to different arrays.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "method",
+       "cells": [
+        [
+         "static void g(int[] arr) {"
+        ],
+        [
+         "    arr[1] = 8;"
+        ],
+        [
+         "    arr = new int[]{0, 0};"
+        ],
+        [
+         "    arr[1] = 5;"
+        ],
+        [
+         "}"
+        ]
+       ],
+       "st": {
+        "2,0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "a (main)",
+         "value": "arrow",
+         "to": "array 1"
+        },
+        {
+         "label": "arr (g)",
+         "value": "arrow",
+         "to": "array 2",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array 1",
+       "cells": [
+        1,
+        8
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "array 2",
+       "cells": [
+        0,
+        0
+       ],
+       "st": {
+        "0": "cur",
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "The five follows the new arrow, so it lands in the new array.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "method",
+       "cells": [
+        [
+         "static void g(int[] arr) {"
+        ],
+        [
+         "    arr[1] = 8;"
+        ],
+        [
+         "    arr = new int[]{0, 0};"
+        ],
+        [
+         "    arr[1] = 5;"
+        ],
+        [
+         "}"
+        ]
+       ],
+       "st": {
+        "3,0": "cur"
+       }
+      },
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "a (main)",
+         "value": "arrow",
+         "to": "array 1"
+        },
+        {
+         "label": "arr (g)",
+         "value": "arrow",
+         "to": "array 2"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array 1",
+       "cells": [
+        1,
+        8
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "array 2",
+       "cells": [
+        0,
+        5
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "The method ends and arr is gone, along with the array only it knew. Main is left with one and eight.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "variables",
+       "boxes": [
+        {
+         "label": "a (main)",
+         "value": "arrow",
+         "to": "array 1"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "array 1",
+       "cells": [
+        1,
+        8
+       ],
+       "st": {
+        "1": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trace",
+   "lang": "java",
+   "pre": "",
+   "post": "int main() { run(); }",
+   "at": "3b. Arrays: contents CAN change, but reassigning the parameter does not",
+   "title": "What does main get back?",
+   "say": "`run` calls `f`, so the first stop is inside `run`. Keep two pictures in your head: what `f` holds, and what `run` holds.",
+   "code": "static int f(int x, int[] a) {\n    x = x + 10;\n    a[0] = a[0] + x;\n    a = new int[]{7, 7};\n    a[1] = x * 2;\n    return a[0] + a[1];\n}\nstatic void run() {\n    int n = 5; int[] b = {1, 2};\n    int r = f(n, b);\n    System.out.println(n);\n    System.out.println(b[0]);\n    System.out.println(r);\n}",
+   "cpp": "static int f(int x, int* a) {\n    x = x + 10;\n    a[0] = a[0] + x;\n    a = new int[2]{7, 7};\n    a[1] = x * 2;\n    return a[0] + a[1];\n}\nstatic void run() {\n    int n = 5; int b[] = {1, 2};\n    int r = f(n, b);\n    cout << n;\n    cout << b[0];\n    cout << r;\n}",
+   "watch": {
+    "2": [
+     "x",
+     "a[0]",
+     "a[1]"
+    ],
+    "3": [
+     "x",
+     "a[0]",
+     "a[1]"
+    ],
+    "4": [
+     "x",
+     "a[0]",
+     "a[1]"
+    ],
+    "5": [
+     "x",
+     "a[0]",
+     "a[1]"
+    ],
+    "6": [
+     "x",
+     "a[0]",
+     "a[1]"
+    ],
+    "10": [
+     "b[0]",
+     "b[1]"
+    ],
+    "11": [
+     "n"
+    ],
+    "12": [
+     "b[0]",
+     "b[1]"
+    ],
+    "13": [
+     "r"
+    ]
+   },
+   "ask": [
+    "x",
+    "a[0]",
+    "a[1]",
+    "n",
+    "b[0]",
+    "r"
+   ],
+   "why": "`n` is still 5, because `f` only changed its copy. `b[0]` is 16, because that write went through the shared arrow. Everything after `a = new int[]` happened in an array `run` never sees.",
+   "turns": [
+    {
+     "l": 10,
+     "v": {
+      "b[0]": "1",
+      "b[1]": "2"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "x": "5",
+      "a[0]": "1",
+      "a[1]": "2"
+     },
+     "ask": "x"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "15",
+      "a[0]": "1",
+      "a[1]": "2"
+     },
+     "ask": "x"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "15",
+      "a[0]": "16",
+      "a[1]": "2"
+     },
+     "ask": "a[0]"
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "15",
+      "a[0]": "7",
+      "a[1]": "7"
+     },
+     "ask": "a[0]"
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "15",
+      "a[0]": "7",
+      "a[1]": "30"
+     },
+     "ask": "a[1]"
+    },
+    {
+     "l": 11,
+     "v": {
+      "n": "5"
+     },
+     "ask": "n"
+    },
+    {
+     "l": 12,
+     "v": {
+      "b[0]": "16",
+      "b[1]": "2"
+     },
+     "ask": "b[0]"
+    },
+    {
+     "l": 13,
+     "v": {
+      "r": "37"
+     },
+     "ask": "r"
+    }
+   ],
+   "stamp": 802
+  },
+  {
+   "at": "4. Method overloading",
+   "type": "predict",
+   "q": "Two versions exist. What does this call print?",
+   "code": "static int add(int a, int b)          { return a + b; }\nstatic double add(double a, double b) { return a + b; }\n\n// in main:\nSystem.out.println(add('a', 1));",
+   "lang": "java",
+   "opts": [
+    "It doesn't compile, no version takes a `char`",
+    "`a1`",
+    "`98.0`",
+    "`98`"
+   ],
+   "a": 3,
+   "why": "A `char` widens to `int` by itself, giving 97, so the `int` version fits. The `double` version would fit too, but Java picks the closest match."
+  },
+  {
+   "at": "6b. Tracing the call stack",
+   "type": "viz",
+   "algo": "callstack",
+   "input": {
+    "n": 4
+   },
+   "say": "Watch the calls pile up first. Nothing gets multiplied until the smallest call has answered."
+  },
+  {
+   "at": "6b. Tracing the call stack",
+   "type": "lab",
+   "lab": "callstack"
+  },
+  {
+   "at": "6c. Print 1..N and N..1: where you print matters",
+   "type": "predict",
+   "q": "The print now sits between two calls. What does `g(3)` print?",
+   "code": "static void g(int n) {\n    if (n == 0) return;\n    g(n - 1);\n    System.out.print(n + \" \");\n    g(n - 1);\n}",
+   "lang": "java",
+   "opts": [
+    "`3 2 1 1 2 3`",
+    "`1 2 3 2 1`",
+    "`1 2 1 3 1 2 1`",
+    "`1 2 3 1 2 3`"
+   ],
+   "a": 2,
+   "why": "Build it from the bottom. `g(1)` prints `1`. `g(2)` puts a 2 between two copies of that: `1 2 1`. `g(3)` puts a 3 between two copies of that."
+  },
+  {
+   "at": "6d. Fibonacci, and why naive recursion is slow",
+   "type": "explore",
+   "scene": "memo"
+  },
+  {
+   "at": "6f. Fast power: aⁿ in O(log n), with mod",
+   "type": "type",
+   "title": "The two lines that make it fast",
+   "prompt": "Compute the half power once, then fix the result when `n` is odd.",
+   "code": "long half = [[power(a, n / 2)]];\nlong result = half * half % MOD;\nif ([[n % 2 == 1||n % 2 != 0||(n & 1) == 1||(n & 1) != 0]])\n    result = result * (a % MOD) % MOD;\nreturn result;",
+   "hint": "For an odd `n`, `n / 2` rounds down, so one factor of `a` goes missing.",
+   "why": "Storing `half` is the whole trick. Calling `power` twice would do the same work again at every level.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "6i. How much does a recursive method cost?",
+   "type": "predict",
+   "q": "How do time and extra space grow for this method?",
+   "code": "static int f(int n) {\n    if (n <= 1) return 1;\n    return f(n / 2) + f(n / 2);\n}",
+   "lang": "java",
+   "opts": [
+    "O(log n) time, O(log n) space",
+    "O(n) time, O(log n) space",
+    "O(n) time, O(n) space"
+   ],
+   "a": 1,
+   "why": "There are about log n levels, but each level has twice as many calls as the one above, which adds up to about 2n calls. Only one path is alive at a time, though, so the stack is just log n deep."
+  },
+  {
+   "at": "⚠️ Exam & interview traps",
+   "type": "sort",
+   "title": "Does the caller notice?",
+   "say": "The caller has `int n = 5`, `String t = \"hi\"` and `int[] b = {1, 2}`, passes the matching one, and ignores any result. Are its variables or its array different afterwards?",
+   "bins": [
+    "The caller sees a change",
+    "Nothing changes for the caller",
+    "Doesn't compile"
+   ],
+   "items": [
+    [
+     "`static void f(int[] a) { a[0] = 9; }`",
+     0,
+     "The write goes through the arrow into the one array they share."
+    ],
+    [
+     "`static void f(int[] a) { a = new int[]{9, 9}; }`",
+     1,
+     "Only the method's own copy of the arrow moves."
+    ],
+    [
+     "`static void f(int x) { x++; }`",
+     1,
+     "`x` is a copy of the number, and it disappears when the method ends."
+    ],
+    [
+     "`static void f(int[] a) { int[] c = a; c[0] = 9; }`",
+     0,
+     "`c` is a third arrow to the same array, so the write still lands there."
+    ],
+    [
+     "`static void f(String s) { s = s + \"!\"; }`",
+     1,
+     "A new String is built and only the local arrow moves to it. The old text can't change."
+    ],
+    [
+     "`static void f(int[] a) { a[0]++; a = null; }`",
+     0,
+     "The first statement already changed the shared array. Dropping the arrow afterwards doesn't undo it."
+    ],
+    [
+     "`static int f(int x) { return x + 1; }`",
+     1,
+     "The new value is handed back, but the caller ignores it here. It would need `n = f(n)`."
+    ],
+    [
+     "`static int f(int x) { if (x > 0) return 1; }`",
+     2,
+     "When `x` is 0 or less there's no `return`, and Java demands one on every path."
+    ],
+    [
+     "`static void f(int x) { return x + 1; }`",
+     2,
+     "`void` promises no value, so returning one is a compile error."
+    ]
+   ],
+   "why": "`a[i] = ...` goes through the arrow and is shared. `a = ...` moves a private copy. That one question decides every card with an array on it."
+  }
+ ]
+}

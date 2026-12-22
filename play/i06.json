@@ -1,9 +1,179 @@
-{ "items": [
-  {"at":"A stack is a pile of plates","type":"predict","q":"Follow the pile. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    stack<int> st;\n    st.push(4);\n    st.push(7);\n    int a = st.top();\n    st.pop();\n    st.push(9);\n    st.push(a);\n    st.pop();\n    cout << st.top() << \" \" << st.size();\n}","opts":["7 2","9 2","4 1","9 3"],"a":1,"why":"The 7 comes off, 9 goes on, 7 goes back on top and comes off again. That leaves 4 with 9 above it. `a` still holds 7, but a copy in a variable isn't on the pile.","run":{}},
-  {"at":"Why a stack fits bracket matching","type":"viz","algo":"brackets","input":{"s":"{[(])}"},"say":"Every bracket here has a partner somewhere. Watch the moment it breaks anyway."},
-  {"at":"The question that leads to the monotonic stack","type":"predict","q":"5, 3 and 2 are still waiting for something bigger, and 2 is the newest. Now a 4 arrives. Who gets an answer?","opts":["Only the 2","The 2 and the 3","All three","Nobody"],"a":1,"why":"4 beats the 2, then the 3, and stops at the 5. It doesn't stop after one, because the 3 was waiting too. Then 4 joins the queue behind 5, and the line is still decreasing."},
-  {"at":"Worked example","type":"viz","algo":"nge","input":{"a":[5,3,1,2,6,4]},"say":"Before each new number lands, count how many waiting ones it will answer."},
-  {"at":"The template","type":"type","title":"Days until a lower price","prompt":"For each day, how many days until a **strictly lower** price? Days with none keep 0. The stack holds indices.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {5,3,4,1}; int n = 4; vector<int> ans(n, 0); stack<int> st;","code":"for (int i = 0; i < n; i++) {\n    while (!st.empty() && [[a[st.top()] > a[i]||a[i] < a[st.top()]]]) {\n        ans[st.top()] = [[i - st.top()]];\n        st.pop();\n    }\n    st.push([[i]]);\n}","post":"for (int x : ans) cout << x; }","hint":"Today answers every waiting day that was more expensive. How long did that day wait?","why":"Lower instead of higher flips one comparison. The wait is a difference of positions, and that's why the stack keeps indices rather than prices."},
-  {"at":"The template","type":"order","title":"Nearest bigger on the left","prompt":"For each `i`, store the nearest **strictly bigger** value to its left in `prv[i]`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {4,2,2,3}; int n = 4; vector<int> prv(n, -1); stack<int> st;","lines":["for (int i = 0; i < n; i++) {","    while (!st.empty() && a[st.top()] <= a[i])","        st.pop();","    if (!st.empty()) prv[i] = a[st.top()];","    st.push(i);","}"],"extra":["    while (!st.empty() && a[st.top()] < a[i])"],"post":"for (int x : prv) cout << x; }","hint":"Try `[2, 2]`. Should the first 2 still be on top when the second one reads its answer?","why":"Clear away everything that isn't bigger, read the survivor, then join. Popping only on `<` would leave an equal value on top, and equal isn't bigger."},
-  {"at":"How to recognize a stack problem","type":"predict","q":"For each day, you want the length of the run of days **ending today** where every price was at most today's price. What do you need for each day?","opts":["The next bigger price","The previous bigger price","The previous smaller price"],"a":1,"why":"Walk back from today and the run stops at the first price above today's. That's the previous greater element, and the length is the distance to it. The next bigger price is about the future, which this question never looks at."}
-] }
+{
+ "items": [
+  {
+   "at": "A stack is a pile of plates",
+   "type": "predict",
+   "q": "Follow the pile. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    stack<int> st;\n    st.push(4);\n    st.push(7);\n    int a = st.top();\n    st.pop();\n    st.push(9);\n    st.push(a);\n    st.pop();\n    cout << st.top() << \" \" << st.size();\n}",
+   "opts": [
+    "7 2",
+    "9 2",
+    "4 1",
+    "9 3"
+   ],
+   "a": 1,
+   "why": "The 7 comes off, 9 goes on, 7 goes back on top and comes off again. That leaves 4 with 9 above it. `a` still holds 7, but a copy in a variable isn't on the pile.",
+   "run": {}
+  },
+  {
+   "at": "Why a stack fits bracket matching",
+   "type": "viz",
+   "algo": "brackets",
+   "input": {
+    "s": "{[(])}"
+   },
+   "say": "Every bracket here has a partner somewhere. Watch the moment it breaks anyway."
+  },
+  {
+   "at": "Why a stack fits bracket matching",
+   "type": "lab",
+   "lab": "brackets",
+   "input": {
+    "s": "([]{()})]"
+   }
+  },
+  {
+   "at": "The question that leads to the monotonic stack",
+   "type": "predict",
+   "q": "5, 3 and 2 are still waiting for something bigger, and 2 is the newest. Now a 4 arrives. Who gets an answer?",
+   "opts": [
+    "Only the 2",
+    "The 2 and the 3",
+    "All three",
+    "Nobody"
+   ],
+   "a": 1,
+   "why": "4 beats the 2, then the 3, and stops at the 5. It doesn't stop after one, because the 3 was waiting too. Then 4 joins the queue behind 5, and the line is still decreasing."
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "nge",
+   "input": {
+    "a": [
+     5,
+     3,
+     1,
+     2,
+     6,
+     4
+    ]
+   },
+   "say": "Before each new number lands, count how many waiting ones it will answer."
+  },
+  {
+   "at": "Worked example",
+   "type": "lab",
+   "lab": "nge",
+   "input": {
+    "a": [
+     4,
+     2,
+     7,
+     3,
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "Days until a lower price",
+   "prompt": "For each day, how many days until a **strictly lower** price? Days with none keep 0. The stack holds indices.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {5,3,4,1}; int n = 4; vector<int> ans(n, 0); stack<int> st;",
+   "code": "for (int i = 0; i < n; i++) {\n    while (!st.empty() && [[a[st.top()] > a[i]||a[i] < a[st.top()]]]) {\n        ans[st.top()] = [[i - st.top()]];\n        st.pop();\n    }\n    st.push([[i]]);\n}",
+   "post": "for (int x : ans) cout << x; }",
+   "hint": "Today answers every waiting day that was more expensive. How long did that day wait?",
+   "why": "Lower instead of higher flips one comparison. The wait is a difference of positions, and that's why the stack keeps indices rather than prices."
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "Nearest bigger on the left",
+   "prompt": "For each `i`, store the nearest **strictly bigger** value to its left in `prv[i]`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> a = {4,2,2,3}; int n = 4; vector<int> prv(n, -1); stack<int> st;",
+   "lines": [
+    "for (int i = 0; i < n; i++) {",
+    "    while (!st.empty() && a[st.top()] <= a[i])",
+    "        st.pop();",
+    "    if (!st.empty()) prv[i] = a[st.top()];",
+    "    st.push(i);",
+    "}"
+   ],
+   "extra": [
+    "    while (!st.empty() && a[st.top()] < a[i])"
+   ],
+   "post": "for (int x : prv) cout << x; }",
+   "hint": "Try `[2, 2]`. Should the first 2 still be on top when the second one reads its answer?",
+   "why": "Clear away everything that isn't bigger, read the survivor, then join. Popping only on `<` would leave an equal value on top, and equal isn't bigger."
+  },
+  {
+   "at": "How to recognize a stack problem",
+   "type": "predict",
+   "q": "For each day, you want the length of the run of days **ending today** where every price was at most today's price. What do you need for each day?",
+   "opts": [
+    "The next bigger price",
+    "The previous bigger price",
+    "The previous smaller price"
+   ],
+   "a": 1,
+   "why": "Walk back from today and the run stops at the first price above today's. That's the previous greater element, and the length is the distance to it. The next bigger price is about the future, which this question never looks at."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "What waits on the stack?",
+   "say": "For each task, decide what the stack should hold, or whether it needs a stack at all. Read each stack from bottom to top.",
+   "bins": [
+    "Plain stack",
+    "Values going down",
+    "Values going up",
+    "No stack needed"
+   ],
+   "items": [
+    [
+     "For each day: how many days until a warmer one?",
+     1,
+     "Days wait until something bigger beats them. A smaller day waits on top of a bigger one."
+    ],
+    [
+     "For each price: the nearest smaller price to its right",
+     2,
+     "Now the small ones survive. A new price pops every bigger one from the top and is their answer."
+    ],
+    [
+     "Check that every opened HTML tag is closed in the right order",
+     0,
+     "The tag opened last must be closed first. Nothing is compared by size."
+    ],
+    [
+     "For each index: the biggest value anywhere to its right",
+     3,
+     "The biggest, not the nearest bigger. Walk from the right and keep one running maximum."
+    ],
+    [
+     "For each bar of a histogram: how far can it stretch before it meets a lower bar?",
+     2,
+     "It stretches until the nearest smaller bar, on the left and on the right."
+    ],
+    [
+     "Remove neighbouring equal letters again and again until none are left",
+     0,
+     "Only the last letter that's still there matters. If the new one is equal, both go."
+    ],
+    [
+     "For each person in a line: the nearest taller person in front of them",
+     1,
+     "That's the previous greater one. Pop everyone who isn't taller, then read the top."
+    ],
+    [
+     "Undo: take back the latest edit",
+     0,
+     "Newest first, so it's a plain pile."
+    ]
+   ],
+   "why": "Matching and undoing: a plain stack. The nearest bigger one: values go down from bottom to top. The nearest smaller one: values go up. If the word \"nearest\" is missing, a running maximum may be all you need."
+  }
+ ]
+}

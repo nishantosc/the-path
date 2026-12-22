@@ -1,10 +1,1260 @@
-{ "items": [
-  {"at":"Borders: how a string overlaps itself","type":"predict","q":"Which lengths are borders of `ababa`?","opts":["1 and 3","1, 3 and 5","Only 3","2 and 4"],"a":0,"why":"`a` and `aba` both start and end the string. The two copies of `aba` share a letter, and that's allowed. Length 5 is the whole string, and a border has to be shorter than that."},
-  {"at":"The prefix function","type":"viz","algo":"kmp","input":{"s":"ababac"},"title":"One mismatch, several fallbacks","say":"The first five letters go smoothly. Watch the final c, where we fall back to a shorter border more than once."},
-  {"at":"The Z-function","type":"viz","algo":"custom","title":"Reuse what the window already knows","say":"Watch position 5. It gets its first match without comparing anything.","frames":[{"note":"z of i asks: starting at position i, how many letters match the start of the string? Position 0 is skipped by convention.","rows":[{"k":"arr","label":"s","cells":["a","a","b","x","a","a","b"],"st":{},"ptr":{},"idx":true},{"k":"arr","label":"z","cells":["-","","","","","",""],"st":{},"ptr":{},"idx":true},{"k":"text","t":"Window: none yet"}]},{"note":"Position 1: a matches a, then b against a fails. So z is 1, and the window covers just position 1.","rows":[{"k":"arr","label":"s","cells":["a","a","b","x","a","a","b"],"st":{"0":"ok","1":"ok","2":"no"},"ptr":{"1":"i"},"idx":true},{"k":"arr","label":"z","cells":["-",1,"","","","",""],"st":{},"ptr":{},"idx":true},{"k":"text","t":"Window: position 1"}]},{"note":"Positions 2 and 3 hold b and x. Neither equals the first letter, so both get 0.","rows":[{"k":"arr","label":"s","cells":["a","a","b","x","a","a","b"],"st":{"0":"win","2":"no","3":"no"},"ptr":{"3":"i"},"idx":true},{"k":"arr","label":"z","cells":["-",1,0,0,"","",""],"st":{},"ptr":{},"idx":true},{"k":"text","t":"Window: position 1"}]},{"note":"Position 4: a a b matches the first three letters, and then the string ends. z is 3, and the window now covers positions 4 to 6.","rows":[{"k":"arr","label":"s","cells":["a","a","b","x","a","a","b"],"st":{"0":"ok","1":"ok","2":"ok","4":"win","5":"win","6":"win"},"ptr":{"4":"i"},"idx":true},{"k":"arr","label":"z","cells":["-",1,0,0,3,"",""],"st":{},"ptr":{},"idx":true},{"k":"text","t":"Window: positions 4 to 6, a copy of positions 0 to 2"}]},{"note":"Now position 5. It sits inside the window, and the window is a copy of the start.","rows":[{"k":"arr","label":"s","cells":["a","a","b","x","a","a","b"],"st":{"1":"cur","4":"win","5":"cur","6":"win"},"ptr":{"1":"twin","5":"i"},"idx":true},{"k":"arr","label":"z","cells":["-",1,0,0,3,"",""],"st":{},"ptr":{},"idx":true},{"k":"text","t":"Window: positions 4 to 6, a copy of positions 0 to 2"}],"ask":{"q":"Which value we already know tells us about position 5?","opts":["z at position 1","z at position 4","z at position 0"],"a":0,"why":"Position 5 is one step into the window, so it is a copy of position 1. Whatever matched there matches here too, as long as we stay inside the window."}},{"note":"z at position 1 is 1, so we start from 1 for free. We only compare what comes next: b against a fails. z is 1.","rows":[{"k":"arr","label":"s","cells":["a","a","b","x","a","a","b"],"st":{"1":"no","4":"win","5":"ok","6":"no"},"ptr":{"5":"i"},"idx":true},{"k":"arr","label":"z","cells":["-",1,0,0,3,1,""],"st":{},"ptr":{},"idx":true},{"k":"text","t":"Window: positions 4 to 6"}]},{"note":"Position 6 is a copy of position 2, which has 0. One comparison, b against a, confirms it. Done.","rows":[{"k":"arr","label":"s","cells":["a","a","b","x","a","a","b"],"st":{"0":"no","4":"win","5":"win","6":"no"},"ptr":{"6":"i"},"idx":true},{"k":"arr","label":"z","cells":["-",1,0,0,3,1,0],"st":{},"ptr":{},"idx":true},{"k":"text","t":"Window: positions 4 to 6"}]}]},
-  {"at":"Borders and periods are the same thing","type":"predict","q":"The longest border of `aabaa` has length 2. What is its smallest period?","opts":["2","3","4","5"],"a":1,"why":"Period = length − border = 5 − 2 = 3. Check it: the block `aab` repeats as `aab` `aa`, with the last copy cut short. If you picked 2, that's the border itself, not the distance you slide."},
-  {"at":"Tries","type":"viz","algo":"trie","input":{"s":"car cat do"},"title":"Words that share a path","say":"Watch the second word. It reuses the path for c and a, and adds only one new node."},
-  {"at":"The binary trie and maximum XOR","type":"viz","algo":"custom","title":"Find the best XOR partner for 6","say":"The trie holds 2, 3 and 5, highest bit at the top. At every level we would like the opposite bit.","frames":[{"note":"Three numbers, three bits each: 2 is 0 1 0, 3 is 0 1 1, 5 is 1 0 1. We want the one that gives the largest XOR with 6, which is 1 1 0.","rows":[{"k":"graph","h":62,"nodes":[{"id":"r","label":"•","x":50,"y":6},{"id":"a","label":"0","x":26,"y":21},{"id":"b","label":"1","x":74,"y":21},{"id":"c","label":"1","x":26,"y":37},{"id":"d","label":"0","x":74,"y":37},{"id":"e","label":"0","x":14,"y":53,"sub":"2"},{"id":"f","label":"1","x":38,"y":53,"sub":"3"},{"id":"g","label":"1","x":74,"y":53,"sub":"5"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"c","b":"e"},{"a":"c","b":"f"},{"a":"d","b":"g"}]}]},{"note":"Highest bit. 6 has a 1 here, so we want a 0.","rows":[{"k":"graph","h":62,"nodes":[{"id":"r","label":"•","x":50,"y":6,"st":"cur"},{"id":"a","label":"0","x":26,"y":21},{"id":"b","label":"1","x":74,"y":21},{"id":"c","label":"1","x":26,"y":37},{"id":"d","label":"0","x":74,"y":37},{"id":"e","label":"0","x":14,"y":53,"sub":"2"},{"id":"f","label":"1","x":38,"y":53,"sub":"3"},{"id":"g","label":"1","x":74,"y":53,"sub":"5"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"c","b":"e"},{"a":"c","b":"f"},{"a":"d","b":"g"}]}],"vars":{"x":"110","xor":"???"},"ask":{"q":"The 0 side leads to 2 and 3, the 1 side to 5. Where do we go?","opts":["To 0, always","To 1, since 5 is the bigger number","We must try both"],"a":0,"why":"Going to 0 makes this bit of the XOR a 1, worth 4. The two lower bits together are worth at most 3, so nothing further down can make up for losing it."}},{"note":"We go to 0, and the top bit of the result is 1.","rows":[{"k":"graph","h":62,"nodes":[{"id":"r","label":"•","x":50,"y":6,"st":"ok"},{"id":"a","label":"0","x":26,"y":21,"st":"cur"},{"id":"b","label":"1","x":74,"y":21},{"id":"c","label":"1","x":26,"y":37},{"id":"d","label":"0","x":74,"y":37},{"id":"e","label":"0","x":14,"y":53,"sub":"2"},{"id":"f","label":"1","x":38,"y":53,"sub":"3"},{"id":"g","label":"1","x":74,"y":53,"sub":"5"}],"edges":[{"a":"r","b":"a","st":"ok"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"c","b":"e"},{"a":"c","b":"f"},{"a":"d","b":"g"}]}],"vars":{"x":"110","xor":"1??"}},{"note":"Middle bit. 6 has a 1, so we want a 0 again. But there is only a 1 below us. We take it, and this bit of the result is 0.","rows":[{"k":"graph","h":62,"nodes":[{"id":"r","label":"•","x":50,"y":6,"st":"ok"},{"id":"a","label":"0","x":26,"y":21,"st":"ok"},{"id":"b","label":"1","x":74,"y":21},{"id":"c","label":"1","x":26,"y":37,"st":"cur"},{"id":"d","label":"0","x":74,"y":37},{"id":"e","label":"0","x":14,"y":53,"sub":"2"},{"id":"f","label":"1","x":38,"y":53,"sub":"3"},{"id":"g","label":"1","x":74,"y":53,"sub":"5"}],"edges":[{"a":"r","b":"a","st":"ok"},{"a":"r","b":"b"},{"a":"a","b":"c","st":"no"},{"a":"b","b":"d"},{"a":"c","b":"e"},{"a":"c","b":"f"},{"a":"d","b":"g"}]}],"vars":{"x":"110","xor":"10?"}},{"note":"Lowest bit. 6 has a 0, so we want a 1, and it exists. We land on 3.","rows":[{"k":"graph","h":62,"nodes":[{"id":"r","label":"•","x":50,"y":6,"st":"ok"},{"id":"a","label":"0","x":26,"y":21,"st":"ok"},{"id":"b","label":"1","x":74,"y":21},{"id":"c","label":"1","x":26,"y":37,"st":"ok"},{"id":"d","label":"0","x":74,"y":37},{"id":"e","label":"0","x":14,"y":53,"sub":"2"},{"id":"f","label":"1","x":38,"y":53,"st":"cur","sub":"3"},{"id":"g","label":"1","x":74,"y":53,"sub":"5"}],"edges":[{"a":"r","b":"a","st":"ok"},{"a":"r","b":"b"},{"a":"a","b":"c","st":"no"},{"a":"b","b":"d"},{"a":"c","b":"e"},{"a":"c","b":"f","st":"ok"},{"a":"d","b":"g"}]}],"vars":{"x":"110","xor":"101 = 5"}},{"note":"6 XOR 3 is 5. The others give 4 and 3, so this is the best. Three steps, however many numbers are stored.","rows":[{"k":"graph","h":62,"nodes":[{"id":"r","label":"•","x":50,"y":6},{"id":"a","label":"0","x":26,"y":21},{"id":"b","label":"1","x":74,"y":21},{"id":"c","label":"1","x":26,"y":37},{"id":"d","label":"0","x":74,"y":37},{"id":"e","label":"0","x":14,"y":53,"sub":"2"},{"id":"f","label":"1","x":38,"y":53,"st":"ok","sub":"3"},{"id":"g","label":"1","x":74,"y":53,"sub":"5"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"c","b":"e"},{"a":"c","b":"f"},{"a":"d","b":"g"}]}],"vars":{"6^2":4,"6^3":5,"6^5":3}}]},
-  {"at":"Worked example","type":"type","title":"The heart of the prefix function","prompt":"Write the fallback to the next shorter border, and what happens when the letters match.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string s = \"aabaaab\"; int n = s.size(); vector<int> pi(n, 0); for (int i = 1; i < n; i++) {","code":"int k = pi[i - 1];\nwhile (k > 0 && s[i] != s[k])\n    k = [[pi[k - 1]]];\nif (s[i] == s[k]) [[k++||++k||k += 1||k = k + 1]];\npi[i] = k;","post":"} cout << pi[n - 1]; }","hint":"A border of length `k` ends at index `k - 1`. What is the longest border of that piece?","why":"The next candidate is the longest border of the border. Trying `k - 1` instead would test lengths that aren't borders at all."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"`aa` occurs twice in `aaa`. This program forgets the `#` between them. What does it print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string p = \"aa\", t = \"aaa\", s = p + t;\n    vector<int> pi(s.size(), 0);\n    int hits = 0;\n    for (int i = 1; i < (int)s.size(); i++) {\n        int k = pi[i - 1];\n        while (k > 0 && s[i] != s[k]) k = pi[k - 1];\n        if (s[i] == s[k]) k++;\n        pi[i] = k;\n        if (k == (int)p.size()) hits++;\n    }\n    cout << hits;\n}","opts":["2","3","1","0"],"a":2,"why":"The joined string is `aaaaa`, and `pi` is 0 1 2 3 4. The border grows straight past 2, so `k == 2` is true only once. A `#` in between caps every border at the length of the pattern, and then both matches show up.","run":{}}
-] }
+{
+ "items": [
+  {
+   "at": "Borders: how a string overlaps itself",
+   "type": "predict",
+   "q": "Which lengths are borders of `ababa`?",
+   "opts": [
+    "1 and 3",
+    "1, 3 and 5",
+    "Only 3",
+    "2 and 4"
+   ],
+   "a": 0,
+   "why": "`a` and `aba` both start and end the string. The two copies of `aba` share a letter, and that's allowed. Length 5 is the whole string, and a border has to be shorter than that."
+  },
+  {
+   "at": "The prefix function",
+   "type": "viz",
+   "algo": "kmp",
+   "input": {
+    "s": "ababac"
+   },
+   "title": "One mismatch, several fallbacks",
+   "say": "The first five letters go smoothly. Watch the final c, where we fall back to a shorter border more than once."
+  },
+  {
+   "at": "The prefix function",
+   "type": "lab",
+   "lab": "kmp",
+   "input": {
+    "s": "abaabab"
+   }
+  },
+  {
+   "at": "The Z-function",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Reuse what the window already knows",
+   "say": "Watch position 5. It gets its first match without comparing anything.",
+   "frames": [
+    {
+     "note": "z of i asks: starting at position i, how many letters match the start of the string? Position 0 is skipped by convention.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "a",
+        "a",
+        "b",
+        "x",
+        "a",
+        "a",
+        "b"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "z",
+       "cells": [
+        "-",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "Window: none yet"
+      }
+     ]
+    },
+    {
+     "note": "Position 1: a matches a, then b against a fails. So z is 1, and the window covers just position 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "a",
+        "a",
+        "b",
+        "x",
+        "a",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "no"
+       },
+       "ptr": {
+        "1": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "z",
+       "cells": [
+        "-",
+        1,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "Window: position 1"
+      }
+     ]
+    },
+    {
+     "note": "Positions 2 and 3 hold b and x. Neither equals the first letter, so both get 0.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "a",
+        "a",
+        "b",
+        "x",
+        "a",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "win",
+        "2": "no",
+        "3": "no"
+       },
+       "ptr": {
+        "3": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "z",
+       "cells": [
+        "-",
+        1,
+        0,
+        0,
+        "",
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "Window: position 1"
+      }
+     ]
+    },
+    {
+     "note": "Position 4: a a b matches the first three letters, and then the string ends. z is 3, and the window now covers positions 4 to 6.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "a",
+        "a",
+        "b",
+        "x",
+        "a",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "4": "win",
+        "5": "win",
+        "6": "win"
+       },
+       "ptr": {
+        "4": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "z",
+       "cells": [
+        "-",
+        1,
+        0,
+        0,
+        3,
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "Window: positions 4 to 6, a copy of positions 0 to 2"
+      }
+     ]
+    },
+    {
+     "note": "Now position 5. It sits inside the window, and the window is a copy of the start.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "a",
+        "a",
+        "b",
+        "x",
+        "a",
+        "a",
+        "b"
+       ],
+       "st": {
+        "1": "cur",
+        "4": "win",
+        "5": "cur",
+        "6": "win"
+       },
+       "ptr": {
+        "1": "twin",
+        "5": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "z",
+       "cells": [
+        "-",
+        1,
+        0,
+        0,
+        3,
+        "",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "Window: positions 4 to 6, a copy of positions 0 to 2"
+      }
+     ],
+     "ask": {
+      "q": "Which value we already know tells us about position 5?",
+      "opts": [
+       "z at position 1",
+       "z at position 4",
+       "z at position 0"
+      ],
+      "a": 0,
+      "why": "Position 5 is one step into the window, so it is a copy of position 1. Whatever matched there matches here too, as long as we stay inside the window."
+     }
+    },
+    {
+     "note": "z at position 1 is 1, so we start from 1 for free. We only compare what comes next: b against a fails. z is 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "a",
+        "a",
+        "b",
+        "x",
+        "a",
+        "a",
+        "b"
+       ],
+       "st": {
+        "1": "no",
+        "4": "win",
+        "5": "ok",
+        "6": "no"
+       },
+       "ptr": {
+        "5": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "z",
+       "cells": [
+        "-",
+        1,
+        0,
+        0,
+        3,
+        1,
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "Window: positions 4 to 6"
+      }
+     ]
+    },
+    {
+     "note": "Position 6 is a copy of position 2, which has 0. One comparison, b against a, confirms it. Done.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "a",
+        "a",
+        "b",
+        "x",
+        "a",
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "no",
+        "4": "win",
+        "5": "win",
+        "6": "no"
+       },
+       "ptr": {
+        "6": "i"
+       },
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "z",
+       "cells": [
+        "-",
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "text",
+       "t": "Window: positions 4 to 6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The Z-function",
+   "type": "trace",
+   "title": "What do we get for free?",
+   "say": "The string is `aabaaab`. At each position, first work out what the window gives you for free (`start`), then how far the match really goes.",
+   "code": "for (int i = 1, l = 0, r = 0; i < n; i++) {\n    int start = 0;\n    if (i < r) start = min(r - i, z[i - l]);\n    z[i] = start;\n    while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;\n    if (i + z[i] > r) { l = i; r = i + z[i]; }\n}\ncout << z[4];",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string s = \"aabaaab\"; int n = 7; vector<int> z(7, 0);",
+   "post": "}",
+   "watch": {
+    "4": [
+     "s",
+     "z",
+     "i",
+     "l",
+     "r",
+     "start"
+    ],
+    "6": [
+     "s",
+     "i",
+     "z[i]"
+    ]
+   },
+   "ask": [
+    "start",
+    "z[i]"
+   ],
+   "why": "At i = 4 the window gave only 1, but the match went on to 3, past the window's edge. The free part is a safe start. The comparisons beyond it move `r` forward, and that's why the total stays linear.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "s": "aabaaab",
+      "z": "0 0 0 0 0 0 0",
+      "i": "1",
+      "l": "0",
+      "r": "0",
+      "start": "0"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "aabaaab",
+      "i": "1",
+      "z[i]": "1"
+     },
+     "ask": "z[i]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "s": "aabaaab",
+      "z": "0 1 0 0 0 0 0",
+      "i": "2",
+      "l": "1",
+      "r": "2",
+      "start": "0"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "aabaaab",
+      "i": "2",
+      "z[i]": "0"
+     },
+     "ask": "z[i]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "s": "aabaaab",
+      "z": "0 1 0 0 0 0 0",
+      "i": "3",
+      "l": "1",
+      "r": "2",
+      "start": "0"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "aabaaab",
+      "i": "3",
+      "z[i]": "2"
+     },
+     "ask": "z[i]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "s": "aabaaab",
+      "z": "0 1 0 2 0 0 0",
+      "i": "4",
+      "l": "3",
+      "r": "5",
+      "start": "1"
+     },
+     "ask": "start"
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "aabaaab",
+      "i": "4",
+      "z[i]": "3"
+     },
+     "ask": "z[i]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "s": "aabaaab",
+      "z": "0 1 0 2 3 0 0",
+      "i": "5",
+      "l": "4",
+      "r": "7",
+      "start": "1"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "aabaaab",
+      "i": "5",
+      "z[i]": "1"
+     },
+     "ask": "z[i]"
+    },
+    {
+     "l": 4,
+     "v": {
+      "s": "aabaaab",
+      "z": "0 1 0 2 3 1 0",
+      "i": "6",
+      "l": "4",
+      "r": "7",
+      "start": "0"
+     },
+     "ask": "start"
+    },
+    {
+     "l": 6,
+     "v": {
+      "s": "aabaaab",
+      "i": "6",
+      "z[i]": "0"
+     },
+     "ask": "z[i]"
+    }
+   ],
+   "stamp": 448
+  },
+  {
+   "at": "Borders and periods are the same thing",
+   "type": "predict",
+   "q": "The longest border of `aabaa` has length 2. What is its smallest period?",
+   "opts": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 1,
+   "why": "Period = length − border = 5 − 2 = 3. Check it: the block `aab` repeats as `aab` `aa`, with the last copy cut short. If you picked 2, that's the border itself, not the distance you slide."
+  },
+  {
+   "at": "Tries",
+   "type": "viz",
+   "algo": "trie",
+   "input": {
+    "s": "car cat do"
+   },
+   "title": "Words that share a path",
+   "say": "Watch the second word. It reuses the path for c and a, and adds only one new node."
+  },
+  {
+   "at": "Tries",
+   "type": "lab",
+   "lab": "trie",
+   "input": {
+    "w": [
+     "ten",
+     "tea",
+     "to",
+     "inn",
+     "in",
+     "team"
+    ]
+   }
+  },
+  {
+   "at": "The binary trie and maximum XOR",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Find the best XOR partner for 6",
+   "say": "The trie holds 2, 3 and 5, highest bit at the top. At every level we would like the opposite bit.",
+   "frames": [
+    {
+     "note": "Three numbers, three bits each: 2 is 0 1 0, 3 is 0 1 1, 5 is 1 0 1. We want the one that gives the largest XOR with 6, which is 1 1 0.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "•",
+         "x": 50,
+         "y": 6
+        },
+        {
+         "id": "a",
+         "label": "0",
+         "x": 26,
+         "y": 21
+        },
+        {
+         "id": "b",
+         "label": "1",
+         "x": 74,
+         "y": 21
+        },
+        {
+         "id": "c",
+         "label": "1",
+         "x": 26,
+         "y": 37
+        },
+        {
+         "id": "d",
+         "label": "0",
+         "x": 74,
+         "y": 37
+        },
+        {
+         "id": "e",
+         "label": "0",
+         "x": 14,
+         "y": 53,
+         "sub": "2"
+        },
+        {
+         "id": "f",
+         "label": "1",
+         "x": 38,
+         "y": 53,
+         "sub": "3"
+        },
+        {
+         "id": "g",
+         "label": "1",
+         "x": 74,
+         "y": 53,
+         "sub": "5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "c",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "g"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Highest bit. 6 has a 1 here, so we want a 0.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "•",
+         "x": 50,
+         "y": 6,
+         "st": "cur"
+        },
+        {
+         "id": "a",
+         "label": "0",
+         "x": 26,
+         "y": 21
+        },
+        {
+         "id": "b",
+         "label": "1",
+         "x": 74,
+         "y": 21
+        },
+        {
+         "id": "c",
+         "label": "1",
+         "x": 26,
+         "y": 37
+        },
+        {
+         "id": "d",
+         "label": "0",
+         "x": 74,
+         "y": 37
+        },
+        {
+         "id": "e",
+         "label": "0",
+         "x": 14,
+         "y": 53,
+         "sub": "2"
+        },
+        {
+         "id": "f",
+         "label": "1",
+         "x": 38,
+         "y": 53,
+         "sub": "3"
+        },
+        {
+         "id": "g",
+         "label": "1",
+         "x": 74,
+         "y": 53,
+         "sub": "5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "c",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "g"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "x": "110",
+      "xor": "???"
+     },
+     "ask": {
+      "q": "The 0 side leads to 2 and 3, the 1 side to 5. Where do we go?",
+      "opts": [
+       "To 0, always",
+       "To 1, since 5 is the bigger number",
+       "We must try both"
+      ],
+      "a": 0,
+      "why": "Going to 0 makes this bit of the XOR a 1, worth 4. The two lower bits together are worth at most 3, so nothing further down can make up for losing it."
+     }
+    },
+    {
+     "note": "We go to 0, and the top bit of the result is 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "•",
+         "x": 50,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": "a",
+         "label": "0",
+         "x": 26,
+         "y": 21,
+         "st": "cur"
+        },
+        {
+         "id": "b",
+         "label": "1",
+         "x": 74,
+         "y": 21
+        },
+        {
+         "id": "c",
+         "label": "1",
+         "x": 26,
+         "y": 37
+        },
+        {
+         "id": "d",
+         "label": "0",
+         "x": 74,
+         "y": 37
+        },
+        {
+         "id": "e",
+         "label": "0",
+         "x": 14,
+         "y": 53,
+         "sub": "2"
+        },
+        {
+         "id": "f",
+         "label": "1",
+         "x": 38,
+         "y": 53,
+         "sub": "3"
+        },
+        {
+         "id": "g",
+         "label": "1",
+         "x": 74,
+         "y": 53,
+         "sub": "5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a",
+         "st": "ok"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "c",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "g"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "x": "110",
+      "xor": "1??"
+     }
+    },
+    {
+     "note": "Middle bit. 6 has a 1, so we want a 0 again. But there is only a 1 below us. We take it, and this bit of the result is 0.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "•",
+         "x": 50,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": "a",
+         "label": "0",
+         "x": 26,
+         "y": 21,
+         "st": "ok"
+        },
+        {
+         "id": "b",
+         "label": "1",
+         "x": 74,
+         "y": 21
+        },
+        {
+         "id": "c",
+         "label": "1",
+         "x": 26,
+         "y": 37,
+         "st": "cur"
+        },
+        {
+         "id": "d",
+         "label": "0",
+         "x": 74,
+         "y": 37
+        },
+        {
+         "id": "e",
+         "label": "0",
+         "x": 14,
+         "y": 53,
+         "sub": "2"
+        },
+        {
+         "id": "f",
+         "label": "1",
+         "x": 38,
+         "y": 53,
+         "sub": "3"
+        },
+        {
+         "id": "g",
+         "label": "1",
+         "x": 74,
+         "y": 53,
+         "sub": "5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a",
+         "st": "ok"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c",
+         "st": "no"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "c",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "g"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "x": "110",
+      "xor": "10?"
+     }
+    },
+    {
+     "note": "Lowest bit. 6 has a 0, so we want a 1, and it exists. We land on 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "•",
+         "x": 50,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": "a",
+         "label": "0",
+         "x": 26,
+         "y": 21,
+         "st": "ok"
+        },
+        {
+         "id": "b",
+         "label": "1",
+         "x": 74,
+         "y": 21
+        },
+        {
+         "id": "c",
+         "label": "1",
+         "x": 26,
+         "y": 37,
+         "st": "ok"
+        },
+        {
+         "id": "d",
+         "label": "0",
+         "x": 74,
+         "y": 37
+        },
+        {
+         "id": "e",
+         "label": "0",
+         "x": 14,
+         "y": 53,
+         "sub": "2"
+        },
+        {
+         "id": "f",
+         "label": "1",
+         "x": 38,
+         "y": 53,
+         "st": "cur",
+         "sub": "3"
+        },
+        {
+         "id": "g",
+         "label": "1",
+         "x": 74,
+         "y": 53,
+         "sub": "5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a",
+         "st": "ok"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c",
+         "st": "no"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "c",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "f",
+         "st": "ok"
+        },
+        {
+         "a": "d",
+         "b": "g"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "x": "110",
+      "xor": "101 = 5"
+     }
+    },
+    {
+     "note": "6 XOR 3 is 5. The others give 4 and 3, so this is the best. Three steps, however many numbers are stored.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "•",
+         "x": 50,
+         "y": 6
+        },
+        {
+         "id": "a",
+         "label": "0",
+         "x": 26,
+         "y": 21
+        },
+        {
+         "id": "b",
+         "label": "1",
+         "x": 74,
+         "y": 21
+        },
+        {
+         "id": "c",
+         "label": "1",
+         "x": 26,
+         "y": 37
+        },
+        {
+         "id": "d",
+         "label": "0",
+         "x": 74,
+         "y": 37
+        },
+        {
+         "id": "e",
+         "label": "0",
+         "x": 14,
+         "y": 53,
+         "sub": "2"
+        },
+        {
+         "id": "f",
+         "label": "1",
+         "x": 38,
+         "y": 53,
+         "st": "ok",
+         "sub": "3"
+        },
+        {
+         "id": "g",
+         "label": "1",
+         "x": 74,
+         "y": 53,
+         "sub": "5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "c",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "g"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "6^2": 4,
+      "6^3": 5,
+      "6^5": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "The heart of the prefix function",
+   "prompt": "Write the fallback to the next shorter border, and what happens when the letters match.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string s = \"aabaaab\"; int n = s.size(); vector<int> pi(n, 0); for (int i = 1; i < n; i++) {",
+   "code": "int k = pi[i - 1];\nwhile (k > 0 && s[i] != s[k])\n    k = [[pi[k - 1]]];\nif (s[i] == s[k]) [[k++||++k||k += 1||k = k + 1]];\npi[i] = k;",
+   "post": "} cout << pi[n - 1]; }",
+   "hint": "A border of length `k` ends at index `k - 1`. What is the longest border of that piece?",
+   "why": "The next candidate is the longest border of the border. Trying `k - 1` instead would test lengths that aren't borders at all."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "One string or many?",
+   "say": "Pick the tool from this lesson that fits the question.",
+   "bins": [
+    "Prefix function or Z",
+    "Letter trie",
+    "Binary trie"
+   ],
+   "items": [
+    [
+     "All positions where one pattern occurs in a text",
+     0,
+     "One fixed pattern: join it to the text with a separator."
+    ],
+    [
+     "How many dictionary words start with `pre`?",
+     1,
+     "Walk down p, r, e and read the counter in that node."
+    ],
+    [
+     "The pair of numbers with the largest XOR",
+     2,
+     "Store the numbers bit by bit, and always try to step to the opposite bit."
+    ],
+    [
+     "The shortest block that builds the whole string by repetition",
+     0,
+     "Blocks are periods, and a period is the length minus a border."
+    ],
+    [
+     "From each position of a text: which of 10,000 words start here?",
+     1,
+     "With so many words, one pass per pattern is too much. One walk down the trie finds them all."
+    ],
+    [
+     "The largest XOR of any stretch of an array",
+     2,
+     "Take prefix XORs. Every stretch is a pair of them, so this is the best-pair question again."
+    ],
+    [
+     "The longest beginning of a string that is also its ending",
+     0,
+     "That's the longest border, the last entry of the prefix function."
+    ]
+   ],
+   "why": "A string compared with itself or with one pattern: prefix function or Z. Many words: a trie. Numbers and XOR: a trie of bits."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "`aa` occurs twice in `aaa`. This program forgets the `#` between them. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string p = \"aa\", t = \"aaa\", s = p + t;\n    vector<int> pi(s.size(), 0);\n    int hits = 0;\n    for (int i = 1; i < (int)s.size(); i++) {\n        int k = pi[i - 1];\n        while (k > 0 && s[i] != s[k]) k = pi[k - 1];\n        if (s[i] == s[k]) k++;\n        pi[i] = k;\n        if (k == (int)p.size()) hits++;\n    }\n    cout << hits;\n}",
+   "opts": [
+    "2",
+    "3",
+    "1",
+    "0"
+   ],
+   "a": 2,
+   "why": "The joined string is `aaaaa`, and `pi` is 0 1 2 3 4. The border grows straight past 2, so `k == 2` is true only once. A `#` in between caps every border at the length of the pattern, and then both matches show up.",
+   "run": {}
+  }
+ ]
+}

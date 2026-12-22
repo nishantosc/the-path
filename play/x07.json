@@ -1,10 +1,514 @@
-{ "items": [
-  {"at":"Tool 1: the neighbour swap gives you the comparator","type":"predict","q":"Now jobs have weights: a job costs its weight times its finish time. Job a takes 2 minutes with weight 1. Job b takes 5 minutes with weight 4. Which goes first?","opts":["a, it's shorter","b, even though it's longer","Both orders cost the same"],"a":1,"why":"Work out both orders. a then b: 1·2 + 4·7 = 30. b then a: 4·5 + 1·7 = 27. The long job wins because every minute it waits costs four times as much. The worked example turns this into a rule."},
-  {"at":"Tool 2: regret greedy (take it now, undo later)","type":"viz","algo":"custom","title":"Drink now, regret later","say":"A new row of potions. Health may never drop below zero, and we want to drink as many as possible. When it goes wrong, look for the potion you'd most like to give back.","frames":[{"note":"We drink the 5. Health is 5.","rows":[{"k":"arr","label":"potions","cells":[5,-4,-2,-1,-2],"st":{"0":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"drunk so far, worst first","cells":[5],"st":{},"ptr":{"0":"top"},"idx":false}],"vars":{"health":5,"count":1}},{"note":"We drink the minus 4 as well. Health is 1, which is still allowed.","rows":[{"k":"arr","label":"potions","cells":[5,-4,-2,-1,-2],"st":{"0":"dim","1":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"drunk so far, worst first","cells":[-4,5],"st":{},"ptr":{"0":"top"},"idx":false}],"vars":{"health":1,"count":2}},{"note":"Now minus 2. Health would be minus 1, so one potion has to go.","rows":[{"k":"arr","label":"potions","cells":[5,-4,-2,-1,-2],"st":{"0":"dim","1":"dim","2":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"drunk so far, worst first","cells":[-4,-2,5],"st":{"0":"no"},"ptr":{"0":"top"},"idx":false}],"vars":{"health":-1,"count":3},"ask":{"q":"Which potion do we give back?","opts":["The minus 2 we just drank","The minus 4 from earlier","The 5"],"a":1,"why":"Every undo costs one potion, whichever we pick. Giving back the minus 4 leaves us with the most health."}},{"note":"Without the minus 4, health is 3. If we had dropped the newest one, it would only be 1.","rows":[{"k":"arr","label":"potions","cells":[5,-4,-2,-1,-2],"st":{"0":"dim","1":"dim","2":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"drunk so far, worst first","cells":[-2,5],"st":{"0":"ok"},"ptr":{"0":"top"},"idx":false}],"vars":{"health":3,"count":2}},{"note":"Minus 1 is no problem. Health is 2.","rows":[{"k":"arr","label":"potions","cells":[5,-4,-2,-1,-2],"st":{"0":"dim","1":"dim","2":"dim","3":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"drunk so far, worst first","cells":[-2,-1,5],"st":{},"ptr":{"0":"top"},"idx":false}],"vars":{"health":2,"count":3}},{"note":"The last minus 2 just fits. Health is 0, and we drank 4 potions. That extra health from the undo paid for this one.","rows":[{"k":"arr","label":"potions","cells":[5,-4,-2,-1,-2],"st":{"0":"dim","1":"dim","2":"dim","3":"dim","4":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"drunk so far, worst first","cells":[-2,-2,-1,5],"st":{"0":"ok","1":"ok","2":"ok","3":"ok"},"ptr":{"0":"top"},"idx":false}],"vars":{"health":0,"count":4}}]},
-  {"at":"Tool 3: greedy with a multiset","type":"predict","q":"Three customers each get the most expensive ticket they can afford. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    multiset<int> tickets = {3, 5, 5, 8};\n    for (int money : {6, 5, 5}) {\n        auto it = tickets.upper_bound(money);\n        if (it == tickets.begin()) { cout << \"- \"; continue; }\n        --it;\n        cout << *it << ' ';\n        tickets.erase(it);\n    }\n}","opts":["5 3 3","5 3 -","5 5 3","5 5 -"],"a":2,"why":"There are two tickets at price 5, and erasing by **iterator** removes only one of them. So the second customer still gets a 5, and the third falls back to 3. With `erase(5)`, both would vanish at once.","run":{}},
-  {"at":"Tool 3: greedy with a multiset","type":"type","title":"Largest slot that fits","prompt":"Take the largest value that is at most `x` out of the multiset, and remove just one copy. If nothing fits, do nothing.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ multiset<int> ms = {3,5,5,8}; int x = 6;","code":"auto it = [[ms.upper_bound(x)]];\nif ([[it != ms.begin()||ms.begin() != it]]) {\n    --it;\n    [[ms.erase(it)]];\n}","post":"cout << ms.size(); }","hint":"First jump to the first value that's too big, then step back.","why":"The check comes before `--it`, because stepping back from `begin()` is undefined behaviour. That's the case where every slot is too big."},
-  {"at":"Worked example","type":"type","title":"The comparator from the proof","prompt":"Job `a` goes first when its time per weight is smaller: t[a] / w[a] < t[b] / w[b]. Write it **without** division.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<long long> t = {3,1,2}, w = {1,2,2}; vector<int> order = {0,1,2};","code":"sort(order.begin(), order.end(), [&](int a, int b) {\n    return [[t[a] * w[b] < t[b] * w[a]||t[a] * w[b] < w[a] * t[b]||w[b] * t[a] < w[a] * t[b]||w[b] * t[a] < t[b] * w[a]||t[b] * w[a] > t[a] * w[b]||w[a] * t[b] > t[a] * w[b]||w[a] * t[b] > w[b] * t[a]||t[b] * w[a] > w[b] * t[a]]];\n});","post":"cout << order[0]; }","hint":"Multiply both sides by both weights.","why":"Weights are positive, so the sign keeps its direction. Everything stays a whole number, and two equal ratios can't be torn apart by rounding."},
-  {"at":"The template","type":"order","title":"A regret heap for time","prompt":"Tasks come in one by one, and you have `T` minutes in total. Keep as many tasks as possible. When you go over, drop the longest one.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long T = 10, time = 0; vector<long long> tasks = {4,7,3}; priority_queue<long long> taken;","lines":["for (long long x : tasks) {","    time += x; taken.push(x);","    if (time > T) {","        time -= taken.top();","        taken.pop();","    }","}"],"extra":["        time -= x;"],"post":"cout << taken.size(); }","hint":"The task to drop may be an old one.","why":"Take first, repair second. Read `top()` before `pop()`, or you lose the number you need to subtract. Subtracting `x` would assume that the newest task is always the worst."},
-  {"at":"The template","type":"predict","q":"Free tables are in a multiset by number of seats: {2, 4, 4, 6}. A group of 3 arrives, and you want the **smallest** table that fits. Which call finds it?","opts":["`upper_bound(3)`, then one step back","`lower_bound(3)`","`begin()`"],"a":1,"why":"This is the mirror image of \"largest that fits\". `lower_bound(3)` gives the first table with at least 3 seats, here a 4. One step back would hand them the table for 2."},
-  {"at":"Common traps (and how to dodge them)","type":"recall","q":"You guessed a greedy order, and the sample passes. How do you find out whether the rule is really right before you submit?","answer":"Samples are often too small to tell two rules apart. Do the **neighbour swap** on paper: compare a then b with b then a, and see which inequality is left. Or write a tiny brute force with `next_permutation` and compare it with your greedy on random small inputs."}
-] }
+{
+ "items": [
+  {
+   "at": "Tool 1: the neighbour swap gives you the comparator",
+   "type": "predict",
+   "q": "Now jobs have weights: a job costs its weight times its finish time. Job a takes 2 minutes with weight 1. Job b takes 5 minutes with weight 4. Which goes first?",
+   "opts": [
+    "a, it's shorter",
+    "b, even though it's longer",
+    "Both orders cost the same"
+   ],
+   "a": 1,
+   "why": "Work out both orders. a then b: 1·2 + 4·7 = 30. b then a: 4·5 + 1·7 = 27. The long job wins because every minute it waits costs four times as much. The worked example turns this into a rule."
+  },
+  {
+   "at": "Tool 2: regret greedy (take it now, undo later)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Drink now, regret later",
+   "say": "A new row of potions. Health may never drop below zero, and we want to drink as many as possible. When it goes wrong, look for the potion you'd most like to give back.",
+   "frames": [
+    {
+     "note": "We drink the 5. Health is 5.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "potions",
+       "cells": [
+        5,
+        -4,
+        -2,
+        -1,
+        -2
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "drunk so far, worst first",
+       "cells": [
+        5
+       ],
+       "st": {},
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "health": 5,
+      "count": 1
+     }
+    },
+    {
+     "note": "We drink the minus 4 as well. Health is 1, which is still allowed.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "potions",
+       "cells": [
+        5,
+        -4,
+        -2,
+        -1,
+        -2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "drunk so far, worst first",
+       "cells": [
+        -4,
+        5
+       ],
+       "st": {},
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "health": 1,
+      "count": 2
+     }
+    },
+    {
+     "note": "Now minus 2. Health would be minus 1, so one potion has to go.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "potions",
+       "cells": [
+        5,
+        -4,
+        -2,
+        -1,
+        -2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "drunk so far, worst first",
+       "cells": [
+        -4,
+        -2,
+        5
+       ],
+       "st": {
+        "0": "no"
+       },
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "health": -1,
+      "count": 3
+     },
+     "ask": {
+      "q": "Which potion do we give back?",
+      "opts": [
+       "The minus 2 we just drank",
+       "The minus 4 from earlier",
+       "The 5"
+      ],
+      "a": 1,
+      "why": "Every undo costs one potion, whichever we pick. Giving back the minus 4 leaves us with the most health."
+     }
+    },
+    {
+     "note": "Without the minus 4, health is 3. If we had dropped the newest one, it would only be 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "potions",
+       "cells": [
+        5,
+        -4,
+        -2,
+        -1,
+        -2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "drunk so far, worst first",
+       "cells": [
+        -2,
+        5
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "health": 3,
+      "count": 2
+     }
+    },
+    {
+     "note": "Minus 1 is no problem. Health is 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "potions",
+       "cells": [
+        5,
+        -4,
+        -2,
+        -1,
+        -2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "drunk so far, worst first",
+       "cells": [
+        -2,
+        -1,
+        5
+       ],
+       "st": {},
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "health": 2,
+      "count": 3
+     }
+    },
+    {
+     "note": "The last minus 2 just fits. Health is 0, and we drank 4 potions. That extra health from the undo paid for this one.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "potions",
+       "cells": [
+        5,
+        -4,
+        -2,
+        -1,
+        -2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "drunk so far, worst first",
+       "cells": [
+        -2,
+        -2,
+        -1,
+        5
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "health": 0,
+      "count": 4
+     }
+    }
+   ]
+  },
+  {
+   "at": "Tool 2: regret greedy (take it now, undo later)",
+   "type": "trace",
+   "title": "The same trick, with time",
+   "say": "Now we do tasks of 6, 3, 4, 2, 5 and 1 minutes, but only have 10 minutes. Take each task, and give back the longest one when we go over.",
+   "code": "for (int x : tasks) {\n    used += x; taken.push(x);\n    if (used > T) {\n        used -= taken.top();\n        taken.pop();\n    }\n    cout << taken.size() << ' ';\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> tasks = {6, 3, 4, 2, 5, 1}; int T = 10, used = 0;\n    priority_queue<int> taken;",
+   "post": "}",
+   "watch": {
+    "4": [
+     "x",
+     "used",
+     "taken.top()"
+    ],
+    "7": [
+     "x",
+     "used",
+     "taken.size()"
+    ]
+   },
+   "ask": [
+    "taken.top()",
+    "used",
+    "taken.size()"
+   ],
+   "why": "We gave back an old task the first time (6) and the newest one the second time (5). The heap doesn't care when a task came in, only how long it is. We finish with four tasks: 3, 4, 2 and 1.",
+   "turns": [
+    {
+     "l": 7,
+     "v": {
+      "x": "6",
+      "used": "6",
+      "taken.size()": "1"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "3",
+      "used": "9",
+      "taken.size()": "2"
+     },
+     "ask": "used"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "4",
+      "used": "13",
+      "taken.top()": "6"
+     },
+     "ask": "taken.top()"
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "4",
+      "used": "7",
+      "taken.size()": "2"
+     },
+     "ask": "used"
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "2",
+      "used": "9",
+      "taken.size()": "3"
+     },
+     "ask": "used"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "5",
+      "used": "14",
+      "taken.top()": "5"
+     },
+     "ask": "taken.top()"
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "5",
+      "used": "9",
+      "taken.size()": "3"
+     },
+     "ask": "used"
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "1",
+      "used": "10",
+      "taken.size()": "4"
+     },
+     "ask": "used"
+    }
+   ],
+   "stamp": 409
+  },
+  {
+   "at": "Tool 3: greedy with a multiset",
+   "type": "predict",
+   "q": "Three customers each get the most expensive ticket they can afford. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    multiset<int> tickets = {3, 5, 5, 8};\n    for (int money : {6, 5, 5}) {\n        auto it = tickets.upper_bound(money);\n        if (it == tickets.begin()) { cout << \"- \"; continue; }\n        --it;\n        cout << *it << ' ';\n        tickets.erase(it);\n    }\n}",
+   "opts": [
+    "5 3 3",
+    "5 3 -",
+    "5 5 3",
+    "5 5 -"
+   ],
+   "a": 2,
+   "why": "There are two tickets at price 5, and erasing by **iterator** removes only one of them. So the second customer still gets a 5, and the third falls back to 3. With `erase(5)`, both would vanish at once.",
+   "run": {}
+  },
+  {
+   "at": "Tool 3: greedy with a multiset",
+   "type": "type",
+   "title": "Largest slot that fits",
+   "prompt": "Take the largest value that is at most `x` out of the multiset, and remove just one copy. If nothing fits, do nothing.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ multiset<int> ms = {3,5,5,8}; int x = 6;",
+   "code": "auto it = [[ms.upper_bound(x)]];\nif ([[it != ms.begin()||ms.begin() != it]]) {\n    --it;\n    [[ms.erase(it)]];\n}",
+   "post": "cout << ms.size(); }",
+   "hint": "First jump to the first value that's too big, then step back.",
+   "why": "The check comes before `--it`, because stepping back from `begin()` is undefined behaviour. That's the case where every slot is too big."
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "The comparator from the proof",
+   "prompt": "Job `a` goes first when its time per weight is smaller: t[a] / w[a] < t[b] / w[b]. Write it **without** division.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<long long> t = {3,1,2}, w = {1,2,2}; vector<int> order = {0,1,2};",
+   "code": "sort(order.begin(), order.end(), [&](int a, int b) {\n    return [[t[a] * w[b] < t[b] * w[a]||t[a] * w[b] < w[a] * t[b]||w[b] * t[a] < w[a] * t[b]||w[b] * t[a] < t[b] * w[a]||t[b] * w[a] > t[a] * w[b]||w[a] * t[b] > t[a] * w[b]||w[a] * t[b] > w[b] * t[a]||t[b] * w[a] > w[b] * t[a]]];\n});",
+   "post": "cout << order[0]; }",
+   "hint": "Multiply both sides by both weights.",
+   "why": "Weights are positive, so the sign keeps its direction. Everything stays a whole number, and two equal ratios can't be torn apart by rounding."
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "A regret heap for time",
+   "prompt": "Tasks come in one by one, and you have `T` minutes in total. Keep as many tasks as possible. When you go over, drop the longest one.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long T = 10, time = 0; vector<long long> tasks = {4,7,3}; priority_queue<long long> taken;",
+   "lines": [
+    "for (long long x : tasks) {",
+    "    time += x; taken.push(x);",
+    "    if (time > T) {",
+    "        time -= taken.top();",
+    "        taken.pop();",
+    "    }",
+    "}"
+   ],
+   "extra": [
+    "        time -= x;"
+   ],
+   "post": "cout << taken.size(); }",
+   "hint": "The task to drop may be an old one.",
+   "why": "Take first, repair second. Read `top()` before `pop()`, or you lose the number you need to subtract. Subtracting `x` would assume that the newest task is always the worst."
+  },
+  {
+   "at": "The template",
+   "type": "predict",
+   "q": "Free tables are in a multiset by number of seats: {2, 4, 4, 6}. A group of 3 arrives, and you want the **smallest** table that fits. Which call finds it?",
+   "opts": [
+    "`upper_bound(3)`, then one step back",
+    "`lower_bound(3)`",
+    "`begin()`"
+   ],
+   "a": 1,
+   "why": "This is the mirror image of \"largest that fits\". `lower_bound(3)` gives the first table with at least 3 seats, here a 4. One step back would hand them the table for 2."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which of the three tools?",
+   "say": "Look for what you're allowed to choose: an order, what to give back, or a slot.",
+   "bins": [
+    "Neighbour swap",
+    "Regret heap",
+    "Multiset"
+   ],
+   "items": [
+    [
+     "Boxes of different widths stand in a row. Each one pays its own weight times its distance from the door. Choose the cheapest order.",
+     0,
+     "You choose an order, and swapping two neighbours changes only those two."
+    ],
+    [
+     "You pass 100 huts in a fixed order. Some cost money, some give money. Never go below 0, and visit as many as possible.",
+     1,
+     "A running total must stay within a limit. Visit all, and undo the most expensive one when it breaks."
+    ],
+    [
+     "Each group gets the smallest free table that is big enough.",
+     2,
+     "Find the first value that is at least x, then remove one copy."
+    ],
+    [
+     "Courses have a length and a last day. Finish as many courses as possible.",
+     1,
+     "Go by last day, take each course, and drop the longest one when you're late."
+    ],
+    [
+     "Tasks have lengths and due dates. You must do **all** of them, and each one scores its due date minus the day it's finished.",
+     0,
+     "The due dates look like the courses, but nothing is ever dropped. Only the order is left to choose, and the shortest goes first."
+    ],
+    [
+     "Each film goes to the friend who becomes free as late as possible, but still in time.",
+     2,
+     "That's the largest value that fits. The friends who are free early stay available."
+    ],
+    [
+     "Put number cards side by side so that the long number they form is as large as possible.",
+     0,
+     "Compare \"a then b\" with \"b then a\", and that comparison is your sorting rule."
+    ]
+   ],
+   "why": "Must you use everything? Then it's about order. May you drop things to stay within a limit? Then regret. Does each item need its own place? Then a multiset of places."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "You guessed a greedy order, and the sample passes. How do you find out whether the rule is really right before you submit?",
+   "answer": "Samples are often too small to tell two rules apart. Do the **neighbour swap** on paper: compare a then b with b then a, and see which inequality is left. Or write a tiny brute force with `next_permutation` and compare it with your greedy on random small inputs."
+  }
+ ]
+}

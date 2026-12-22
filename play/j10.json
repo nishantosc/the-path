@@ -1,9 +1,339 @@
-{ "items": [
-  {"at":"2. Overflow: when `int` is not enough","type":"predict","q":"`best` is a sentinel meaning no answer yet. What does this print?","code":"int best = Integer.MAX_VALUE;\nSystem.out.println(Math.min(5, best + 1));","lang":"java","opts":["`5`","`2147483647`","`-2147483648`"],"a":2,"why":"`best + 1` wraps around to the smallest `int` there is, and that beats 5. Compare against a sentinel, but check that it's a real value before you add to it."},
-  {"at":"3. Prefix sums in Java","type":"viz","algo":"prefix","input":{"a":[3,1,4,1,5],"l":1,"r":3},"say":"The same array as in the text, asking for positions 1 to 3. Look at what the extra zero in front saves us."},
-  {"at":"4. Modular arithmetic in Java","type":"type","title":"A difference that stays positive","prompt":"`x`, `y` and `m` are `long`. Store `x - y` modulo `m` so the result always lands in `0` to `m - 1`.","code":"long d = [[((x - y) % m + m) % m||(((x - y) % m) + m) % m||(m + (x - y) % m) % m]];","hint":"Take the remainder, lift it by `m`, then take the remainder once more.","why":"`(x - y) % m` can be negative. Adding `m` fixes that, and the last `% m` brings back the values that were already fine.","lang":"java","pre":"","post":""},
-  {"at":"Fast power","type":"viz","algo":"fastpow","input":{"b":2,"e":10},"say":"This is 2 to the 10. Watch which squares get multiplied into the result, and which are only stepping stones."},
-  {"at":"5. HashMap and HashSet (just what problems need)","type":"predict","q":"The key 9 was never added. What happens?","code":"HashMap<Integer, Integer> freq = new HashMap<>();\nfreq.put(4, 3);\nSystem.out.println(freq.get(9));\nint c = freq.get(9);\nSystem.out.println(c);","lang":"java","opts":["Prints `0`, then `0`","Prints `null`, then `0`","Crashes before it prints anything","Prints `null`, then crashes"],"a":3,"why":"Printing `null` is harmless. Turning `null` into an `int` isn't possible, so the next line throws a `NullPointerException`. In C++, `freq[9]` would have been 0."},
-  {"at":"A worked example: pairs whose sum is divisible by M","type":"order","title":"Count first, then record","prompt":"Count the pairs whose sum is divisible by `m`. `cnt` holds how often each remainder appeared before `x`.","lines":["for (int x : a) {","    int r = x % m;","    int need = (m - r) % m;","    pairs += cnt[need];","    cnt[r]++;","}"],"extra":["    int need = m - r;"],"hint":"What would happen to an element that is already recorded when it looks for partners?","why":"Recording first would let an element pair with itself. And without the outer `% m`, remainder 0 would ask for remainder `m`, which doesn't exist.","lang":"java","pre":"","post":""},
-  {"at":"6. Sorting","type":"type","title":"Sort by end, safely","prompt":"Sort the intervals `{start, end}` by their **end**, smallest first, with no risk of overflow.","code":"Arrays.sort(iv, (x, y) -> [[Integer.compare(x[1], y[1])]]);","hint":"The end sits at index 1. A helper in `Integer` returns the sign without subtracting.","why":"A negative result means `x` goes first. `x[1] - y[1]` gives the same signs only until the difference no longer fits in an `int`.","lang":"java","pre":"","post":""}
-] }
+{
+ "items": [
+  {
+   "at": "2. Overflow: when `int` is not enough",
+   "type": "predict",
+   "q": "`best` is a sentinel meaning no answer yet. What does this print?",
+   "code": "int best = Integer.MAX_VALUE;\nSystem.out.println(Math.min(5, best + 1));",
+   "lang": "java",
+   "opts": [
+    "`5`",
+    "`2147483647`",
+    "`-2147483648`"
+   ],
+   "a": 2,
+   "why": "`best + 1` wraps around to the smallest `int` there is, and that beats 5. Compare against a sentinel, but check that it's a real value before you add to it."
+  },
+  {
+   "at": "2. Overflow: when `int` is not enough",
+   "type": "sort",
+   "title": "Is `int` big enough?",
+   "say": "Work out the biggest value it could ever reach. An `int` stops a little above 2 × 10⁹.",
+   "bins": [
+    "`int` is enough",
+    "Use `long`"
+   ],
+   "items": [
+    [
+     "The sum of 10⁵ values, each up to 10⁹",
+     1,
+     "10⁵ times 10⁹ is 10¹⁴."
+    ],
+    [
+     "The sum of 10⁵ values, each up to 1,000",
+     0,
+     "At most 10⁸. A long list alone doesn't mean overflow."
+    ],
+    [
+     "The product of two values up to 10⁵",
+     1,
+     "10¹⁰, although both factors look small."
+    ],
+    [
+     "The product of two values up to 10⁴",
+     0,
+     "10⁸ fits comfortably."
+    ],
+    [
+     "How many of 10⁵ numbers are even",
+     0,
+     "A count can't be larger than the number of elements."
+    ],
+    [
+     "How many pairs i < j there are among 10⁵ elements",
+     1,
+     "About n²/2, which is 5 × 10⁹. It's a count, but of pairs."
+    ],
+    [
+     "A single value after `% 1_000_000_007`",
+     0,
+     "It's below 10⁹ + 7, so it fits."
+    ],
+    [
+     "The product of two such values, before the next `%`",
+     1,
+     "Close to 10¹⁸. The `%` only helps once the multiplication has survived."
+    ]
+   ],
+   "why": "Multiply how many there are by how big each one is, and do it before you choose a type."
+  },
+  {
+   "at": "3. Prefix sums in Java",
+   "type": "viz",
+   "algo": "prefix",
+   "input": {
+    "a": [
+     3,
+     1,
+     4,
+     1,
+     5
+    ],
+    "l": 1,
+    "r": 3
+   },
+   "say": "The same array as in the text, asking for positions 1 to 3. Look at what the extra zero in front saves us."
+  },
+  {
+   "at": "3. Prefix sums in Java",
+   "type": "lab",
+   "lab": "prefix",
+   "input": {
+    "a": [
+     2,
+     5,
+     1,
+     7,
+     3
+    ],
+    "l": 1,
+    "r": 3
+   }
+  },
+  {
+   "at": "4. Modular arithmetic in Java",
+   "type": "type",
+   "title": "A difference that stays positive",
+   "prompt": "`x`, `y` and `m` are `long`. Store `x - y` modulo `m` so the result always lands in `0` to `m - 1`.",
+   "code": "long d = [[((x - y) % m + m) % m||(((x - y) % m) + m) % m||(m + (x - y) % m) % m]];",
+   "hint": "Take the remainder, lift it by `m`, then take the remainder once more.",
+   "why": "`(x - y) % m` can be negative. Adding `m` fixes that, and the last `% m` brings back the values that were already fine.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "Fast power",
+   "type": "viz",
+   "algo": "fastpow",
+   "input": {
+    "b": 2,
+    "e": 10
+   },
+   "say": "This is 2 to the 10. Watch which squares get multiplied into the result, and which are only stepping stones."
+  },
+  {
+   "at": "5. HashMap and HashSet (just what problems need)",
+   "type": "predict",
+   "q": "The key 9 was never added. What happens?",
+   "code": "HashMap<Integer, Integer> freq = new HashMap<>();\nfreq.put(4, 3);\nSystem.out.println(freq.get(9));\nint c = freq.get(9);\nSystem.out.println(c);",
+   "lang": "java",
+   "opts": [
+    "Prints `0`, then `0`",
+    "Prints `null`, then `0`",
+    "Crashes before it prints anything",
+    "Prints `null`, then crashes"
+   ],
+   "a": 3,
+   "why": "Printing `null` is harmless. Turning `null` into an `int` isn't possible, so the next line throws a `NullPointerException`. In C++, `freq[9]` would have been 0."
+  },
+  {
+   "at": "5. HashMap and HashSet (just what problems need)",
+   "type": "lab",
+   "lab": "twosum"
+  },
+  {
+   "at": "A worked example: pairs whose sum is divisible by M",
+   "type": "order",
+   "title": "Count first, then record",
+   "prompt": "Count the pairs whose sum is divisible by `m`. `cnt` holds how often each remainder appeared before `x`.",
+   "lines": [
+    "for (int x : a) {",
+    "    int r = x % m;",
+    "    int need = (m - r) % m;",
+    "    pairs += cnt[need];",
+    "    cnt[r]++;",
+    "}"
+   ],
+   "extra": [
+    "    int need = m - r;"
+   ],
+   "hint": "What would happen to an element that is already recorded when it looks for partners?",
+   "why": "Recording first would let an element pair with itself. And without the outer `% m`, remainder 0 would ask for remainder `m`, which doesn't exist.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "type": "trace",
+   "lang": "java",
+   "pre": "int main() {",
+   "post": "}",
+   "at": "A worked example: pairs whose sum is divisible by M",
+   "title": "Who is waiting for me?",
+   "say": "`cnt` shows how many earlier numbers left remainder 0, 1 and 2. Which remainder does `x` need, and how many pairs does it add?",
+   "code": "int[] a = {4, 2, 6, 5, 1, 3};\nint m = 3;\nint[] cnt = new int[m];\nint pairs = 0;\nfor (int x : a) {\n    int need = (m - x % m) % m;\n    pairs += cnt[need];\n    cnt[x % m]++;\n}\nSystem.out.println(pairs);",
+   "cpp": "vector<int> a = {4, 2, 6, 5, 1, 3};\nint m = 3;\nvector<int> cnt(m);\nint pairs = 0;\nfor (int x : a) {\n    int need = (m - x % m) % m;\n    pairs += cnt[need];\n    cnt[x % m]++;\n}\ncout << pairs;",
+   "watch": {
+    "7": [
+     "x",
+     "cnt",
+     "pairs",
+     "need"
+    ],
+    "8": [
+     "x",
+     "need",
+     "cnt",
+     "pairs"
+    ],
+    "10": [
+     "pairs"
+    ]
+   },
+   "ask": [
+    "need",
+    "pairs"
+   ],
+   "why": "The 1 found two partners at once, because 2 and 5 were both waiting with remainder 2. The first multiple of 3 found nobody, since it can't pair with itself.",
+   "turns": [
+    {
+     "l": 7,
+     "v": {
+      "x": "4",
+      "cnt": "0 0 0",
+      "pairs": "0",
+      "need": "2"
+     }
+    },
+    {
+     "l": 8,
+     "v": {
+      "x": "4",
+      "need": "2",
+      "cnt": "0 0 0",
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "2",
+      "cnt": "0 1 0",
+      "pairs": "0",
+      "need": "1"
+     },
+     "ask": "need"
+    },
+    {
+     "l": 8,
+     "v": {
+      "x": "2",
+      "need": "1",
+      "cnt": "0 1 0",
+      "pairs": "1"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "6",
+      "cnt": "0 1 1",
+      "pairs": "1",
+      "need": "0"
+     },
+     "ask": "need"
+    },
+    {
+     "l": 8,
+     "v": {
+      "x": "6",
+      "need": "0",
+      "cnt": "0 1 1",
+      "pairs": "1"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "5",
+      "cnt": "1 1 1",
+      "pairs": "1",
+      "need": "1"
+     },
+     "ask": "need"
+    },
+    {
+     "l": 8,
+     "v": {
+      "x": "5",
+      "need": "1",
+      "cnt": "1 1 1",
+      "pairs": "2"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "1",
+      "cnt": "1 1 2",
+      "pairs": "2",
+      "need": "2"
+     },
+     "ask": "need"
+    },
+    {
+     "l": 8,
+     "v": {
+      "x": "1",
+      "need": "2",
+      "cnt": "1 1 2",
+      "pairs": "4"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 7,
+     "v": {
+      "x": "3",
+      "cnt": "1 2 2",
+      "pairs": "4",
+      "need": "0"
+     },
+     "ask": "need"
+    },
+    {
+     "l": 8,
+     "v": {
+      "x": "3",
+      "need": "0",
+      "cnt": "1 2 2",
+      "pairs": "5"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 10,
+     "v": {
+      "pairs": "5"
+     }
+    }
+   ],
+   "stamp": 513
+  },
+  {
+   "at": "6. Sorting",
+   "type": "type",
+   "title": "Sort by end, safely",
+   "prompt": "Sort the intervals `{start, end}` by their **end**, smallest first, with no risk of overflow.",
+   "code": "Arrays.sort(iv, (x, y) -> [[Integer.compare(x[1], y[1])]]);",
+   "hint": "The end sits at index 1. A helper in `Integer` returns the sign without subtracting.",
+   "why": "A negative result means `x` goes first. `x[1] - y[1]` gives the same signs only until the difference no longer fits in an `int`.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  }
+ ]
+}

@@ -1,9 +1,442 @@
-{ "items": [
-  {"at":"1. Creating strings and immutability","type":"predict","q":"What does this print?","code":"String s = \"cat\";\nString t = s;\ns = s + \"s\";\nSystem.out.println(s + \" \" + t);","lang":"java","opts":["`cats cats`","`cats cat`","`cat cat`"],"a":1,"why":"`s` and `t` did share one object, but that object can't change. `s + \"s\"` built a new one and only `s` moved to it."},
-  {"at":"2. `==` vs `equals` (the #1 trap)","type":"type","title":"Safe even when it's null","prompt":"Check whether `answer` holds the text yes. `answer` might be `null`, and that must not crash.","code":"if ([[\"yes\".equals(answer)]]) {\n    System.out.println(\"Let's go\");\n}","hint":"Call the method on the side that can never be `null`.","why":"`answer.equals(\"yes\")` gives the same result until `answer` is `null`, and then it crashes.","lang":"java","pre":"","post":""},
-  {"at":"3. Essential String methods","type":"predict","q":"What does this print?","code":"System.out.println(\"notebook\".substring(4, 6));","lang":"java","opts":["`bo`","`boo`","`book`"],"a":0,"why":"Start at index 4 and stop before index 6: two characters. `book` is what C++'s `substr(4, 6)` gives, because there the second number is a length."},
-  {"at":"trim / strip, split, conversions","type":"predict","q":"There's one space before `a` and two between `a` and `b`. What does this print?","code":"System.out.println(\" a  b\".split(\" \").length);","lang":"java","opts":["`2`","`3`","`4`"],"a":2,"why":"The pieces are `\"\"`, `\"a\"`, `\"\"` and `\"b\"`. Every single space cuts, so the leading one and the double one each leave an empty piece. `trim()` and `\"\\\\s+\"` fix both."},
-  {"at":"5. Iterating and frequency counting","type":"type","title":"Letter to slot, slot to letter","prompt":"Count the lowercase letters of `s`, then print the letter that belongs to slot `k`.","code":"for (int i = 0; i < s.length(); i++) {\n    int slot = [[s.charAt(i) - 'a']];\n    freq[slot]++;\n}\nSystem.out.println([[(char) ('a' + k)||(char) (k + 'a')]]);","hint":"Going back, the sum is an `int`, and we want to see a letter.","why":"Subtract `'a'` on the way in, add it on the way out. Without the cast you'd print a number like 99.","lang":"java","pre":"","post":""},
-  {"at":"6. Why `+=` in a loop is O(n²)","type":"viz","algo":"custom","title":"Copying it all, again and again","say":"We append one letter at a time to a String. Count the copied letters, not the appends.","frames":[{"note":"We start with an empty String and add the letter a. One letter gets written.","rows":[{"k":"arr","label":"new object","cells":["a"],"st":{"0":"cur"},"ptr":{},"idx":false}],"vars":{"letters written":1}},{"note":"Now we add b. The old object can't grow, so Java makes a new one, copies the a, and then writes the b.","rows":[{"k":"arr","label":"old object","cells":["a"],"st":{"0":"dim"},"ptr":{},"idx":false},{"k":"arr","label":"new object","cells":["a","b"],"st":{"0":"win","1":"cur"},"ptr":{},"idx":false}],"vars":{"letters written":3}},{"note":"Adding c copies two old letters before the new one goes in.","rows":[{"k":"arr","label":"old object","cells":["a","b"],"st":{"0":"dim","1":"dim"},"ptr":{},"idx":false},{"k":"arr","label":"new object","cells":["a","b","c"],"st":{"0":"win","1":"win","2":"cur"},"ptr":{},"idx":false}],"vars":{"letters written":6},"ask":{"q":"How many letters does the next append write, when we add `d`?","opts":["1","4","6"],"a":1,"why":"Three old letters are copied and one new one is written. The cost of an append grows with everything built so far."}},{"note":"Ten letters written to build a String of four. For a hundred thousand letters it would be about five billion.","rows":[{"k":"arr","label":"old object","cells":["a","b","c"],"st":{"0":"dim","1":"dim","2":"dim"},"ptr":{},"idx":false},{"k":"arr","label":"new object","cells":["a","b","c","d"],"st":{"0":"win","1":"win","2":"win","3":"cur"},"ptr":{},"idx":false}],"vars":{"letters written":10}},{"note":"A String Builder keeps spare room at the end. The next letter just drops into a free slot, and the old ones stay where they are.","rows":[{"k":"arr","label":"StringBuilder","cells":["a","b","c","d","","",""],"st":{"3":"cur","4":"dim","5":"dim","6":"dim"},"ptr":{"4":"next free"},"idx":false}],"vars":{"letters written":4}}]},
-  {"at":"7. StringBuilder","type":"predict","q":"What does this print?","code":"StringBuilder a = new StringBuilder(\"hi\");\nStringBuilder b = a;\nb.append(\"!\");\nSystem.out.println(a);","lang":"java","opts":["`hi!`","`hi`","It doesn't compile, `append`'s result isn't stored"],"a":0,"why":"`b = a` copies the arrow, so both names mean one buffer, and `append` changes that buffer in place. With a String, `a` would have stayed `hi`."}
-] }
+{
+ "items": [
+  {
+   "at": "1. Creating strings and immutability",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "String s = \"cat\";\nString t = s;\ns = s + \"s\";\nSystem.out.println(s + \" \" + t);",
+   "lang": "java",
+   "opts": [
+    "`cats cats`",
+    "`cats cat`",
+    "`cat cat`"
+   ],
+   "a": 1,
+   "why": "`s` and `t` did share one object, but that object can't change. `s + \"s\"` built a new one and only `s` moved to it."
+  },
+  {
+   "at": "2. `==` vs `equals` (the #1 trap)",
+   "type": "type",
+   "title": "Safe even when it's null",
+   "prompt": "Check whether `answer` holds the text yes. `answer` might be `null`, and that must not crash.",
+   "code": "if ([[\"yes\".equals(answer)]]) {\n    System.out.println(\"Let's go\");\n}",
+   "hint": "Call the method on the side that can never be `null`.",
+   "why": "`answer.equals(\"yes\")` gives the same result until `answer` is `null`, and then it crashes.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "3. Essential String methods",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "System.out.println(\"notebook\".substring(4, 6));",
+   "lang": "java",
+   "opts": [
+    "`bo`",
+    "`boo`",
+    "`book`"
+   ],
+   "a": 0,
+   "why": "Start at index 4 and stop before index 6: two characters. `book` is what C++'s `substr(4, 6)` gives, because there the second number is a length."
+  },
+  {
+   "at": "trim / strip, split, conversions",
+   "type": "predict",
+   "q": "There's one space before `a` and two between `a` and `b`. What does this print?",
+   "code": "System.out.println(\" a  b\".split(\" \").length);",
+   "lang": "java",
+   "opts": [
+    "`2`",
+    "`3`",
+    "`4`"
+   ],
+   "a": 2,
+   "why": "The pieces are `\"\"`, `\"a\"`, `\"\"` and `\"b\"`. Every single space cuts, so the leading one and the double one each leave an empty piece. `trim()` and `\"\\\\s+\"` fix both."
+  },
+  {
+   "at": "5. Iterating and frequency counting",
+   "type": "type",
+   "title": "Letter to slot, slot to letter",
+   "prompt": "Count the lowercase letters of `s`, then print the letter that belongs to slot `k`.",
+   "code": "for (int i = 0; i < s.length(); i++) {\n    int slot = [[s.charAt(i) - 'a']];\n    freq[slot]++;\n}\nSystem.out.println([[(char) ('a' + k)||(char) (k + 'a')]]);",
+   "hint": "Going back, the sum is an `int`, and we want to see a letter.",
+   "why": "Subtract `'a'` on the way in, add it on the way out. Without the cast you'd print a number like 99.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "6. Why `+=` in a loop is O(n²)",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Copying it all, again and again",
+   "say": "We append one letter at a time to a String. Count the copied letters, not the appends.",
+   "frames": [
+    {
+     "note": "We start with an empty String and add the letter a. One letter gets written.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "new object",
+       "cells": [
+        "a"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "letters written": 1
+     }
+    },
+    {
+     "note": "Now we add b. The old object can't grow, so Java makes a new one, copies the a, and then writes the b.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "old object",
+       "cells": [
+        "a"
+       ],
+       "st": {
+        "0": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "new object",
+       "cells": [
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "win",
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "letters written": 3
+     }
+    },
+    {
+     "note": "Adding c copies two old letters before the new one goes in.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "old object",
+       "cells": [
+        "a",
+        "b"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "new object",
+       "cells": [
+        "a",
+        "b",
+        "c"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "letters written": 6
+     },
+     "ask": {
+      "q": "How many letters does the next append write, when we add `d`?",
+      "opts": [
+       "1",
+       "4",
+       "6"
+      ],
+      "a": 1,
+      "why": "Three old letters are copied and one new one is written. The cost of an append grows with everything built so far."
+     }
+    },
+    {
+     "note": "Ten letters written to build a String of four. For a hundred thousand letters it would be about five billion.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "old object",
+       "cells": [
+        "a",
+        "b",
+        "c"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "new object",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "letters written": 10
+     }
+    },
+    {
+     "note": "A String Builder keeps spare room at the end. The next letter just drops into a free slot, and the old ones stay where they are.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "StringBuilder",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "3": "cur",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim"
+       },
+       "ptr": {
+        "4": "next free"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "letters written": 4
+     }
+    }
+   ]
+  },
+  {
+   "at": "7. StringBuilder",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "StringBuilder a = new StringBuilder(\"hi\");\nStringBuilder b = a;\nb.append(\"!\");\nSystem.out.println(a);",
+   "lang": "java",
+   "opts": [
+    "`hi!`",
+    "`hi`",
+    "It doesn't compile, `append`'s result isn't stored"
+   ],
+   "a": 0,
+   "why": "`b = a` copies the arrow, so both names mean one buffer, and `append` changes that buffer in place. With a String, `a` would have stayed `hi`."
+  },
+  {
+   "type": "trace",
+   "lang": "java",
+   "pre": "int main() {",
+   "post": "}",
+   "at": "7. StringBuilder",
+   "title": "New object or same buffer?",
+   "say": "A String method hands you something new. A StringBuilder method changes what's already there. Say what each name holds.",
+   "code": "String s = \"banana\";\ns.toUpperCase();\nString t = s.substring(1, 4);\nint k = s.indexOf(\"na\");\nchar c = (char) (s.charAt(0) + k);\nStringBuilder sb = new StringBuilder(t);\nsb.append(c);\nsb.setCharAt(0, 'b');\nsb.reverse();\nSystem.out.println(sb + \" \" + t);",
+   "cpp": "string s = \"banana\";\n(void)s;\nstring t = s.substr(1, 3);\nint k = (int)s.find(\"na\");\nchar c = (char) (s[0] + k);\nstring sb = t;\nsb += c;\nsb[0] = 'b';\nreverse(sb.begin(), sb.end());\ncout << sb << \" \" << t;",
+   "watch": {
+    "1": [],
+    "3": [
+     "s"
+    ],
+    "4": [
+     "s",
+     "t"
+    ],
+    "5": [
+     "s",
+     "k"
+    ],
+    "6": [
+     "c"
+    ],
+    "8": [
+     "t",
+     "sb"
+    ],
+    "9": [
+     "t",
+     "sb"
+    ],
+    "10": [
+     "t",
+     "sb"
+    ]
+   },
+   "ask": [
+    "s",
+    "t",
+    "k",
+    "c",
+    "sb"
+   ],
+   "why": "The upper-case copy was thrown away, so `s` never changed. `t` stayed `ana` to the end, because the builder made its own copy of the letters and edited only that.",
+   "turns": [
+    {
+     "l": 1,
+     "v": {}
+    },
+    {
+     "l": 3,
+     "v": {
+      "s": "banana"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 4,
+     "v": {
+      "s": "banana",
+      "t": "ana"
+     },
+     "ask": "t"
+    },
+    {
+     "l": 5,
+     "v": {
+      "s": "banana",
+      "k": "2"
+     },
+     "ask": "k"
+    },
+    {
+     "l": 6,
+     "v": {
+      "c": "d"
+     },
+     "ask": "c"
+    },
+    {
+     "l": 8,
+     "v": {
+      "t": "ana",
+      "sb": "anad"
+     },
+     "ask": "sb"
+    },
+    {
+     "l": 9,
+     "v": {
+      "t": "ana",
+      "sb": "bnad"
+     },
+     "ask": "sb"
+    },
+    {
+     "l": 10,
+     "v": {
+      "t": "ana",
+      "sb": "danb"
+     },
+     "ask": "sb"
+    }
+   ],
+   "stamp": 614
+  },
+  {
+   "at": "8d. Palindrome check (two pointers)",
+   "type": "lab",
+   "lab": "palin",
+   "say": "The check above starts at the ends and moves in. To find a palindrome hidden inside a longer text, start in the middle and move out."
+  },
+  {
+   "at": "⚠️ Exam & interview traps",
+   "type": "sort",
+   "title": "true, false, or not even Java?",
+   "say": "Given `String a = \"hi\"`, `String b = \"hi\"`, `String c = new String(\"hi\")`, and `typed`, where the user just typed hi into a Scanner.",
+   "bins": [
+    "`true`",
+    "`false`",
+    "Doesn't compile"
+   ],
+   "items": [
+    [
+     "`a == b`",
+     0,
+     "Both literals point to one shared object. True, but only by coincidence."
+    ],
+    [
+     "`a == c`",
+     1,
+     "`new` always makes a separate object, so the arrows differ."
+    ],
+    [
+     "`a.equals(c)`",
+     0,
+     "`equals` compares the letters, and they match."
+    ],
+    [
+     "`typed == a`",
+     1,
+     "The Scanner built its own object at runtime. This is the bug that survives testing."
+    ],
+    [
+     "`typed.equals(a)`",
+     0,
+     "Same letters, so true, wherever the object came from."
+    ],
+    [
+     "`new StringBuilder(\"hi\").equals(a)`",
+     1,
+     "A StringBuilder's `equals` only asks whether it's the very same object. Call `toString()` first."
+    ],
+    [
+     "`a < c`",
+     2,
+     "Java has no `<` for Strings. Use `a.compareTo(c) < 0`."
+    ],
+    [
+     "`a.charAt(0) = 'H';`",
+     2,
+     "`charAt` returns a value, not a slot you can assign to. Strings can't be edited."
+    ],
+    [
+     "`\"Zoo\".compareTo(\"apple\") < 0`",
+     0,
+     "Every capital letter has a smaller code than every lower-case letter, so Zoo comes first."
+    ]
+   ],
+   "why": "`==` on objects asks whether it's the same object. `equals` on Strings asks whether it's the same text. You nearly always want the second."
+  }
+ ]
+}

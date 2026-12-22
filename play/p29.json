@@ -1,11 +1,1403 @@
-{ "items": [
-  {"at":"1. The linear sieve: every composite crossed out exactly once","type":"viz","algo":"custom","title":"One visit per composite","say":"For each i we cross out i times 2, i times 3 and so on, but we stop early. Watch where we stop at 4 and at 6.","frames":[{"note":"The numbers 1 to 20. Green will mean prime, faded means crossed out.","rows":[{"k":"grid","label":"numbers","cells":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]],"st":{"0,0":"dim"}},{"k":"arr","label":"primes","cells":["-"],"st":{},"ptr":{}}]},{"note":"i is 2. Nobody crossed it out, so it is prime. Cross out 2 times 2.","rows":[{"k":"grid","label":"numbers","cells":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]],"st":{"0,0":"dim","0,1":"cur","0,3":"win"}},{"k":"arr","label":"primes","cells":[2],"st":{},"ptr":{}}]},{"note":"i is 3, prime too. Cross out 3 times 2 and 3 times 3.","rows":[{"k":"grid","label":"numbers","cells":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]],"st":{"0,0":"dim","0,3":"dim","0,1":"ok","0,2":"cur","1,0":"win","1,3":"win"}},{"k":"arr","label":"primes","cells":[2,3],"st":{},"ptr":{}}]},{"note":"i is 4. We cross out 8, and 2 divides 4.","rows":[{"k":"grid","label":"numbers","cells":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]],"st":{"0,0":"dim","0,3":"cur","1,0":"dim","1,3":"dim","0,1":"ok","0,2":"ok","1,2":"win"}},{"k":"arr","label":"primes","cells":[2,3],"st":{},"ptr":{}}],"ask":{"q":"Do we cross out 4 times 3 as well?","opts":["Yes, 12 is composite","No, we stop here"],"a":1,"why":"The smallest prime of 12 is 2, so 12 belongs to 2 times 6. If we did it now, it would be crossed out twice."}},{"note":"i is 5, prime. Cross out 10 and 15. The next one, 25, is too big.","rows":[{"k":"grid","label":"numbers","cells":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]],"st":{"0,0":"dim","0,3":"dim","1,0":"dim","1,2":"dim","1,3":"dim","0,1":"ok","0,2":"ok","0,4":"cur","1,4":"win","2,4":"win"}},{"k":"arr","label":"primes","cells":[2,3,5],"st":{},"ptr":{}}]},{"note":"i is 6. Here comes 12, as 2 times 6, exactly as promised. Then we stop, because 2 divides 6.","rows":[{"k":"grid","label":"numbers","cells":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]],"st":{"0,0":"dim","0,3":"dim","1,0":"cur","1,2":"dim","1,3":"dim","1,4":"dim","2,4":"dim","0,1":"ok","0,2":"ok","0,4":"ok","2,1":"win"}},{"k":"arr","label":"primes","cells":[2,3,5],"st":{},"ptr":{}}]},{"note":"7, 8, 9 and 10 cross out 14, 16, 18 and 20. After that, even twice i is too big.","rows":[{"k":"grid","label":"numbers","cells":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]],"st":{"0,0":"dim","0,3":"dim","1,0":"dim","1,2":"dim","1,3":"dim","1,4":"dim","2,1":"dim","2,4":"dim","0,1":"ok","0,2":"ok","0,4":"ok","1,1":"ok","2,3":"win","3,0":"win","3,2":"win","3,4":"win"}},{"k":"arr","label":"primes","cells":[2,3,5,7],"st":{},"ptr":{}}]},{"note":"Every composite was crossed out exactly once, always by its smallest prime. That makes the total work linear.","rows":[{"k":"grid","label":"numbers","cells":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]],"st":{"0,0":"dim","0,3":"dim","1,0":"dim","1,2":"dim","1,3":"dim","1,4":"dim","2,1":"dim","2,3":"dim","2,4":"dim","3,0":"dim","3,2":"dim","3,4":"dim","0,1":"ok","0,2":"ok","0,4":"ok","1,1":"ok","2,0":"ok","2,2":"ok","3,1":"ok","3,3":"ok"}},{"k":"arr","label":"primes","cells":[2,3,5,7,11,13,17,19],"st":{},"ptr":{}}]}]},
-  {"at":"1. The linear sieve: every composite crossed out exactly once","type":"type","title":"φ inside the sieve","prompt":"We are about to write `i * p`. Fill in φ for a prime that `i` already has, and for a prime that is new to it.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 20; vector<int> phi(n + 1, 0), primes; phi[1] = 1; for (int i = 2; i <= n; i++) { if (!phi[i]) { phi[i] = i - 1; primes.push_back(i); } for (int p : primes) { if (i * p > n) break;","code":"if (i % p == 0) {\n    phi[i * p] = [[phi[i] * p||p * phi[i]]];\n    break;\n}\nphi[i * p] = [[phi[i] * (p - 1)||(p - 1) * phi[i]||phi[i] * phi[p]||phi[p] * phi[i]]];","post":"} } cout << phi[12]; }","hint":"φ(n) = n · Π (1 − 1/p). When does a new bracket appear?","why":"Multiplying by `p` makes the number p times bigger. If the prime is new, a bracket (1 − 1/p) joins in, and p · (1 − 1/p) is p − 1."},
-  {"at":"2. The Möbius function: inclusion–exclusion over divisors","type":"predict","q":"How many ordered pairs (a, b) with 1 ≤ a, b ≤ 4 are coprime?","opts":["10","11","12","16"],"a":1,"why":"Σ μ(d) · ⌊4/d⌋² = 16 − 4 − 1 + 0 = 11. If you got 10, you also subtracted a pair for d = 4. But (4, 4) is already gone with the even pairs, and that's why μ(4) = 0."},
-  {"at":"3. Floor-division blocks: ⌊n/d⌋ takes only O(√n) values","type":"viz","algo":"custom","title":"Jump from block to block","say":"n is 12. We want to visit each value of 12 / d only once. Watch how we find the end of a block.","frames":[{"note":"The lower row is 12 divided by d, rounded down. Small d give many different values, large d repeat a lot.","rows":[{"k":"arr","label":"d","cells":[1,2,3,4,5,6,7,8,9,10,11,12],"st":{},"ptr":{}},{"k":"arr","label":"12 / d","cells":[12,6,4,3,2,2,1,1,1,1,1,1],"st":{},"ptr":{}}]},{"note":"Start at l = 1. The quotient is 12, and the block ends at 12 / 12 = 1. The same happens for 2, 3 and 4: blocks of one.","rows":[{"k":"arr","label":"d","cells":[1,2,3,4,5,6,7,8,9,10,11,12],"st":{"0":"ok","1":"ok","2":"ok","3":"ok"},"ptr":{"4":"l"}},{"k":"arr","label":"12 / d","cells":[12,6,4,3,2,2,1,1,1,1,1,1],"st":{"0":"ok","1":"ok","2":"ok","3":"ok"},"ptr":{}}]},{"note":"Now l is 5, and the quotient is 2.","rows":[{"k":"arr","label":"d","cells":[1,2,3,4,5,6,7,8,9,10,11,12],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"cur"},"ptr":{"4":"l"}},{"k":"arr","label":"12 / d","cells":[12,6,4,3,2,2,1,1,1,1,1,1],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"cur"},"ptr":{}}],"ask":{"q":"Where does this block end?","opts":["At 12 / 5 = 2","At 12 / 2 = 6","At 5 + 2 = 7"],"a":1,"why":"We want the largest d where d times 2 still fits into 12. That is 12 divided by the quotient, not by l."}},{"note":"The block is 5 to 6. Inside it the quotient is constant, so we handle both at once.","rows":[{"k":"arr","label":"d","cells":[1,2,3,4,5,6,7,8,9,10,11,12],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"cur","5":"cur"},"ptr":{"4":"l","5":"r"}},{"k":"arr","label":"12 / d","cells":[12,6,4,3,2,2,1,1,1,1,1,1],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"cur","5":"cur"},"ptr":{}}],"vars":{"q":2}},{"note":"Next, l is 7 with quotient 1. The end is 12 / 1 = 12. One jump finishes the rest.","rows":[{"k":"arr","label":"d","cells":[1,2,3,4,5,6,7,8,9,10,11,12],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"ok","5":"ok","6":"cur","7":"cur","8":"cur","9":"cur","10":"cur","11":"cur"},"ptr":{"6":"l","11":"r"}},{"k":"arr","label":"12 / d","cells":[12,6,4,3,2,2,1,1,1,1,1,1],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"ok","5":"ok","6":"cur","7":"cur","8":"cur","9":"cur","10":"cur","11":"cur"},"ptr":{}}],"vars":{"q":1}},{"note":"Six blocks for twelve values. For n = 10 to the 12 it is about two million blocks instead of a trillion steps.","rows":[{"k":"arr","label":"d","cells":[1,2,3,4,5,6,7,8,9,10,11,12],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"ok","5":"ok","6":"ok","7":"ok","8":"ok","9":"ok","10":"ok","11":"ok"},"ptr":{}},{"k":"arr","label":"12 / d","cells":[12,6,4,3,2,2,1,1,1,1,1,1],"st":{"0":"ok","1":"ok","2":"ok","3":"ok","4":"ok","5":"ok","6":"ok","7":"ok","8":"ok","9":"ok","10":"ok","11":"ok"},"ptr":{}}]}]},
-  {"at":"3. Floor-division blocks: ⌊n/d⌋ takes only O(√n) values","type":"type","title":"The block loop","prompt":"Add up ⌊n/d⌋ for all `d` from 1 to `n`, one block at a time.","pre":"#include <bits/stdc++.h>\nusing namespace std;\ntypedef long long ll;\nint main(){ ll n = 12, sum = 0;","code":"for (ll l = 1, r; l <= n; l = [[r + 1]]) {\n    ll q = n / l;\n    r = [[n / q||n / (n / l)]];\n    sum += q * ([[r - l + 1||r + 1 - l]]);\n}","post":"cout << sum; }","hint":"How many values of `d` are there from `l` to `r`, both ends included?","why":"`n / q` is the largest `d` that still gives the quotient `q`. The next block then starts right behind it."},
-  {"at":"4. Linear Diophantine equations: extended Euclid, used for real","type":"predict","q":"One solution of 9x + 15y = 48 is x = 2, y = 2. Which of these is also a solution?","opts":["x = 7, y = −1","x = 17, y = −6","x = 5, y = 0"],"a":0,"why":"gcd(9, 15) = 3, so x moves in steps of 15/3 = 5 while y moves the other way in steps of 9/3 = 3. Check: 63 − 15 = 48. Any other pair of steps changes the sum."},
-  {"at":"5. Huge numbers: Miller–Rabin and Pollard rho","type":"predict","q":"You test n = 15 with base 4. Here n − 1 = 14 = 7 · 2, and you find 4⁷ ≡ 4 and 4¹⁴ ≡ 1 (mod 15). What does Miller–Rabin say?","opts":["Probably prime, since the chain ends in 1","Composite, since 1 comes right after 4","Nothing, base 4 isn't allowed"],"a":1,"why":"4² ≡ 1, although 4 is neither 1 nor −1 (which is 14 here). With a prime modulus, 1 has no other square roots. Fermat alone looks only at the final 1 and is fooled."},
-  {"at":"5. Huge numbers: Miller–Rabin and Pollard rho","type":"viz","algo":"custom","title":"A loop we can't see","say":"n is 8051, which is 83 times 97. Each number is the previous one squared, plus 1. Watch the second row.","frames":[{"note":"Modulo 8051 the sequence looks random. We don't know the factors yet.","rows":[{"k":"arr","label":"mod 8051","cells":[2,5,26,677,7474,2839,871],"st":{},"ptr":{}}]},{"note":"Now we peek at the same numbers modulo the secret factor 97. The values 5, 26, 95 come round again.","rows":[{"k":"arr","label":"mod 8051","cells":[2,5,26,677,7474,2839,871],"st":{"1":"win","2":"win","3":"win","4":"ok","5":"ok","6":"ok"},"ptr":{}},{"k":"arr","label":"mod 97","cells":[2,5,26,95,5,26,95],"st":{"1":"win","2":"win","3":"win","4":"ok","5":"ok","6":"ok"},"ptr":{}}]},{"note":"With 97 possible values, a repeat has to come soon. And two numbers that are equal mod 97 have a difference that 97 divides.","rows":[{"k":"arr","label":"mod 8051","cells":[2,5,26,677,7474,2839,871],"st":{"3":"cur","6":"cur"},"ptr":{}},{"k":"arr","label":"mod 97","cells":[2,5,26,95,5,26,95],"st":{"3":"cur","6":"cur"},"ptr":{}}],"ask":{"q":"We can't see the second row in real life. How do we notice a repeat?","opts":["Take the gcd of the difference and n","Try every prime up to 97","Wait until the first row repeats"],"a":0,"why":"If the secret factor divides both the difference and n, it shows up in their gcd. We never need to know it beforehand."}},{"note":"The tortoise takes one step, the hare two. After one round they are at 5 and 26. The difference is 21, and the gcd with 8051 is 1.","rows":[{"k":"arr","label":"mod 8051","cells":[2,5,26,677,7474,2839,871],"st":{"1":"cur","2":"win"},"ptr":{"1":"x","2":"y"}}],"vars":{"difference":21,"gcd":1}},{"note":"After two rounds: 26 and 7474. The difference is 7448, and the gcd is 1 again.","rows":[{"k":"arr","label":"mod 8051","cells":[2,5,26,677,7474,2839,871],"st":{"2":"cur","4":"win"},"ptr":{"2":"x","4":"y"}}],"vars":{"difference":7448,"gcd":1}},{"note":"After three rounds: 677 and 871. The difference is 194, and the gcd is 97. That's a factor, found in three rounds.","rows":[{"k":"arr","label":"mod 8051","cells":[2,5,26,677,7474,2839,871],"st":{"3":"ok","6":"ok"},"ptr":{"3":"x","6":"y"}},{"k":"arr","label":"mod 97","cells":[2,5,26,95,5,26,95],"st":{"3":"ok","6":"ok"},"ptr":{}}],"vars":{"difference":194,"gcd":97}}]},
-  {"at":"Which tool?","type":"predict","q":"An array holds up to 10⁵ numbers, each at most 10⁶. How many pairs have a gcd of **exactly** 6?","opts":["Count the multiples of 6, and take all pairs among them","Keep the multiples of 6, divide them by 6, count coprime pairs with μ","Factor every number with Pollard rho and compare"],"a":1,"why":"Among multiples of 6, a pair like 12 and 24 has gcd 12, so taking all pairs counts too many. After dividing by 6, \"gcd exactly 6\" becomes \"gcd exactly 1\", and that is the Möbius count."}
-] }
+{
+ "items": [
+  {
+   "at": "1. The linear sieve: every composite crossed out exactly once",
+   "pos": "start",
+   "first": true,
+   "type": "lab",
+   "lab": "sieve",
+   "say": "First the ordinary sieve. When you mark the multiples of 3 and 5, notice how many were already gone. The code would cross those out again, and that is the waste we're about to remove."
+  },
+  {
+   "at": "1. The linear sieve: every composite crossed out exactly once",
+   "type": "viz",
+   "algo": "custom",
+   "title": "One visit per composite",
+   "say": "For each i we cross out i times 2, i times 3 and so on, but we stop early. Watch where we stop at 4 and at 6.",
+   "frames": [
+    {
+     "note": "The numbers 1 to 20. Green will mean prime, faded means crossed out.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "numbers",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        [
+         6,
+         7,
+         8,
+         9,
+         10
+        ],
+        [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        [
+         16,
+         17,
+         18,
+         19,
+         20
+        ]
+       ],
+       "st": {
+        "0,0": "dim"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "primes",
+       "cells": [
+        "-"
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "i is 2. Nobody crossed it out, so it is prime. Cross out 2 times 2.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "numbers",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        [
+         6,
+         7,
+         8,
+         9,
+         10
+        ],
+        [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        [
+         16,
+         17,
+         18,
+         19,
+         20
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "0,1": "cur",
+        "0,3": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "primes",
+       "cells": [
+        2
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "i is 3, prime too. Cross out 3 times 2 and 3 times 3.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "numbers",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        [
+         6,
+         7,
+         8,
+         9,
+         10
+        ],
+        [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        [
+         16,
+         17,
+         18,
+         19,
+         20
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "0,3": "dim",
+        "0,1": "ok",
+        "0,2": "cur",
+        "1,0": "win",
+        "1,3": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "primes",
+       "cells": [
+        2,
+        3
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "i is 4. We cross out 8, and 2 divides 4.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "numbers",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        [
+         6,
+         7,
+         8,
+         9,
+         10
+        ],
+        [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        [
+         16,
+         17,
+         18,
+         19,
+         20
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "0,3": "cur",
+        "1,0": "dim",
+        "1,3": "dim",
+        "0,1": "ok",
+        "0,2": "ok",
+        "1,2": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "primes",
+       "cells": [
+        2,
+        3
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "Do we cross out 4 times 3 as well?",
+      "opts": [
+       "Yes, 12 is composite",
+       "No, we stop here"
+      ],
+      "a": 1,
+      "why": "The smallest prime of 12 is 2, so 12 belongs to 2 times 6. If we did it now, it would be crossed out twice."
+     }
+    },
+    {
+     "note": "i is 5, prime. Cross out 10 and 15. The next one, 25, is too big.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "numbers",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        [
+         6,
+         7,
+         8,
+         9,
+         10
+        ],
+        [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        [
+         16,
+         17,
+         18,
+         19,
+         20
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "0,3": "dim",
+        "1,0": "dim",
+        "1,2": "dim",
+        "1,3": "dim",
+        "0,1": "ok",
+        "0,2": "ok",
+        "0,4": "cur",
+        "1,4": "win",
+        "2,4": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "primes",
+       "cells": [
+        2,
+        3,
+        5
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "i is 6. Here comes 12, as 2 times 6, exactly as promised. Then we stop, because 2 divides 6.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "numbers",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        [
+         6,
+         7,
+         8,
+         9,
+         10
+        ],
+        [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        [
+         16,
+         17,
+         18,
+         19,
+         20
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "0,3": "dim",
+        "1,0": "cur",
+        "1,2": "dim",
+        "1,3": "dim",
+        "1,4": "dim",
+        "2,4": "dim",
+        "0,1": "ok",
+        "0,2": "ok",
+        "0,4": "ok",
+        "2,1": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "primes",
+       "cells": [
+        2,
+        3,
+        5
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "7, 8, 9 and 10 cross out 14, 16, 18 and 20. After that, even twice i is too big.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "numbers",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        [
+         6,
+         7,
+         8,
+         9,
+         10
+        ],
+        [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        [
+         16,
+         17,
+         18,
+         19,
+         20
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "0,3": "dim",
+        "1,0": "dim",
+        "1,2": "dim",
+        "1,3": "dim",
+        "1,4": "dim",
+        "2,1": "dim",
+        "2,4": "dim",
+        "0,1": "ok",
+        "0,2": "ok",
+        "0,4": "ok",
+        "1,1": "ok",
+        "2,3": "win",
+        "3,0": "win",
+        "3,2": "win",
+        "3,4": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "primes",
+       "cells": [
+        2,
+        3,
+        5,
+        7
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Every composite was crossed out exactly once, always by its smallest prime. That makes the total work linear.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "numbers",
+       "cells": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        [
+         6,
+         7,
+         8,
+         9,
+         10
+        ],
+        [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        [
+         16,
+         17,
+         18,
+         19,
+         20
+        ]
+       ],
+       "st": {
+        "0,0": "dim",
+        "0,3": "dim",
+        "1,0": "dim",
+        "1,2": "dim",
+        "1,3": "dim",
+        "1,4": "dim",
+        "2,1": "dim",
+        "2,3": "dim",
+        "2,4": "dim",
+        "3,0": "dim",
+        "3,2": "dim",
+        "3,4": "dim",
+        "0,1": "ok",
+        "0,2": "ok",
+        "0,4": "ok",
+        "1,1": "ok",
+        "2,0": "ok",
+        "2,2": "ok",
+        "3,1": "ok",
+        "3,3": "ok"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "primes",
+       "cells": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "1. The linear sieve: every composite crossed out exactly once",
+   "type": "type",
+   "title": "φ inside the sieve",
+   "prompt": "We are about to write `i * p`. Fill in φ for a prime that `i` already has, and for a prime that is new to it.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 20; vector<int> phi(n + 1, 0), primes; phi[1] = 1; for (int i = 2; i <= n; i++) { if (!phi[i]) { phi[i] = i - 1; primes.push_back(i); } for (int p : primes) { if (i * p > n) break;",
+   "code": "if (i % p == 0) {\n    phi[i * p] = [[phi[i] * p||p * phi[i]]];\n    break;\n}\nphi[i * p] = [[phi[i] * (p - 1)||(p - 1) * phi[i]||phi[i] * phi[p]||phi[p] * phi[i]]];",
+   "post": "} } cout << phi[12]; }",
+   "hint": "φ(n) = n · Π (1 − 1/p). When does a new bracket appear?",
+   "why": "Multiplying by `p` makes the number p times bigger. If the prime is new, a bracket (1 − 1/p) joins in, and p · (1 − 1/p) is p − 1."
+  },
+  {
+   "at": "2. The Möbius function: inclusion–exclusion over divisors",
+   "type": "predict",
+   "q": "How many ordered pairs (a, b) with 1 ≤ a, b ≤ 4 are coprime?",
+   "opts": [
+    "10",
+    "11",
+    "12",
+    "16"
+   ],
+   "a": 1,
+   "why": "Σ μ(d) · ⌊4/d⌋² = 16 − 4 − 1 + 0 = 11. If you got 10, you also subtracted a pair for d = 4. But (4, 4) is already gone with the even pairs, and that's why μ(4) = 0."
+  },
+  {
+   "at": "3. Floor-division blocks: ⌊n/d⌋ takes only O(√n) values",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Jump from block to block",
+   "say": "n is 12. We want to visit each value of 12 / d only once. Watch how we find the end of a block.",
+   "frames": [
+    {
+     "note": "The lower row is 12 divided by d, rounded down. Small d give many different values, large d repeat a lot.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "d",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "12 / d",
+       "cells": [
+        12,
+        6,
+        4,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Start at l = 1. The quotient is 12, and the block ends at 12 / 12 = 1. The same happens for 2, 3 and 4: blocks of one.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "d",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {
+        "4": "l"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "12 / d",
+       "cells": [
+        12,
+        6,
+        4,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Now l is 5, and the quotient is 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "d",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "cur"
+       },
+       "ptr": {
+        "4": "l"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "12 / d",
+       "cells": [
+        12,
+        6,
+        4,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "Where does this block end?",
+      "opts": [
+       "At 12 / 5 = 2",
+       "At 12 / 2 = 6",
+       "At 5 + 2 = 7"
+      ],
+      "a": 1,
+      "why": "We want the largest d where d times 2 still fits into 12. That is 12 divided by the quotient, not by l."
+     }
+    },
+    {
+     "note": "The block is 5 to 6. Inside it the quotient is constant, so we handle both at once.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "d",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "cur",
+        "5": "cur"
+       },
+       "ptr": {
+        "4": "l",
+        "5": "r"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "12 / d",
+       "cells": [
+        12,
+        6,
+        4,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "cur",
+        "5": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "q": 2
+     }
+    },
+    {
+     "note": "Next, l is 7 with quotient 1. The end is 12 / 1 = 12. One jump finishes the rest.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "d",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "cur",
+        "7": "cur",
+        "8": "cur",
+        "9": "cur",
+        "10": "cur",
+        "11": "cur"
+       },
+       "ptr": {
+        "6": "l",
+        "11": "r"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "12 / d",
+       "cells": [
+        12,
+        6,
+        4,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "cur",
+        "7": "cur",
+        "8": "cur",
+        "9": "cur",
+        "10": "cur",
+        "11": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "q": 1
+     }
+    },
+    {
+     "note": "Six blocks for twelve values. For n = 10 to the 12 it is about two million blocks instead of a trillion steps.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "d",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok",
+        "11": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "12 / d",
+       "cells": [
+        12,
+        6,
+        4,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok",
+        "11": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. Floor-division blocks: ⌊n/d⌋ takes only O(√n) values",
+   "type": "type",
+   "title": "The block loop",
+   "prompt": "Add up ⌊n/d⌋ for all `d` from 1 to `n`, one block at a time.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\ntypedef long long ll;\nint main(){ ll n = 12, sum = 0;",
+   "code": "for (ll l = 1, r; l <= n; l = [[r + 1]]) {\n    ll q = n / l;\n    r = [[n / q||n / (n / l)]];\n    sum += q * ([[r - l + 1||r + 1 - l]]);\n}",
+   "post": "cout << sum; }",
+   "hint": "How many values of `d` are there from `l` to `r`, both ends included?",
+   "why": "`n / q` is the largest `d` that still gives the quotient `q`. The next block then starts right behind it."
+  },
+  {
+   "at": "4. Linear Diophantine equations: extended Euclid, used for real",
+   "type": "predict",
+   "q": "One solution of 9x + 15y = 48 is x = 2, y = 2. Which of these is also a solution?",
+   "opts": [
+    "x = 7, y = −1",
+    "x = 17, y = −6",
+    "x = 5, y = 0"
+   ],
+   "a": 0,
+   "why": "gcd(9, 15) = 3, so x moves in steps of 15/3 = 5 while y moves the other way in steps of 9/3 = 3. Check: 63 − 15 = 48. Any other pair of steps changes the sum."
+  },
+  {
+   "at": "5. Huge numbers: Miller–Rabin and Pollard rho",
+   "type": "predict",
+   "q": "You test n = 15 with base 4. Here n − 1 = 14 = 7 · 2, and you find 4⁷ ≡ 4 and 4¹⁴ ≡ 1 (mod 15). What does Miller–Rabin say?",
+   "opts": [
+    "Probably prime, since the chain ends in 1",
+    "Composite, since 1 comes right after 4",
+    "Nothing, base 4 isn't allowed"
+   ],
+   "a": 1,
+   "why": "4² ≡ 1, although 4 is neither 1 nor −1 (which is 14 here). With a prime modulus, 1 has no other square roots. Fermat alone looks only at the final 1 and is fooled."
+  },
+  {
+   "at": "5. Huge numbers: Miller–Rabin and Pollard rho",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A loop we can't see",
+   "say": "n is 8051, which is 83 times 97. Each number is the previous one squared, plus 1. Watch the second row.",
+   "frames": [
+    {
+     "note": "Modulo 8051 the sequence looks random. We don't know the factors yet.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mod 8051",
+       "cells": [
+        2,
+        5,
+        26,
+        677,
+        7474,
+        2839,
+        871
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Now we peek at the same numbers modulo the secret factor 97. The values 5, 26, 95 come round again.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mod 8051",
+       "cells": [
+        2,
+        5,
+        26,
+        677,
+        7474,
+        2839,
+        871
+       ],
+       "st": {
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "mod 97",
+       "cells": [
+        2,
+        5,
+        26,
+        95,
+        5,
+        26,
+        95
+       ],
+       "st": {
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "With 97 possible values, a repeat has to come soon. And two numbers that are equal mod 97 have a difference that 97 divides.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mod 8051",
+       "cells": [
+        2,
+        5,
+        26,
+        677,
+        7474,
+        2839,
+        871
+       ],
+       "st": {
+        "3": "cur",
+        "6": "cur"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "mod 97",
+       "cells": [
+        2,
+        5,
+        26,
+        95,
+        5,
+        26,
+        95
+       ],
+       "st": {
+        "3": "cur",
+        "6": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "We can't see the second row in real life. How do we notice a repeat?",
+      "opts": [
+       "Take the gcd of the difference and n",
+       "Try every prime up to 97",
+       "Wait until the first row repeats"
+      ],
+      "a": 0,
+      "why": "If the secret factor divides both the difference and n, it shows up in their gcd. We never need to know it beforehand."
+     }
+    },
+    {
+     "note": "The tortoise takes one step, the hare two. After one round they are at 5 and 26. The difference is 21, and the gcd with 8051 is 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mod 8051",
+       "cells": [
+        2,
+        5,
+        26,
+        677,
+        7474,
+        2839,
+        871
+       ],
+       "st": {
+        "1": "cur",
+        "2": "win"
+       },
+       "ptr": {
+        "1": "x",
+        "2": "y"
+       }
+      }
+     ],
+     "vars": {
+      "difference": 21,
+      "gcd": 1
+     }
+    },
+    {
+     "note": "After two rounds: 26 and 7474. The difference is 7448, and the gcd is 1 again.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mod 8051",
+       "cells": [
+        2,
+        5,
+        26,
+        677,
+        7474,
+        2839,
+        871
+       ],
+       "st": {
+        "2": "cur",
+        "4": "win"
+       },
+       "ptr": {
+        "2": "x",
+        "4": "y"
+       }
+      }
+     ],
+     "vars": {
+      "difference": 7448,
+      "gcd": 1
+     }
+    },
+    {
+     "note": "After three rounds: 677 and 871. The difference is 194, and the gcd is 97. That's a factor, found in three rounds.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mod 8051",
+       "cells": [
+        2,
+        5,
+        26,
+        677,
+        7474,
+        2839,
+        871
+       ],
+       "st": {
+        "3": "ok",
+        "6": "ok"
+       },
+       "ptr": {
+        "3": "x",
+        "6": "y"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "mod 97",
+       "cells": [
+        2,
+        5,
+        26,
+        95,
+        5,
+        26,
+        95
+       ],
+       "st": {
+        "3": "ok",
+        "6": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "difference": 194,
+      "gcd": 97
+     }
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Coprime pairs, block by block",
+   "say": "The same loop, now for n equal to 12. M holds the prefix sums of mu, starting with M of 0.",
+   "code": "long long ans = 0;\nint l = 1;\nwhile (l <= n) {\n    int q = n / l;\n    int r = n / q;\n    ans += (M[r] - M[l - 1]) * q * q;\n    l = r + 1;\n}\ncout << ans;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 12;\n    vector<int> M = {0, 1, 0, -1, -1, -2, -1, -2, -2, -2, -1, -2, -2};\n",
+   "post": "}\n",
+   "watch": {
+    "6": [
+     "M",
+     "l",
+     "q",
+     "r"
+    ],
+    "7": [
+     "ans"
+    ]
+   },
+   "ask": [
+    "r",
+    "ans"
+   ],
+   "why": "Six blocks cover twelve values of d. The blocks [4, 4] and [5, 6] add nothing, because the values of μ inside them sum to 0. The last block [7, 12] is where the jump pays off: six values in one step. The total is 91.",
+   "turns": [
+    {
+     "l": 6,
+     "v": {
+      "M": "0 1 0 -1 -1 -2 -1 -2 -2 -2 -1 -2 -2",
+      "l": "1",
+      "q": "12",
+      "r": "1"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "ans": "144"
+     },
+     "ask": "ans"
+    },
+    {
+     "l": 6,
+     "v": {
+      "M": "0 1 0 -1 -1 -2 -1 -2 -2 -2 -1 -2 -2",
+      "l": "2",
+      "q": "6",
+      "r": "2"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 7,
+     "v": {
+      "ans": "108"
+     },
+     "ask": "ans"
+    },
+    {
+     "l": 6,
+     "v": {
+      "M": "0 1 0 -1 -1 -2 -1 -2 -2 -2 -1 -2 -2",
+      "l": "3",
+      "q": "4",
+      "r": "3"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 7,
+     "v": {
+      "ans": "92"
+     },
+     "ask": "ans"
+    },
+    {
+     "l": 6,
+     "v": {
+      "M": "0 1 0 -1 -1 -2 -1 -2 -2 -2 -1 -2 -2",
+      "l": "4",
+      "q": "3",
+      "r": "4"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 7,
+     "v": {
+      "ans": "92"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "M": "0 1 0 -1 -1 -2 -1 -2 -2 -2 -1 -2 -2",
+      "l": "5",
+      "q": "2",
+      "r": "6"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 7,
+     "v": {
+      "ans": "92"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "M": "0 1 0 -1 -1 -2 -1 -2 -2 -2 -1 -2 -2",
+      "l": "7",
+      "q": "1",
+      "r": "12"
+     },
+     "ask": "r"
+    },
+    {
+     "l": 7,
+     "v": {
+      "ans": "91"
+     },
+     "ask": "ans"
+    }
+   ],
+   "stamp": 365
+  },
+  {
+   "at": "Which tool?",
+   "type": "predict",
+   "q": "An array holds up to 10⁵ numbers, each at most 10⁶. How many pairs have a gcd of **exactly** 6?",
+   "opts": [
+    "Count the multiples of 6, and take all pairs among them",
+    "Keep the multiples of 6, divide them by 6, count coprime pairs with μ",
+    "Factor every number with Pollard rho and compare"
+   ],
+   "a": 1,
+   "why": "Among multiples of 6, a pair like 12 and 24 has gcd 12, so taking all pairs counts too many. After dividing by 6, \"gcd exactly 6\" becomes \"gcd exactly 1\", and that is the Möbius count."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Which number theory tool?",
+   "say": "Read each task and pick the tool. Two of them wear a disguise.",
+   "bins": [
+    "Möbius sum",
+    "Floor blocks alone",
+    "Extended Euclid",
+    "Miller–Rabin and rho"
+   ],
+   "items": [
+    [
+     "Count the pairs in an array whose gcd is exactly 1.",
+     0,
+     "“Count” next to “gcd is 1” is the strongest signal for Möbius: add μ(d) times the pairs where d divides both."
+    ],
+    [
+     "How many cells (a, b) of an n × n grid can you see from (0, 0), if nearer points hide the ones behind them?",
+     0,
+     "A point is visible exactly when gcd(a, b) = 1. So this is counting coprime pairs in disguise."
+    ],
+    [
+     "Add up ⌊n/d⌋ for every d from 1 to n, with n up to 10¹².",
+     1,
+     "There are only about 2√n different values of ⌊n/d⌋. Jump from block to block, about 2 million steps."
+    ],
+    [
+     "The sum of all remainders n mod d for d from 1 to n, with n up to 10¹².",
+     1,
+     "n mod d = n − d · ⌊n/d⌋. The quotient is constant on a block, and the d inside a block sum up with a formula."
+    ],
+    [
+     "Coins of 9 and 15, and the shop can give change. Can you pay exactly 48, and how?",
+     2,
+     "That's 9x + 15y = 48, where a negative number means change. Check that the gcd divides 48, then scale Euclid's answer."
+    ],
+    [
+     "You hop 21 steps forward or 35 steps back. Can you ever stand on step 14?",
+     2,
+     "21x − 35y = 14 in whole numbers. The gcd is 7 and it divides 14, so yes, and extended Euclid finds the hops."
+    ],
+    [
+     "Is the single number 999,999,999,999,999,989 prime?",
+     3,
+     "Trial division would need up to 10⁹ steps. Miller–Rabin answers with a handful of modular powers."
+    ],
+    [
+     "Find the prime factors of three numbers near 10¹⁸.",
+     3,
+     "A few numbers, each huge: that's Pollard rho, with Miller–Rabin telling it when to stop. A sieve can't reach that far."
+    ]
+   ],
+   "why": "The words give it away: “coprime” with “count” means Möbius, ⌊n/d⌋ or n mod d with a huge n means blocks, “find whole numbers” with a linear equation means extended Euclid, and one lonely number near 10¹⁸ means Miller–Rabin and rho."
+  }
+ ]
+}

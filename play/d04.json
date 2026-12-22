@@ -1,9 +1,146 @@
-{ "items": [
-  { "at": "The question: range sum queries", "type": "predict", "q": "An array has 100,000 numbers and you get 100,000 range sum questions. You loop over the range each time. Roughly how many steps in the worst case?", "opts": ["About 200 thousand", "About 10 million", "About 10 billion"], "a": 2, "why": "100,000 questions times up to 100,000 steps each is 10¹⁰. That's minutes, not the one or two seconds a judge allows." },
-  { "at": "The prefix sum formula", "type": "viz", "algo": "prefix", "say": "Watch the totals build up, then answer one range question with just two of them." },
-  { "at": "The prefix sum formula", "type": "type", "title": "Build it from memory", "prompt": "Fill the two lines that matter. `p` has `n + 1` cells.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3, l = 0, r = 2; vector<long long> a = {1,2,3};", "code": "vector<long long> p([[n + 1]], 0);\nfor (int i = 0; i < n; i++)\n    p[i + 1] = [[p[i] + a[i]||a[i] + p[i]]];\n\nlong long sum = [[p[r + 1] - p[l]]];   // a[l..r]", "post": "cout << sum; }", "hint": "The sum up to and including `r` lives one index later, at `r + 1`.", "why": "Total up to `r`, minus everything before `l`." },
-  { "at": "0-indexed or 1-indexed?", "type": "predict", "q": "What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {4, 2, 7, 1};\n    vector<int> p(5, 0);\n    for (int i = 0; i < 4; i++) p[i + 1] = p[i] + a[i];\n    cout << p[3] - p[1];\n}", "opts": ["9", "10", "13", "8"], "a": 0, "why": "`p[3] - p[1]` covers indices 1 and 2: 2 + 7 = 9.", "run": {} },
-  { "at": "Continuous sum queries: adding to a range", "type": "viz", "algo": "diff", "say": "Three cells or three million, an update costs two writes. The final sweep does the rest." },
-  { "at": "Continuous sum queries: adding to a range", "type": "order", "title": "Range updates, in order", "prompt": "Put the lines together. Each query adds `x` to positions `l` to `r`.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n, q; cin >> n >> q; vector<long long> d(n + 1, 0);", "lines": ["while (q--) {", "    int l, r, x;", "    cin >> l >> r >> x;", "    d[l] += x;", "    d[r + 1] -= x;", "}", "for (int i = 1; i < n; i++)", "    d[i] += d[i - 1];"], "extra": ["    d[r] -= x;"], "post": "cout << d[0]; }", "why": "Mark every change first, then one running total turns the marks into values.", "hint": "Position `r` itself should still get the `x`." },
-  { "at": "Common traps (and how to dodge them)", "type": "recall", "q": "Why do we keep prefix sums in long long even when every element fits in an int?", "answer": "Because the **total** can be far bigger than any single element. With 200,000 values of 10⁹ each, the sum reaches 2 · 10¹⁴, and an `int` stops near 2 · 10⁹." }
-] }
+{
+ "items": [
+  {
+   "at": "The question: range sum queries",
+   "type": "predict",
+   "q": "An array has 100,000 numbers and you get 100,000 range sum questions. You loop over the range each time. Roughly how many steps in the worst case?",
+   "opts": [
+    "About 200 thousand",
+    "About 10 million",
+    "About 10 billion"
+   ],
+   "a": 2,
+   "why": "100,000 questions times up to 100,000 steps each is 10¹⁰. That's minutes, not the one or two seconds a judge allows."
+  },
+  {
+   "at": "The odometer insight",
+   "pos": "start",
+   "type": "explore",
+   "scene": "road",
+   "first": true
+  },
+  {
+   "at": "The prefix sum formula",
+   "type": "viz",
+   "algo": "prefix",
+   "say": "Watch the totals build up, then answer one range question with just two of them."
+  },
+  {
+   "at": "The prefix sum formula",
+   "type": "type",
+   "title": "Build it from memory",
+   "prompt": "Fill the two lines that matter. `p` has `n + 1` cells.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3, l = 0, r = 2; vector<long long> a = {1,2,3};",
+   "code": "vector<long long> p([[n + 1]], 0);\nfor (int i = 0; i < n; i++)\n    p[i + 1] = [[p[i] + a[i]||a[i] + p[i]]];\n\nlong long sum = [[p[r + 1] - p[l]]];   // a[l..r]",
+   "post": "cout << sum; }",
+   "hint": "The sum up to and including `r` lives one index later, at `r + 1`.",
+   "why": "Total up to `r`, minus everything before `l`."
+  },
+  {
+   "at": "0-indexed or 1-indexed?",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {4, 2, 7, 1};\n    vector<int> p(5, 0);\n    for (int i = 0; i < 4; i++) p[i + 1] = p[i] + a[i];\n    cout << p[3] - p[1];\n}",
+   "opts": [
+    "9",
+    "10",
+    "13",
+    "8"
+   ],
+   "a": 0,
+   "why": "`p[3] - p[1]` covers indices 1 and 2: 2 + 7 = 9.",
+   "run": {}
+  },
+  {
+   "at": "0-indexed or 1-indexed?",
+   "type": "lab",
+   "lab": "prefix",
+   "say": "This one uses our layout: the array starts at index 0, and P has one extra entry at the front. Build it, then answer a question with one subtraction."
+  },
+  {
+   "at": "Continuous sum queries: adding to a range",
+   "type": "viz",
+   "algo": "diff",
+   "say": "Three cells or three million, an update costs two writes. The final sweep does the rest."
+  },
+  {
+   "at": "Continuous sum queries: adding to a range",
+   "type": "lab",
+   "lab": "diff",
+   "say": "Two notes per update, however long the range is. Think about where the second one goes. The array here starts at index 0."
+  },
+  {
+   "at": "Continuous sum queries: adding to a range",
+   "type": "order",
+   "title": "Range updates, in order",
+   "prompt": "Put the lines together. Each query adds `x` to positions `l` to `r`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n, q; cin >> n >> q; vector<long long> d(n + 1, 0);",
+   "lines": [
+    "while (q--) {",
+    "    int l, r, x;",
+    "    cin >> l >> r >> x;",
+    "    d[l] += x;",
+    "    d[r + 1] -= x;",
+    "}",
+    "for (int i = 1; i < n; i++)",
+    "    d[i] += d[i - 1];"
+   ],
+   "extra": [
+    "    d[r] -= x;"
+   ],
+   "post": "cout << d[0]; }",
+   "why": "Mark every change first, then one running total turns the marks into values.",
+   "hint": "Position `r` itself should still get the `x`."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Prefix sums, difference array, or neither?",
+   "say": "Look for two things: what is asked, and whether the array changes.",
+   "bins": [
+    "Prefix sums",
+    "Difference array",
+    "Neither"
+   ],
+   "items": [
+    [
+     "100,000 questions: how much did we sell from day l to day r?",
+     0,
+     "The array stays the same, and there are many range sums."
+    ],
+    [
+     "100,000 times: add x to all prices from l to r. Print the prices at the end",
+     1,
+     "Many range updates, and one look at the end."
+    ],
+    [
+     "100,000 questions: how many rainy days between day l and day r?",
+     0,
+     "Write 1 for a rainy day and 0 for a dry one. Then counting is a range sum."
+    ],
+    [
+     "Every lamp lights the houses l to r. How many lamps light each house?",
+     1,
+     "Each lamp adds 1 to a range, and you read the result once at the end."
+    ],
+    [
+     "100,000 questions: what's the highest price from day l to day r?",
+     2,
+     "You can subtract a sum, but not a maximum. Knowing the highest up to r and up to l doesn't tell you the highest in between."
+    ],
+    [
+     "Single values keep changing, and between the changes people ask for range sums",
+     2,
+     "Every change would force you to rebuild P. That needs a different tool, which comes later."
+    ]
+   ],
+   "why": "Many questions about a fixed array: prefix sums. Many range updates and one look at the end: difference array. They're mirror images of each other."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "Why do we keep prefix sums in long long even when every element fits in an int?",
+   "answer": "Because the **total** can be far bigger than any single element. With 200,000 values of 10⁹ each, the sum reaches 2 · 10¹⁴, and an `int` stops near 2 · 10⁹."
+  }
+ ]
+}

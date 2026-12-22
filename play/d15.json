@@ -1,10 +1,227 @@
-{ "items": [
-  {"at":"2. Binary search: the dictionary trick","type":"viz","algo":"bsearch","input":{"a":[2,5,8,12,16,23,38,56,72,91],"x":38},"say":"We look for 38 this time. Keep your eye on the last step, when only one box is left. It still has to be checked."},
-  {"at":"2. Binary search: the dictionary trick","type":"type","title":"The three spots people get wrong","prompt":"The range includes both ends. Fill the loop condition and the two moves. `mid` has already been checked.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint binarySearch(const vector<int>& a, int target) {\n int lo = 0, hi = (int)a.size() - 1;","code":"while ([[lo <= hi||hi >= lo]]) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] == target) return mid;\n    if (a[mid] < target) [[lo = mid + 1]];\n    else [[hi = mid - 1]];\n}\nreturn -1;","post":"}\nint main() { cout << binarySearch({1, 2, 3}, 2); }","hint":"Is a range with one box in it empty?","why":"These three belong together. Stepping past `mid` guarantees the range shrinks every time, so the loop always ends."},
-  {"at":"3. Bubble sort: heavy bubbles sink","type":"viz","algo":"bubble","input":{"a":[5,3,8,4,2]},"say":"Follow the 8 as it gets carried to the end. Then follow the little 2, which only moves one step left per pass."},
-  {"at":"4. Selection sort: picking the shortest person","type":"predict","q":"`[8, 2, 3, 4, 5, 6, 7, 1]` is sorted except that the two ends traded places. How many swaps does selection sort make?","opts":["1","7","13"],"a":0,"why":"Pass 1 finds the 1 at the far end and swaps it with the 8. Done: every later pass finds its minimum already in place. Bubble sort would need 13 swaps, one per inversion. Selection still makes all 28 comparisons, though."},
-  {"at":"5. Insertion sort: sorting cards in your hand","type":"viz","algo":"insertion","input":{"a":[5,3,8,4,2]},"say":"Think of cards in your hand. Watch bigger cards shift right to open a gap for the new one."},
-  {"at":"5. Insertion sort: sorting cards in your hand","type":"order","title":"Insertion sort, line by line","prompt":"Pick up a key, shift the bigger cards, drop the key into the gap.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nvoid insertionSort(vector<int>& a) {\n int n = a.size();","lines":["for (int i = 1; i < n; i++) {","    int key = a[i], j = i - 1;","    while (j >= 0 && a[j] > key) {","        a[j + 1] = a[j];","        j--;","    }","    a[j + 1] = key;","}"],"extra":["    a[j] = key;"],"post":"}\nint main() { vector<int> a = {3, 1, 2}; insertionSort(a); }","hint":"When the loop stops, `j` points at a card that stays, or at −1.","why":"The gap is one to the right of where `j` stopped. If the key slid all the way left, `j` is −1 and the key lands at index 0."},
-  {"at":"7. Stability, with a concrete example","type":"predict","q":"You have a stable sort. You want the class ordered by mark, with ties in alphabetical order. What do you do?","opts":["Sort by mark, then by name","Sort by name, then by mark","Either order, a stable sort handles both"],"a":1,"why":"The **last** sort decides the main order. Stability keeps what the earlier sort built, but only among equal marks. So the most important key goes last, which feels backwards at first."},
-  {"at":"8. When is each one actually useful?","type":"predict","q":"A list of 10,000 scores is sorted from small to large. Three new scores, all quite small, get added at the end. Which sort fixes it fastest?","opts":["Bubble sort with the flag","Selection sort","Insertion sort"],"a":2,"why":"Insertion sort takes one step per old element, then slides three keys left: about 40,000 steps. In bubble sort small values crawl left one place per pass, so it needs thousands of passes. Selection sort scans everything regardless."}
-] }
+{
+ "items": [
+  {
+   "at": "2. Binary search: the dictionary trick",
+   "type": "viz",
+   "algo": "bsearch",
+   "input": {
+    "a": [
+     2,
+     5,
+     8,
+     12,
+     16,
+     23,
+     38,
+     56,
+     72,
+     91
+    ],
+    "x": 38
+   },
+   "say": "We look for 38 this time. Keep your eye on the last step, when only one box is left. It still has to be checked."
+  },
+  {
+   "at": "2. Binary search: the dictionary trick",
+   "type": "lab",
+   "lab": "bsearch",
+   "input": {
+    "a": [
+     2,
+     5,
+     8,
+     12,
+     16,
+     23,
+     38,
+     56,
+     72,
+     91
+    ],
+    "x": 12
+   }
+  },
+  {
+   "at": "2. Binary search: the dictionary trick",
+   "type": "type",
+   "title": "The three spots people get wrong",
+   "prompt": "The range includes both ends. Fill the loop condition and the two moves. `mid` has already been checked.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint binarySearch(const vector<int>& a, int target) {\n int lo = 0, hi = (int)a.size() - 1;",
+   "code": "while ([[lo <= hi||hi >= lo]]) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] == target) return mid;\n    if (a[mid] < target) [[lo = mid + 1]];\n    else [[hi = mid - 1]];\n}\nreturn -1;",
+   "post": "}\nint main() { cout << binarySearch({1, 2, 3}, 2); }",
+   "hint": "Is a range with one box in it empty?",
+   "why": "These three belong together. Stepping past `mid` guarantees the range shrinks every time, so the loop always ends."
+  },
+  {
+   "at": "3. Bubble sort: heavy bubbles sink",
+   "type": "viz",
+   "algo": "bubble",
+   "input": {
+    "a": [
+     5,
+     3,
+     8,
+     4,
+     2
+    ]
+   },
+   "say": "Follow the 8 as it gets carried to the end. Then follow the little 2, which only moves one step left per pass."
+  },
+  {
+   "at": "4. Selection sort: picking the shortest person",
+   "type": "lab",
+   "lab": "selection",
+   "input": {
+    "a": [
+     7,
+     4,
+     9,
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "at": "4. Selection sort: picking the shortest person",
+   "type": "predict",
+   "q": "`[8, 2, 3, 4, 5, 6, 7, 1]` is sorted except that the two ends traded places. How many swaps does selection sort make?",
+   "opts": [
+    "1",
+    "7",
+    "13"
+   ],
+   "a": 0,
+   "why": "Pass 1 finds the 1 at the far end and swaps it with the 8. Done: every later pass finds its minimum already in place. Bubble sort would need 13 swaps, one per inversion. Selection still makes all 28 comparisons, though."
+  },
+  {
+   "at": "5. Insertion sort: sorting cards in your hand",
+   "type": "viz",
+   "algo": "insertion",
+   "input": {
+    "a": [
+     5,
+     3,
+     8,
+     4,
+     2
+    ]
+   },
+   "say": "Think of cards in your hand. Watch bigger cards shift right to open a gap for the new one."
+  },
+  {
+   "at": "5. Insertion sort: sorting cards in your hand",
+   "type": "lab",
+   "lab": "insertion",
+   "input": {
+    "a": [
+     7,
+     4,
+     9,
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "at": "5. Insertion sort: sorting cards in your hand",
+   "type": "order",
+   "title": "Insertion sort, line by line",
+   "prompt": "Pick up a key, shift the bigger cards, drop the key into the gap.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvoid insertionSort(vector<int>& a) {\n int n = a.size();",
+   "lines": [
+    "for (int i = 1; i < n; i++) {",
+    "    int key = a[i], j = i - 1;",
+    "    while (j >= 0 && a[j] > key) {",
+    "        a[j + 1] = a[j];",
+    "        j--;",
+    "    }",
+    "    a[j + 1] = key;",
+    "}"
+   ],
+   "extra": [
+    "    a[j] = key;"
+   ],
+   "post": "}\nint main() { vector<int> a = {3, 1, 2}; insertionSort(a); }",
+   "hint": "When the loop stops, `j` points at a card that stays, or at −1.",
+   "why": "The gap is one to the right of where `j` stopped. If the key slid all the way left, `j` is −1 and the key lands at index 0."
+  },
+  {
+   "at": "Step-by-step guide: answering a trace-the-sort exam question",
+   "type": "sort",
+   "title": "Which sort left these footprints?",
+   "say": "Every array here started as `6 3 5 1 4 2`. Look at which part is finished, and which part nobody has touched yet.",
+   "bins": [
+    "Bubble (with flag)",
+    "Selection",
+    "Insertion"
+   ],
+   "items": [
+    [
+     "After 2 passes: `3 1 4 2 5 6`",
+     0,
+     "The two largest values, 5 and 6, are parked at the end. Only bubble finishes from the back."
+    ],
+    [
+     "After 2 passes: `1 2 5 6 4 3`",
+     1,
+     "The two smallest values sit at the front, and the rest got shuffled by long swaps."
+    ],
+    [
+     "After 2 passes: `3 5 6 1 4 2`",
+     2,
+     "The first three original values are sorted among themselves, and the tail `1 4 2` is exactly as it was."
+    ],
+    [
+     "After 3 passes: `1 3 5 6 4 2`",
+     2,
+     "The 1 at the front looks like selection, but 2 is still at the end. After 3 selection passes 1, 2 and 3 would all be in front."
+    ],
+    [
+     "After 3 passes: `1 2 3 6 4 5`",
+     1,
+     "The three smallest are in place. Insertion can't be it: the 2 from the far end wouldn't have been picked up yet."
+    ],
+    [
+     "A sorted array still costs all n(n − 1)/2 comparisons",
+     1,
+     "It can't trust that it holds the minimum until it has seen everything that's left."
+    ],
+    [
+     "It stopped early because a whole sweep changed nothing",
+     0,
+     "That's the early-exit flag."
+    ],
+    [
+     "The array was nearly sorted, so each value slid past only one or two others",
+     2,
+     "Its work is the number of inversions, and there were few."
+    ]
+   ],
+   "why": "Largest at the back: bubble. Smallest at the front: selection. Sorted front with an untouched tail: insertion."
+  },
+  {
+   "at": "7. Stability, with a concrete example",
+   "type": "predict",
+   "q": "You have a stable sort. You want the class ordered by mark, with ties in alphabetical order. What do you do?",
+   "opts": [
+    "Sort by mark, then by name",
+    "Sort by name, then by mark",
+    "Either order, a stable sort handles both"
+   ],
+   "a": 1,
+   "why": "The **last** sort decides the main order. Stability keeps what the earlier sort built, but only among equal marks. So the most important key goes last, which feels backwards at first."
+  },
+  {
+   "at": "8. When is each one actually useful?",
+   "type": "predict",
+   "q": "A list of 10,000 scores is sorted from small to large. Three new scores, all quite small, get added at the end. Which sort fixes it fastest?",
+   "opts": [
+    "Bubble sort with the flag",
+    "Selection sort",
+    "Insertion sort"
+   ],
+   "a": 2,
+   "why": "Insertion sort takes one step per old element, then slides three keys left: about 40,000 steps. In bubble sort small values crawl left one place per pass, so it needs thousands of passes. Selection sort scans everything regardless."
+  }
+ ]
+}

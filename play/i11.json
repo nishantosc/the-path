@@ -1,10 +1,537 @@
-{ "items": [
-  {"at":"Using it in C++","type":"type","title":"Flip the heap","prompt":"Declare a **min-heap** of ints, push 5, and read the smallest.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","code":"priority_queue<[[int, vector<int>, greater<int>||int, vector<int>, greater<>]]> pq;\npq.push(5);\nint smallest = [[pq.top()]];","post":"cout << smallest; }","hint":"Three things go between the angle brackets: the type, the container, the order.","why":"The default is a max-heap. The container is only there because C++ wants it before the third argument."},
-  {"at":"What's inside, and why it's O(log n)","type":"predict","q":"Which of these arrays is a valid **max-heap**?","opts":["[9, 5, 8, 1, 6, 7]","[9, 8, 5, 7, 1, 6]","[9, 6, 8, 5, 1, 7]"],"a":2,"why":"Check each parent `i` against `2i + 1` and `2i + 2`. In the first array, 5 sits above 6. In the second, 5 at index 2 sits above 6 at index 5. The third looks unsorted, but every parent beats its children, and that's all we ask."},
-  {"at":"Pop: move the last to the top, sink it down","type":"viz","algo":"heap","input":{"a":[5,3,8,1,4]},"say":"This one is a min-heap, so the smallest floats up. Watch the array below the tree: only one path changes each time."},
-  {"at":"Pop: move the last to the top, sink it down","type":"predict","q":"We pop once from the max-heap `[9, 7, 8, 3, 5]`. What does the array look like afterwards?","opts":["[7, 5, 8, 3]","[8, 7, 5, 3]","[8, 7, 3, 5]"],"a":1,"why":"The last element, 5, jumps to the root: [5, 7, 8, 3]. Its bigger child is 8, so they swap, and 5 lands at index 2. In the first option 7 moved up instead, and now it sits above 8. That breaks the rule."},
-  {"at":"The top-K trick","type":"viz","algo":"custom","title":"A club with two seats","say":"We want the 2 largest numbers. Each one gets in, and then the weakest is shown out. Watch who stands by the door.","frames":[{"note":"4 and 9 walk in. There are two seats, so both stay. The weaker one, 4, is by the door.","rows":[{"k":"arr","label":"numbers arriving","cells":[4,9,2,7,8],"st":{"1":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"heap, smallest by the door","cells":[4,9],"st":{},"ptr":{"0":"top"},"idx":false}],"vars":{"K":2}},{"note":"2 arrives and gets in for a moment. Now there are three, which is one too many.","rows":[{"k":"arr","label":"numbers arriving","cells":[4,9,2,7,8],"st":{"2":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"heap, smallest by the door","cells":[2,4,9],"st":{"0":"no"},"ptr":{"0":"top"},"idx":false}],"vars":{"K":2},"ask":{"q":"Who leaves?","opts":["9, the largest","2, the smallest","4, it came first"],"a":1,"why":"We keep the largest, so the smallest is the one we can spare. That's why it has to be on top."}},{"note":"2 is out again. Now 7 arrives.","rows":[{"k":"arr","label":"numbers arriving","cells":[4,9,2,7,8],"st":{"3":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"heap, smallest by the door","cells":[4,7,9],"st":{"0":"no"},"ptr":{"0":"top"},"idx":false}],"vars":{"K":2}},{"note":"4 leaves, because 7 is better. The door now belongs to 7. Next comes 8.","rows":[{"k":"arr","label":"numbers arriving","cells":[4,9,2,7,8],"st":{"4":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"heap, smallest by the door","cells":[7,8,9],"st":{"0":"no"},"ptr":{"0":"top"},"idx":false}],"vars":{"K":2},"ask":{"q":"After this round, what's on top of the heap?","opts":["7","8","9"],"a":1,"why":"7 is popped, which leaves 8 and 9. The smaller one is on top."}},{"note":"8 and 9 remain, the two largest. The top, 8, is the 2nd largest number of all. We never stored more than three numbers.","rows":[{"k":"arr","label":"numbers arriving","cells":[4,9,2,7,8],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"heap, smallest by the door","cells":[8,9],"st":{"0":"ok","1":"ok"},"ptr":{"0":"top"},"idx":false}],"vars":{"K":2}}]},
-  {"at":"Worked example","type":"order","title":"Kth largest with a small heap","prompt":"Return the kth largest number, and never keep more than k numbers for long.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint kth(vector<int>& nums, int k) {","lines":["priority_queue<int, vector<int>, greater<int>> pq;","for (int x : nums) {","    pq.push(x);","    if ((int)pq.size() > k) pq.pop();","}","return pq.top();"],"extra":["priority_queue<int> pq;"],"post":"}\nint main(){ vector<int> v = {3,2,1}; cout << kth(v, 2); }","hint":"What should `pop` throw away: a big number or a small one?","why":"Push first, then drop the smallest if there are too many. A plain `priority_queue<int>` would drop the largest and leave you with the wrong end."},
-  {"at":"The template","type":"predict","q":"Flight prices arrive one by one, and you want to keep the 5 **cheapest**. Which heap do you use?","opts":["A min-heap, the cheapest should be on top","A max-heap, the most expensive should be on top"],"a":1,"why":"The top is the one you throw away first. When a sixth price arrives, you drop the most expensive, so you need it at hand. A min-heap would hand you the cheapest, and that's the one you want to keep."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"We wanted the 2nd largest number. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    priority_queue<int> pq;\n    for (int x : {5, 1, 9, 3, 7}) {\n        pq.push(x);\n        if ((int)pq.size() > 2) pq.pop();\n    }\n    cout << pq.top();\n}","opts":["7","9","3","1"],"a":2,"why":"It's a max-heap, so each `pop` throws out the biggest number. What stays is 1 and 3, the two smallest, with 3 on top. It compiles and runs, and it answers a different question.","run":{}}
-] }
+{
+ "items": [
+  {
+   "at": "Using it in C++",
+   "type": "type",
+   "title": "Flip the heap",
+   "prompt": "Declare a **min-heap** of ints, push 5, and read the smallest.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "code": "priority_queue<[[int, vector<int>, greater<int>||int, vector<int>, greater<>]]> pq;\npq.push(5);\nint smallest = [[pq.top()]];",
+   "post": "cout << smallest; }",
+   "hint": "Three things go between the angle brackets: the type, the container, the order.",
+   "why": "The default is a max-heap. The container is only there because C++ wants it before the third argument."
+  },
+  {
+   "at": "What's inside, and why it's O(log n)",
+   "type": "predict",
+   "q": "Which of these arrays is a valid **max-heap**?",
+   "opts": [
+    "[9, 5, 8, 1, 6, 7]",
+    "[9, 8, 5, 7, 1, 6]",
+    "[9, 6, 8, 5, 1, 7]"
+   ],
+   "a": 2,
+   "why": "Check each parent `i` against `2i + 1` and `2i + 2`. In the first array, 5 sits above 6. In the second, 5 at index 2 sits above 6 at index 5. The third looks unsorted, but every parent beats its children, and that's all we ask."
+  },
+  {
+   "at": "Push: add at the bottom, bubble up",
+   "type": "lab",
+   "lab": "heappush",
+   "say": "The lesson's heap has the biggest on top. This one is a min-heap, so the smaller value climbs. The moves are the same."
+  },
+  {
+   "at": "Pop: move the last to the top, sink it down",
+   "type": "viz",
+   "algo": "heap",
+   "input": {
+    "a": [
+     5,
+     3,
+     8,
+     1,
+     4
+    ]
+   },
+   "say": "This one is a min-heap, so the smallest floats up. Watch the array below the tree: only one path changes each time."
+  },
+  {
+   "at": "Pop: move the last to the top, sink it down",
+   "type": "lab",
+   "lab": "heappop"
+  },
+  {
+   "at": "Pop: move the last to the top, sink it down",
+   "type": "predict",
+   "q": "We pop once from the max-heap `[9, 7, 8, 3, 5]`. What does the array look like afterwards?",
+   "opts": [
+    "[7, 5, 8, 3]",
+    "[8, 7, 5, 3]",
+    "[8, 7, 3, 5]"
+   ],
+   "a": 1,
+   "why": "The last element, 5, jumps to the root: [5, 7, 8, 3]. Its bigger child is 8, so they swap, and 5 lands at index 2. In the first option 7 moved up instead, and now it sits above 8. That breaks the rule."
+  },
+  {
+   "at": "The top-K trick",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A club with two seats",
+   "say": "We want the 2 largest numbers. Each one gets in, and then the weakest is shown out. Watch who stands by the door.",
+   "frames": [
+    {
+     "note": "4 and 9 walk in. There are two seats, so both stay. The weaker one, 4, is by the door.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "numbers arriving",
+       "cells": [
+        4,
+        9,
+        2,
+        7,
+        8
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "heap, smallest by the door",
+       "cells": [
+        4,
+        9
+       ],
+       "st": {},
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "K": 2
+     }
+    },
+    {
+     "note": "2 arrives and gets in for a moment. Now there are three, which is one too many.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "numbers arriving",
+       "cells": [
+        4,
+        9,
+        2,
+        7,
+        8
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "heap, smallest by the door",
+       "cells": [
+        2,
+        4,
+        9
+       ],
+       "st": {
+        "0": "no"
+       },
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "K": 2
+     },
+     "ask": {
+      "q": "Who leaves?",
+      "opts": [
+       "9, the largest",
+       "2, the smallest",
+       "4, it came first"
+      ],
+      "a": 1,
+      "why": "We keep the largest, so the smallest is the one we can spare. That's why it has to be on top."
+     }
+    },
+    {
+     "note": "2 is out again. Now 7 arrives.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "numbers arriving",
+       "cells": [
+        4,
+        9,
+        2,
+        7,
+        8
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "heap, smallest by the door",
+       "cells": [
+        4,
+        7,
+        9
+       ],
+       "st": {
+        "0": "no"
+       },
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "K": 2
+     }
+    },
+    {
+     "note": "4 leaves, because 7 is better. The door now belongs to 7. Next comes 8.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "numbers arriving",
+       "cells": [
+        4,
+        9,
+        2,
+        7,
+        8
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "heap, smallest by the door",
+       "cells": [
+        7,
+        8,
+        9
+       ],
+       "st": {
+        "0": "no"
+       },
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "K": 2
+     },
+     "ask": {
+      "q": "After this round, what's on top of the heap?",
+      "opts": [
+       "7",
+       "8",
+       "9"
+      ],
+      "a": 1,
+      "why": "7 is popped, which leaves 8 and 9. The smaller one is on top."
+     }
+    },
+    {
+     "note": "8 and 9 remain, the two largest. The top, 8, is the 2nd largest number of all. We never stored more than three numbers.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "numbers arriving",
+       "cells": [
+        4,
+        9,
+        2,
+        7,
+        8
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "heap, smallest by the door",
+       "cells": [
+        8,
+        9
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok"
+       },
+       "ptr": {
+        "0": "top"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "K": 2
+     }
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Kth largest with a small heap",
+   "prompt": "Return the kth largest number, and never keep more than k numbers for long.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint kth(vector<int>& nums, int k) {",
+   "lines": [
+    "priority_queue<int, vector<int>, greater<int>> pq;",
+    "for (int x : nums) {",
+    "    pq.push(x);",
+    "    if ((int)pq.size() > k) pq.pop();",
+    "}",
+    "return pq.top();"
+   ],
+   "extra": [
+    "priority_queue<int> pq;"
+   ],
+   "post": "}\nint main(){ vector<int> v = {3,2,1}; cout << kth(v, 2); }",
+   "hint": "What should `pop` throw away: a big number or a small one?",
+   "why": "Push first, then drop the smallest if there are too many. A plain `priority_queue<int>` would drop the largest and leave you with the wrong end."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Who stands by the door?",
+   "say": "The numbers are 5, 3, 8, 6, 1, 9, 7, and we keep the 3 largest in a min-heap. Say who's on top each time.",
+   "code": "for (int x : nums) {\n    pq.push(x);\n    if ((int)pq.size() > k) {\n        pq.pop();\n    }\n    cout << pq.top() << ' ';\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> nums = {5, 3, 8, 6, 1, 9, 7}; int k = 3;\n    priority_queue<int, vector<int>, greater<int>> pq;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "x",
+     "pq.size()",
+     "pq.top()"
+    ],
+    "6": [
+     "x",
+     "pq.size()",
+     "pq.top()"
+    ]
+   },
+   "ask": [
+    "pq.top()"
+   ],
+   "why": "The 1 was on top for one moment and left at once. From the third number on, the top after each round is the 3rd largest so far.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "x": "5",
+      "pq.size()": "1",
+      "pq.top()": "5"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "5",
+      "pq.size()": "1",
+      "pq.top()": "5"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "3",
+      "pq.size()": "2",
+      "pq.top()": "3"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "3",
+      "pq.size()": "2",
+      "pq.top()": "3"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "8",
+      "pq.size()": "3",
+      "pq.top()": "3"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "8",
+      "pq.size()": "3",
+      "pq.top()": "3"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "6",
+      "pq.size()": "4",
+      "pq.top()": "3"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "6",
+      "pq.size()": "3",
+      "pq.top()": "5"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "1",
+      "pq.size()": "4",
+      "pq.top()": "1"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "1",
+      "pq.size()": "3",
+      "pq.top()": "5"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "9",
+      "pq.size()": "4",
+      "pq.top()": "5"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "9",
+      "pq.size()": "3",
+      "pq.top()": "6"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "7",
+      "pq.size()": "4",
+      "pq.top()": "6"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "x": "7",
+      "pq.size()": "3",
+      "pq.top()": "7"
+     },
+     "ask": "pq.top()"
+    }
+   ],
+   "stamp": 385
+  },
+  {
+   "at": "The template",
+   "type": "predict",
+   "q": "Flight prices arrive one by one, and you want to keep the 5 **cheapest**. Which heap do you use?",
+   "opts": [
+    "A min-heap, the cheapest should be on top",
+    "A max-heap, the most expensive should be on top"
+   ],
+   "a": 1,
+   "why": "The top is the one you throw away first. When a sixth price arrives, you drop the most expensive, so you need it at hand. A min-heap would hand you the cheapest, and that's the one you want to keep."
+  },
+  {
+   "at": "Common questions",
+   "type": "sort",
+   "title": "Which one goes on top?",
+   "say": "The top is the item you want to see, or throw away, first.",
+   "bins": [
+    "Min-heap",
+    "Max-heap",
+    "A sorted `multiset`",
+    "No heap, one loop"
+   ],
+   "items": [
+    [
+     "Keep the 10 highest scores from an endless stream",
+     0,
+     "You throw away low scores, so the lowest of the ten must be on top."
+    ],
+    [
+     "Keep the 5 nearest cafés out of a million",
+     1,
+     "You throw away the far ones, so the farthest of the five must be on top."
+    ],
+    [
+     "Always treat the most urgent patient next, while new ones keep arriving",
+     1,
+     "You take out the highest urgency again and again."
+    ],
+    [
+     "Merge 8 sorted lists into one",
+     0,
+     "The next number is always the smallest of the 8 front numbers."
+    ],
+    [
+     "Find the largest number in a list, once",
+     3,
+     "One pass with a `best` variable. A heap would only be extra work."
+    ],
+    [
+     "Show the lowest and the highest price while offers come and go",
+     2,
+     "You need both ends, and any offer may be withdrawn. A heap shows only one end."
+    ],
+    [
+     "Keep the 3 lowest prices seen so far",
+     1,
+     "Low is good here, so the highest of the three is the one to drop."
+    ],
+    [
+     "Find both the smallest and the largest value of a finished list",
+     3,
+     "It sounds like both ends again, but nothing changes any more. One loop finds both."
+    ]
+   ],
+   "why": "To keep the best K, put the worst of them on top. To serve the best next, put the best on top."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "We wanted the 2nd largest number. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    priority_queue<int> pq;\n    for (int x : {5, 1, 9, 3, 7}) {\n        pq.push(x);\n        if ((int)pq.size() > 2) pq.pop();\n    }\n    cout << pq.top();\n}",
+   "opts": [
+    "7",
+    "9",
+    "3",
+    "1"
+   ],
+   "a": 2,
+   "why": "It's a max-heap, so each `pop` throws out the biggest number. What stays is 1 and 3, the two smallest, with 3 on top. It compiles and runs, and it answers a different question.",
+   "run": {}
+  }
+ ]
+}

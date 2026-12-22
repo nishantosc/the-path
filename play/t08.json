@@ -1,9 +1,486 @@
-{ "items": [
-  {"at":"NULL: the value that means \"unknown\"","type":"predict","q":"Seven employees. Ben and Chen earn 70000, and Gus's salary is NULL. What does this return?","code":"SELECT COUNT(*) FROM Employees\nWHERE salary <> 70000;","lang":"java","opts":["4","5","7"],"a":0,"why":"Ben and Chen are out, and so is Gus: \"unknown is not 70000\" isn't TRUE, it's UNKNOWN. If you want Gus in the count, add `OR salary IS NULL`."},
-  {"at":"The order SQL actually runs in","type":"viz","algo":"custom","title":"Rows first, then groups","say":"The query asks: departments with at least two people hired since 2020. Watch the rows leave before anyone is counted.","frames":[{"note":"FROM gives us all seven rows. Nothing is grouped yet.","rows":[{"k":"text","t":"WHERE hired >= 2020 · GROUP BY dept · HAVING COUNT(*) >= 2"},{"k":"grid","label":"after FROM","cells":[["Asha","1","2019"],["Ben","1","2020"],["Chen","1","2021"],["Dia","2","2020"],["Eli","2","2022"],["Fay","NULL","2023"],["Gus","3","2024"]],"st":{},"cols":["name","dept","hired"]}]},{"note":"WHERE looks at one row at a time. Asha was hired in 2019, so her row goes.","rows":[{"k":"grid","label":"WHERE","cells":[["Asha","1","2019"],["Ben","1","2020"],["Chen","1","2021"],["Dia","2","2020"],["Eli","2","2022"],["Fay","NULL","2023"],["Gus","3","2024"]],"st":{"0,0":"no","0,1":"no","0,2":"no"},"cols":["name","dept","hired"]}]},{"note":"GROUP BY puts the six rows that are left into buckets. Fay, with no department, gets a bucket of her own.","rows":[{"k":"map","label":"buckets","pairs":[["1","Ben, Chen"],["2","Dia, Eli"],["NULL","Fay"],["3","Gus"]]}],"ask":{"q":"Department 1 has three people. Which count does HAVING see for it?","opts":["3","2","1"],"a":1,"why":"Asha's row was gone before the buckets were filled. HAVING can only count what WHERE let through."}},{"note":"HAVING checks each bucket. Two of them have at least two rows.","rows":[{"k":"grid","label":"HAVING","cells":[["1","2"],["2","2"],["NULL","1"],["3","1"]],"st":{"0,0":"ok","0,1":"ok","1,0":"ok","1,1":"ok","2,0":"no","2,1":"no","3,0":"no","3,1":"no"},"cols":["dept","count"]}]},{"note":"SELECT comes only now, and prints one line per bucket that survived.","rows":[{"k":"grid","label":"result","cells":[["1","2"],["2","2"]],"st":{"0,0":"ok","0,1":"ok","1,0":"ok","1,1":"ok"},"cols":["dept","count"]}]}]},
-  {"at":"Self join: a table joined to itself","type":"type","title":"Who manages nobody?","prompt":"List everyone who isn't anybody's manager. `m` plays the possible manager, `e` the employee who reports to them.","code":"SELECT m.name\nFROM Employees m\nLEFT JOIN Employees e ON [[e.manager_id = m.id||m.id = e.manager_id]]\nWHERE e.id [[IS NULL||is null]];","hint":"Match each person with their reports, then keep the ones where nothing matched.","why":"It's a self join and an anti-join in one. We get Ben, Chen, Eli, Fay and Gus. Mix up the two aliases in the ON, and you'd list the people who have no manager.","lang":"java","pre":"","post":""},
-  {"at":"Subqueries: a query inside a query","type":"predict","q":"The NULL is on the other side this time: Fay has no department, Gus is in 3, everyone else is in 1 or 2. Who comes back?","code":"SELECT name FROM Employees\nWHERE dept_id NOT IN (1, 2);","lang":"java","opts":["Fay and Gus","Nobody","Gus"],"a":2,"why":"The list is clean, so the query works for Gus. But for Fay the test is \"unknown is not 1 and not 2\", which is UNKNOWN, and her row is dropped without a word."},
-  {"at":"Window functions: ranking without collapsing rows","type":"order","title":"The top earners of each department","prompt":"Show everyone with the highest salary in their department, ties included.","lines":["SELECT name, dept_id FROM (","    SELECT name, dept_id,","           RANK() OVER (PARTITION BY dept_id","                        ORDER BY salary DESC) AS r","    FROM Employees",") t","WHERE r = 1;"],"extra":["    WHERE r = 1"],"hint":"Compute the rank inside, filter it outside.","why":"`r` is born in the inner SELECT, after the inner WHERE has already run. So the filter has to wait for the outer query. Gus also comes back, first of one, with an unknown salary.","lang":"java","pre":"","post":""},
-  {"at":"Normalization, with one decomposition","type":"predict","q":"`Students(student_id, name, hostel_id, warden)`. The key is `student_id`, and each hostel has one warden. Which normal form breaks first?","opts":["1NF","2NF","3NF"],"a":2,"why":"The warden depends on the hostel, and the hostel on the student, so it's a dependency through a non-key column. It can't be 2NF: the key is a single column, so nothing can depend on only part of it."},
-  {"at":"Transactions, ACID and isolation","type":"predict","q":"Your report counts today's orders: 12. Then it lists them, in the same transaction, and there are 13. Somebody added an order in between and committed. What is this called?","opts":["A dirty read","A phantom read","A lost update"],"a":1,"why":"None of the 12 rows changed; a new one appeared. It isn't a dirty read, because the other transaction had committed. In the SQL standard, only SERIALIZABLE rules this out."}
-] }
+{
+ "items": [
+  {
+   "at": "NULL: the value that means \"unknown\"",
+   "type": "predict",
+   "q": "Seven employees. Ben and Chen earn 70000, and Gus's salary is NULL. What does this return?",
+   "code": "SELECT COUNT(*) FROM Employees\nWHERE salary <> 70000;",
+   "lang": "java",
+   "opts": [
+    "4",
+    "5",
+    "7"
+   ],
+   "a": 0,
+   "why": "Ben and Chen are out, and so is Gus: \"unknown is not 70000\" isn't TRUE, it's UNKNOWN. If you want Gus in the count, add `OR salary IS NULL`."
+  },
+  {
+   "at": "NULL: the value that means \"unknown\"",
+   "type": "sort",
+   "title": "True, false or unknown?",
+   "say": "Read NULL as \"some value we don't know\". Can you still be sure of the answer?",
+   "bins": [
+    "TRUE",
+    "FALSE",
+    "UNKNOWN"
+   ],
+   "items": [
+    [
+     "`NULL = NULL`",
+     2,
+     "Two unknown values. They might be equal, they might not."
+    ],
+    [
+     "`NULL IS NULL`",
+     0,
+     "This asks whether the value is missing, and it is."
+    ],
+    [
+     "`5 > NULL`",
+     2,
+     "Greater than what? We don't know."
+    ],
+    [
+     "`NULL OR 1 = 1`",
+     0,
+     "One side is true, so the unknown side can't change anything."
+    ],
+    [
+     "`NULL AND 1 = 0`",
+     1,
+     "One side is false. Whatever the other one is, the whole can't be true."
+    ],
+    [
+     "`NOT (NULL = 5)`",
+     2,
+     "The opposite of \"don't know\" is still \"don't know\"."
+    ],
+    [
+     "`4 IN (4, NULL)`",
+     0,
+     "We've found a 4. The unknown entry doesn't matter any more."
+    ],
+    [
+     "`4 NOT IN (1, NULL)`",
+     2,
+     "The NULL might be a 4, so nobody can promise that 4 isn't in the list."
+    ],
+    [
+     "`NULL IS NOT NULL`",
+     1,
+     "`IS NOT NULL` always gives a clear answer, and here it's no."
+    ]
+   ],
+   "why": "Try this: put any number in place of NULL. If the answer is the same every time, that's the result. If it depends on the number, it's UNKNOWN, and WHERE drops the row."
+  },
+  {
+   "at": "The order SQL actually runs in",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Rows first, then groups",
+   "say": "The query asks: departments with at least two people hired since 2020. Watch the rows leave before anyone is counted.",
+   "frames": [
+    {
+     "note": "FROM gives us all seven rows. Nothing is grouped yet.",
+     "rows": [
+      {
+       "k": "text",
+       "t": "WHERE hired >= 2020 · GROUP BY dept · HAVING COUNT(*) >= 2"
+      },
+      {
+       "k": "grid",
+       "label": "after FROM",
+       "cells": [
+        [
+         "Asha",
+         "1",
+         "2019"
+        ],
+        [
+         "Ben",
+         "1",
+         "2020"
+        ],
+        [
+         "Chen",
+         "1",
+         "2021"
+        ],
+        [
+         "Dia",
+         "2",
+         "2020"
+        ],
+        [
+         "Eli",
+         "2",
+         "2022"
+        ],
+        [
+         "Fay",
+         "NULL",
+         "2023"
+        ],
+        [
+         "Gus",
+         "3",
+         "2024"
+        ]
+       ],
+       "st": {},
+       "cols": [
+        "name",
+        "dept",
+        "hired"
+       ]
+      }
+     ]
+    },
+    {
+     "note": "WHERE looks at one row at a time. Asha was hired in 2019, so her row goes.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "WHERE",
+       "cells": [
+        [
+         "Asha",
+         "1",
+         "2019"
+        ],
+        [
+         "Ben",
+         "1",
+         "2020"
+        ],
+        [
+         "Chen",
+         "1",
+         "2021"
+        ],
+        [
+         "Dia",
+         "2",
+         "2020"
+        ],
+        [
+         "Eli",
+         "2",
+         "2022"
+        ],
+        [
+         "Fay",
+         "NULL",
+         "2023"
+        ],
+        [
+         "Gus",
+         "3",
+         "2024"
+        ]
+       ],
+       "st": {
+        "0,0": "no",
+        "0,1": "no",
+        "0,2": "no"
+       },
+       "cols": [
+        "name",
+        "dept",
+        "hired"
+       ]
+      }
+     ]
+    },
+    {
+     "note": "GROUP BY puts the six rows that are left into buckets. Fay, with no department, gets a bucket of her own.",
+     "rows": [
+      {
+       "k": "map",
+       "label": "buckets",
+       "pairs": [
+        [
+         "1",
+         "Ben, Chen"
+        ],
+        [
+         "2",
+         "Dia, Eli"
+        ],
+        [
+         "NULL",
+         "Fay"
+        ],
+        [
+         "3",
+         "Gus"
+        ]
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Department 1 has three people. Which count does HAVING see for it?",
+      "opts": [
+       "3",
+       "2",
+       "1"
+      ],
+      "a": 1,
+      "why": "Asha's row was gone before the buckets were filled. HAVING can only count what WHERE let through."
+     }
+    },
+    {
+     "note": "HAVING checks each bucket. Two of them have at least two rows.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "HAVING",
+       "cells": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "2"
+        ],
+        [
+         "NULL",
+         "1"
+        ],
+        [
+         "3",
+         "1"
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "0,1": "ok",
+        "1,0": "ok",
+        "1,1": "ok",
+        "2,0": "no",
+        "2,1": "no",
+        "3,0": "no",
+        "3,1": "no"
+       },
+       "cols": [
+        "dept",
+        "count"
+       ]
+      }
+     ]
+    },
+    {
+     "note": "SELECT comes only now, and prints one line per bucket that survived.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "result",
+       "cells": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "2"
+        ]
+       ],
+       "st": {
+        "0,0": "ok",
+        "0,1": "ok",
+        "1,0": "ok",
+        "1,1": "ok"
+       },
+       "cols": [
+        "dept",
+        "count"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Self join: a table joined to itself",
+   "type": "type",
+   "title": "Who manages nobody?",
+   "prompt": "List everyone who isn't anybody's manager. `m` plays the possible manager, `e` the employee who reports to them.",
+   "code": "SELECT m.name\nFROM Employees m\nLEFT JOIN Employees e ON [[e.manager_id = m.id||m.id = e.manager_id]]\nWHERE e.id [[IS NULL||is null]];",
+   "hint": "Match each person with their reports, then keep the ones where nothing matched.",
+   "why": "It's a self join and an anti-join in one. We get Ben, Chen, Eli, Fay and Gus. Mix up the two aliases in the ON, and you'd list the people who have no manager.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "Subqueries: a query inside a query",
+   "type": "predict",
+   "q": "The NULL is on the other side this time: Fay has no department, Gus is in 3, everyone else is in 1 or 2. Who comes back?",
+   "code": "SELECT name FROM Employees\nWHERE dept_id NOT IN (1, 2);",
+   "lang": "java",
+   "opts": [
+    "Fay and Gus",
+    "Nobody",
+    "Gus"
+   ],
+   "a": 2,
+   "why": "The list is clean, so the query works for Gus. But for Fay the test is \"unknown is not 1 and not 2\", which is UNKNOWN, and her row is dropped without a word."
+  },
+  {
+   "at": "Window functions: ranking without collapsing rows",
+   "type": "order",
+   "title": "The top earners of each department",
+   "prompt": "Show everyone with the highest salary in their department, ties included.",
+   "lines": [
+    "SELECT name, dept_id FROM (",
+    "    SELECT name, dept_id,",
+    "           RANK() OVER (PARTITION BY dept_id",
+    "                        ORDER BY salary DESC) AS r",
+    "    FROM Employees",
+    ") t",
+    "WHERE r = 1;"
+   ],
+   "extra": [
+    "    WHERE r = 1"
+   ],
+   "hint": "Compute the rank inside, filter it outside.",
+   "why": "`r` is born in the inner SELECT, after the inner WHERE has already run. So the filter has to wait for the outer query. Gus also comes back, first of one, with an unknown salary.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Where does the condition go?",
+   "say": "Read the task and decide where its condition has to stand.",
+   "bins": [
+    "WHERE",
+    "HAVING",
+    "ON of a LEFT JOIN",
+    "Outer query"
+   ],
+   "items": [
+    [
+     "Everyone who earns more than 70000",
+     0,
+     "You can decide it for each row on its own."
+    ],
+    [
+     "Departments with more than three people",
+     1,
+     "One row doesn't know how many there are. You have to group first."
+    ],
+    [
+     "Count the people hired since 2020 in each department that has any",
+     0,
+     "There's a count, but the condition is about a single person. Filter first, count afterwards."
+    ],
+    [
+     "All departments with their number of people above 60000, and 0 where there are none",
+     2,
+     "In WHERE, the empty departments would disappear. In ON, they stay with a zero."
+    ],
+    [
+     "The top earner in each department, using RANK",
+     3,
+     "The rank is computed after WHERE has run. Compute it inside, filter it outside."
+    ],
+    [
+     "Departments whose average salary is above 70000",
+     1,
+     "The average belongs to the group, not to a person."
+    ],
+    [
+     "Every customer, with their orders from May if they have any",
+     2,
+     "\"Every customer\" must hold, so the May condition may only decide what matches."
+    ],
+    [
+     "The second highest different salary, using DENSE_RANK",
+     3,
+     "It sounds like an ordinary filter, `r = 2`, but `r` doesn't exist yet when WHERE runs."
+    ]
+   ],
+   "why": "Ask two things: is it about one row, a group or a rank? And must unmatched rows stay? Row: WHERE. Group: HAVING. Rank: outside. Keep the unmatched: ON."
+  },
+  {
+   "at": "Normalization, with one decomposition",
+   "type": "predict",
+   "q": "`Students(student_id, name, hostel_id, warden)`. The key is `student_id`, and each hostel has one warden. Which normal form breaks first?",
+   "opts": [
+    "1NF",
+    "2NF",
+    "3NF"
+   ],
+   "a": 2,
+   "why": "The warden depends on the hostel, and the hostel on the student, so it's a dependency through a non-key column. It can't be 2NF: the key is a single column, so nothing can depend on only part of it."
+  },
+  {
+   "at": "Transactions, ACID and isolation",
+   "type": "predict",
+   "q": "Your report counts today's orders: 12. Then it lists them, in the same transaction, and there are 13. Somebody added an order in between and committed. What is this called?",
+   "opts": [
+    "A dirty read",
+    "A phantom read",
+    "A lost update"
+   ],
+   "a": 1,
+   "why": "None of the 12 rows changed; a new one appeared. It isn't a dirty read, because the other transaction had committed. In the SQL standard, only SERIALIZABLE rules this out."
+  },
+  {
+   "at": "Indexes: why they help and when they don't",
+   "type": "sort",
+   "title": "Can the index help?",
+   "say": "The big table has three indexes: on `name`, on `salary`, and one on `(dept_id, hire_date)` together. Think of each as a sorted list.",
+   "bins": [
+    "Index helps",
+    "Reads every row"
+   ],
+   "items": [
+    [
+     "`WHERE salary BETWEEN 60000 AND 70000`",
+     0,
+     "In a sorted list, you find the start and walk to the end of the range."
+    ],
+    [
+     "`WHERE salary * 12 > 900000`",
+     1,
+     "The list is sorted by `salary`, not by `salary * 12`. The database doesn't solve the equation for you."
+    ],
+    [
+     "`WHERE salary > 900000 / 12`",
+     0,
+     "The same question, but the bare column is alone on its side. The right side is just a number."
+    ],
+    [
+     "`WHERE name LIKE 'As%'`",
+     0,
+     "All names that start with \"As\" stand next to each other."
+    ],
+    [
+     "`WHERE name LIKE '%sha'`",
+     1,
+     "Names with the same ending are scattered all over the list."
+    ],
+    [
+     "`WHERE dept_id = 1`",
+     0,
+     "The index on two columns is sorted by `dept_id` first, so it works here too."
+    ],
+    [
+     "`WHERE hire_date > '2022-01-01'`",
+     1,
+     "The dates are only sorted inside each department. Alone, the second column doesn't help."
+    ],
+    [
+     "`WHERE dept_id = 1 AND hire_date > '2020-01-01'`",
+     0,
+     "First to the department, then to the date inside it. That's what this index was made for."
+    ]
+   ],
+   "why": "Picture the sorted list and ask whether the matching rows stand together. If a function, an unknown start or a skipped first column scatters them, the index can't help."
+  }
+ ]
+}

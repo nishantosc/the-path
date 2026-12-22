@@ -1,17 +1,456 @@
-{ "items": [
-  { "at": "Checking one number: from O(N) to O(√N)", "type": "predict", "q": "You want to prove by hand that 97 is prime. What's the last divisor you have to try?", "opts": ["48", "9", "96", "10"], "a": 1, "why": "9 × 9 = 81 is still within 97, but 10 × 10 = 100 is past it. If a number from 10 up divided 97, its partner would be 9 or less, and you'd have found that partner already." },
-  { "at": "Checking one number: from O(N) to O(√N)", "type": "type", "title": "The primality check", "prompt": "Turn away the numbers that are too small to be prime, try divisors `i` only up to √n without using `sqrt`, and stop at the first one that divides `n`.", "pre": "#include <bits/stdc++.h>\nusing namespace std;", "code": "bool isPrime(long long n) {\n    if ([[n < 2||n <= 1||2 > n||1 >= n]]) return false;\n    for (long long i = 2; [[i <= n / i||i * i <= n||n / i >= i||n >= i * i]]; i++)\n        if ([[n % i == 0||!(n % i)||0 == n % i]]) return false;\n    return true;\n}", "post": "int main(){ cout << isPrime(97); }", "hint": "For `n = 9` the loop has to try 3, so the comparison includes the square root itself.", "why": "Use `<=`, or squares of primes like 9 and 25 pass as prime. And `i <= n / i` never multiplies, so it can't overflow." },
-  { "at": "Tracing the sieve for N = 30", "type": "viz", "algo": "sieve", "input": { "n": 30 }, "say": "Each prime crosses out its own multiples. Notice the first number each prime still has to cross out: 4, then 9, then 25." },
-  { "at": "Worked example", "type": "order", "title": "Build the sieve", "prompt": "Put the sieve together so that `isPrime[x]` is right for every `x` from 0 to `n`, with `n` included.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 30;", "lines": ["vector<bool> isPrime(n + 1, true);", "isPrime[0] = isPrime[1] = false;", "for (long long i = 2; i * i <= n; i++) {", "    if (!isPrime[i]) continue;", "    for (long long j = i * i; j <= n; j += i)", "        isPrime[j] = false;", "}"], "extra": ["vector<bool> isPrime(n, true);", "    for (long long j = i * i; j <= n; j++)"], "post": "cout << isPrime[29]; }", "hint": "Index `n` has to exist, and the inner loop should land only on multiples of `i`.", "why": "Everyone starts as a suspect, 0 and 1 are ruled out by hand, and only numbers still standing get to cross out others. Stepping by `i` is what keeps us on its multiples." },
-  { "at": "Count of divisors of every number 1..N", "type": "predict", "q": "We count divisors for 1 to 20, then count how many numbers have an **odd** number of divisors. What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 20, odd = 0;\n    vector<int> cnt(n + 1, 0);\n    for (int d = 1; d <= n; d++)\n        for (int m = d; m <= n; m += d)\n            cnt[m]++;\n    for (int x = 1; x <= n; x++)\n        if (cnt[x] % 2 == 1) odd++;\n    cout << odd;\n}", "opts": ["10", "8", "4", "1"], "a": 2, "why": "Divisors come in pairs, so the count is normally even. It's odd only when one divisor is paired with itself, like 3 × 3 = 9. That happens for the squares 1, 4, 9 and 16.", "run": {} },
-  { "at": "Smallest prime factor (SPF) and fast factorization", "type": "viz", "algo": "custom", "title": "Who claims each number first?", "say": "Each prime tries to claim all its multiples, but only free ones count. 0 means nobody has claimed it yet.", "frames": [
-    { "note": "Here are the numbers 2 to 12. Every entry starts at 0, which means unclaimed.", "rows": [{ "k": "grid", "label": "spf", "cols": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "cells": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "st": {} }] },
-    { "note": "2 is unclaimed, so it's prime. It claims itself and every even number.", "rows": [{ "k": "grid", "label": "spf", "cols": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "cells": [[2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2]], "st": { "0,0": "cur", "0,2": "win", "0,4": "win", "0,6": "win", "0,8": "win", "0,10": "win" } }], "ask": { "q": "3 is next and it's prime. It visits 3, 6, 9 and 12. Which ones does it get?", "opts": ["All four", "3 and 9", "Only 3"], "a": 1, "why": "6 and 12 already belong to 2, and 2 is smaller. Smallest wins, so they stay with 2." } },
-    { "note": "3 gets itself and 9. 6 and 12 keep their 2, because that's their smallest prime factor.", "rows": [{ "k": "grid", "label": "spf", "cols": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "cells": [[2, 3, 2, 0, 2, 0, 2, 3, 2, 0, 2]], "st": { "0,1": "cur", "0,7": "win", "0,4": "dim", "0,10": "dim" } }] },
-    { "note": "4 is already claimed, so it isn't prime and we skip it. 5, 7 and 11 are unclaimed when we reach them. They're prime, and each claims itself.", "rows": [{ "k": "grid", "label": "spf", "cols": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "cells": [[2, 3, 2, 5, 2, 7, 2, 3, 2, 11, 2]], "st": { "0,3": "cur", "0,5": "cur", "0,9": "cur" } }] },
-    { "note": "Now let's factorize 12. Look up its entry: 2. Write down 2 and divide, which leaves 6.", "rows": [{ "k": "grid", "label": "spf", "cols": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "cells": [[2, 3, 2, 5, 2, 7, 2, 3, 2, 11, 2]], "st": { "0,10": "cur" } }], "vars": { "x": 6, "primes": "2" }, "ask": { "q": "x is 6. How many more lookups until x is 1?", "opts": ["1", "2", "5"], "a": 1, "why": "6 gives 2 and leaves 3. Then 3 gives 3 and leaves 1." } },
-    { "note": "6 gives another 2, then 3 gives 3, and x is 1. So 12 is 2 times 2 times 3. Three lookups, and no searching.", "rows": [{ "k": "grid", "label": "spf", "cols": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "cells": [[2, 3, 2, 5, 2, 7, 2, 3, 2, 11, 2]], "st": { "0,1": "ok", "0,4": "ok", "0,10": "ok" } }], "vars": { "x": 1, "primes": "2 2 3" } }
-  ] },
-  { "at": "Building the SPF table", "type": "type", "title": "Factorize with lookups", "prompt": "The `spf` table is ready. Print the prime factors of `x`, smallest first, by dividing them out until only 1 is left.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 400, x = 360; vector<int> spf(n + 1, 0); for (int i = 2; i <= n; i++) if (!spf[i]) for (int j = i; j <= n; j += i) if (!spf[j]) spf[j] = i;", "code": "while ([[x > 1||x != 1||x >= 2||1 < x]]) {\n    int p = [[spf[x]]];\n    cout << p << ' ';\n    [[x /= p||x = x / p]];\n}", "post": "}", "hint": "Each round asks the table one question about the current `x`, then makes `x` smaller.", "why": "Every division at least halves `x`, so even a number near a million is done in at most 19 rounds." },
-  { "at": "When to use which", "type": "predict", "q": "You get 100,000 questions of the form \"how many primes are there from 1 to x?\", with every x up to 1,000,000. What's the plan?", "opts": ["Sieve once, then build a running count of primes and look up each answer", "Sieve once, then count from 2 up to x for each question", "Test every number up to x by trial division, for each question", "Build the SPF table and factorize x"], "a": 0, "why": "The sieve tells you which numbers are prime, but counting them again for each question could cost 10⁵ × 10⁶ steps. A prefix sum over the yes/no array makes each answer a single lookup. It's d04 on top of a sieve." }
-] }
+{
+ "items": [
+  {
+   "at": "What a prime is (and why 1 isn't one)",
+   "type": "sort",
+   "title": "Prime or in disguise?",
+   "say": "Some of these only look prime. Try the small primes 2, 3, 5, 7 before you decide.",
+   "bins": [
+    "Prime",
+    "Composite",
+    "Neither"
+   ],
+   "items": [
+    [
+     "1",
+     2,
+     "It has only one divisor, itself. A prime needs exactly two."
+    ],
+    [
+     "2",
+     0,
+     "Its divisors are 1 and 2. It's the only even prime."
+    ],
+    [
+     "51",
+     1,
+     "The digits add up to 6, so 3 divides it: 3 × 17."
+    ],
+    [
+     "91",
+     1,
+     "The classic trap: 7 × 13."
+    ],
+    [
+     "97",
+     0,
+     "2, 3, 5 and 7 all fail, and the next prime, 11, is already too big: 11 × 11 is 121."
+    ],
+    [
+     "0",
+     2,
+     "Every number divides 0, so it doesn't have exactly two divisors. We leave it out."
+    ],
+    [
+     "57",
+     1,
+     "5 + 7 is 12, so 3 divides it: 3 × 19."
+    ],
+    [
+     "101",
+     0,
+     "No prime up to 10 divides it, so nothing does."
+    ]
+   ],
+   "why": "Two quick checks catch most fakes: add up the digits to test for 3, and try 7 by hand."
+  },
+  {
+   "at": "Checking one number: from O(N) to O(√N)",
+   "pos": "start",
+   "type": "explore",
+   "scene": "divisors",
+   "first": true
+  },
+  {
+   "at": "Checking one number: from O(N) to O(√N)",
+   "type": "predict",
+   "q": "You want to prove by hand that 97 is prime. What's the last divisor you have to try?",
+   "opts": [
+    "48",
+    "9",
+    "96",
+    "10"
+   ],
+   "a": 1,
+   "why": "9 × 9 = 81 is still within 97, but 10 × 10 = 100 is past it. If a number from 10 up divided 97, its partner would be 9 or less, and you'd have found that partner already."
+  },
+  {
+   "at": "Checking one number: from O(N) to O(√N)",
+   "type": "type",
+   "title": "The primality check",
+   "prompt": "Turn away the numbers that are too small to be prime, try divisors `i` only up to √n without using `sqrt`, and stop at the first one that divides `n`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;",
+   "code": "bool isPrime(long long n) {\n    if ([[n < 2||n <= 1||2 > n||1 >= n]]) return false;\n    for (long long i = 2; [[i <= n / i||i * i <= n||n / i >= i||n >= i * i]]; i++)\n        if ([[n % i == 0||!(n % i)||0 == n % i]]) return false;\n    return true;\n}",
+   "post": "int main(){ cout << isPrime(97); }",
+   "hint": "For `n = 9` the loop has to try 3, so the comparison includes the square root itself.",
+   "why": "Use `<=`, or squares of primes like 9 and 25 pass as prime. And `i <= n / i` never multiplies, so it can't overflow."
+  },
+  {
+   "at": "Tracing the sieve for N = 30",
+   "type": "viz",
+   "algo": "sieve",
+   "input": {
+    "n": 30
+   },
+   "say": "Each prime crosses out its own multiples. Notice the first number each prime still has to cross out: 4, then 9, then 25."
+  },
+  {
+   "at": "Two speed-ups you just discovered",
+   "type": "lab",
+   "lab": "sieve",
+   "input": {
+    "n": 50
+   },
+   "say": "This time up to 50, so one more prime gets something to do. Before each prime, ask where its first new number is."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Build the sieve",
+   "prompt": "Put the sieve together so that `isPrime[x]` is right for every `x` from 0 to `n`, with `n` included.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 30;",
+   "lines": [
+    "vector<bool> isPrime(n + 1, true);",
+    "isPrime[0] = isPrime[1] = false;",
+    "for (long long i = 2; i * i <= n; i++) {",
+    "    if (!isPrime[i]) continue;",
+    "    for (long long j = i * i; j <= n; j += i)",
+    "        isPrime[j] = false;",
+    "}"
+   ],
+   "extra": [
+    "vector<bool> isPrime(n, true);",
+    "    for (long long j = i * i; j <= n; j++)"
+   ],
+   "post": "cout << isPrime[29]; }",
+   "hint": "Index `n` has to exist, and the inner loop should land only on multiples of `i`.",
+   "why": "Everyone starts as a suspect, 0 and 1 are ruled out by hand, and only numbers still standing get to cross out others. Stepping by `i` is what keeps us on its multiples."
+  },
+  {
+   "at": "Count of divisors of every number 1..N",
+   "type": "predict",
+   "q": "We count divisors for 1 to 20, then count how many numbers have an **odd** number of divisors. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 20, odd = 0;\n    vector<int> cnt(n + 1, 0);\n    for (int d = 1; d <= n; d++)\n        for (int m = d; m <= n; m += d)\n            cnt[m]++;\n    for (int x = 1; x <= n; x++)\n        if (cnt[x] % 2 == 1) odd++;\n    cout << odd;\n}",
+   "opts": [
+    "10",
+    "8",
+    "4",
+    "1"
+   ],
+   "a": 2,
+   "why": "Divisors come in pairs, so the count is normally even. It's odd only when one divisor is paired with itself, like 3 × 3 = 9. That happens for the squares 1, 4, 9 and 16.",
+   "run": {}
+  },
+  {
+   "at": "Smallest prime factor (SPF) and fast factorization",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Who claims each number first?",
+   "say": "Each prime tries to claim all its multiples, but only free ones count. 0 means nobody has claimed it yet.",
+   "frames": [
+    {
+     "note": "Here are the numbers 2 to 12. Every entry starts at 0, which means unclaimed.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "spf",
+       "cols": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "cells": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "st": {}
+      }
+     ]
+    },
+    {
+     "note": "2 is unclaimed, so it's prime. It claims itself and every even number.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "spf",
+       "cols": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "cells": [
+        [
+         2,
+         0,
+         2,
+         0,
+         2,
+         0,
+         2,
+         0,
+         2,
+         0,
+         2
+        ]
+       ],
+       "st": {
+        "0,0": "cur",
+        "0,2": "win",
+        "0,4": "win",
+        "0,6": "win",
+        "0,8": "win",
+        "0,10": "win"
+       }
+      }
+     ],
+     "ask": {
+      "q": "3 is next and it's prime. It visits 3, 6, 9 and 12. Which ones does it get?",
+      "opts": [
+       "All four",
+       "3 and 9",
+       "Only 3"
+      ],
+      "a": 1,
+      "why": "6 and 12 already belong to 2, and 2 is smaller. Smallest wins, so they stay with 2."
+     }
+    },
+    {
+     "note": "3 gets itself and 9. 6 and 12 keep their 2, because that's their smallest prime factor.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "spf",
+       "cols": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "cells": [
+        [
+         2,
+         3,
+         2,
+         0,
+         2,
+         0,
+         2,
+         3,
+         2,
+         0,
+         2
+        ]
+       ],
+       "st": {
+        "0,1": "cur",
+        "0,7": "win",
+        "0,4": "dim",
+        "0,10": "dim"
+       }
+      }
+     ]
+    },
+    {
+     "note": "4 is already claimed, so it isn't prime and we skip it. 5, 7 and 11 are unclaimed when we reach them. They're prime, and each claims itself.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "spf",
+       "cols": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "cells": [
+        [
+         2,
+         3,
+         2,
+         5,
+         2,
+         7,
+         2,
+         3,
+         2,
+         11,
+         2
+        ]
+       ],
+       "st": {
+        "0,3": "cur",
+        "0,5": "cur",
+        "0,9": "cur"
+       }
+      }
+     ]
+    },
+    {
+     "note": "Now let's factorize 12. Look up its entry: 2. Write down 2 and divide, which leaves 6.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "spf",
+       "cols": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "cells": [
+        [
+         2,
+         3,
+         2,
+         5,
+         2,
+         7,
+         2,
+         3,
+         2,
+         11,
+         2
+        ]
+       ],
+       "st": {
+        "0,10": "cur"
+       }
+      }
+     ],
+     "vars": {
+      "x": 6,
+      "primes": "2"
+     },
+     "ask": {
+      "q": "x is 6. How many more lookups until x is 1?",
+      "opts": [
+       "1",
+       "2",
+       "5"
+      ],
+      "a": 1,
+      "why": "6 gives 2 and leaves 3. Then 3 gives 3 and leaves 1."
+     }
+    },
+    {
+     "note": "6 gives another 2, then 3 gives 3, and x is 1. So 12 is 2 times 2 times 3. Three lookups, and no searching.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "spf",
+       "cols": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ],
+       "cells": [
+        [
+         2,
+         3,
+         2,
+         5,
+         2,
+         7,
+         2,
+         3,
+         2,
+         11,
+         2
+        ]
+       ],
+       "st": {
+        "0,1": "ok",
+        "0,4": "ok",
+        "0,10": "ok"
+       }
+      }
+     ],
+     "vars": {
+      "x": 1,
+      "primes": "2 2 3"
+     }
+    }
+   ]
+  },
+  {
+   "at": "Building the SPF table",
+   "type": "type",
+   "title": "Factorize with lookups",
+   "prompt": "The `spf` table is ready. Print the prime factors of `x`, smallest first, by dividing them out until only 1 is left.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 400, x = 360; vector<int> spf(n + 1, 0); for (int i = 2; i <= n; i++) if (!spf[i]) for (int j = i; j <= n; j += i) if (!spf[j]) spf[j] = i;",
+   "code": "while ([[x > 1||x != 1||x >= 2||1 < x]]) {\n    int p = [[spf[x]]];\n    cout << p << ' ';\n    [[x /= p||x = x / p]];\n}",
+   "post": "}",
+   "hint": "Each round asks the table one question about the current `x`, then makes `x` smaller.",
+   "why": "Every division at least halves `x`, so even a number near a million is done in at most 19 rounds."
+  },
+  {
+   "at": "When to use which",
+   "type": "predict",
+   "q": "You get 100,000 questions of the form \"how many primes are there from 1 to x?\", with every x up to 1,000,000. What's the plan?",
+   "opts": [
+    "Sieve once, then build a running count of primes and look up each answer",
+    "Sieve once, then count from 2 up to x for each question",
+    "Test every number up to x by trial division, for each question",
+    "Build the SPF table and factorize x"
+   ],
+   "a": 0,
+   "why": "The sieve tells you which numbers are prime, but counting them again for each question could cost 10⁵ × 10⁶ steps. A prefix sum over the yes/no array makes each answer a single lookup. It's d04 on top of a sieve."
+  }
+ ]
+}

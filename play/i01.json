@@ -1,9 +1,330 @@
-{ "items": [
-  {"at":"3. Four patterns","type":"predict","q":"You have 10,000 PIN codes. You want all codes that use the same digits in a different order in one group, like 1223 and 3212. What's a good key?","opts":["The code itself","The sum of its digits","Its digits in sorted order"],"a":2,"why":"The key has to be equal for everything in a group and different for everything else. The sum fails the second half: 1223 and 2222 both add up to 8. The code itself puts every code in its own group."},
-  {"at":"4. How to recognize a hashing problem","type":"predict","q":"For each number you need something about the numbers you've already passed. Which question can a hash map **not** answer quickly?","opts":["Has exactly this value appeared?","Which earlier value is closest to this one?","How often has this value appeared?"],"a":1,"why":"A hash map scatters keys on purpose, so 41 can sit nowhere near 42. It answers questions about one exact key. For \"closest\" or \"bigger than\" you need sorted order, for example a `set`."},
-  {"at":"Worked example","type":"viz","algo":"twosum","input":{"a":[3,4,5,6],"t":10},"say":"The same numbers as the table. At index 2 the 5 goes looking for another 5. Watch why it doesn't find itself."},
-  {"at":"Worked example","type":"type","title":"The three lines that matter","prompt":"Look up the partner of `x`. If it's in the map, return both indices. If not, remember `x` with its index.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nvector<int> twoSum(vector<int>& nums, int target) {\nunordered_map<int, int> seen;","code":"for (int i = 0; i < (int)nums.size(); i++) {\n    int x = nums[i];\n    auto it = seen.find([[target - x]]);\n    if (it != [[seen.end()]]) return {it->second, i};\n    [[seen[x] = i]];\n}","post":"return {}; }\nint main() { vector<int> a = {3, 4}; twoSum(a, 7); }","hint":"`find` hands back a special position when the key isn't there.","why":"The map goes from value to index, because you search by value and the answer needs the index."},
-  {"at":"The template","type":"order","title":"First letter that appears once","prompt":"Print the first letter of `s` that appears exactly once. Count everything, then look again in the original order.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main() { string s = \"abacbd\"; unordered_map<char, int> cnt;","lines":["for (char c : s)","    cnt[c]++;","for (char x : s) {","    if (cnt[x] == 1) {","        cout << x;","        break;","    }","}"],"extra":["for (auto& [x, times] : cnt) {"],"post":"}","hint":"Which loop still knows which letter came first?","why":"Looping over the map visits letters in no useful order, so \"first\" would be lost. The string itself remembers the order, the map remembers the counts."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"Nothing seems to be added after the first line. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    unordered_map<int, int> cnt;\n    cnt[10] = 5;\n    if (cnt[20] > 0) cout << \"found \";\n    if (cnt.count(30)) cout << \"found \";\n    cout << cnt.size();\n}","opts":["1","2","3"],"a":1,"why":"`cnt[20]` creates the key 20 with value 0, just by looking. `count(30)` only looks. So the map ends up with 10 and 20.","run":{}},
-  {"at":"Common questions","type":"recall","q":"Your interviewer asks: \"In Two Sum you only look at earlier elements. Couldn't you miss a pair whose partner comes later?\" What do you say?","answer":"No. Every pair has a **later** element. When the walk reaches that one, its partner is already in the map, so the pair is found there. Looking backwards only means we find each pair once, from its right end."}
-] }
+{
+ "items": [
+  {
+   "at": "3. Four patterns",
+   "type": "predict",
+   "q": "You have 10,000 PIN codes. You want all codes that use the same digits in a different order in one group, like 1223 and 3212. What's a good key?",
+   "opts": [
+    "The code itself",
+    "The sum of its digits",
+    "Its digits in sorted order"
+   ],
+   "a": 2,
+   "why": "The key has to be equal for everything in a group and different for everything else. The sum fails the second half: 1223 and 2222 both add up to 8. The code itself puts every code in its own group."
+  },
+  {
+   "at": "4. How to recognize a hashing problem",
+   "type": "predict",
+   "q": "For each number you need something about the numbers you've already passed. Which question can a hash map **not** answer quickly?",
+   "opts": [
+    "Has exactly this value appeared?",
+    "Which earlier value is closest to this one?",
+    "How often has this value appeared?"
+   ],
+   "a": 1,
+   "why": "A hash map scatters keys on purpose, so 41 can sit nowhere near 42. It answers questions about one exact key. For \"closest\" or \"bigger than\" you need sorted order, for example a `set`."
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "twosum",
+   "input": {
+    "a": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "t": 10
+   },
+   "say": "The same numbers as the table. At index 2 the 5 goes looking for another 5. Watch why it doesn't find itself."
+  },
+  {
+   "at": "Worked example",
+   "type": "lab",
+   "lab": "twosum",
+   "input": {
+    "a": [
+     5,
+     3,
+     9,
+     1
+    ],
+    "t": 10
+   }
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "The three lines that matter",
+   "prompt": "Look up the partner of `x`. If it's in the map, return both indices. If not, remember `x` with its index.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> twoSum(vector<int>& nums, int target) {\nunordered_map<int, int> seen;",
+   "code": "for (int i = 0; i < (int)nums.size(); i++) {\n    int x = nums[i];\n    auto it = seen.find([[target - x]]);\n    if (it != [[seen.end()]]) return {it->second, i};\n    [[seen[x] = i]];\n}",
+   "post": "return {}; }\nint main() { vector<int> a = {3, 4}; twoSum(a, 7); }",
+   "hint": "`find` hands back a special position when the key isn't there.",
+   "why": "The map goes from value to index, because you search by value and the answer needs the index."
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "First letter that appears once",
+   "prompt": "Print the first letter of `s` that appears exactly once. Count everything, then look again in the original order.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() { string s = \"abacbd\"; unordered_map<char, int> cnt;",
+   "lines": [
+    "for (char c : s)",
+    "    cnt[c]++;",
+    "for (char x : s) {",
+    "    if (cnt[x] == 1) {",
+    "        cout << x;",
+    "        break;",
+    "    }",
+    "}"
+   ],
+   "extra": [
+    "for (auto& [x, times] : cnt) {"
+   ],
+   "post": "}",
+   "hint": "Which loop still knows which letter came first?",
+   "why": "Looping over the map visits letters in no useful order, so \"first\" would be lost. The string itself remembers the order, the map remembers the counts."
+  },
+  {
+   "at": "The template",
+   "type": "trace",
+   "title": "Count equal pairs in one pass",
+   "say": "How many pairs of positions hold the same value? Each `x` asks the map how many copies came before it. `cnt` is shown as value:count.",
+   "code": "unordered_map<int, int> cnt;\nint pairs = 0;\nfor (int x : a) {\n    pairs += cnt[x];\n    cnt[x]++;\n}\ncout << pairs;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {4, 2, 4, 4, 2, 4, 2};",
+   "post": "}",
+   "watch": {
+    "4": [
+     "a",
+     "x",
+     "cnt",
+     "pairs"
+    ],
+    "5": [
+     "x",
+     "cnt",
+     "pairs"
+    ],
+    "7": [
+     "cnt",
+     "pairs"
+    ]
+   },
+   "ask": [
+    "pairs"
+   ],
+   "why": "Each new copy pairs up with every earlier copy, so four 4s give 1 + 2 + 3 = 6 pairs and three 2s give 1 + 2 = 3. Ask first, then insert: the other way round, each element would pair with itself.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "a": "4 2 4 4 2 4 2",
+      "x": "4",
+      "cnt": "empty",
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "4",
+      "cnt": "4:0",
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "4 2 4 4 2 4 2",
+      "x": "2",
+      "cnt": "4:1",
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "2",
+      "cnt": "2:0, 4:1",
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "4 2 4 4 2 4 2",
+      "x": "4",
+      "cnt": "2:1, 4:1",
+      "pairs": "0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "4",
+      "cnt": "2:1, 4:1",
+      "pairs": "1"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "4 2 4 4 2 4 2",
+      "x": "4",
+      "cnt": "2:1, 4:2",
+      "pairs": "1"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "4",
+      "cnt": "2:1, 4:2",
+      "pairs": "3"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "4 2 4 4 2 4 2",
+      "x": "2",
+      "cnt": "2:1, 4:3",
+      "pairs": "3"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "2",
+      "cnt": "2:1, 4:3",
+      "pairs": "4"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "4 2 4 4 2 4 2",
+      "x": "4",
+      "cnt": "2:2, 4:3",
+      "pairs": "4"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "4",
+      "cnt": "2:2, 4:3",
+      "pairs": "7"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 4,
+     "v": {
+      "a": "4 2 4 4 2 4 2",
+      "x": "2",
+      "cnt": "2:2, 4:4",
+      "pairs": "7"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "x": "2",
+      "cnt": "2:2, 4:4",
+      "pairs": "9"
+     },
+     "ask": "pairs"
+    },
+    {
+     "l": 7,
+     "v": {
+      "cnt": "2:3, 4:4",
+      "pairs": "9"
+     }
+    }
+   ],
+   "stamp": 313
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "Nothing seems to be added after the first line. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    unordered_map<int, int> cnt;\n    cnt[10] = 5;\n    if (cnt[20] > 0) cout << \"found \";\n    if (cnt.count(30)) cout << \"found \";\n    cout << cnt.size();\n}",
+   "opts": [
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 1,
+   "why": "`cnt[20]` creates the key 20 with value 0, just by looking. `count(30)` only looks. So the map ends up with 10 and 20.",
+   "run": {}
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Which of the four patterns?",
+   "say": "Decide what you'd look up in the map or set.",
+   "bins": [
+    "Seen before",
+    "Counting",
+    "Grouping by a key",
+    "Set membership"
+   ],
+   "items": [
+    [
+     "Read a list of visitors and stop at the first person who has already been here",
+     0,
+     "One question about everything behind you: have I met this value?"
+    ],
+    [
+     "Can the letters of one word be rearranged to spell another?",
+     1,
+     "It smells like grouping, but there are only two words. They match when every letter appears equally often."
+    ],
+    [
+     "Put all words that are rearrangements of each other into the same list",
+     2,
+     "Rearranged words share a signature, like their sorted letters. That's the key, and each key holds a list."
+    ],
+    [
+     "Two prices that together cost exactly what's on your gift card",
+     0,
+     "Each price asks whether its partner came earlier. That's Two Sum."
+    ],
+    [
+     "The longest chain of consecutive numbers, like 4, 5, 6, 7, in a jumbled list",
+     3,
+     "Put everything in a set, then ask about neighbours: is x + 1 here?"
+    ],
+    [
+     "The five most common error codes in a log",
+     1,
+     "Only the frequencies matter, not where the codes appear."
+    ],
+    [
+     "Collect customers in one list per postcode",
+     2,
+     "The postcode is the key, and the list grows as you read."
+    ],
+    [
+     "For each seat number, has the seat right next to it been sold too? Any order.",
+     3,
+     "All sold seats go into a set first. Then you ask for x − 1 and x + 1."
+    ]
+   ],
+   "why": "What you store follows from the question: an index or nothing at all, a number per key, a list per key, or just the set of values."
+  },
+  {
+   "at": "Common questions",
+   "type": "recall",
+   "q": "Your interviewer asks: \"In Two Sum you only look at earlier elements. Couldn't you miss a pair whose partner comes later?\" What do you say?",
+   "answer": "No. Every pair has a **later** element. When the walk reaches that one, its partner is already in the map, so the pair is found there. Looking backwards only means we find each pair once, from its right end."
+  }
+ ]
+}

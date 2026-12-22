@@ -1,20 +1,545 @@
-{ "items": [
-  { "at": "Buy and Sell Stocks I (single transaction)", "type": "predict", "q": "Prices are `5 9 1 7`, one per day. You may buy once and sell once, later. What's the best profit?", "opts": ["8", "4", "6", "10"], "a": 2, "why": "Buy at 1, sell at 7. The 8 comes from 9 − 1, but the 1 arrives after the 9, and you can't sell before you buy. The 10 needs two trades." },
-  { "at": "The insight: break every trade into daily steps", "type": "viz", "algo": "climbs", "input": { "a": [7, 1, 5, 3, 6, 4] }, "say": "Look only at the step from one day to the next. Every rise goes in your pocket, and every fall is a day you didn't own the stock." },
-  { "at": "Describe a submatrix by its corners", "type": "viz", "algo": "submatrix", "input": { "n": 3, "m": 4, "i": 1, "j": 1 }, "say": "First count the places the top-left corner can go, then the bottom-right. Notice that the cell itself is allowed in both." },
-  { "at": "The insight: count each cell's contribution", "type": "type", "title": "One cell's share of the total", "prompt": "The matrix has `n` rows and `m` columns, and cell `(i, j)` holds `x`. Count the choices for each corner, then add what this cell gives to the grand total.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 2, m = 3; long long total = 0, x = 1; for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) {", "code": "long long topLeft     = 1LL * [[(i + 1) * (j + 1)||(j + 1) * (i + 1)]];\nlong long bottomRight = 1LL * [[(n - i) * (m - j)||(m - j) * (n - i)]];\ntotal += x * [[topLeft * bottomRight||bottomRight * topLeft]];", "post": "} cout << total; }", "hint": "The top-left corner can be in rows 0 to `i` and columns 0 to `j`. Rows 0 to `i` are `i + 1` rows, not `i`.", "why": "The corners are chosen independently, so the counts multiply. The `1LL` keeps everything in 64 bits, because these products get big quickly." },
-  { "at": "The insight: find a corner where the two directions disagree", "type": "viz", "algo": "staircase", "input": { "x": 15 }, "say": "We're looking for 15, which isn't in the matrix. At each stop, ask which whole line can't possibly hold it." },
-  { "at": "Why one pass is enough after sorting", "type": "order", "title": "Merge the intervals", "prompt": "`iv` holds `{start, end}` pairs and `res` starts empty. Build the merged list in `res`. Intervals that only touch count as overlapping.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<vector<int>> iv = {{1,3},{8,10},{2,6}}, res;", "lines": ["sort(iv.begin(), iv.end());", "for (auto& cur : iv) {", "    if (!res.empty() && cur[0] <= res.back()[1])", "        res.back()[1] = max(res.back()[1], cur[1]);", "    else", "        res.push_back(cur);", "}"], "extra": ["        res.back()[1] = cur[1];", "    if (!res.empty() && cur[0] < res.back()[1])"], "post": "cout << res.size(); }", "hint": "Try your lines on `[1,10]` then `[2,3]`, and on `[1,4]` then `[4,5]`.", "why": "`res.back()` is the block we're growing. The `max` protects it when a short interval sits inside a long one, and `<=` lets touching intervals join." },
-  { "at": "Step 1: how high does water stand above one bar?", "type": "predict", "q": "The bars are `4 1 3 0 2`. How much water sits above the bar of height 0?", "opts": ["2", "3", "4", "1"], "a": 0, "why": "The tallest bar on its left is 4 and the tallest on its right is 2. Water spills over the lower wall, so the level is 2, and 2 − 0 = 2. The 3 next door doesn't matter: the right side gives way first." },
-  { "at": "Why it works: the invariant", "type": "viz", "algo": "custom", "title": "Two pointers, one lower side", "say": "Always settle the lower bar. See how we fill it without ever knowing the exact tallest bar on the other side.", "frames": [
-    { "note": "One pointer stands at each end. The rule is to settle the lower of the two bars, then move that pointer inward.", "rows": [{ "k": "bars", "label": "h", "cells": [2, 0, 3, 1, 0, 2], "st": { "0": "win", "5": "win" }, "ptr": { "0": "l", "5": "r" } }], "vars": { "lmax": 0, "rmax": 0, "water": 0 } },
-    { "note": "Both bars are 2, a tie, so we settle the right one. The tallest from the right is 2, the bar itself, so it holds nothing.", "rows": [{ "k": "bars", "label": "h", "cells": [2, 0, 3, 1, 0, 2], "st": { "0": "win", "5": "cur" }, "ptr": { "0": "l", "5": "r" } }], "vars": { "lmax": 0, "rmax": 2, "water": 0 } },
-    { "note": "Now r stands on height 0 and l stands on height 2. The right side is lower, so we settle r.", "rows": [{ "k": "bars", "label": "h", "cells": [2, 0, 3, 1, 0, 2], "st": { "0": "win", "4": "cur", "5": "dim" }, "ptr": { "0": "l", "4": "r" } }], "vars": { "lmax": 0, "rmax": 2, "water": 0 }, "ask": { "q": "How much water sits on this bar?", "opts": ["0", "2", "We must check the middle bars first"], "a": 1, "why": "There's a wall of 2 on the right, and bar l gives at least 2 on the left. So the level is 2, whatever is in the middle." } },
-    { "note": "It holds 2. Next, r stands on height 1, still lower than 2. It holds 2 minus 1, which is 1. The total is 3.", "rows": [{ "k": "bars", "label": "h", "cells": [2, 0, 3, 1, 0, 2], "st": { "0": "win", "3": "cur", "4": "dim", "5": "dim" }, "ptr": { "0": "l", "3": "r" }, "water": [0, 0, 0, 1, 2, 0] }], "vars": { "lmax": 0, "rmax": 2, "water": 3 } },
-    { "note": "Now r reaches the bar of height 3, and l is still on height 2.", "rows": [{ "k": "bars", "label": "h", "cells": [2, 0, 3, 1, 0, 2], "st": { "0": "win", "2": "win", "3": "dim", "4": "dim", "5": "dim" }, "ptr": { "0": "l", "2": "r" }, "water": [0, 0, 0, 1, 2, 0] }], "vars": { "lmax": 0, "rmax": 2, "water": 3 }, "ask": { "q": "Which pointer do we settle now?", "opts": ["l, on height 2", "r, on height 3"], "a": 0, "why": "We settle the lower bar, because the taller one is a guaranteed wall for it." } },
-    { "note": "Bar 0 is 2 tall and the left maximum is 2, so it holds nothing. Then l moves on to bar 1.", "rows": [{ "k": "bars", "label": "h", "cells": [2, 0, 3, 1, 0, 2], "st": { "0": "cur", "2": "win", "3": "dim", "4": "dim", "5": "dim" }, "ptr": { "0": "l", "2": "r" }, "water": [0, 0, 0, 1, 2, 0] }], "vars": { "lmax": 2, "rmax": 2, "water": 3 } },
-    { "note": "Bar 1 has height 0 and the left maximum is 2. The wall of 3 on the right is tall enough, so it holds 2. The total is 5.", "rows": [{ "k": "bars", "label": "h", "cells": [2, 0, 3, 1, 0, 2], "st": { "0": "dim", "1": "cur", "2": "win", "3": "dim", "4": "dim", "5": "dim" }, "ptr": { "1": "l", "2": "r" }, "water": [0, 2, 0, 1, 2, 0] }], "vars": { "lmax": 2, "rmax": 2, "water": 5 } },
-    { "note": "The pointers meet on the tallest bar. Nothing can sit on top of it, so we're done. The answer is 5.", "rows": [{ "k": "bars", "label": "h", "cells": [2, 0, 3, 1, 0, 2], "st": { "0": "dim", "1": "dim", "2": "ok", "3": "dim", "4": "dim", "5": "dim" }, "ptr": { "2": "l, r" }, "water": [0, 2, 0, 1, 2, 0] }], "vars": { "lmax": 2, "rmax": 2, "water": 5 } }
-  ] },
-  { "at": "How to recognize these", "type": "predict", "q": "You get a day's room bookings as start and end times, in no order. Some overlap. For how many minutes is the room in use? What's your first move?", "opts": ["Add up the length of every booking", "Build prefix and suffix maxima of the end times", "Count how many bookings contain each minute with the contribution formula", "Sort by start, merge into blocks, then add the block lengths"], "a": 3, "why": "Adding every booking counts the overlaps twice. After merging, the blocks don't overlap, so their lengths add up safely. A pile of starts and ends is the signal for sort, then sweep." }
-] }
+{
+ "items": [
+  {
+   "at": "Buy and Sell Stocks I (single transaction)",
+   "type": "predict",
+   "q": "Prices are `5 9 1 7`, one per day. You may buy once and sell once, later. What's the best profit?",
+   "opts": [
+    "8",
+    "4",
+    "6",
+    "10"
+   ],
+   "a": 2,
+   "why": "Buy at 1, sell at 7. The 8 comes from 9 − 1, but the 1 arrives after the 9, and you can't sell before you buy. The 10 needs two trades."
+  },
+  {
+   "at": "The insight: flip the question",
+   "type": "lab",
+   "lab": "carry",
+   "input": {
+    "a": [
+     8,
+     3,
+     6,
+     2,
+     9,
+     4
+    ]
+   },
+   "say": "Walk through the days and carry one number: the cheapest price so far."
+  },
+  {
+   "at": "The insight: break every trade into daily steps",
+   "type": "viz",
+   "algo": "climbs",
+   "input": {
+    "a": [
+     7,
+     1,
+     5,
+     3,
+     6,
+     4
+    ]
+   },
+   "say": "Look only at the step from one day to the next. Every rise goes in your pocket, and every fall is a day you didn't own the stock."
+  },
+  {
+   "at": "Describe a submatrix by its corners",
+   "type": "viz",
+   "algo": "submatrix",
+   "input": {
+    "n": 3,
+    "m": 4,
+    "i": 1,
+    "j": 1
+   },
+   "say": "First count the places the top-left corner can go, then the bottom-right. Notice that the cell itself is allowed in both."
+  },
+  {
+   "at": "The insight: count each cell's contribution",
+   "type": "type",
+   "title": "One cell's share of the total",
+   "prompt": "The matrix has `n` rows and `m` columns, and cell `(i, j)` holds `x`. Count the choices for each corner, then add what this cell gives to the grand total.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 2, m = 3; long long total = 0, x = 1; for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) {",
+   "code": "long long topLeft     = 1LL * [[(i + 1) * (j + 1)||(j + 1) * (i + 1)]];\nlong long bottomRight = 1LL * [[(n - i) * (m - j)||(m - j) * (n - i)]];\ntotal += x * [[topLeft * bottomRight||bottomRight * topLeft]];",
+   "post": "} cout << total; }",
+   "hint": "The top-left corner can be in rows 0 to `i` and columns 0 to `j`. Rows 0 to `i` are `i + 1` rows, not `i`.",
+   "why": "The corners are chosen independently, so the counts multiply. The `1LL` keeps everything in 64 bits, because these products get big quickly."
+  },
+  {
+   "at": "The insight: find a corner where the two directions disagree",
+   "type": "viz",
+   "algo": "staircase",
+   "input": {
+    "x": 15
+   },
+   "say": "We're looking for 15, which isn't in the matrix. At each stop, ask which whole line can't possibly hold it."
+  },
+  {
+   "at": "The insight: find a corner where the two directions disagree",
+   "type": "lab",
+   "lab": "staircase",
+   "input": {
+    "g": [
+     [
+      1,
+      4,
+      7,
+      11
+     ],
+     [
+      2,
+      5,
+      8,
+      12
+     ],
+     [
+      3,
+      6,
+      9,
+      16
+     ],
+     [
+      10,
+      13,
+      14,
+      17
+     ]
+    ],
+    "x": 13
+   },
+   "say": "Your turn on the stairs. Before each step, say which whole row or column you're throwing away."
+  },
+  {
+   "at": "Why one pass is enough after sorting",
+   "type": "order",
+   "title": "Merge the intervals",
+   "prompt": "`iv` holds `{start, end}` pairs and `res` starts empty. Build the merged list in `res`. Intervals that only touch count as overlapping.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<vector<int>> iv = {{1,3},{8,10},{2,6}}, res;",
+   "lines": [
+    "sort(iv.begin(), iv.end());",
+    "for (auto& cur : iv) {",
+    "    if (!res.empty() && cur[0] <= res.back()[1])",
+    "        res.back()[1] = max(res.back()[1], cur[1]);",
+    "    else",
+    "        res.push_back(cur);",
+    "}"
+   ],
+   "extra": [
+    "        res.back()[1] = cur[1];",
+    "    if (!res.empty() && cur[0] < res.back()[1])"
+   ],
+   "post": "cout << res.size(); }",
+   "hint": "Try your lines on `[1,10]` then `[2,3]`, and on `[1,4]` then `[4,5]`.",
+   "why": "`res.back()` is the block we're growing. The `max` protects it when a short interval sits inside a long one, and `<=` lets touching intervals join."
+  },
+  {
+   "at": "Step 1: how high does water stand above one bar?",
+   "type": "predict",
+   "q": "The bars are `4 1 3 0 2`. How much water sits above the bar of height 0?",
+   "opts": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "a": 0,
+   "why": "The tallest bar on its left is 4 and the tallest on its right is 2. Water spills over the lower wall, so the level is 2, and 2 − 0 = 2. The 3 next door doesn't matter: the right side gives way first."
+  },
+  {
+   "at": "Step 3: prefix and suffix maxima",
+   "type": "lab",
+   "lab": "water",
+   "say": "You're the rain. For each column, find the lower of its two walls and take away the bar itself."
+  },
+  {
+   "at": "Why it works: the invariant",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Two pointers, one lower side",
+   "say": "Always settle the lower bar. See how we fill it without ever knowing the exact tallest bar on the other side.",
+   "frames": [
+    {
+     "note": "One pointer stands at each end. The rule is to settle the lower of the two bars, then move that pointer inward.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "h",
+       "cells": [
+        2,
+        0,
+        3,
+        1,
+        0,
+        2
+       ],
+       "st": {
+        "0": "win",
+        "5": "win"
+       },
+       "ptr": {
+        "0": "l",
+        "5": "r"
+       }
+      }
+     ],
+     "vars": {
+      "lmax": 0,
+      "rmax": 0,
+      "water": 0
+     }
+    },
+    {
+     "note": "Both bars are 2, a tie, so we settle the right one. The tallest from the right is 2, the bar itself, so it holds nothing.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "h",
+       "cells": [
+        2,
+        0,
+        3,
+        1,
+        0,
+        2
+       ],
+       "st": {
+        "0": "win",
+        "5": "cur"
+       },
+       "ptr": {
+        "0": "l",
+        "5": "r"
+       }
+      }
+     ],
+     "vars": {
+      "lmax": 0,
+      "rmax": 2,
+      "water": 0
+     }
+    },
+    {
+     "note": "Now r stands on height 0 and l stands on height 2. The right side is lower, so we settle r.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "h",
+       "cells": [
+        2,
+        0,
+        3,
+        1,
+        0,
+        2
+       ],
+       "st": {
+        "0": "win",
+        "4": "cur",
+        "5": "dim"
+       },
+       "ptr": {
+        "0": "l",
+        "4": "r"
+       }
+      }
+     ],
+     "vars": {
+      "lmax": 0,
+      "rmax": 2,
+      "water": 0
+     },
+     "ask": {
+      "q": "How much water sits on this bar?",
+      "opts": [
+       "0",
+       "2",
+       "We must check the middle bars first"
+      ],
+      "a": 1,
+      "why": "There's a wall of 2 on the right, and bar l gives at least 2 on the left. So the level is 2, whatever is in the middle."
+     }
+    },
+    {
+     "note": "It holds 2. Next, r stands on height 1, still lower than 2. It holds 2 minus 1, which is 1. The total is 3.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "h",
+       "cells": [
+        2,
+        0,
+        3,
+        1,
+        0,
+        2
+       ],
+       "st": {
+        "0": "win",
+        "3": "cur",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "0": "l",
+        "3": "r"
+       },
+       "water": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+       ]
+      }
+     ],
+     "vars": {
+      "lmax": 0,
+      "rmax": 2,
+      "water": 3
+     }
+    },
+    {
+     "note": "Now r reaches the bar of height 3, and l is still on height 2.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "h",
+       "cells": [
+        2,
+        0,
+        3,
+        1,
+        0,
+        2
+       ],
+       "st": {
+        "0": "win",
+        "2": "win",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "0": "l",
+        "2": "r"
+       },
+       "water": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+       ]
+      }
+     ],
+     "vars": {
+      "lmax": 0,
+      "rmax": 2,
+      "water": 3
+     },
+     "ask": {
+      "q": "Which pointer do we settle now?",
+      "opts": [
+       "l, on height 2",
+       "r, on height 3"
+      ],
+      "a": 0,
+      "why": "We settle the lower bar, because the taller one is a guaranteed wall for it."
+     }
+    },
+    {
+     "note": "Bar 0 is 2 tall and the left maximum is 2, so it holds nothing. Then l moves on to bar 1.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "h",
+       "cells": [
+        2,
+        0,
+        3,
+        1,
+        0,
+        2
+       ],
+       "st": {
+        "0": "cur",
+        "2": "win",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "0": "l",
+        "2": "r"
+       },
+       "water": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+       ]
+      }
+     ],
+     "vars": {
+      "lmax": 2,
+      "rmax": 2,
+      "water": 3
+     }
+    },
+    {
+     "note": "Bar 1 has height 0 and the left maximum is 2. The wall of 3 on the right is tall enough, so it holds 2. The total is 5.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "h",
+       "cells": [
+        2,
+        0,
+        3,
+        1,
+        0,
+        2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur",
+        "2": "win",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "1": "l",
+        "2": "r"
+       },
+       "water": [
+        0,
+        2,
+        0,
+        1,
+        2,
+        0
+       ]
+      }
+     ],
+     "vars": {
+      "lmax": 2,
+      "rmax": 2,
+      "water": 5
+     }
+    },
+    {
+     "note": "The pointers meet on the tallest bar. Nothing can sit on top of it, so we're done. The answer is 5.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "h",
+       "cells": [
+        2,
+        0,
+        3,
+        1,
+        0,
+        2
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "ok",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim"
+       },
+       "ptr": {
+        "2": "l, r"
+       },
+       "water": [
+        0,
+        2,
+        0,
+        1,
+        2,
+        0
+       ]
+      }
+     ],
+     "vars": {
+      "lmax": 2,
+      "rmax": 2,
+      "water": 5
+     }
+    }
+   ]
+  },
+  {
+   "at": "How to recognize these",
+   "type": "predict",
+   "q": "You get a day's room bookings as start and end times, in no order. Some overlap. For how many minutes is the room in use? What's your first move?",
+   "opts": [
+    "Add up the length of every booking",
+    "Build prefix and suffix maxima of the end times",
+    "Count how many bookings contain each minute with the contribution formula",
+    "Sort by start, merge into blocks, then add the block lengths"
+   ],
+   "a": 3,
+   "why": "Adding every booking counts the overlaps twice. After merging, the blocks don't overlap, so their lengths add up safely. A pile of starts and ends is the signal for sort, then sweep."
+  },
+  {
+   "at": "How to recognize these",
+   "type": "sort",
+   "title": "Which old idea is hiding here?",
+   "say": "New stories, old ideas. Which one would you reach for?",
+   "bins": [
+    "Carry the best so far",
+    "Prefix and suffix max",
+    "Contribution",
+    "Sort, then sweep"
+   ],
+   "items": [
+    [
+     "A hiker wants the biggest climb from some point to any later point of the path",
+     0,
+     "At each point you only need the lowest point so far. It's the stock problem in walking boots."
+    ],
+    [
+     "For each student in a row, is there someone taller on the left and someone taller on the right?",
+     1,
+     "Every position needs one fact about its left side and one about its right side."
+    ],
+    [
+     "Holiday requests as start and end dates, in no order. On which days is nobody away?",
+     3,
+     "Sort by start and merge. The free days are the gaps between the blocks."
+    ],
+    [
+     "Add up all the numbers in every possible rectangle of a table",
+     2,
+     "Ask each cell how many rectangles contain it."
+    ],
+    [
+     "Cars pass one by one. After each one, print how much faster it is than the slowest before it",
+     0,
+     "The slowest speed so far is one number, updated as each car goes by."
+    ],
+    [
+     "Hours of sunshine: add up the number of hours in every stretch of consecutive days",
+     2,
+     "\"Every stretch\" is the signal. Each day counts once for each stretch it belongs to."
+    ],
+    [
+     "Paint covers parts of a fence, given as start and end. How much of the fence is painted?",
+     3,
+     "The parts overlap, so sort them, merge them, and add up the lengths of the blocks."
+    ]
+   ],
+   "why": "Listen for the shape. \"Later\" or \"before\" means carry. \"On both sides\" means prefix and suffix. \"Every\" means contribution. Starts and ends mean sort first."
+  }
+ ]
+}

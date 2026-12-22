@@ -1,0 +1,125 @@
+{
+ "items": [
+  {
+   "at": "2. Harder graphs (weeks 5-8)",
+   "type": "sort",
+   "title": "Which structure is hiding here?",
+   "say": "Four graph ideas that look impossible until you recognise them.",
+   "bins": [
+    "Strongly connected components",
+    "Bridges",
+    "2-SAT",
+    "Flow or matching"
+   ],
+   "items": [
+    [
+     "A map of one-way streets. Which places can all reach each other in both directions?",
+     0,
+     "“Each can reach each” in a directed graph is exactly what a strongly connected component is."
+    ],
+    [
+     "One-way flights. Can you get from every city to every other city?",
+     0,
+     "Yes, exactly when the whole graph is a single strongly connected component."
+    ],
+    [
+     "For which single cable would a cut split the network in two?",
+     1,
+     "One edge whose loss disconnects the graph is a bridge. One DFS finds all of them."
+    ],
+    [
+     "Which roads have no detour at all?",
+     1,
+     "No detour means the road lies on no cycle, and that's another way of saying bridge."
+    ],
+    [
+     "Every guest names two wishes about the toppings, like “with olives” or “without onions”. At least one wish of each guest must come true.",
+     2,
+     "Each topping is a yes/no choice, and each guest is an “A or B” rule. That's 2-SAT."
+    ],
+    [
+     "Every switch is on or off. Each rule reads “switch 3 is on or switch 7 is off”. Can all rules hold?",
+     2,
+     "Yes/no choices with rules about two of them at a time."
+    ],
+    [
+     "Every student can do some of the jobs. Fill as many jobs as possible, one student each.",
+     3,
+     "Two groups and pairs between them: bipartite matching, which is a small flow problem."
+    ],
+    [
+     "Every pipe has a limit. How much water can reach the city per second?",
+     3,
+     "Limits on edges, and as much as possible from one point to another: maximum flow."
+    ],
+    [
+     "The **fewest** cables you must cut so that computer A can't reach computer B.",
+     3,
+     "It sounds like bridges, but you may need several cuts. The smallest such set is the minimum cut, and it equals the maximum flow."
+    ]
+   ],
+   "why": "The recognising words: “in both directions” (components), “no detour” (bridges), “at least one of two” (2-SAT), “limits, assign, as many as possible” (flow)."
+  },
+  {
+   "at": "Building the team notebook",
+   "type": "sort",
+   "title": "Does it get a page?",
+   "say": "The notebook is limited, and you'll read it under pressure. In or out?",
+   "bins": [
+    "Into the notebook",
+    "Leave it out"
+   ],
+   "items": [
+    [
+     "Dinic, accepted on a real flow problem.",
+     0,
+     "Long, easy to get wrong, and tested. That's the ideal entry."
+    ],
+    [
+     "The stress-test scripts.",
+     0,
+     "You'll want them exactly when your head is no longer fresh."
+    ],
+    [
+     "Your geometry functions, used in five accepted problems.",
+     0,
+     "Many small formulas with many signs. Nobody should reinvent those in hour four."
+    ],
+    [
+     "A formula you look up every single time.",
+     0,
+     "If you never remember it at home, you won't remember it there."
+    ],
+    [
+     "Plain BFS.",
+     1,
+     "You type it from memory in a minute. The page is better spent on something long."
+    ],
+    [
+     "A suffix array from a blog that you never submitted anywhere.",
+     1,
+     "Untested code fails at the worst moment. Get it accepted once, then it may come in."
+    ],
+    [
+     "Centroid decomposition that nobody on the team understands.",
+     1,
+     "You can't adapt or repair code you don't understand, so it won't solve a problem for you."
+    ]
+   ],
+   "why": "An entry needs three things: it was accepted, someone understands it, and it would take too long to write from memory."
+  },
+  {
+   "at": "Practising with past regionals",
+   "type": "predict",
+   "q": "Your reviews of the last three sets show, for the unsolved problems: “right idea, bug found too late” 5 times, “wrong idea” once and “never read” once. What do you change?",
+   "opts": [
+    "Learn two new advanced topics",
+    "Read the statements faster at the start",
+    "Run the stress tester early, and make the two-person check a rule",
+    "Solve more easy problems alone"
+   ],
+   "a": 2,
+   "why": "The ideas were there and got lost while debugging, so that's where the missing points are. New topics would fix “wrong idea”, a better split at the start would fix “never read”. The list of causes tells you which fix to buy."
+  }
+ ]
+}

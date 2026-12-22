@@ -4,8 +4,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c16">
 <title>The Path</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b46c4'/%3E%3Cpath d='M8 23c6 0 3-7 8-7s2-7 8-7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='9' r='2.6' fill='white'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script>try { const g = JSON.parse(localStorage.getItem("the-path-game") || "{}"), h = document.documentElement; if (g.theme === "light" || g.theme === "dark") h.dataset.theme = g.theme; if (g.slim) h.dataset.rail = "slim"; if (g.xmas) h.dataset.xmas = "on"; } catch (e) {}</script>
 <link rel="stylesheet" href="immersive/immersive.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -21,7 +23,7 @@
   --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
-  --rail: 300px;
+  --rail: 232px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #12141a; --panel: #1a1d25; --ink: #e6e8ee; --muted: #9aa2b1; --line: #2c303b;
@@ -53,21 +55,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 .brand a { font-family: var(--f-display); font-weight: 700; font-size: 22px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
 .sync { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; text-align: right; }
-.quicknav { display: grid; gap: 4px; margin-bottom: 8px; }
-.quicknav button { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); background: var(--bg);
-  border-radius: 8px; padding: 8px 10px; font-weight: 600; font-size: 14px; text-align: left; }
-.quicknav button[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
-.search { position: relative; margin-bottom: 12px; }
-.search input { width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-  border-radius: 8px; padding: 8px 30px 8px 10px; font: inherit; font-size: 14px; }
-.search input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
-.search-key { position: absolute; right: 8px; top: 8px; font-size: 11px; color: var(--muted); border: 1px solid var(--line);
-  border-radius: 4px; padding: 0 5px; line-height: 18px; pointer-events: none; }
-.search input:focus ~ .search-key, .search input:not(:placeholder-shown) ~ .search-key { display: none; }
-.search-status { font-size: 11px; color: var(--muted); margin: 4px 2px 0; min-height: 0; }
-.search-status:empty { display: none; }
-.search-res { list-style: none; margin: 6px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
-  max-height: 60vh; overflow-y: auto; }
 .search-res li { padding: 7px 8px; border-radius: 6px; cursor: pointer; display: grid; gap: 2px; }
 .search-res li[aria-selected="true"], .search-res li:hover { background: var(--accent-soft); }
 .search-res .sr-top { display: flex; gap: 6px; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--ink); }
@@ -82,34 +69,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes search-flash { 0%, 30% { background: var(--accent-soft); box-shadow: 0 0 0 4px var(--accent-soft); } 100% { background: transparent; box-shadow: none; } }
 .badge { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 0 8px; min-width: 22px; text-align: center; }
 .badge.zero { background: var(--heat-0); color: var(--muted); }
-.phase { margin-top: 18px; }
-.phase-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.phase-head h2 { font-family: var(--f-display); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0; color: var(--muted); }
-.phase-head span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.phase-when { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
-.lesson-link { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; text-align: left;
-  border: 0; background: transparent; padding: 6px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; line-height: 1.35; }
-.lesson-link:hover { background: var(--bg); }
-.lesson-link[aria-current="page"] { background: var(--accent-soft); }
-.lesson-link .mark { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line); }
-.lesson-link.done .mark { background: var(--ac); border-color: var(--ac); }
-.lesson-link.next .mark { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.lesson-link .cnt { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.lesson-link .t { overflow-wrap: anywhere; }
-.shade { display: none; }
-
 .main { min-width: 0; padding-block: 28px 64px; padding-left: max(16px, 4vw); padding-right: max(16px, env(safe-area-inset-right, 0px), 4vw); }
 .wrap { max-width: 860px; margin: 0 auto; }
 h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; line-height: 1.25; }
 .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 4px; }
 
-/* Home */
-.hello h1 { font-size: 34px; margin: 0 0 4px; letter-spacing: -0.02em; }
-.hello p { color: var(--muted); margin: 0; max-width: 62ch; }
-.next-card { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 20px 22px;
-  display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.next-card h2 { margin: 0; font-size: 22px; }
-.next-card .meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
 .btn { border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; min-height: 40px; }
 .btn.ghost { background: transparent; color: var(--accent); }
 .btn.small { padding: 5px 10px; min-height: 34px; font-size: 13px; }
@@ -263,14 +227,7 @@ input { font: inherit; color: var(--ink); background: var(--bg); border: 1px sol
     padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
   .topbar .title { font-family: var(--f-display); font-weight: 700; font-size: 18px; margin-right: auto; color: var(--ink); text-decoration: none; }
   .topbar button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; min-height: 40px; min-width: 40px; padding: 0 10px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
-  .rail { position: fixed; z-index: 40; top: 0; left: 0; height: 100%; width: min(86vw, 340px); transform: translateX(-105%); transition: transform .2s ease;
-    padding-top: calc(16px + env(safe-area-inset-top, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.25); }
-  .rail.open { transform: none; }
-  .shade { display: block; position: fixed; inset: 0; z-index: 35; background: var(--shade); }
-  .shade[hidden] { display: none !important; }
-  .lesson-link { padding: 10px 8px; font-size: 15px; }
   .main { padding-block: 18px 56px; }
-  .hello h1 { font-size: 28px; }
   .md h1 { font-size: 26px; }
   form.log { grid-template-columns: 1fr 1fr; }
   form.log .note-field, form.log .btn { grid-column: 1 / -1; }
@@ -280,7 +237,6 @@ input { font: inherit; color: var(--ink); background: var(--bg); border: 1px sol
   .verdict button:nth-child(2n) { border-right: 0; }
   .pager button { max-width: 100%; width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
 @media (prefers-reduced-motion: no-preference) { .bar i { transition: width .4s ease; } }
 
 /* ================= Game layer: atmosphere, XP, quests, juice ================= */
@@ -325,95 +281,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 .btn:active:not(:disabled) { transform: translateY(1px) scale(.98); }
 .done-btn[aria-pressed="true"] { background: linear-gradient(135deg, var(--ac), #2bc4a0); border-color: transparent; }
 
-/* XP box in the rail */
-.xpbox { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent); }
-.xpbox .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.xpbox .lv { font-family: var(--f-display); font-weight: 700; font-size: 15px; }
-.xpbox .lv b { color: var(--accent); }
-.xpbox .fl { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.xpbar { height: 8px; border-radius: 99px; background: var(--heat-0); overflow: hidden; margin: 8px 0 4px; position: relative; }
-.xpbar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #c04dff, var(--accent)); background-size: 200% 100%; transition: width .8s cubic-bezier(.2,.9,.3,1.2); }
-.xpbox small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tools { display: flex; gap: 6px; margin-bottom: 8px; }
-.tools button { flex: 1; border: 1px solid var(--line); background: transparent; border-radius: 8px; font-size: 12px; padding: 5px 6px; color: var(--muted); }
-.tools button:hover { color: var(--ink); border-color: var(--accent); }
 .lvl-chip { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-@media (prefers-reduced-motion: no-preference) { .xpbar i { animation: shimmer 3s linear infinite; } }
-@keyframes shimmer { to { background-position: -200% 0; } }
-
-/* Hero */
-.hero { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-.hero h1 { font-size: 40px; margin: 0 0 4px; letter-spacing: -0.03em; background: linear-gradient(120deg, var(--ink) 30%, var(--accent) 70%, #c04dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero p { color: var(--muted); margin: 0; max-width: 56ch; }
-.ring { position: relative; width: 120px; height: 120px; flex: none; }
-.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke-width: 9; }
-.ring .track { stroke: var(--heat-0); }
-.ring .val { stroke: url(#ringg); stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.2,.9,.3,1); filter: drop-shadow(0 0 6px var(--glow)); }
-.ring .in { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.1; }
-.ring .in b { font-family: var(--f-display); font-size: 32px; }
-.ring .in span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.ring .in em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); }
-
-/* Quest card */
-.next-card { position: relative; border: 1px solid transparent; border-left-width: 1px; border-radius: 18px; padding: 22px 24px; isolation: isolate;
-  background: linear-gradient(var(--glass), var(--glass)) padding-box, linear-gradient(120deg, var(--accent), #c04dff, #2bc4a0, var(--accent)) border-box; background-size: 100% 100%, 300% 300%; box-shadow: 0 16px 50px -20px var(--glow); }
-.next-card h2 { font-size: 24px; }
-.next-card .btn { font-size: 16px; padding: 12px 22px; min-height: 48px; }
-.next-card .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-120%); }
-.reward { display: inline-flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-.reward span { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
-@media (prefers-reduced-motion: no-preference) {
-  .next-card { animation: bordermove 8s linear infinite; }
-  .next-card .btn::after { animation: shine 3.2s ease-in-out infinite; }
-}
-@keyframes bordermove { to { background-position: 0 0, 300% 0; } }
-@keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-
-/* Daily quests */
-.quests { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.quests li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }
-.quests .qi { width: 30px; height: 30px; border-radius: 9px; display: grid; place-content: center; background: var(--heat-0); font-size: 15px; grid-row: span 2; }
-.quests .done .qi { background: var(--ac-soft); }
-.quests .qt { font-size: 14px; font-weight: 600; }
-.quests .done .qt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ac); }
-.quests .qx { font-size: 12px; font-weight: 700; color: var(--gold); }
-.quests .done .qx { color: var(--ac); }
-.quests .qb { grid-column: 2 / -1; height: 5px; border-radius: 99px; background: var(--heat-0); overflow: hidden; }
-.quests .qb i { display: block; height: 100%; background: var(--ac); border-radius: 99px; transition: width .6s ease; }
-.clear-banner { margin-top: 12px; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; text-align: center;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--ac) 20%, transparent)); }
-
-/* World map */
-.world { margin-bottom: 16px; }
-.world:last-child { margin-bottom: 0; }
-.world-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 13px; margin-bottom: 8px; }
-.world-head b { font-family: var(--f-display); font-size: 14px; }
-.world-head span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
-.world.cleared .world-head b::after { content: " ★"; color: var(--gold); }
-.trail { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.node { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--panel); padding: 0; font-size: 11px; font-weight: 700; color: var(--muted);
-  display: grid; place-content: center; transition: transform .15s ease, box-shadow .2s; }
-.node:not(:first-child)::before { content: ""; position: absolute; right: calc(100% + 2px); top: 50%; width: 8px; height: 2px; background: var(--line); }
-.node:hover { transform: scale(1.18); z-index: 2; border-color: var(--accent); }
-.node.done { background: var(--ac); border-color: var(--ac); color: #fff; box-shadow: 0 0 12px -2px var(--ac); }
-.node.done::before { background: var(--ac); }
-.node.next { border-color: var(--accent); background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px var(--accent-soft), 0 0 22px var(--glow); }
-.node[data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis;
-  background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 500; padding: 4px 9px; border-radius: 6px; pointer-events: none; z-index: 5; }
-@media (prefers-reduced-motion: no-preference) { .node.next { animation: pulse 1.8s ease-in-out infinite; } }
-@keyframes pulse { 50% { box-shadow: 0 0 0 9px transparent, 0 0 30px var(--glow); } }
-
-/* Achievements */
-.achs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
-.ach { border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; font-size: 12px; line-height: 1.3; }
-.ach .ic { font-size: 26px; display: block; margin-bottom: 4px; }
-.ach b { display: block; font-size: 12.5px; }
-.ach small { color: var(--muted); font-size: 11px; }
-.ach.locked { opacity: .45; }
-.ach.locked .ic { filter: grayscale(1); }
-.ach:not(.locked) { background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 14%, transparent), transparent); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
-
 /* Toasts, floating XP, level-up */
 #toasts { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 8px; justify-items: end; pointer-events: none; }
 .has-player #toasts { bottom: 90px; }
@@ -438,9 +306,6 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 
 /* View transitions */
 @media (prefers-reduced-motion: no-preference) {
-  .enter > * { animation: rise .45s cubic-bezier(.2,.8,.3,1) both; }
-  .enter > *:nth-child(2) { animation-delay: .05s; } .enter > *:nth-child(3) { animation-delay: .1s; } .enter > *:nth-child(4) { animation-delay: .15s; }
-  .enter > *:nth-child(5) { animation-delay: .2s; } .enter > *:nth-child(n+6) { animation-delay: .25s; }
   .answer:not([hidden]) { animation: flipin .35s ease both; }
   .verdict button[aria-pressed="true"]:not([data-v=""]) { animation: pop .3s ease; }
 }
@@ -459,7 +324,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 /* Reading progress */
 #readbar { position: fixed; top: 0; left: var(--rail); right: 0; height: 3px; z-index: 30; pointer-events: none; }
 #readbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #c04dff); box-shadow: 0 0 10px var(--glow); }
-@media (max-width: 860px) { #readbar { left: 0; } .hero h1 { font-size: 30px; } .ring { width: 96px; height: 96px; } .ring .in b { font-size: 26px; } }
+@media (max-width: 860px) { #readbar { left: 0; } }
 
 /* ================= Optional Christmas theme (toggle in the rail; off by default) ================= */
 :root[data-xmas="on"] { --accent: #b3202e; --accent-soft: #fbe3e5; --on-accent: #ffffff; --ac: #1f7a3d; --ac-soft: #dcf2e3;
@@ -488,41 +353,66 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   :root[data-xmas="on"] .garland { animation: xm-twinkle 2.4s ease-in-out infinite alternate; }
   @keyframes xm-twinkle { from { filter: brightness(.85); } to { filter: brightness(1.25); } } }
 </style>
+<link rel="stylesheet" href="pages/pages.css">
 
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="gridl"></div></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="readbar" aria-hidden="true" hidden><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f97ff"/><stop offset=".6" stop-color="#c04dff"/><stop offset="1" stop-color="#2bc4a0"/></linearGradient></defs></svg>
+<a class="skip" href="#main" id="skip">Skip to the page</a>
 <div class="app">
   <header class="topbar">
-    <button type="button" id="menu-btn" aria-label="Open lessons" aria-expanded="false">☰ Lessons</button>
     <a class="title" href="#home">The Path</a>
     <span class="lvl-chip" id="top-lvl"></span>
     <span class="sound-slot" id="sound-slot-top" hidden></span>
-    <button type="button" data-route="review" aria-label="Review cards">Review <span class="badge zero" id="top-due">0</span></button>
+    <button type="button" data-open="finder" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
+    <button type="button" data-open="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
   </header>
-  <nav class="rail" id="rail-nav" aria-label="Lessons">
-    <div class="brand"><a href="#home">The Path</a><span class="sound-slot" id="sound-slot-rail" hidden></span><span class="sync" id="sync">Saved in this browser</span></div>
+  <div class="rail" id="rail-nav">
+    <div class="brand"><a href="#home">The Path</a><span class="sound-slot" id="sound-slot-rail" hidden></span></div>
     <div class="garland" aria-hidden="true"></div>
-    <div class="xpbox" id="xpbox"></div>
-    <div class="tools"><button type="button" id="sfx-btn" aria-pressed="true">🔔 Sounds on</button><button type="button" id="fx-btn" aria-pressed="true">✨ Effects on</button><button type="button" id="xmas-btn" aria-pressed="false">🎄 Christmas off</button><button type="button" id="xmusic-btn" aria-pressed="false" hidden>🎶 Music off</button></div>
-    <div class="mode" role="group" aria-label="How lessons open"><button type="button" data-mode="read">Document</button><button type="button" data-mode="immersive">Immersive</button></div>
-    <div class="quicknav">
-      <button type="button" data-route="home" id="qn-home">Home</button>
-      <button type="button" data-route="review" id="qn-review">Review cards <span class="badge zero" id="rail-due">0</span></button>
-    </div>
-    <div class="search" role="search">
-      <input type="search" id="search" placeholder="Search the path…" autocomplete="off" spellcheck="false"
-        aria-label="Search lessons, sections and problems" aria-controls="search-res" aria-expanded="false">
-      <kbd class="search-key" aria-hidden="true">/</kbd>
-      <div class="search-status" id="search-status" aria-live="polite"></div>
-      <ul class="search-res" id="search-res" role="listbox" aria-label="Search results" hidden></ul>
-    </div>
-    <div id="rail"></div>
-  </nav>
-  <div class="shade" id="shade" hidden></div>
-  <main class="main"><div class="wrap" id="view"><p class="loading">Loading your path…</p></div></main>
+    <button type="button" class="find" data-open="finder" title="Search (Ctrl K or /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.500a.5.5 0 01-.5.5H15v-6H9v6H4.500a.5.5 0 01-.5-.5z"/></svg><span>Home</span></a>
+      <a href="#lessons" data-nav="lessons" title="Lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500C7 4 10 4.500 12 6c2-1.500 5-2 8-.5V19c-3-1.500-6-1-8 .5-2-1.500-5-2-8-.5zM12 6v13.500"/></svg><span>Lessons</span></a>
+      <a href="#labs" data-nav="labs" title="Practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 4h5M10.500 4v5.500L5 18.500A1 1 0 006 20h12a1 1 0 001-1.500L13.500 9.500V4M8 14.500h8"/></svg><span>Practice</span></a>
+      <a href="#review" data-nav="review" title="Review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="13" height="11.500" rx="2"/><path d="M8 4.500h10.500a2 2 0 012 2V16"/></svg><span>Review</span><b class="badge zero" data-due hidden>0</b></a>
+      <a href="#progress" data-nav="progress" title="Progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 20V11M12 20V4.500M19.500 20v-6"/></svg><span>Progress</span></a>
+    </nav>
+    <nav class="rail-l" id="rail" aria-label="Lessons in this part"></nav>
+    <div class="rail-b"><a class="lv" href="#progress" id="xpbox"></a>
+      <button type="button" data-open="settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Settings</span></button>
+      <button type="button" id="slim" aria-pressed="false" title="Narrow sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M9.500 5v14"/></svg><span>Narrow sidebar</span></button></div>
+  </div>
+  <main class="main" id="main" tabindex="-1"><div class="wrap" id="view"><p class="loading">Loading your path…</p></div></main>
 </div>
+<nav class="tabs" aria-label="Main">
+      <a href="#home" data-nav="home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.500a.5.5 0 01-.5.5H15v-6H9v6H4.500a.5.5 0 01-.5-.5z"/></svg><span>Home</span></a>
+      <a href="#lessons" data-nav="lessons" title="Lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500C7 4 10 4.500 12 6c2-1.500 5-2 8-.5V19c-3-1.500-6-1-8 .5-2-1.500-5-2-8-.5zM12 6v13.500"/></svg><span>Lessons</span></a>
+      <a href="#labs" data-nav="labs" title="Practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 4h5M10.500 4v5.500L5 18.500A1 1 0 006 20h12a1 1 0 001-1.500L13.500 9.500V4M8 14.500h8"/></svg><span>Practice</span></a>
+      <a href="#review" data-nav="review" title="Review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="13" height="11.500" rx="2"/><path d="M8 4.500h10.500a2 2 0 012 2V16"/></svg><span>Review</span><b class="badge zero" data-due hidden>0</b></a>
+      <a href="#progress" data-nav="progress" title="Progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 20V11M12 20V4.500M19.500 20v-6"/></svg><span>Progress</span></a>
+</nav>
+<dialog id="finder" aria-label="Search">
+  <div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
+    <input type="search" id="search" placeholder="Lesson, problem, lab or any word" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list"
+      aria-label="Search lessons, sections, problems and labs" aria-controls="search-res" aria-expanded="false">
+    <button type="button" class="alt" data-close>Close</button></div>
+  <div class="search-status" id="search-status" aria-live="polite"></div>
+  <ul class="search-res" id="search-res" role="listbox" aria-label="Search results" hidden></ul>
+</dialog>
+<dialog id="settings" aria-labelledby="set-t">
+  <div class="set-h"><h2 id="set-t">Settings</h2><button type="button" class="alt" data-close>Done</button></div>
+  <div class="set-r"><span id="s-m">Lessons open in<small>Continue always reopens a lesson the way you left it.</small></span><div class="seg" role="group" aria-labelledby="s-m"><button type="button" data-mode="immersive">Immersive</button><button type="button" data-mode="read">Document</button></div></div>
+  <div class="set-r"><span id="s-t">Theme</span><div class="seg" role="group" aria-labelledby="s-t"><button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></div>
+  <div class="set-r"><span id="s-z">Text size in lessons</span><div class="seg" role="group" aria-labelledby="s-z"><button type="button" data-zoom="0.9">Small</button><button type="button" data-zoom="1">Normal</button><button type="button" data-zoom="1.12">Large</button><button type="button" data-zoom="1.25">Largest</button></div></div>
+  <button type="button" class="set-r sw" id="sfx-btn" role="switch">Sounds</button>
+  <button type="button" class="set-r sw" id="fx-btn" role="switch">Moving background and effects</button>
+  <button type="button" class="set-r sw" id="xmas-btn" role="switch">Christmas look</button>
+  <button type="button" class="set-r sw" id="xmusic-btn" role="switch" hidden>Christmas music</button>
+  <div class="set-r col"><span>Your progress<small id="sync">Saved in this browser</small><small>It lives only here, so clearing site data deletes it. Keep a backup now and then, or use one to move to another device. API keys are not included.</small></span><div class="row"><button type="button" class="btn small" id="bk-save">Download backup</button><button type="button" class="btn small ghost" id="bk-load">Restore a backup</button><input type="file" id="bk-file" accept="application/json,.json" hidden></div><p class="mut sm" id="bk-msg" role="status"></p></div>
+  <p class="mut sm keys"><kbd>Ctrl K</kbd> or <kbd>/</kbd> search. In review, <kbd>Space</kbd> shows the answer and <kbd>1</kbd> to <kbd>4</kbd> grade it.</p>
+</dialog>
 <div class="player" id="player" role="region" aria-label="Read aloud" hidden>
   <button type="button" id="pl-prev" aria-label="Previous paragraph">◀ Prev</button>
   <button type="button" id="pl-play" class="play">Pause</button>
@@ -547,9 +437,16 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 <script src="immersive/viz-arrays.js"></script>
 <script src="immersive/viz-structures.js"></script>
 <script src="immersive/steps.js"></script>
+<script src="immersive/keys.js"></script>
 <script src="immersive/voice.js"></script>
 <script src="immersive/player.js"></script>
+<script src="immersive/lab.js"></script>
+<script src="immersive/labs-1.js"></script>
+<script src="immersive/labs-2.js"></script>
+<script src="immersive/scenes.js"></script>
+<script src="immersive/practice.js"></script>
 <script src="immersive/immersive.js"></script>
+<script src="pages/pages.js"></script>
 <script>
 (() => {
   const VERDICTS = [
@@ -649,7 +546,10 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     });
     return { done, total: ph.lessons.length, core, coreSolved };
   }
-  const nextUp = () => S.order.find((id) => !isDone(id)) || null;
+  // A focus (one part of the course, chosen on the Lessons page) goes first; otherwise the path's own order.
+  const FOCUS_KEY = "the-path-focus";
+  function focus(v) { try { if (v != null) localStorage.setItem(FOCUS_KEY, JSON.stringify(v)); const f = JSON.parse(localStorage.getItem(FOCUS_KEY) || '""'); return S.m.phases.some((p) => p.id === f) ? f : ""; } catch (e) { return ""; } }
+  const nextUp = () => { const f = focus(), ph = f && S.m.phases.find((p) => p.id === f); return (ph && ph.lessons.find((id) => !isDone(id))) || S.order.find((id) => !isDone(id)) || null; };
   function verdictCounts() { const c = { ac: 0, hint: 0, sol: 0 }; Object.values(S.progress.problems).forEach((v) => { if (c[v] !== undefined) c[v]++; }); return c; }
   function streak() {
     let n = 0, d = today();
@@ -814,146 +714,26 @@ body.reading .bg, body.reading #stars { opacity: .35; }
 
   // ---------- rail / drawer ----------
   function renderRail(currentId) {
-    const nx = nextUp();
-    $("#rail").innerHTML = S.m.phases.map((ph) => {
-      const st = phaseStats(ph);
-      const items = ph.lessons.map((id) => {
-        const l = lessonOf(id); const probs = (l.problems || []).length;
-        const solved = (l.problems || []).filter((p) => ["ac", "hint"].includes(S.progress.problems[p.id])).length;
-        const cls = ["lesson-link", isDone(id) ? "done" : "", id === nx ? "next" : ""].join(" ");
-        return `<button class="${cls}" data-go="${esc(id)}" ${id === currentId ? 'aria-current="page"' : ""}><span class="mark" aria-hidden="true"></span><span class="t">${esc(l.title)}</span><span class="cnt">${probs ? solved + "/" + probs : ""}</span></button>`;
-      }).join("");
-      return `<section class="phase"><div class="phase-head"><h2>${esc(ph.title)}</h2><span>${st.done}/${st.total}</span></div><p class="phase-when">${esc(ph.when)}</p>${items}</section>`;
-    }).join("");
-    const route = routeOf();
-    $("#qn-home").setAttribute("aria-current", route.view === "home" ? "page" : "false");
-    $("#qn-review").setAttribute("aria-current", route.view === "review" ? "page" : "false");
+    const view = routeOf().view, ph = currentId && S.m.phases.find((p) => p.lessons.includes(currentId)), box = $("#rail"), top = box.scrollTop, same = box.dataset.p === (ph ? ph.id : "");
+    document.querySelectorAll("[data-nav]").forEach((a) => { const on = a.dataset.nav === view || (a.dataset.nav === "lessons" && view === "lesson"); if (on) a.setAttribute("aria-current", view === "lesson" ? "true" : "page"); else a.removeAttribute("aria-current"); });
+    box.dataset.p = ph ? ph.id : "";
+    box.innerHTML = ph ? `<a class="rail-p" href="#p-${ph.id}">${esc(ph.title)}</a>` + ph.lessons.map((id) => `<a href="#l-${id}" class="${isDone(id) ? "done" : ""}" ${id === currentId ? 'aria-current="page"' : ""}><i aria-hidden="true"></i><span>${esc(lessonOf(id).title)}${isDone(id) ? '<span class="sr"> (done)</span>' : ""}</span></a>`).join("") : "";
+    const cur = $('[aria-current="page"]', box); if (cur) { if (same) box.scrollTop = top; if (!same || cur.offsetTop < box.scrollTop || cur.offsetTop > box.scrollTop + box.clientHeight - 40) box.scrollTop = cur.offsetTop - box.clientHeight / 2; }
     renderXP();
     updateBadges();
   }
   function updateBadges() {
     const n = countDue();
-    ["#top-due", "#rail-due"].forEach((s) => { const el = $(s); if (el) { el.textContent = n; el.classList.toggle("zero", n === 0); } });
-  }
-  function openDrawer(open) {
-    const rail = $("#rail-nav"), shade = $("#shade"), btn = $("#menu-btn");
-    rail.classList.toggle("open", open); shade.hidden = !open; btn.setAttribute("aria-expanded", String(open));
-    if (open) { const cur = rail.querySelector('[aria-current="page"].lesson-link') || rail.querySelector(".lesson-link.next"); if (cur) cur.scrollIntoView({ block: "center" }); }
+    document.querySelectorAll("[data-due]").forEach((el) => { el.textContent = n > 99 ? "99+" : n; el.hidden = !n; el.classList.remove("zero"); el.setAttribute("aria-label", n + " due"); });
   }
 
   // ---------- home ----------
-  function renderHome() {
-    const nx = nextUp(); const vc = verdictCounts();
-    const totalHours = Object.values(S.logs).reduce((a, x) => a + (Number(x.h) || 0), 0);
-    const nl = nx ? lessonOf(nx) : null;
-    const phaseOfNext = nl ? S.m.phases.find((p) => p.lessons.includes(nx)) : null;
-    const bars = S.m.phases.filter((p) => p.track !== false).map((ph) => {
-      const st = phaseStats(ph); const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
-      const sub = st.core ? ` · ${st.coreSolved}/${st.core} core` : "";
-      return `<div class="bar-row"><span class="lbl">${esc(ph.title)}</span><span class="num">${st.done}/${st.total}${sub}</span><div class="bar"><i style="width:${pct}%"></i></div></div>`;
-    }).join("");
-    const entries = Object.entries(S.logs).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 6);
-    const rdue = resolveDue();
-    const dueCards = countDue();
-    const resolveItems = rdue.slice(0, 8).map(([pid, r]) => {
-      const info = problemIndex[pid]; const l = lessonOf(info.lesson);
-      const link = info.url ? `<a href="${esc(info.url)}" target="_blank" rel="noopener">${esc(info.name)}</a>` : esc(info.name);
-      return `<li><div class="what">${link}<small>${esc(l.title)} · round ${r.st + 1} of 3</small></div><div class="acts"><button class="btn small" data-redo="${esc(pid)}">Redid it</button><button class="btn small ghost" data-stuck="${esc(pid)}">Still stuck</button></div></li>`;
-    }).join("");
-    const upcoming = Object.values(S.progress.resolve).filter((r) => r.next > today()).length;
-
-    const li = lvlInfo(); const C = 2 * Math.PI * 52;
-    const hr = new Date().getHours();
-    const greet = hr < 5 ? "Night owl mode." : hr < 12 ? "Good morning." : hr < 17 ? "Good afternoon." : hr < 22 ? "Good evening." : "Late-night grind.";
-    const st = streak();
-    const qs = quests(); const qDone = qs.filter((q) => q.have >= q.need).length;
-    const coreN = nl ? (nl.problems || []).filter((p) => p.level === "core").length : 0;
-    const nlXp = nl ? XP.lesson + coreN * XP.ac : 0;
-    const totalLessons = Object.keys(S.m.lessons).length, doneLessons = Object.keys(S.progress.lessons).filter(isDone).length;
-    const worlds = S.m.phases.map((ph, pi) => {
-      const sts = phaseStats(ph);
-      const nodes = ph.lessons.map((id, i) => {
-        const cls = isDone(id) ? "done" : id === nx ? "next" : "";
-        return `<button type="button" class="node ${cls}" data-go="${esc(id)}" data-tip="${esc(lessonOf(id).title)}" aria-label="${esc(lessonOf(id).title)}${isDone(id) ? " (done)" : id === nx ? " (next up)" : ""}">${isDone(id) ? "✓" : id === nx ? "▶" : i + 1}</button>`;
-      }).join("");
-      return `<div class="world ${sts.total && sts.done === sts.total ? "cleared" : ""}"><div class="world-head"><b>${pi + 1}. ${esc(ph.title)}</b><span>${sts.done}/${sts.total}</span></div><div class="trail">${nodes}</div></div>`;
-    }).join("");
-    const ac = achCtx(); const achHtml = ACH.map(([id, ic, name, desc, test]) => { const ok = test(ac); return `<div class="ach ${ok ? "" : "locked"}" title="${esc(desc)}"><span class="ic">${ok ? ic : "🔒"}</span><b>${esc(name)}</b><small>${esc(desc)}</small></div>`; }).join("");
-    const achN = ACH.filter((a) => a[4](ac)).length;
-
-    $("#view").innerHTML = `
-      <section class="hero"><div><p class="eyebrow">C++ · DSA · Interviews · ICPC</p><h1>The Path</h1>
-        <p>${greet} ${st ? `You're on a <b>${st}-day streak</b> 🔥. Keep it alive today.` : "Start a streak today: one lesson, a few problems, a quick review."} ${doneLessons}/${totalLessons} lessons cleared.</p></div>
-        <div class="ring" title="${li.into} / ${li.need} XP to level ${li.L + 1}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - li.pct / 100)}"/></svg>
-          <div class="in"><span>Level</span><b>${li.L}</b><em>${esc(li.title)}</em></div></div></section>
-      ${nl ? `<section class="next-card"><div><p class="eyebrow">Current quest · ${esc(phaseOfNext.title)}</p><h2>${esc(nl.title)}</h2><p class="meta">About ${esc(nl.hours)} h · ${coreN ? coreN + " core problems" : "reading"}</p>
-          <div class="reward"><span>🏅 up to +${nlXp} XP</span>${nl.cards ? "<span>🃏 unlocks flashcards</span>" : ""}</div></div><button class="btn" data-go="${esc(nx)}">▶ Start quest</button></section>`
-        : `<section class="next-card"><div><h2>🏆 You've finished every lesson.</h2><p class="meta">Keep the training system going: contests, upsolving, team practice.</p></div></section>`}
-      <div class="grid2">
-        <section class="panel"><h3>Daily quests <small>${qDone}/${qs.length} · resets at midnight</small></h3>
-          <ul class="quests">${qs.map((q) => { const ok = q.have >= q.need; return `<li class="${ok ? "done" : ""}"><span class="qi">${ok ? "✅" : q.ic}</span><span class="qt">${esc(q.t)}</span><span class="qx">${ok ? "Done" : Math.min(q.have, q.need) + "/" + q.need}</span><span class="qb"><i style="width:${Math.min(100, (q.have / q.need) * 100)}%"></i></span></li>`; }).join("")}</ul>
-          <div class="clear-banner">${day().cleared ? "🌟 Daily clear earned. Come back tomorrow!" : `Clear all four for a +${XP.clear} XP bonus`}</div></section>
-        <section class="panel"><h3>XP guide <small>how you level up</small></h3>
-          <ul class="quests">
-            <li><span class="qi">📘</span><span class="qt">Finish a lesson</span><span class="qx">+${XP.lesson}</span></li>
-            <li><span class="qi">🧩</span><span class="qt">Solve a problem (with hints / read solution)</span><span class="qx">+${XP.ac} / ${XP.hint} / ${XP.sol}</span></li>
-            <li><span class="qi">🔁</span><span class="qt">Redo from the re-solve queue</span><span class="qx">+${XP.redo}</span></li>
-            <li><span class="qi">🃏</span><span class="qt">Review a flashcard</span><span class="qx">+${XP.card}</span></li>
-            <li><span class="qi">⏱️</span><span class="qt">Each hour logged</span><span class="qx">+${XP.hour}</span></li>
-          </ul></section>
-      </div>
-      <div class="grid2">
-        <section class="panel"><h3>Flashcards <small>${dueCards} due</small></h3>
-          <p class="note" style="margin:0 0 12px">${dueCards ? "Reviews are waiting. 10–15 minutes, ideal for the commute." : "New cards unlock as you finish lessons (up to 20 new a day)."}</p>
-          <button class="btn" data-route="review">Start review</button></section>
-        <section class="panel"><h3>Re-solve queue <small>${rdue.length} due · ${upcoming} later</small></h3>
-          ${rdue.length ? `<ul class="list resolve" id="resolve">${resolveItems}</ul>${rdue.length > 8 ? `<p class="note">+${rdue.length - 8} more</p>` : ""}`
-            : `<p class="note" style="margin:0">Nothing due. Problems you mark "with hints" or "read solution" come back here after 3, 7 and 21 days. Redo them from scratch.</p>`}</section>
-      </div>
-      <div class="grid2">
-        <section class="panel"><h3>Progress</h3>
-          <div class="stats"><div class="stat"><b>${vc.ac + vc.hint}</b><span>problems solved</span></div><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${Math.round(totalHours * 10) / 10}</b><span>hours logged</span></div></div>
-          <div class="verdicts" style="margin-bottom:16px"><span class="chip ac">${vc.ac} solved</span><span class="chip hint">${vc.hint} with hints</span><span class="chip sol">${vc.sol} read solution</span></div>
-          ${bars}</section>
-        <section class="panel"><h3>Daily log</h3>
-          <div class="heat" id="heat" aria-label="Hours per day, last 16 weeks"></div>
-          <div class="legend">Less <i style="background:var(--heat-0)"></i><i style="background:var(--heat-1)"></i><i style="background:var(--heat-2)"></i><i style="background:var(--heat-3)"></i><i style="background:var(--heat-4)"></i> More (8 h+)</div>
-          <form class="log" id="logform">
-            <label>Date<input type="date" id="log-date" value="${todayStr()}" required></label>
-            <label>Hours<input type="number" id="log-hours" min="0" max="24" step="0.5" placeholder="6" required inputmode="decimal"></label>
-            <label class="note-field">What you did<input type="text" id="log-note" maxlength="200" placeholder="d04 prefix sums, 4 problems"></label>
-            <button class="btn" type="submit">Save day</button>
-          </form>
-          <ul class="list loglist" id="loglist">${entries.length ? entries.map(([d, x]) => `<li><span class="d">${esc(d)}</span><span class="h">${esc(x.h)} h</span><span class="n"></span><button class="x" data-del="${esc(d)}" aria-label="Delete ${esc(d)}">Delete</button></li>`).join("")
-            : `<li class="note" style="display:block">No days logged yet. Add today's hours and what you worked on.</li>`}</ul></section>
-      </div>
-      <section class="panel" style="margin-top:20px"><h3>World map <small>click any node to jump in</small></h3>${worlds}</section>
-      <section class="panel" style="margin-top:20px"><h3>Achievements <small>${achN}/${ACH.length} unlocked</small></h3><div class="achs">${achHtml}</div></section>
-      <section class="panel" style="margin-top:20px"><h3>How to use this</h3>
-        <p class="note" style="margin:0 0 8px">Start with "How to use the Path" (first in the list). Read each lesson, do its core problems, mark each problem honestly, then mark the lesson done. That adds its flashcards to Review.</p>
-        <p class="note" style="margin:0">Your old C++ and DSA courses are the <b>Reference</b>: look things up there when a lesson's "Go deeper" points you to them.</p></section>`;
-    const lis = $("#loglist").querySelectorAll("li");
-    entries.forEach(([, x], i) => { const n = lis[i] && lis[i].querySelector(".n"); if (n) n.textContent = x.note || ""; });
-    renderHeat();
-    $("#logform").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const d = $("#log-date").value, h = parseFloat($("#log-hours").value);
-      if (!d || isNaN(h) || h < 0) return;
-      const xp0 = xpTotal();
-      S.logs[d] = { h: Math.round(h * 2) / 2, note: $("#log-note").value.trim().slice(0, 200) };
-      persist("logs"); sfx("solve"); renderHome(); reward(xp0, { burst: 30 });
-    });
-    $("#loglist").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (!b) return; delete S.logs[b.dataset.del]; persist("logs"); renderHome(); });
-    const rl = $("#resolve");
-    if (rl) rl.addEventListener("click", (e) => {
-      const r = e.target.closest("[data-redo],[data-stuck]"); if (!r) return;
-      const pid = r.dataset.redo || r.dataset.stuck; const item = S.progress.resolve[pid]; if (!item) return;
-      const xp0 = xpTotal();
-      if (r.dataset.redo) { S.progress.redone = (S.progress.redone || 0) + 1; sfx("solve"); item.st++; if (item.st >= RESOLVE_GAPS.length) delete S.progress.resolve[pid]; else item.next = today() + RESOLVE_GAPS[item.st]; }
-      else { item.next = today() + RESOLVE_GAPS[0]; }
-      persist("progress"); renderHome(); renderRail(null);
-      if (r.dataset.redo) reward(xp0, { burst: 30 }); else sfx("tick");
-    });
+  function redid(pid, ok) {
+    const item = S.progress.resolve[pid]; if (!item) return;
+    const xp0 = xpTotal();
+    if (ok) { S.progress.redone = (S.progress.redone || 0) + 1; sfx("solve"); item.st++; if (item.st >= RESOLVE_GAPS.length) delete S.progress.resolve[pid]; else item.next = today() + RESOLVE_GAPS[item.st]; }
+    else { item.next = today() + RESOLVE_GAPS[0]; sfx("tick"); }
+    persist("progress"); if (ok) reward(xp0, { burst: 30 });
   }
   function renderHeat() {
     const el = $("#heat"); if (!el) return;
@@ -1018,8 +798,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
       b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       renderRail(id);
     });
-    window.scrollTo(0, 0);
-    applyPendingJump(art);
+    if (pendingJump) applyPendingJump(art); else restoreScroll();
   }
 
   // ---------- search ----------
@@ -1060,6 +839,8 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     terms.forEach((t) => { const re = new RegExp("(" + esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"); h = h.replace(re, "\u0001$1\u0002"); });
     return h.replace(/\u0001/g, "<mark>").replace(/\u0002/g, "</mark>");
   }
+  const PAGES = [["Home", "home"], ["Lessons", "lessons"], ["Practice", "labs"], ["Mixed practice", "i-mix"], ["Review cards", "review"], ["Progress and study log", "progress"]];
+  function quick() { return [...PathPages.recent().slice(0, 5).map((x) => ({ kind: "Lesson", lid: x.id, label: lessonOf(x.id).title, resume: true, where: isDone(x.id) ? "Done" : x.pct ? x.pct + "% through" : "Open recently" })), ...PAGES.map(([label, h]) => ({ kind: "Page", href: h, label }))].map((r) => ({ ...r, terms: [] })); }
   function runSearch(q) {
     const terms = q.toLowerCase().split(/\s+/).filter((t) => t.length > 0);
     if (!terms.length) return [];
@@ -1071,6 +852,9 @@ body.reading .bg, body.reading #stars { opacity: .35; }
       if (has(l.title) || has(lid)) res.push({ kind: "Lesson", lid, label: l.title, score: has(l.title) && l.title.toLowerCase().startsWith(terms[0]) ? 120 : 100 });
       (l.problems || []).forEach((p, i) => { if (has(p.name)) res.push({ kind: "Problem", lid, label: `P${i + 1} · ${p.name}`, heading: null, pnum: i + 1, score: 70 }); });
     }
+    Object.entries(PathLabs).forEach(([k, l]) => { if (has(l.title + " " + l.group) || has(k)) res.push({ kind: "Lab", href: "i-lab-" + k, label: l.title, where: l.group, score: has(l.title) ? 90 : 45 }); });
+    Object.entries(PathScenes).forEach(([k, l]) => { if (has(l.title)) res.push({ kind: "Picture", href: "i-see-" + k, label: l.title, score: 60 }); });
+    PAGES.forEach(([label, h]) => { if (has(label)) res.push({ kind: "Page", href: h, label, score: 95 }); });
     if (SR.sections) {
       const textHits = {};
       for (const s of SR.sections) {
@@ -1088,16 +872,15 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   }
   function renderSearch() {
     const inp = $("#search"), ul = $("#search-res"), q = inp.value.trim();
-    if (!q) { ul.hidden = true; ul.innerHTML = ""; inp.setAttribute("aria-expanded", "false"); $("#search-status").textContent = ""; SR.results = []; return; }
-    SR.results = runSearch(q); SR.active = SR.results.length ? 0 : -1;
-    $("#search-status").textContent = SR.sections ? `${SR.results.length}${SR.results.length === 40 ? "+" : ""} result${SR.results.length === 1 ? "" : "s"}` : "Searching titles… loading full text";
+    SR.results = q ? runSearch(q) : quick(); SR.active = SR.results.length ? 0 : -1;
+    $("#search-status").textContent = !q ? "" : SR.sections ? `${SR.results.length}${SR.results.length === 40 ? "+" : ""} result${SR.results.length === 1 ? "" : "s"}` : "Searching titles… loading full text";
     ul.innerHTML = SR.results.length ? SR.results.map((r, i) => {
-      const where = r.kind === "Lesson" ? `${r.lid}` : `${r.lid} · ${esc(lessonOf(r.lid).title)}`;
+      const where = r.where != null || r.href ? esc(r.where || "") : r.kind === "Lesson" ? `${r.lid}` : `${r.lid} · ${esc(lessonOf(r.lid).title)}`;
       return `<li role="option" id="sr-${i}" data-i="${i}" aria-selected="${i === SR.active}">
         <span class="sr-top"><span class="sr-kind">${r.kind}</span><span>${markTerms(r.label, r.terms)}</span></span>
         <span class="sr-where">${where}</span>${r.snip ? `<span class="sr-snip">${markTerms(r.snip, r.terms)}</span>` : ""}</li>`;
     }).join("") : `<li class="sr-empty" role="option" aria-disabled="true">No matches${SR.sections ? "" : " in titles yet"}. Try fewer or shorter words.</li>`;
-    ul.hidden = false; inp.setAttribute("aria-expanded", "true");
+    ul.hidden = false; ul.scrollTop = 0; inp.setAttribute("aria-expanded", "true"); if (SR.active >= 0) inp.setAttribute("aria-activedescendant", "sr-0"); else inp.removeAttribute("aria-activedescendant");
   }
   function setActive(i) {
     if (!SR.results.length) return;
@@ -1108,9 +891,11 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   }
   function openResult(i) {
     const r = SR.results[i]; if (!r) return;
+    $("#finder").close();
+    if (r.href) { if (location.hash === "#" + r.href) render(); else location.hash = r.href; return; }
+    if (r.resume) { resume(r.lid); return; }
     pendingJump = r.kind === "Lesson" ? null : { heading: r.heading, pnum: r.pnum || null, terms: r.kind === "Text" ? r.terms : null };
-    $("#search").blur(); $("#search-res").hidden = true;
-    if (location.hash === "#l-" + r.lid && $("#md")) { openDrawer(false); applyPendingJump($("#md")); }
+    if (location.hash === "#l-" + r.lid && $("#md")) applyPendingJump($("#md"));
     else location.hash = "l-" + r.lid; // search lands on an exact spot, so it always opens the document
   }
   function applyPendingJump(art) {
@@ -1141,17 +926,16 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   (function initSearch() {
     const inp = $("#search"), ul = $("#search-res");
     let timer = null;
-    inp.addEventListener("focus", () => { if (S.m && !SR.loading) loadSearchText().then(() => { if (inp.value.trim()) renderSearch(); }); if (inp.value.trim()) renderSearch(); });
-    inp.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderSearch, 80); });
+    inp.addEventListener("focus", () => { if (!S.m) return; if (!SR.loading) loadSearchText().then(() => { if (inp.value.trim()) renderSearch(); }); renderSearch(); });
+    inp.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { timer = null; renderSearch(); }, 80); });
     inp.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(SR.active + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); setActive(SR.active - 1); }
-      else if (e.key === "Enter") { e.preventDefault(); if (SR.active >= 0) openResult(SR.active); }
-      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (inp.value) { inp.value = ""; renderSearch(); } else inp.blur(); }
+      else if (e.key === "Enter") { e.preventDefault(); if (timer) { clearTimeout(timer); timer = null; renderSearch(); } if (SR.active >= 0) openResult(SR.active); }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); $("#finder").close(); }
     });
     ul.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus so the click lands
     ul.addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li) openResult(parseInt(li.dataset.i, 10)); });
-    inp.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== inp) ul.hidden = true; }, 150));
   })();
   // Style labelled blockquotes as callouts and add an "On this page" list of sections.
   function linkLessons(art) {
@@ -1546,11 +1330,12 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     el.style.left = pt.x + "px"; el.style.top = pt.y + "px"; document.body.appendChild(el);
     setTimeout(() => el.remove(), 1200);
   }
-  function toast(ic, title, sub, kind = "") {
+  function toast(ic, title, sub, kind = "", act = null) {
     const box = $("#toasts"); const el = document.createElement("div");
     el.className = "toast " + kind; el.innerHTML = `<span class="ic">${ic}</span><div><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+    if (act) { const b = document.createElement("button"); b.type = "button"; b.className = "alt"; b.textContent = act[0]; b.onclick = () => { act[1](); el.remove(); }; el.append(b); }
     box.appendChild(el);
-    setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 320); }, 3800);
+    setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 320); }, act ? 8000 : 3800);
   }
   function levelUp(info) {
     sfx("level");
@@ -1575,24 +1360,23 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   function renderXP() {
     const i = lvlInfo(); const st = streak();
     const box = $("#xpbox");
-    if (box) box.innerHTML = `<div class="row"><span class="lv">Lv <b>${i.L}</b> · ${esc(i.title)}</span><span class="fl" title="Day streak">${st ? "🔥 " + st : "💤 0"}</span></div>
-      <div class="xpbar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="${i.need}" aria-valuenow="${i.into}"><i style="width:${i.pct}%"></i></div>
-      <small>${i.into} / ${i.need} XP to Lv ${i.L + 1} · ${i.xp} total</small>`;
+    if (box) { box.title = `${i.into} of ${i.need} XP to level ${i.L + 1}`; box.innerHTML = `<b>${i.L}</b><span class="lv-t">Level ${i.L}<em>${st ? "🔥 " + st : ""}</em><span class="bar"><i style="width:${i.pct}%"></i></span></span>`; }
     const tl = $("#top-lvl"); if (tl) tl.textContent = "Lv " + i.L + (st ? " · 🔥" + st : "");
   }
   function syncToggles() {
     const s = $("#sfx-btn"), f = $("#fx-btn");
-    s.textContent = G.prefs.sfx ? "🔔 Sounds on" : "🔕 Sounds off"; s.setAttribute("aria-pressed", String(G.prefs.sfx));
-    f.textContent = G.prefs.fx ? "✨ Effects on" : "▫️ Effects off"; f.setAttribute("aria-pressed", String(G.prefs.fx));
+    const sw = (b, on) => b.setAttribute("aria-checked", String(!!on)); sw(s, G.prefs.sfx); sw(f, G.prefs.fx);
+    const th = G.prefs.theme || "auto", rt = document.documentElement; if (th === "auto") delete rt.dataset.theme; else rt.dataset.theme = th; if (G.prefs.slim) rt.dataset.rail = "slim"; else delete rt.dataset.rail; $("#slim").setAttribute("aria-pressed", String(!!G.prefs.slim)); rt.style.setProperty("--fs", G.prefs.zoom || 1);
+    document.querySelectorAll("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === th))); document.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.zoom === (G.prefs.zoom || 1))));
     $("#stars").style.display = G.prefs.fx ? "" : "none";
     const x = $("#xmas-btn");
-    x.textContent = G.prefs.xmas ? "🎄 Christmas on" : "🎄 Christmas off"; x.setAttribute("aria-pressed", String(!!G.prefs.xmas));
+    sw(x, G.prefs.xmas);
     if (G.prefs.xmas) document.documentElement.setAttribute("data-xmas", "on"); else document.documentElement.removeAttribute("data-xmas");
     const mb = $("#xmusic-btn"); mb.hidden = !G.prefs.xmas;
     const on = !!(G.prefs.xmas && G.prefs.xmusic);
-    mb.textContent = on ? "🎶 Music on" : "🎶 Music off"; mb.setAttribute("aria-pressed", String(on));
+    sw(mb, on);
     if (!on) stopXmusic();
-    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", G.prefs.xmas ? "#f6f9fc" : "#0a0c16");
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", getComputedStyle(rt).getPropertyValue("--bg").trim());
   }
   $("#sfx-btn").addEventListener("click", () => { G.prefs.sfx = !G.prefs.sfx; saveGame(); syncToggles(); sfx("tick"); });
   $("#fx-btn").addEventListener("click", () => { G.prefs.fx = !G.prefs.fx; saveGame(); syncToggles(); if (G.prefs.fx) { startStars(); burst(here().x, here().y, 30); } });
@@ -1749,16 +1533,26 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   // ---------- routing ----------
   function routeOf() {
     const h = location.hash.replace(/^#/, "");
-    if (h === "review") return { view: "review" };
+    if (["review", "labs", "lessons", "progress"].includes(h)) return { view: h };
+    if (h.startsWith("p-") && S.m && S.m.phases.some((p) => p.id === h.slice(2))) return { view: "lessons", part: h.slice(2) };
+    if (h.startsWith("i-") && PathPractice.knows(h.slice(2))) return { view: "immersive", id: h.slice(2), virtual: true };
     if (h.startsWith("i-") && S.m && S.m.lessons[h.slice(2)]) return { view: "immersive", id: h.slice(2) };
     if (h.startsWith("l-") && S.m && S.m.lessons[h.slice(2)]) return { view: "lesson", id: h.slice(2) };
     return { view: "home" };
   }
-  // Lessons open as a document or in immersive mode, whichever was used last.
+  // Lessons open as a document or in immersive mode: a setting. Opening one the other way once doesn't change it.
   const MODE_KEY = "the-path-mode";
   const getMode = () => { try { return localStorage.getItem(MODE_KEY) === "immersive" ? "immersive" : "read"; } catch (e) { return "read"; } };
   function setMode(m) { try { localStorage.setItem(MODE_KEY, m); } catch (e) {} document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m))); }
-  function go(id) { location.hash = (getMode() === "immersive" ? "i-" : "l-") + id; }
+  function go(id) { location.hash = (routeOf().view !== "lesson" && getMode() === "immersive" ? "i-" : "l-") + id; }
+  // Continue a lesson where it was left, in the form it was last read in.
+  function resume(id) { const p = PathPages.place(id), h = "#" + ((p ? p.how : getMode()) === "immersive" ? "i-" : "l-") + id; pendingJump = p && p.how === "read" && p.at ? { heading: p.at } : null; location.hash = h; }
+  // Going back lands where you were on the page; following a link starts at the top.
+  const POS = {}; let entry = "", lastPage = "";
+  try { history.scrollRestoration = "manual"; Object.assign(POS, JSON.parse(sessionStorage.getItem("the-path-scroll") || "{}")); } catch (e) {}
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("the-path-scroll", JSON.stringify(POS)); } catch (e) {} });
+  function restoreScroll() { window.scrollTo(0, POS[entry] || 0); }
+  function enterEntry() { const st = history.state && history.state.k; if (st) { entry = st; delete POS.pending; return; } entry = Date.now().toString(36) + Math.random().toString(36).slice(2, 5); if (POS.pending != null) { POS[entry] = POS.pending; delete POS.pending; } try { history.replaceState({ k: entry }, ""); } catch (e) {} }
   function verdictBox(p, onSet) {
     const box = document.createElement("div");
     box.className = "verdict"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Status for " + p.name);
@@ -1773,43 +1567,72 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   }
   function render() {
     if (!S.m) return;
-    const r = routeOf(); openDrawer(false);
-    if (r.view === "immersive") { stopReading(true); setMode("immersive"); PathImmersive.open(r.id); if (!$("#rail").children.length) renderRail(r.id); return; }
-    PathImmersive.close();
+    markPlace(); const r = routeOf(), first = !entry; enterEntry(); if (r.view !== "immersive") onLesson = r.view === "lesson" ? r.id : ""; document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+    document.title = (r.id && lessonOf(r.id) ? lessonOf(r.id).title : { lessons: "Lessons", labs: "Practice", review: "Review", progress: "Progress", immersive: "Practice" }[r.view] || "Home") + " · The Path";
+    if (r.view === "immersive") { stopReading(true); PathImmersive.open(r.id); renderRail(null); return; }
+    PathImmersive.close(); if (r.view !== "review") lastPage = { h: location.hash, k: entry };
     if (r.view !== "lesson" || r.id !== A.lessonId) { stopReading(true); A.lessonId = null; }
     renderRail(r.id || null);
     document.body.classList.toggle("reading", r.view === "lesson");
     $("#readbar").hidden = r.view !== "lesson";
     if (r.view === "lesson") renderLesson(r.id);
     else if (r.view === "review") renderReview();
-    else renderHome();
-    const v = $("#view"); v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
+    else if (r.view === "labs") PathPractice.page($("#view"), { esc, lessonOf });
+    else if (r.view === "lessons") PathPages.lessons($("#view"), r.part);
+    else if (r.view === "progress") PathPages.progress($("#view"));
+    else PathPages.home($("#view"));
+    if (r.view !== "lesson") restoreScroll(); if (!first) $("#main").focus({ preventScroll: true });
+    const v = $("#view"); v.dataset.view = r.view; v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
   }
   function softRender() {
     // after a sync: refresh the rail and home; leave an open lesson or review card in place
     if (!S.m) return;
     const r = routeOf();
+    if (r.view === "immersive") return;
     renderRail(r.id || null);
-    if (r.view === "home") renderHome();
+    if (r.view === "home") PathPages.home($("#view")); else if (r.view === "lessons") PathPages.lessons($("#view"), r.part); else if (r.view === "progress" && !$("#logform").contains(document.activeElement)) PathPages.progress($("#view"));
     checkAch(true);
   }
   document.addEventListener("click", (e) => {
-    const mo = e.target.closest("[data-mode]"); if (mo) { setMode(mo.dataset.mode); const r = routeOf(); if (mo.dataset.mode === "immersive" && r.view === "lesson") { openDrawer(false); location.hash = "i-" + r.id; } return; }
+    const mo = e.target.closest("[data-mode]"); if (mo) { setMode(mo.dataset.mode); sfx("tick"); return; }
+    const op = e.target.closest("[data-open]"); if (op) { openDialog(op.dataset.open); return; }
+    if (e.target.closest("[data-close]") || (e.target.tagName === "DIALOG" && e.target.open)) { e.target.closest("dialog").close(); return; }
+    if (e.target.closest("#skip")) { e.preventDefault(); $("#main").focus(); return; }
+    // Links keep working with Ctrl or middle click (new tab); a plain click also goes to the saved spot.
+    const plain = !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button, re = plain && e.target.closest("a[data-resume]"), pb = plain && e.target.closest("a[data-problems]");
+    if (re) { const how = re.hash.startsWith("#i-") ? "immersive" : "read", p = PathPages.place(re.dataset.resume); if (how === "read" && p && p.how === "read" && p.at) pendingJump = { heading: p.at }; return; }
+    if (pb) { pendingJump = { heading: "Problems" }; return; }
+    const nv = plain && e.target.closest("a[data-nav]"); if (nv) { if (nv.dataset.nav === "review") session = null; if (location.hash === nv.hash) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }); if (nv.dataset.nav === "review") render(); } return; }
     const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.dataset.go); return; }
     const rt = e.target.closest("[data-route]"); if (rt) { e.preventDefault(); if (rt.dataset.route === "review") session = null; location.hash = rt.dataset.route; if (location.hash === "#" + rt.dataset.route) render(); }
   });
-  $("#menu-btn").addEventListener("click", () => openDrawer(!$("#rail-nav").classList.contains("open")));
-  $("#shade").addEventListener("click", () => openDrawer(false));
+  function openDialog(id) { const d = $("#" + id); if (d.open) return; d.showModal(); if (id === "finder") { const i = $("#search"); i.focus(); i.select(); } }
+  $("#slim").addEventListener("click", () => { G.prefs.slim = !G.prefs.slim; saveGame(); syncToggles(); });
+  $("#settings").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-theme-set]"), z = e.target.closest("[data-zoom]"); if (!t && !z) return;
+    if (t) G.prefs.theme = t.dataset.themeSet; else { G.prefs.zoom = +z.dataset.zoom; PathImmersive.size(G.prefs.zoom); } saveGame(); syncToggles(); sfx("tick");
+  });
+  $("#bk-save").addEventListener("click", () => { PathPages.backup(); $("#bk-msg").textContent = "Saved to your downloads."; });
+  $("#bk-load").addEventListener("click", () => $("#bk-file").click());
+  $("#bk-file").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) PathPages.restore(f, (t) => { $("#bk-msg").textContent = t; }); });
+  // Another tab saved something: take it over, so two open tabs never overwrite each other.
+  addEventListener("storage", (e) => { if (e.key === LS_KEY && e.newValue && S.m) { loadLocal(); softRender(); } });
+  // Left open overnight: "today" has changed.
+  let shownDay = today(); document.addEventListener("visibilitychange", () => { if (!document.hidden && S.m && shownDay !== today()) { shownDay = today(); softRender(); } });
+  // Your place on the page: noted while scrolling, and once more at the moment of leaving, so a quick exit doesn't lose it.
+  let markT = 0, onLesson = "";
+  function markPlace() {
+    if (!entry || document.body.classList.contains("im-on")) return; POS[entry] = scrollY; const art = $("#md"); if (!onLesson || !art || $(".loading", art) || scrollY <= 200) return;
+    const H = [...art.querySelectorAll("h2, h3")].filter((h) => h.getBoundingClientRect().top < innerHeight * 0.4).pop(), h = document.documentElement.scrollHeight - innerHeight; if (H) PathPages.noteReading(onLesson, H.textContent.replace(/\s+/g, " ").trim(), Math.min(99, (scrollY / h) * 100));
+  }
+  addEventListener("scroll", () => { if (document.body.classList.contains("im-on")) return; POS[entry] = scrollY; if (Date.now() - markT > 600) { markT = Date.now(); markPlace(); } }, { passive: true });
+  addEventListener("pagehide", markPlace, { capture: true });
   document.addEventListener("keydown", (e) => {
-    // Escape closes the lesson menu if it's open (and only then claims the key); otherwise it's left
-    // alone, because the platform uses an unclaimed Escape to stop a reading.
-    if (e.key === "Escape" && $("#rail-nav").classList.contains("open")) { e.preventDefault(); openDrawer(false); return; }
-    // "/" jumps to the search box (opening the lesson menu first on small screens).
-    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName || "") && !e.target.isContentEditable) {
-      e.preventDefault();
-      if (getComputedStyle($("#menu-btn")).display !== "none") openDrawer(true);
-      $("#search").focus(); $("#search").select(); return;
+    // "/" or Ctrl+K searches from anywhere, immersive mode included.
+    if (((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") || (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName || "") && !e.target.isContentEditable)) {
+      e.preventDefault(); $("#settings").close(); openDialog("finder"); return;
     }
+    if (document.querySelector("dialog[open]")) return;
     if (routeOf().view === "review" && session && session.queue.length && !/input|textarea/i.test((e.target.tagName || ""))) {
       if (!session.shown && (e.key === " " || e.key === "Enter")) { e.preventDefault(); session.shown = true; sfx("flip"); if (A.prefs.autoCards) speakCard(session.speakBack); renderReview(); }
       else if (session.shown && ["1", "2", "3", "4"].includes(e.key)) grade(parseInt(e.key, 10) - 1);
@@ -1828,6 +1651,8 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     PathImmersive.init({ esc, md, fixDetails, highlight, lessonOf, fetchLesson, sfx, toast, toggleDone, isDone, setMode, links: linkLessons, verdict: verdictBox,
       go: (id) => { location.hash = "i-" + id; }, solved: (pid) => ["ac", "hint"].includes(S.progress.problems[pid]),
       decorate: decorateLesson, nextOf: (id) => S.allOrder[S.allOrder.indexOf(id) + 1] || null });
+    PathPages.init({ S, esc, lessonOf, isDone, phaseStats, nextUp, verdictCounts, streak, resolveDue, problemIndex, countDue, lvlInfo, quests, day, XP, ACH, achCtx, today, todayStr, dayStr, persist, xpTotal, reward, sfx, toast, getMode, renderHeat, redid, focus });
+    window.PathShell = { last: () => { const l = lastPage; if (l && l.k) POS.pending = POS[l.k] || 0; return l ? l.h || "#home" : ""; } };
     render();
     checkAch(true);
     connectRemote();

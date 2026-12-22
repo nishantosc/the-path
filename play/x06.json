@@ -1,10 +1,1699 @@
-{ "items": [
-  {"at":"2. Walking without recursion","type":"viz","algo":"custom","title":"DFS with your own stack","say":"The same walk as recursion, but we hold the stack ourselves. Watch who gets popped next.","frames":[{"note":"The stack starts with just the root.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6,"st":"win"},{"id":2,"label":"2","x":36,"y":18},{"id":3,"label":"3","x":80,"y":18},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":50,"y":30},{"id":7,"label":"7","x":80,"y":30},{"id":6,"label":"6","x":50,"y":42}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]},{"k":"stack","label":"stack, top is taken next","cells":[1],"st":{"0":"win"}},{"k":"arr","label":"order","cells":["·","·","·","·","·","·","·"],"st":{},"ptr":{},"idx":true}]},{"note":"Pop 1 and record it. We push its children in reverse, 3 first and then 2, so 2 is on top.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6,"st":"cur"},{"id":2,"label":"2","x":36,"y":18,"st":"win"},{"id":3,"label":"3","x":80,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":50,"y":30},{"id":7,"label":"7","x":80,"y":30},{"id":6,"label":"6","x":50,"y":42}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]},{"k":"stack","label":"stack, top is taken next","cells":[3,2],"st":{"1":"win"}},{"k":"arr","label":"order","cells":[1,"·","·","·","·","·","·"],"st":{"0":"cur"},"ptr":{},"idx":true}]},{"note":"Pop 2. Its neighbour 1 is the parent, so we skip that one. We push 5, then 4.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"cur"},{"id":3,"label":"3","x":80,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30,"st":"win"},{"id":5,"label":"5","x":50,"y":30,"st":"win"},{"id":7,"label":"7","x":80,"y":30},{"id":6,"label":"6","x":50,"y":42}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]},{"k":"stack","label":"stack, top is taken next","cells":[3,5,4],"st":{"2":"win"}},{"k":"arr","label":"order","cells":[1,2,"·","·","·","·","·"],"st":{"1":"cur"},"ptr":{},"idx":true}],"ask":{"q":"When will 3 be popped?","opts":["Right after 4","After everything below 2 is finished"],"a":1,"why":"3 lies at the bottom. Everything under 2 gets stacked on top of it, so all of that has to leave first."}},{"note":"Pop 4. It's a leaf, so nothing is pushed.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"ok"},{"id":3,"label":"3","x":80,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30,"st":"cur"},{"id":5,"label":"5","x":50,"y":30,"st":"win"},{"id":7,"label":"7","x":80,"y":30},{"id":6,"label":"6","x":50,"y":42}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]},{"k":"stack","label":"stack, top is taken next","cells":[3,5],"st":{"1":"win"}},{"k":"arr","label":"order","cells":[1,2,4,"·","·","·","·"],"st":{"2":"cur"},"ptr":{},"idx":true}]},{"note":"Pop 5 and push its child, 6.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"ok"},{"id":3,"label":"3","x":80,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30,"st":"ok"},{"id":5,"label":"5","x":50,"y":30,"st":"cur"},{"id":7,"label":"7","x":80,"y":30},{"id":6,"label":"6","x":50,"y":42,"st":"win"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]},{"k":"stack","label":"stack, top is taken next","cells":[3,6],"st":{"1":"win"}},{"k":"arr","label":"order","cells":[1,2,4,5,"·","·","·"],"st":{"3":"cur"},"ptr":{},"idx":true}]},{"note":"Pop 6. Now all of 2's subtree is done: 2, 4, 5, 6, side by side in the order.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"ok"},{"id":3,"label":"3","x":80,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30,"st":"ok"},{"id":5,"label":"5","x":50,"y":30,"st":"ok"},{"id":7,"label":"7","x":80,"y":30},{"id":6,"label":"6","x":50,"y":42,"st":"cur"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]},{"k":"stack","label":"stack, top is taken next","cells":[3],"st":{"0":"win"}},{"k":"arr","label":"order","cells":[1,2,4,5,6,"·","·"],"st":{"1":"ok","2":"ok","3":"ok","4":"ok"},"ptr":{},"idx":true}]},{"note":"Only now do we reach 3, and then 7. Every parent comes before its children, and every subtree is one unbroken block.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"ok"},{"id":3,"label":"3","x":80,"y":18,"st":"ok"},{"id":4,"label":"4","x":20,"y":30,"st":"ok"},{"id":5,"label":"5","x":50,"y":30,"st":"ok"},{"id":7,"label":"7","x":80,"y":30,"st":"cur"},{"id":6,"label":"6","x":50,"y":42,"st":"ok"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]},{"k":"stack","label":"stack, top is taken next","cells":["empty"],"st":{"0":"dim"}},{"k":"arr","label":"order","cells":[1,2,4,5,6,3,7],"st":{"5":"ok","6":"ok"},"ptr":{},"idx":true}]}]},
-  {"at":"2. Walking without recursion","type":"type","title":"Sizes in one backward sweep","prompt":"Walk `order` from the back. Each node adds its finished size to its parent's size.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3; vector<int> order = {1,2,3}, par = {0,0,1,2};","code":"vector<int> sz(n + 1, 1);\nfor (int i = n - 1; i > 0; i--) {\n    int v = [[order[i]]];\n    int p = [[par[v]]];\n    sz[p] += [[sz[v]]];\n}","post":"cout << sz[1]; }","hint":"`v` is the node at this position in the order, and `p` is its parent.","why":"Going backwards, all of a node's children have reported before the node itself passes its size on."},
-  {"at":"3. DFS order: a subtree is a contiguous range","type":"predict","q":"A walk gives `order = [1, 5, 3, 8, 2, 7, 4, 6]`, and `sz[5] = 4`. Which nodes are in the subtree of 5?","opts":["3, 8, 2, 7","5, 3, 8, 2","5 and 3, the rest is unknown without the tree"],"a":1,"why":"The block starts at 5 **itself** and has length 4. You don't need to see the tree at all. If you picked 3, 8, 2, 7, remember that a node counts in its own size."},
-  {"at":"4. Binary lifting: jumping up fast","type":"viz","algo":"custom","title":"Climb 13 levels in three rides","say":"A chain of nodes, numbered by depth. Stepping up one by one takes 13 moves. Watch how the binary digits of 13 cut that down.","frames":[{"note":"We're at depth 14 and want to go up 13 levels. In binary, 13 is 1101: that's 8 plus 4 plus 1.","rows":[{"k":"arr","label":"depth","cells":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"st":{"14":"cur"},"ptr":{"14":"v"},"idx":false}],"vars":{"k":"1101"}},{"note":"The last bit is 1, so we take the 1-jump and land on depth 13.","rows":[{"k":"arr","label":"depth","cells":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"st":{"13":"cur","14":"dim"},"ptr":{"13":"v"},"idx":false}],"vars":{"jump":1,"left":12},"ask":{"q":"The next bit, worth 2, is 0. What do we do?","opts":["Jump 2 anyway","Skip it"],"a":1,"why":"13 has no 2 in it. We only take the jumps whose bit is on."}},{"note":"The next bit that's on is worth 4. From 13 we land on 9.","rows":[{"k":"arr","label":"depth","cells":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"st":{"9":"cur","13":"dim","14":"dim"},"ptr":{"9":"v"},"idx":false}],"vars":{"jump":4,"left":8}},{"note":"The last one is worth 8. From 9 we land on 1. That's 13 levels in three jumps.","rows":[{"k":"arr","label":"depth","cells":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"st":{"1":"ok","9":"dim","13":"dim","14":"dim"},"ptr":{"1":"v"},"idx":false}],"vars":{"jump":8,"left":0}},{"note":"What if we had asked for 20 levels? The jumps would run off the top onto node 0, which stays 0. That's our answer for no such ancestor.","rows":[{"k":"arr","label":"depth","cells":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],"st":{"0":"win"},"ptr":{},"idx":false},{"k":"text","t":"above the root: 0"}],"vars":{"answer":0}}]},
-  {"at":"4. Binary lifting: jumping up fast","type":"type","title":"Build the jump table","prompt":"Going up 2ʲ levels is going up 2ʲ⁻¹ levels twice. Fill layer `j` from layer `j - 1`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint up[18][10]; int main(){ int n = 5, LOG = 18;","code":"for (int j = 1; j < LOG; j++)\n    for (int v = 0; v <= n; v++) {\n        int half = [[up[j - 1][v]]];\n        up[j][v] = [[up[j - 1][half]]];\n    }","post":"cout << up[1][1]; }","hint":"`half` is where the first of the two jumps lands.","why":"Layer `j - 1` must be complete for every node before layer `j` starts. That's why `j` is the outer loop."},
-  {"at":"5. LCA and distance","type":"predict","q":"Node a has depth 7, node b has depth 4, and their LCA has depth 2. How many edges are between a and b?","opts":["11","9","7","3"],"a":2,"why":"Up from a: 7 − 2 = 5 edges. Down to b: 4 − 2 = 2 edges. Together that's 7. Subtracting the LCA's depth only once gives 9, which counts the shared part above the LCA one time too many."},
-  {"at":"Worked example","type":"viz","algo":"custom","title":"Find the LCA of 6 and 7","say":"First we level the depths, then both climb together. Watch for the jump we refuse.","frames":[{"note":"6 is at depth 3 and 7 is at depth 2. They need to stand on the same level first.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6},{"id":2,"label":"2","x":36,"y":18},{"id":3,"label":"3","x":80,"y":18},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":50,"y":30},{"id":7,"label":"7","x":80,"y":30,"st":"cur"},{"id":6,"label":"6","x":50,"y":42,"st":"cur"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]}],"vars":{"a":6,"b":7}},{"note":"Lift 6 by one level, to 5. Now both are at depth 2.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6},{"id":2,"label":"2","x":36,"y":18},{"id":3,"label":"3","x":80,"y":18},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":50,"y":30,"st":"cur"},{"id":7,"label":"7","x":80,"y":30,"st":"cur"},{"id":6,"label":"6","x":50,"y":42,"st":"dim"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]}],"vars":{"a":5,"b":7},"ask":{"q":"A jump of 2 would put both on node 1. Do we take it?","opts":["Yes, that's a common ancestor","No, both would land on the same node"],"a":1,"why":"The same node might be the LCA, or it might be far above it. We can't tell, so we stay below."}},{"note":"We refuse the jump of 2. Now we try a jump of 1: 5 would go to 2, and 7 would go to 3.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6},{"id":2,"label":"2","x":36,"y":18,"st":"win"},{"id":3,"label":"3","x":80,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":50,"y":30,"st":"cur"},{"id":7,"label":"7","x":80,"y":30,"st":"cur"},{"id":6,"label":"6","x":50,"y":42,"st":"dim"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]}],"vars":{"a":5,"b":7,"j":0}},{"note":"Different nodes, so the jump is safe. Now a is 2 and b is 3, right below the meeting point.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6},{"id":2,"label":"2","x":36,"y":18,"st":"cur"},{"id":3,"label":"3","x":80,"y":18,"st":"cur"},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":50,"y":30,"st":"dim"},{"id":7,"label":"7","x":80,"y":30,"st":"dim"},{"id":6,"label":"6","x":50,"y":42,"st":"dim"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]}],"vars":{"a":2,"b":3}},{"note":"No jumps are left, so one more step up gives the LCA: node 1. The distance is 3 plus 2 minus 0, so 5 edges.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":56,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"win"},{"id":3,"label":"3","x":80,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":50,"y":30,"st":"win"},{"id":7,"label":"7","x":80,"y":30,"st":"win"},{"id":6,"label":"6","x":50,"y":42,"st":"win"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5},{"a":5,"b":6},{"a":3,"b":7}]}],"vars":{"lca":1,"dist":5}}]},
-  {"at":"Worked example","type":"order","title":"The LCA routine","prompt":"Return the LCA of `a` and `b`, using `dep` and the jump table `up`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nconst int LOG = 18; int up[LOG][10], dep[10];\nint lca(int a, int b) {","lines":["if (dep[a] < dep[b]) swap(a, b);","int diff = dep[a] - dep[b];","for (int j = 0; j < LOG; j++)","    if ((diff >> j) & 1) a = up[j][a];","if (a == b) return a;","for (int j = LOG - 1; j >= 0; j--)","    if (up[j][a] != up[j][b]) { a = up[j][a]; b = up[j][b]; }","return up[0][a];"],"extra":["return a;"],"post":"}\nint main(){ cout << lca(1, 1); }","hint":"Where do `a` and `b` stand when the last loop ends?","why":"Level the depths, check if we're done, climb together from the biggest jump to the smallest, then take one last step. `a` stops just **below** the LCA, so returning `a` at the end would be one level short."}
-] }
+{
+ "items": [
+  {
+   "at": "2. Walking without recursion",
+   "type": "viz",
+   "algo": "custom",
+   "title": "DFS with your own stack",
+   "say": "The same walk as recursion, but we hold the stack ourselves. Watch who gets popped next.",
+   "frames": [
+    {
+     "note": "The stack starts with just the root.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6,
+         "st": "win"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack, top is taken next",
+       "cells": [
+        1
+       ],
+       "st": {
+        "0": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "order",
+       "cells": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Pop 1 and record it. We push its children in reverse, 3 first and then 2, so 2 is on top.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6,
+         "st": "cur"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack, top is taken next",
+       "cells": [
+        3,
+        2
+       ],
+       "st": {
+        "1": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "order",
+       "cells": [
+        1,
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Pop 2. Its neighbour 1 is the parent, so we skip that one. We push 5, then 4.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "cur"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack, top is taken next",
+       "cells": [
+        3,
+        5,
+        4
+       ],
+       "st": {
+        "2": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "order",
+       "cells": [
+        1,
+        2,
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "When will 3 be popped?",
+      "opts": [
+       "Right after 4",
+       "After everything below 2 is finished"
+      ],
+      "a": 1,
+      "why": "3 lies at the bottom. Everything under 2 gets stacked on top of it, so all of that has to leave first."
+     }
+    },
+    {
+     "note": "Pop 4. It's a leaf, so nothing is pushed.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack, top is taken next",
+       "cells": [
+        3,
+        5
+       ],
+       "st": {
+        "1": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "order",
+       "cells": [
+        1,
+        2,
+        4,
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Pop 5 and push its child, 6.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "ok"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack, top is taken next",
+       "cells": [
+        3,
+        6
+       ],
+       "st": {
+        "1": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        "·",
+        "·",
+        "·"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Pop 6. Now all of 2's subtree is done: 2, 4, 5, 6, side by side in the order.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "ok"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "ok"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack, top is taken next",
+       "cells": [
+        3
+       ],
+       "st": {
+        "0": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        "·",
+        "·"
+       ],
+       "st": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Only now do we reach 3, and then 7. Every parent comes before its children, and every subtree is one unbroken block.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "ok"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "ok"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      },
+      {
+       "k": "stack",
+       "label": "stack, top is taken next",
+       "cells": [
+        "empty"
+       ],
+       "st": {
+        "0": "dim"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "order",
+       "cells": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        3,
+        7
+       ],
+       "st": {
+        "5": "ok",
+        "6": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2. Walking without recursion",
+   "type": "type",
+   "title": "Sizes in one backward sweep",
+   "prompt": "Walk `order` from the back. Each node adds its finished size to its parent's size.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3; vector<int> order = {1,2,3}, par = {0,0,1,2};",
+   "code": "vector<int> sz(n + 1, 1);\nfor (int i = n - 1; i > 0; i--) {\n    int v = [[order[i]]];\n    int p = [[par[v]]];\n    sz[p] += [[sz[v]]];\n}",
+   "post": "cout << sz[1]; }",
+   "hint": "`v` is the node at this position in the order, and `p` is its parent.",
+   "why": "Going backwards, all of a node's children have reported before the node itself passes its size on."
+  },
+  {
+   "at": "2. Walking without recursion",
+   "type": "trace",
+   "title": "Sizes travel upwards",
+   "say": "This is the tree with edges 1-2, 1-3, 2-4, 2-5, 5-6, 3-7, rooted at 1. The visiting order is given. Every `sz` starts at 1.",
+   "code": "for (int i = n - 1; i > 0; i--) {\n    int v = order[i];\n    sz[par[v]] += sz[v];\n}\ncout << sz[1];",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 7;\n    vector<int> order = {1, 2, 4, 5, 6, 3, 7}, par = {0, 0, 1, 1, 2, 2, 5, 3}, sz(8, 1);",
+   "post": "}",
+   "watch": {
+    "3": [
+     "order",
+     "v",
+     "par[v]",
+     "sz[v]"
+    ],
+    "5": [
+     "sz[1]"
+    ]
+   },
+   "ask": [
+    "sz[v]",
+    "sz[1]"
+   ],
+   "why": "When a node hands its size up, everything below it has already reported. That's all because parents come before children in `order`, and we walk it backwards.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "order": "1 2 4 5 6 3 7",
+      "v": "7",
+      "par[v]": "3",
+      "sz[v]": "1"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "order": "1 2 4 5 6 3 7",
+      "v": "3",
+      "par[v]": "1",
+      "sz[v]": "2"
+     },
+     "ask": "sz[v]"
+    },
+    {
+     "l": 3,
+     "v": {
+      "order": "1 2 4 5 6 3 7",
+      "v": "6",
+      "par[v]": "5",
+      "sz[v]": "1"
+     },
+     "ask": "sz[v]"
+    },
+    {
+     "l": 3,
+     "v": {
+      "order": "1 2 4 5 6 3 7",
+      "v": "5",
+      "par[v]": "2",
+      "sz[v]": "2"
+     },
+     "ask": "sz[v]"
+    },
+    {
+     "l": 3,
+     "v": {
+      "order": "1 2 4 5 6 3 7",
+      "v": "4",
+      "par[v]": "2",
+      "sz[v]": "1"
+     },
+     "ask": "sz[v]"
+    },
+    {
+     "l": 3,
+     "v": {
+      "order": "1 2 4 5 6 3 7",
+      "v": "2",
+      "par[v]": "1",
+      "sz[v]": "4"
+     },
+     "ask": "sz[v]"
+    },
+    {
+     "l": 5,
+     "v": {
+      "sz[1]": "7"
+     },
+     "ask": "sz[1]"
+    }
+   ],
+   "stamp": 334
+  },
+  {
+   "at": "3. DFS order: a subtree is a contiguous range",
+   "type": "predict",
+   "q": "A walk gives `order = [1, 5, 3, 8, 2, 7, 4, 6]`, and `sz[5] = 4`. Which nodes are in the subtree of 5?",
+   "opts": [
+    "3, 8, 2, 7",
+    "5, 3, 8, 2",
+    "5 and 3, the rest is unknown without the tree"
+   ],
+   "a": 1,
+   "why": "The block starts at 5 **itself** and has length 4. You don't need to see the tree at all. If you picked 3, 8, 2, 7, remember that a node counts in its own size."
+  },
+  {
+   "at": "4. Binary lifting: jumping up fast",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Climb 13 levels in three rides",
+   "say": "A chain of nodes, numbered by depth. Stepping up one by one takes 13 moves. Watch how the binary digits of 13 cut that down.",
+   "frames": [
+    {
+     "note": "We're at depth 14 and want to go up 13 levels. In binary, 13 is 1101: that's 8 plus 4 plus 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "depth",
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "st": {
+        "14": "cur"
+       },
+       "ptr": {
+        "14": "v"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "k": "1101"
+     }
+    },
+    {
+     "note": "The last bit is 1, so we take the 1-jump and land on depth 13.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "depth",
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "st": {
+        "13": "cur",
+        "14": "dim"
+       },
+       "ptr": {
+        "13": "v"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "jump": 1,
+      "left": 12
+     },
+     "ask": {
+      "q": "The next bit, worth 2, is 0. What do we do?",
+      "opts": [
+       "Jump 2 anyway",
+       "Skip it"
+      ],
+      "a": 1,
+      "why": "13 has no 2 in it. We only take the jumps whose bit is on."
+     }
+    },
+    {
+     "note": "The next bit that's on is worth 4. From 13 we land on 9.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "depth",
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "st": {
+        "9": "cur",
+        "13": "dim",
+        "14": "dim"
+       },
+       "ptr": {
+        "9": "v"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "jump": 4,
+      "left": 8
+     }
+    },
+    {
+     "note": "The last one is worth 8. From 9 we land on 1. That's 13 levels in three jumps.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "depth",
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "st": {
+        "1": "ok",
+        "9": "dim",
+        "13": "dim",
+        "14": "dim"
+       },
+       "ptr": {
+        "1": "v"
+       },
+       "idx": false
+      }
+     ],
+     "vars": {
+      "jump": 8,
+      "left": 0
+     }
+    },
+    {
+     "note": "What if we had asked for 20 levels? The jumps would run off the top onto node 0, which stays 0. That's our answer for no such ancestor.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "depth",
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "text",
+       "t": "above the root: 0"
+      }
+     ],
+     "vars": {
+      "answer": 0
+     }
+    }
+   ]
+  },
+  {
+   "at": "4. Binary lifting: jumping up fast",
+   "type": "type",
+   "title": "Build the jump table",
+   "prompt": "Going up 2ʲ levels is going up 2ʲ⁻¹ levels twice. Fill layer `j` from layer `j - 1`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint up[18][10]; int main(){ int n = 5, LOG = 18;",
+   "code": "for (int j = 1; j < LOG; j++)\n    for (int v = 0; v <= n; v++) {\n        int half = [[up[j - 1][v]]];\n        up[j][v] = [[up[j - 1][half]]];\n    }",
+   "post": "cout << up[1][1]; }",
+   "hint": "`half` is where the first of the two jumps lands.",
+   "why": "Layer `j - 1` must be complete for every node before layer `j` starts. That's why `j` is the outer loop."
+  },
+  {
+   "at": "5. LCA and distance",
+   "type": "lab",
+   "lab": "lca",
+   "say": "Here you climb one step at a time, which is slow but shows the idea. In this lab the root is node 0."
+  },
+  {
+   "at": "5. LCA and distance",
+   "type": "predict",
+   "q": "Node a has depth 7, node b has depth 4, and their LCA has depth 2. How many edges are between a and b?",
+   "opts": [
+    "11",
+    "9",
+    "7",
+    "3"
+   ],
+   "a": 2,
+   "why": "Up from a: 7 − 2 = 5 edges. Down to b: 4 − 2 = 2 edges. Together that's 7. Subtracting the LCA's depth only once gives 9, which counts the shared part above the LCA one time too many."
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Find the LCA of 6 and 7",
+   "say": "First we level the depths, then both climb together. Watch for the jump we refuse.",
+   "frames": [
+    {
+     "note": "6 is at depth 3 and 7 is at depth 2. They need to stand on the same level first.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "a": 6,
+      "b": 7
+     }
+    },
+    {
+     "note": "Lift 6 by one level, to 5. Now both are at depth 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "a": 5,
+      "b": 7
+     },
+     "ask": {
+      "q": "A jump of 2 would put both on node 1. Do we take it?",
+      "opts": [
+       "Yes, that's a common ancestor",
+       "No, both would land on the same node"
+      ],
+      "a": 1,
+      "why": "The same node might be the LCA, or it might be far above it. We can't tell, so we stay below."
+     }
+    },
+    {
+     "note": "We refuse the jump of 2. Now we try a jump of 1: 5 would go to 2, and 7 would go to 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "a": 5,
+      "b": 7,
+      "j": 0
+     }
+    },
+    {
+     "note": "Different nodes, so the jump is safe. Now a is 2 and b is 3, right below the meeting point.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "cur"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "cur"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "dim"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30,
+         "st": "dim"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "a": 2,
+      "b": 3
+     }
+    },
+    {
+     "note": "No jumps are left, so one more step up gives the LCA: node 1. The distance is 3 plus 2 minus 0, so 5 edges.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 56,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 80,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 50,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": 7,
+         "label": "7",
+         "x": 80,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 50,
+         "y": 42,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "lca": 1,
+      "dist": 5
+     }
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "The LCA routine",
+   "prompt": "Return the LCA of `a` and `b`, using `dep` and the jump table `up`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nconst int LOG = 18; int up[LOG][10], dep[10];\nint lca(int a, int b) {",
+   "lines": [
+    "if (dep[a] < dep[b]) swap(a, b);",
+    "int diff = dep[a] - dep[b];",
+    "for (int j = 0; j < LOG; j++)",
+    "    if ((diff >> j) & 1) a = up[j][a];",
+    "if (a == b) return a;",
+    "for (int j = LOG - 1; j >= 0; j--)",
+    "    if (up[j][a] != up[j][b]) { a = up[j][a]; b = up[j][b]; }",
+    "return up[0][a];"
+   ],
+   "extra": [
+    "return a;"
+   ],
+   "post": "}\nint main(){ cout << lca(1, 1); }",
+   "hint": "Where do `a` and `b` stand when the last loop ends?",
+   "why": "Level the depths, check if we're done, climb together from the biggest jump to the smallest, then take one last step. `a` stops just **below** the LCA, so returning `a` at the end would be one level short."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Block, jumps, or one walk?",
+   "say": "The tree never changes. For each question, pick the lightest tool that answers it.",
+   "bins": [
+    "DFS order with `tin` and `sz`",
+    "Binary lifting",
+    "One walk is enough"
+   ],
+   "items": [
+    [
+     "For 10⁵ pairs: is u an ancestor of v?",
+     0,
+     "Check if v lies inside u's block. Two comparisons, no climbing."
+    ],
+    [
+     "For 10⁵ employees: who is the boss 1,000 levels above?",
+     1,
+     "Climbing one by one is too slow. Jump by powers of two."
+    ],
+    [
+     "For 10⁵ nodes: what's the sum of the values in the subtree?",
+     0,
+     "A subtree is one block of the order, so prefix sums answer it."
+    ],
+    [
+     "For 10⁵ pairs: how many edges lie between a and b?",
+     1,
+     "You need the meeting point, so you need the LCA."
+    ],
+    [
+     "For 10⁵ pairs: does b lie on the path from a up to the root?",
+     0,
+     "It sounds like climbing, but it only asks if b is an ancestor of a."
+    ],
+    [
+     "For 10⁵ nodes: how far is it to the root?",
+     2,
+     "It sounds like a distance query, but it's just the depth. One walk fills it in for every node."
+    ],
+    [
+     "For 10⁵ pairs: who is the lowest boss that both report to?",
+     1,
+     "That's the LCA."
+    ],
+    [
+     "Which node is deepest?",
+     2,
+     "Compute all depths in one walk and take the largest."
+    ]
+   ],
+   "why": "Questions about what's below a node use the block. Questions about climbing or meeting use jumps. If one number per node is enough, just walk once."
+  }
+ ]
+}

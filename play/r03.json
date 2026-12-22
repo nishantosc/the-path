@@ -1,0 +1,77 @@
+{
+ "items": [
+  {
+   "at": "How to learn one topic",
+   "type": "recall",
+   "q": "You've read a lesson and understood it. Which four steps are still missing before the topic is really yours, and what is each one for?",
+   "answer": "**Write** the template yourself, so you can debug it later. **Test** it on one easy problem, so you know it works. **Solve** 5 to 10 problems, so the idea sinks in. **Mix** it into Friday's practice, so you learn to recognise the topic when nobody names it."
+  },
+  {
+   "at": "9. Dynamic programming II (weeks 17-20)",
+   "type": "sort",
+   "title": "Which topic does it need?",
+   "say": "In a contest nobody tells you the topic. Find the clue in each task.",
+   "bins": [
+    "Combinatorics",
+    "Minimum spanning tree",
+    "DFS order and LCA",
+    "Fenwick or segment tree"
+   ],
+   "items": [
+    [
+     "In how many ways can you choose 3 captains from 20 players?",
+     0,
+     "Choosing without an order is C(20, 3)."
+    ],
+    [
+     "Paths through an empty n × n grid, only right and down, with n up to 10⁶.",
+     0,
+     "It looks like grid DP, but 10¹² cells are too many. A path is just a choice of which steps go down, so it's a single binomial."
+    ],
+    [
+     "Connect all villages with cables as cheaply as possible.",
+     1,
+     "Everything connected at the smallest total cost: that's the definition of a minimum spanning tree."
+    ],
+    [
+     "A network costs too much. Remove cables to save the most money, but keep everyone connected.",
+     1,
+     "What you keep is the cheapest connected network. It's the same problem told backwards."
+    ],
+    [
+     "A family tree and 200,000 questions: how many steps apart are a and b?",
+     2,
+     "The path runs through the lowest common ancestor. With the depths, the distance is one small formula."
+    ],
+    [
+     "Is employee a somewhere below boss b? 200,000 questions.",
+     2,
+     "In DFS order, everyone below b forms one unbroken range. Just check whether a lies in it."
+    ],
+    [
+     "Prices change one at a time. In between: what's the sum from day l to day r?",
+     3,
+     "Prefix sums would have to be rebuilt after each change. A Fenwick tree does both in O(log n)."
+    ],
+    [
+     "Raise all values from l to r by 5. In between: what's the maximum from l to r?",
+     3,
+     "Range updates and range questions together need a segment tree with lazy propagation."
+    ]
+   ],
+   "why": "Strip away the story and ask what is given and what is wanted. Doing that without a label on the problem is a skill of its own, and that's why Friday's practice hides the tags."
+  },
+  {
+   "at": "The rules that matter more than hours",
+   "type": "predict",
+   "q": "Your rating is 1250. Which practice set helps you most this week?",
+   "opts": [
+    "30 problems rated 900 to 1100",
+    "8 problems rated 1350 to 1550",
+    "3 problems rated 2000, with their editorials"
+   ],
+   "a": 1,
+   "why": "R + 100 to R + 300 is 1350 to 1550: hard enough that you have to find something new, close enough that you often can. Thirty easy ones train speed only, and a 2000 editorial uses ideas you couldn't have found yet."
+  }
+ ]
+}

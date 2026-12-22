@@ -1,8 +1,295 @@
-{ "items": [
-  {"at":"First, a little about how learning works","type":"predict","q":"You reread your binary search notes and everything feels clear. You have ten minutes left. What teaches you the most?","opts":["Read them once more, slowly","Close them and write a binary search on a blank page","Watch a short video about it"],"a":1,"why":"Clear notes prove that you recognise the idea. The blank page shows whether you can produce it, and the effort of pulling it out is what makes it stick."},
-  {"at":"Three kinds of practice","type":"predict","q":"Meera solves nine out of ten exercises at the end of each chapter. In contests she stares at the screen, and later says \"oh, that was just two pointers\". What should she add?","opts":["More exercises from the two pointers chapter","Faster typing practice","Problems from finished topics, shuffled, with the tags hidden"],"a":2,"why":"She can use the tool. She can't tell when it's needed, because a chapter title always told her. Shuffled problems train exactly that missing step."},
-  {"at":"The re-solve rule","type":"viz","algo":"custom","title":"Why we wait before solving again","say":"This is a rough sketch, not measured data. Watch how the memory fades more slowly after each re-solve.","frames":[{"note":"Day zero. You read the editorial, and the idea is fresh. The bar is how easily you could bring it back.","rows":[{"k":"bars","label":"day 0","cells":[10],"st":{"0":"win"},"ptr":{},"idx":false}]},{"note":"Then it fades, quickly at first.","rows":[{"k":"bars","label":"days 0 to 3","cells":[10,7,5,4],"st":{"3":"cur"},"ptr":{},"idx":false}],"ask":{"q":"On day 3 you've half forgotten it. Is that a bad day to re-solve?","opts":["Yes, better to do it while it's fresh","No, that's the reason to do it now"],"a":1,"why":"On day zero you'd only be copying from fresh memory. Now you have to dig, and the digging is what strengthens it."}},{"note":"You re-solve it from a blank page. The memory jumps back up, and this time it fades more slowly.","rows":[{"k":"bars","label":"day 3 to day 10","cells":[10,9,8,8,7,7,6,6],"st":{"0":"ok","7":"cur"},"ptr":{},"idx":false}]},{"note":"About a week later you do it once more. Now it lasts for a long time.","rows":[{"k":"bars","label":"day 10 and after","cells":[10,10,9,9,9,9,8,8],"st":{"0":"ok"},"ptr":{},"idx":false}]},{"note":"Two short sessions, placed well. Three re-solves on the first evening would have cost more time and faded much sooner.","rows":[{"k":"arr","label":"the plan","cells":["read","re-solve","re-solve"],"st":{"1":"ok","2":"ok"},"ptr":{"0":"day 0","1":"day 3","2":"day 10"},"idx":false}]}]},
-  {"at":"The mistakes journal","type":"predict","q":"You got Wrong Answer because the sum of the array didn't fit in an `int`. Which Lesson line will help you most in March?","opts":["Before coding, multiply the largest n by the largest value. Above 2 billion means `long long`.","I should be more careful with sums.","In this problem, `sum` had to be `long long`."],"a":0,"why":"It tells you what to do and when, on a problem you haven't met yet. \"Be careful\" gives you nothing to do, and the last one only repairs a problem that's already solved."},
-  {"at":"What a good upsolve looks like","type":"predict","q":"After the round, you open the editorial for problem C. The first paragraph says: \"Notice that only the parity of the sum matters.\" What now?","opts":["Read on, the hard part is still coming","Close it and try again with that one fact","Copy the code and submit, so C is off the list"],"a":1,"why":"You've just been handed the missing piece. If you build the rest yourself, most of the thinking is still yours. Read on, and it turns into a reading exercise."},
-  {"at":"The scoring rubric","type":"predict","q":"Three mocks in a row: Understanding 3, Approach 3, Code 4, Testing 1, Communication 3. What do you do with next week?","opts":["Harder problems, since the code is already strong","A little of everything","End every single problem by tracing the code and trying two edge cases"],"a":2,"why":"The 1 is the cheapest place to gain points, and the habit costs about two minutes per problem. Polishing a 4 changes very little."}
-] }
+{
+ "items": [
+  {
+   "at": "First, a little about how learning works",
+   "type": "predict",
+   "q": "You reread your binary search notes and everything feels clear. You have ten minutes left. What teaches you the most?",
+   "opts": [
+    "Read them once more, slowly",
+    "Close them and write a binary search on a blank page",
+    "Watch a short video about it"
+   ],
+   "a": 1,
+   "why": "Clear notes prove that you recognise the idea. The blank page shows whether you can produce it, and the effort of pulling it out is what makes it stick."
+  },
+  {
+   "at": "Three kinds of practice",
+   "type": "predict",
+   "q": "Meera solves nine out of ten exercises at the end of each chapter. In contests she stares at the screen, and later says \"oh, that was just two pointers\". What should she add?",
+   "opts": [
+    "More exercises from the two pointers chapter",
+    "Faster typing practice",
+    "Problems from finished topics, shuffled, with the tags hidden"
+   ],
+   "a": 2,
+   "why": "She can use the tool. She can't tell when it's needed, because a chapter title always told her. Shuffled problems train exactly that missing step."
+  },
+  {
+   "at": "Three kinds of practice",
+   "type": "sort",
+   "title": "What are you really training?",
+   "say": "Pattern practice trains how to use a tool. Mixed practice trains seeing which tool fits. Timed practice adds the clock.",
+   "bins": [
+    "Pattern",
+    "Mixed",
+    "Timed"
+   ],
+   "items": [
+    [
+     "Four sliding window problems, right after the sliding window lesson",
+     0,
+     "You know the tool, and you repeat it until it sits."
+    ],
+    [
+     "Two problems from finished topics, tags hidden, no clock",
+     1,
+     "The first question is which tool fits. That's the point."
+    ],
+    [
+     "Five random problems with the tag \"binary search\"",
+     0,
+     "They're random, but the tag has already told you the tool. You don't practise recognising it."
+    ],
+    [
+     "A Codeforces round on Saturday evening",
+     2,
+     "The topics are mixed too, but the clock and the nerves are what only this gives you."
+    ],
+    [
+     "A friend sends you three links and doesn't say what they're about",
+     1,
+     "No label, so you have to find the pattern yourself."
+    ],
+    [
+     "A 35-minute self-mock, talking out loud",
+     2,
+     "You practise under the conditions of the real thing."
+    ],
+    [
+     "Eight hard hash map problems in a row",
+     0,
+     "Hard isn't the same as mixed. After the second one, you no longer ask which tool to use."
+    ],
+    [
+     "Last year's contest as a virtual round",
+     2,
+     "The problems are old, but the clock is real."
+    ]
+   ],
+   "why": "The test for mixed practice is simple: did you know the topic before you read the problem? If so, it was pattern practice, however hard it felt."
+  },
+  {
+   "at": "The re-solve rule",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Why we wait before solving again",
+   "say": "This is a rough sketch, not measured data. Watch how the memory fades more slowly after each re-solve.",
+   "frames": [
+    {
+     "note": "Day zero. You read the editorial, and the idea is fresh. The bar is how easily you could bring it back.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "day 0",
+       "cells": [
+        10
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Then it fades, quickly at first.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "days 0 to 3",
+       "cells": [
+        10,
+        7,
+        5,
+        4
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "On day 3 you've half forgotten it. Is that a bad day to re-solve?",
+      "opts": [
+       "Yes, better to do it while it's fresh",
+       "No, that's the reason to do it now"
+      ],
+      "a": 1,
+      "why": "On day zero you'd only be copying from fresh memory. Now you have to dig, and the digging is what strengthens it."
+     }
+    },
+    {
+     "note": "You re-solve it from a blank page. The memory jumps back up, and this time it fades more slowly.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "day 3 to day 10",
+       "cells": [
+        10,
+        9,
+        8,
+        8,
+        7,
+        7,
+        6,
+        6
+       ],
+       "st": {
+        "0": "ok",
+        "7": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "About a week later you do it once more. Now it lasts for a long time.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "day 10 and after",
+       "cells": [
+        10,
+        10,
+        9,
+        9,
+        9,
+        9,
+        8,
+        8
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Two short sessions, placed well. Three re-solves on the first evening would have cost more time and faded much sooner.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "the plan",
+       "cells": [
+        "read",
+        "re-solve",
+        "re-solve"
+       ],
+       "st": {
+        "1": "ok",
+        "2": "ok"
+       },
+       "ptr": {
+        "0": "day 0",
+        "1": "day 3",
+        "2": "day 10"
+       },
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The re-solve rule",
+   "type": "sort",
+   "title": "When do you see this problem again?",
+   "say": "Apply the rule from this lesson to each problem on your list.",
+   "bins": [
+    "In 3 days",
+    "In a week",
+    "Done"
+   ],
+   "items": [
+    [
+     "You read the editorial today and then coded it yourself.",
+     0,
+     "You coded it, but the idea came from the page. In three days you'll see whether it stayed."
+    ],
+    [
+     "One hint gave you the key idea. The rest was yours.",
+     0,
+     "The key idea is what you'd need in an interview, so it counts as help."
+    ],
+    [
+     "The first re-solve went well, from a blank page.",
+     1,
+     "One good re-solve isn't the end. The second one comes after a longer gap."
+    ],
+    [
+     "You solved it alone, no hints, in 20 minutes.",
+     2,
+     "No help needed, so the rule doesn't apply. On to the next one."
+    ],
+    [
+     "The re-solve on day 3 failed.",
+     0,
+     "Write down the one idea you missed and set the clock back to three days."
+    ],
+    [
+     "The second re-solve, a week later, was clean.",
+     2,
+     "Two clean solves from a blank page, with time in between. It's yours now."
+    ],
+    [
+     "The second re-solve failed, although the first one had worked.",
+     0,
+     "It feels unfair, but the idea has faded. Start again with the short gap."
+    ]
+   ],
+   "why": "Help or failure means three days. The first success means a week. The second success means done. You never have to decide by feeling."
+  },
+  {
+   "at": "The mistakes journal",
+   "type": "predict",
+   "q": "You got Wrong Answer because the sum of the array didn't fit in an `int`. Which Lesson line will help you most in March?",
+   "opts": [
+    "Before coding, multiply the largest n by the largest value. Above 2 billion means `long long`.",
+    "I should be more careful with sums.",
+    "In this problem, `sum` had to be `long long`."
+   ],
+   "a": 0,
+   "why": "It tells you what to do and when, on a problem you haven't met yet. \"Be careful\" gives you nothing to do, and the last one only repairs a problem that's already solved."
+  },
+  {
+   "at": "What a good upsolve looks like",
+   "type": "predict",
+   "q": "After the round, you open the editorial for problem C. The first paragraph says: \"Notice that only the parity of the sum matters.\" What now?",
+   "opts": [
+    "Read on, the hard part is still coming",
+    "Close it and try again with that one fact",
+    "Copy the code and submit, so C is off the list"
+   ],
+   "a": 1,
+   "why": "You've just been handed the missing piece. If you build the rest yourself, most of the thinking is still yours. Read on, and it turns into a reading exercise."
+  },
+  {
+   "at": "The scoring rubric",
+   "type": "predict",
+   "q": "Three mocks in a row: Understanding 3, Approach 3, Code 4, Testing 1, Communication 3. What do you do with next week?",
+   "opts": [
+    "Harder problems, since the code is already strong",
+    "A little of everything",
+    "End every single problem by tracing the code and trying two edge cases"
+   ],
+   "a": 2,
+   "why": "The 1 is the cheapest place to gain points, and the habit costs about two minutes per problem. Polishing a 4 changes very little."
+  }
+ ]
+}

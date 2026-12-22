@@ -1,0 +1,83 @@
+{
+ "items": [
+  {
+   "at": "1. How rating actually grows",
+   "type": "sort",
+   "title": "What is this practice good for?",
+   "say": "Your rating is 1500. Which pile does each hour of practice belong to?",
+   "bins": [
+    "Growth at your edge",
+    "Timed speed training",
+    "Hardly helps"
+   ],
+   "items": [
+    [
+     "A 1700 problem. You struggle for 50 minutes and get it with one hint.",
+     0,
+     "200 above your rating is the middle of the growth zone, and the struggle is where the learning happens."
+    ],
+    [
+     "Yesterday's round: you nearly had C. Today you finish it.",
+     0,
+     "The best problem you can pick. It sits exactly at your edge, and the ideas are still in your head."
+    ],
+    [
+     "A 1650 problem without knowing its topic.",
+     0,
+     "The rating fits, and finding the topic yourself is part of the exercise."
+    ],
+    [
+     "Four problems rated 1400 to 1500, against the clock.",
+     1,
+     "They're slightly below you, so you're not hunting for ideas. You train clean and quick typing."
+    ],
+    [
+     "A 1450 problem you know how to solve. Goal: accepted in 12 minutes on the first try.",
+     1,
+     "Speed and accuracy on easier problems are worth real points in a contest."
+    ],
+    [
+     "Twenty problems rated 900, without a timer.",
+     2,
+     "It feels productive because everything gets accepted. But you could do all of this before."
+    ],
+    [
+     "You read the editorial of a 2300 problem and nod along.",
+     2,
+     "It's far beyond your edge, and nothing was coded. In a month it's gone."
+    ],
+    [
+     "Three hours of staring at one 1700 problem, without any hint.",
+     2,
+     "The problem is right, the time isn't. After 45 to 60 minutes take a hint, so that the hour ends with something learned."
+    ]
+   ],
+   "why": "The useful question isn't “how many hours?” but “could I have done this last month?”. If the answer is clearly yes, or if you never write any code, your rating won't notice."
+  },
+  {
+   "at": "6. A stress-testing workflow",
+   "type": "predict",
+   "q": "The task says: print **any** two positions whose values add up to the target. On seed 4 your program prints `1 3` and the brute force prints `2 5`. What do you know now?",
+   "opts": [
+    "Your program has a bug, because the outputs differ",
+    "Nothing yet. Both answers may be right, so you need a checker",
+    "The brute force has a bug, because it didn't find the first pair"
+   ],
+   "a": 1,
+   "why": "When several answers are allowed, comparing the two outputs proves nothing. A checker reads the input and your output and tests the thing itself: do these two positions exist, and do their values add up to the target?"
+  },
+  {
+   "at": "7. A milestone ladder to 1800–2000",
+   "type": "predict",
+   "q": "You've been at 1600 for two months. Of your last 30 solved problems, 24 were rated between 1300 and 1500, and you upsolved after 1 of 8 contests. What do you change first?",
+   "opts": [
+    "Learn FFT and heavy-light decomposition",
+    "Practise more hours per day, same problems",
+    "Upsolve every contest within 2 days, and move most practice to 1700 to 1900",
+    "Skip contests until you feel ready"
+   ],
+   "a": 2,
+   "why": "The numbers already name the leak: practice inside your comfort zone and lost upsolves. More hours of the same keep you where you are, and rare advanced topics don't decide problems at this level. Change this, then look again after a month."
+  }
+ ]
+}

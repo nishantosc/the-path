@@ -1,16 +1,427 @@
-{ "items": [
-  { "at": "A tiny puzzle: AG pairs", "type": "viz", "algo": "custom", "title": "AG pairs, from the left this time", "say": "We scan left to right and carry one number: how many As we've passed. Watch when it goes into the answer.", "frames": [
-    { "note": "Count the pairs with an A somewhere before a G. We carry a, the number of As seen so far.", "rows": [ { "k": "arr", "label": "s", "cells": ["G", "A", "A", "G", "A", "G"], "st": {}, "ptr": {}, "idx": true } ], "vars": { "a": 0, "answer": 0 }, "ask": { "q": "The first letter is a G. What does it add to the answer?", "opts": ["1", "0", "2, for the two Gs after it"], "a": 1, "why": "A G pairs with As before it, and nothing comes before index 0." } },
-    { "note": "The G at index 0 has no A before it, so it adds nothing.", "rows": [ { "k": "arr", "label": "s", "cells": ["G", "A", "A", "G", "A", "G"], "st": { "0": "no" }, "ptr": { "0": "i" }, "idx": true } ], "vars": { "a": 0, "answer": 0 } },
-    { "note": "Two As in a row. Each one only raises the counter. The answer doesn't move yet.", "rows": [ { "k": "arr", "label": "s", "cells": ["G", "A", "A", "G", "A", "G"], "st": { "1": "win", "2": "win" }, "ptr": { "2": "i" }, "idx": true } ], "vars": { "a": 2, "answer": 0 } },
-    { "note": "Here's a G. It pairs with both As behind it, so we add 2 in a single step.", "rows": [ { "k": "arr", "label": "s", "cells": ["G", "A", "A", "G", "A", "G"], "st": { "1": "win", "2": "win", "3": "cur" }, "ptr": { "3": "i" }, "idx": true } ], "vars": { "a": 2, "answer": 2 } },
-    { "note": "One more A. Now three As are waiting for the next G.", "rows": [ { "k": "arr", "label": "s", "cells": ["G", "A", "A", "G", "A", "G"], "st": { "1": "win", "2": "win", "4": "win" }, "ptr": { "4": "i" }, "idx": true } ], "vars": { "a": 3, "answer": 2 }, "ask": { "q": "The last letter is a G. What's the final answer?", "opts": ["3", "4", "5"], "a": 2, "why": "This G pairs with all three As, also the two that were already used. 2 + 3 = 5." } },
-    { "note": "The last G adds 3. Five pairs, one pass, and we never looked back.", "rows": [ { "k": "arr", "label": "s", "cells": ["G", "A", "A", "G", "A", "G"], "st": { "1": "win", "2": "win", "4": "win", "5": "ok" }, "ptr": { "5": "i" }, "idx": true } ], "vars": { "a": 3, "answer": 5 } }
-  ] },
-  { "at": "The general rule", "type": "viz", "algo": "carry", "say": "Same habit, new summary. Buy on one day, sell on a later one. Here we carry the cheapest price so far, because that's all today needs to know about the past." },
-  { "at": "Print all subarrays", "type": "predict", "q": "An array has 10 elements. You add one more at the end. How many **new** subarrays does that create?", "opts": ["1", "10", "11", "55"], "a": 2, "why": "Every new subarray must end at the new element, and it can start at any of the 11 positions, including the new element itself. That's also why the total is 1 + 2 + 3 + ... + n." },
-  { "at": "Step 2: what's being recomputed?", "type": "recall", "q": "An interviewer points at your three nested loops and asks: \"Where's the repeated work?\" Answer for the sum of every subarray.", "answer": "For a fixed start, the subarray ending at `r` is the one ending at `r - 1` plus one element. The innermost loop adds up all the old elements again just to include that new one. If I keep `sum` in a variable and add `a[r]`, each subarray costs one addition, so O(n³) becomes O(n²)." },
-  { "at": "Step 4: the code", "type": "type", "title": "Every subarray sum, one addition each", "prompt": "Print the sum of every subarray. Start fresh for each `l`, let `r` grow from there, and add one element per step.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3; vector<long long> a = {2,4,1};", "code": "for (int l = 0; l < n; l++) {\n    [[long long sum = 0||long long sum = 0;||long long sum{0}||long long sum{0};]];\n    for (int r = [[l]]; r < n; r++) {\n        [[sum += a[r]||sum = sum + a[r]||sum += a[r];||sum = sum + a[r];]];\n        cout << sum << ' ';\n    }\n}", "post": "}", "hint": "The shortest subarray starting at `l` is just `a[l]`. Sums can be bigger than an `int`.", "why": "The reset sits inside the `l` loop, because a new start means the old elements no longer belong." },
-  { "at": "Step 5: complexity, and why we can't do better", "type": "predict", "q": "New task: print only the **largest** subarray sum, one number. Does the argument \"O(n²) is the best possible\" still hold?", "opts": ["Yes, there are still n(n+1)/2 subarrays to check", "No, that argument was about the size of the output", "Yes, but only if there are negative numbers"], "a": 1, "why": "Printing n² numbers forces n² steps. Printing one number forces nothing, so a faster way may exist, just like AG pairs dropped to O(n). For this task there is one, and you'll meet it in d08." },
-  { "at": "The template", "type": "order", "title": "Record-breaking days", "prompt": "Count the days that are strictly warmer than **every earlier day** (the first day counts). Put the lines in order.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> t = {20, 22, 22, 19, 25};", "lines": ["int best = INT_MIN, days = 0;", "for (int x : t) {", "    if (x > best) days++;", "    best = max(best, x);", "}", "cout << days;"], "extra": ["    if (x >= best) days++;"], "post": "}", "hint": "Does today belong in \"every earlier day\"?", "why": "Today isn't one of the earlier days, so we compare first and update after. Update first and `x > best` could never be true." }
-] }
+{
+ "items": [
+  {
+   "at": "A tiny puzzle: AG pairs",
+   "type": "viz",
+   "algo": "custom",
+   "title": "AG pairs, from the left this time",
+   "say": "We scan left to right and carry one number: how many As we've passed. Watch when it goes into the answer.",
+   "frames": [
+    {
+     "note": "Count the pairs with an A somewhere before a G. We carry a, the number of As seen so far.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "G",
+        "A",
+        "A",
+        "G",
+        "A",
+        "G"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "a": 0,
+      "answer": 0
+     },
+     "ask": {
+      "q": "The first letter is a G. What does it add to the answer?",
+      "opts": [
+       "1",
+       "0",
+       "2, for the two Gs after it"
+      ],
+      "a": 1,
+      "why": "A G pairs with As before it, and nothing comes before index 0."
+     }
+    },
+    {
+     "note": "The G at index 0 has no A before it, so it adds nothing.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "G",
+        "A",
+        "A",
+        "G",
+        "A",
+        "G"
+       ],
+       "st": {
+        "0": "no"
+       },
+       "ptr": {
+        "0": "i"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "a": 0,
+      "answer": 0
+     }
+    },
+    {
+     "note": "Two As in a row. Each one only raises the counter. The answer doesn't move yet.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "G",
+        "A",
+        "A",
+        "G",
+        "A",
+        "G"
+       ],
+       "st": {
+        "1": "win",
+        "2": "win"
+       },
+       "ptr": {
+        "2": "i"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "a": 2,
+      "answer": 0
+     }
+    },
+    {
+     "note": "Here's a G. It pairs with both As behind it, so we add 2 in a single step.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "G",
+        "A",
+        "A",
+        "G",
+        "A",
+        "G"
+       ],
+       "st": {
+        "1": "win",
+        "2": "win",
+        "3": "cur"
+       },
+       "ptr": {
+        "3": "i"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "a": 2,
+      "answer": 2
+     }
+    },
+    {
+     "note": "One more A. Now three As are waiting for the next G.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "G",
+        "A",
+        "A",
+        "G",
+        "A",
+        "G"
+       ],
+       "st": {
+        "1": "win",
+        "2": "win",
+        "4": "win"
+       },
+       "ptr": {
+        "4": "i"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "a": 3,
+      "answer": 2
+     },
+     "ask": {
+      "q": "The last letter is a G. What's the final answer?",
+      "opts": [
+       "3",
+       "4",
+       "5"
+      ],
+      "a": 2,
+      "why": "This G pairs with all three As, also the two that were already used. 2 + 3 = 5."
+     }
+    },
+    {
+     "note": "The last G adds 3. Five pairs, one pass, and we never looked back.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "s",
+       "cells": [
+        "G",
+        "A",
+        "A",
+        "G",
+        "A",
+        "G"
+       ],
+       "st": {
+        "1": "win",
+        "2": "win",
+        "4": "win",
+        "5": "ok"
+       },
+       "ptr": {
+        "5": "i"
+       },
+       "idx": true
+      }
+     ],
+     "vars": {
+      "a": 3,
+      "answer": 5
+     }
+    }
+   ]
+  },
+  {
+   "at": "The general rule",
+   "type": "viz",
+   "algo": "carry",
+   "say": "Same habit, new summary. Buy on one day, sell on a later one. Here we carry the cheapest price so far, because that's all today needs to know about the past."
+  },
+  {
+   "at": "The general rule",
+   "type": "lab",
+   "lab": "carry",
+   "input": {
+    "a": [
+     9,
+     4,
+     6,
+     2,
+     7,
+     5
+    ]
+   },
+   "say": "One number is all you may remember. Decide each day whether it changes."
+  },
+  {
+   "at": "Print all subarrays",
+   "type": "predict",
+   "q": "An array has 10 elements. You add one more at the end. How many **new** subarrays does that create?",
+   "opts": [
+    "1",
+    "10",
+    "11",
+    "55"
+   ],
+   "a": 2,
+   "why": "Every new subarray must end at the new element, and it can start at any of the 11 positions, including the new element itself. That's also why the total is 1 + 2 + 3 + ... + n."
+  },
+  {
+   "at": "Print all subarrays",
+   "type": "explore",
+   "scene": "stairs"
+  },
+  {
+   "at": "Step 2: what's being recomputed?",
+   "type": "recall",
+   "q": "An interviewer points at your three nested loops and asks: \"Where's the repeated work?\" Answer for the sum of every subarray.",
+   "answer": "For a fixed start, the subarray ending at `r` is the one ending at `r - 1` plus one element. The innermost loop adds up all the old elements again just to include that new one. If I keep `sum` in a variable and add `a[r]`, each subarray costs one addition, so O(n³) becomes O(n²)."
+  },
+  {
+   "at": "Step 4: the code",
+   "type": "type",
+   "title": "Every subarray sum, one addition each",
+   "prompt": "Print the sum of every subarray. Start fresh for each `l`, let `r` grow from there, and add one element per step.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3; vector<long long> a = {2,4,1};",
+   "code": "for (int l = 0; l < n; l++) {\n    [[long long sum = 0||long long sum = 0;||long long sum{0}||long long sum{0};]];\n    for (int r = [[l]]; r < n; r++) {\n        [[sum += a[r]||sum = sum + a[r]||sum += a[r];||sum = sum + a[r];]];\n        cout << sum << ' ';\n    }\n}",
+   "post": "}",
+   "hint": "The shortest subarray starting at `l` is just `a[l]`. Sums can be bigger than an `int`.",
+   "why": "The reset sits inside the `l` loop, because a new start means the old elements no longer belong."
+  },
+  {
+   "at": "Step 4: the code",
+   "type": "trace",
+   "title": "When does the sum start again?",
+   "say": "The array is 5, −2, 3. Follow `sum` through both loops.",
+   "code": "for (int l = 0; l < n; l++) {\n    int sum = 0;\n    for (int r = l; r < n; r++) {\n        sum += a[r];\n        cout << sum << ' ';\n    }\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nvector<int> a = {5, -2, 3};\nint n = 3;\n",
+   "post": "}",
+   "watch": {
+    "4": [
+     "l",
+     "r",
+     "sum"
+    ],
+    "5": [
+     "l",
+     "r",
+     "sum"
+    ]
+   },
+   "ask": [
+    "sum"
+   ],
+   "why": "Inside a row, `sum` grows by one element each time. It goes back to 0 only when `l` moves, because the new subarrays no longer contain the old start.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "l": "0",
+      "r": "0",
+      "sum": "0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "0",
+      "r": "0",
+      "sum": "5"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 4,
+     "v": {
+      "l": "0",
+      "r": "1",
+      "sum": "5"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "0",
+      "r": "1",
+      "sum": "3"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 4,
+     "v": {
+      "l": "0",
+      "r": "2",
+      "sum": "3"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "0",
+      "r": "2",
+      "sum": "6"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 4,
+     "v": {
+      "l": "1",
+      "r": "1",
+      "sum": "0"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "1",
+      "r": "1",
+      "sum": "-2"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 4,
+     "v": {
+      "l": "1",
+      "r": "2",
+      "sum": "-2"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "1",
+      "r": "2",
+      "sum": "1"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 4,
+     "v": {
+      "l": "2",
+      "r": "2",
+      "sum": "0"
+     },
+     "ask": "sum"
+    },
+    {
+     "l": 5,
+     "v": {
+      "l": "2",
+      "r": "2",
+      "sum": "3"
+     },
+     "ask": "sum"
+    }
+   ],
+   "stamp": 304
+  },
+  {
+   "at": "Step 5: complexity, and why we can't do better",
+   "type": "predict",
+   "q": "New task: print only the **largest** subarray sum, one number. Does the argument \"O(n²) is the best possible\" still hold?",
+   "opts": [
+    "Yes, there are still n(n+1)/2 subarrays to check",
+    "No, that argument was about the size of the output",
+    "Yes, but only if there are negative numbers"
+   ],
+   "a": 1,
+   "why": "Printing n² numbers forces n² steps. Printing one number forces nothing, so a faster way may exist, just like AG pairs dropped to O(n). For this task there is one, and you'll meet it in d08."
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "Record-breaking days",
+   "prompt": "Count the days that are strictly warmer than **every earlier day** (the first day counts). Put the lines in order.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> t = {20, 22, 22, 19, 25};",
+   "lines": [
+    "int best = INT_MIN, days = 0;",
+    "for (int x : t) {",
+    "    if (x > best) days++;",
+    "    best = max(best, x);",
+    "}",
+    "cout << days;"
+   ],
+   "extra": [
+    "    if (x >= best) days++;"
+   ],
+   "post": "}",
+   "hint": "Does today belong in \"every earlier day\"?",
+   "why": "Today isn't one of the earlier days, so we compare first and update after. Update first and `x > best` could never be true."
+  }
+ ]
+}

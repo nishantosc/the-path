@@ -1,10 +1,822 @@
-{ "items": [
-  {"at":"The node: a list node with two arrows","type":"predict","q":"LeetCode gives you the tree `[1,2,3,null,4]`. Where does 4 hang?","opts":["It's the left child of 2","It's the right child of 2","It's the left child of 3"],"a":1,"why":"After 1, 2 and 3, the list describes 2's children first: left is `null`, right is 4. Skipping over the `null` is what sends people to the wrong spot, so sketch the tree first."},
-  {"at":"Trust the recursion","type":"viz","algo":"depth","input":{"a":[4,2,5,1,3]},"say":"Same shape as our tree, with different numbers. Watch how each node only listens to its two children and never looks deeper."},
-  {"at":"Trust the recursion","type":"type","title":"A new question, same shape","prompt":"Return the **sum of all values** in the tree. `L` and `R` are the answers from the two children.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode {\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n","code":"int total(TreeNode* node) {\n    if (!node) return 0;\n    int L = [[total(node->left)]];\n    int R = total(node->right);\n    return [[node->val + L + R||L + R + node->val||L + node->val + R||node->val + R + L||R + L + node->val||R + node->val + L]];\n}","post":"int main(){ cout << total(nullptr); }","hint":"Trust the calls. Then ask what this node adds to its children's answers.","why":"An empty tree adds up to 0. Every other node is its own value plus whatever its two sides report."},
-  {"at":"Pre-order, in-order, post-order","type":"viz","algo":"traverse","input":{"a":[4,2,5,1,3],"kind":"postorder"},"say":"In post-order a node waits for both children. Watch when the root finally gets its turn."},
-  {"at":"Pre-order, in-order, post-order","type":"predict","q":"What does this print? Sketch the tree, then walk it.","code":"#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int val; Node* left; Node* right; };\nvoid dfs(Node* node) {\n    if (!node) return;\n    dfs(node->left);\n    cout << node->val << ' ';\n    dfs(node->right);\n}\nint main() {\n    Node d = {4, nullptr, nullptr};\n    Node c = {3, nullptr, nullptr};\n    Node b = {2, nullptr, &d};   // only a right child\n    Node a = {1, &b, &c};\n    dfs(&a);\n}","opts":["4 2 1 3","1 2 4 3","4 2 3 1","2 4 1 3"],"a":3,"why":"The print sits between the two calls, so this is in-order. Node 2 has no left child, so it prints itself first, and only then goes right to 4.","run":{}},
-  {"at":"A tree where the answer avoids the root","type":"viz","algo":"custom","title":"Return one thing, update another","say":"Each node hands its height up to its parent. The bend through the node goes into best. Watch those two numbers go separate ways.","frames":[{"note":"We want the longest path, counted in edges. The children finish first, so we start at the bottom.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":72,"y":6},{"id":2,"label":"2","x":50,"y":18},{"id":3,"label":"3","x":32,"y":30},{"id":4,"label":"4","x":68,"y":30},{"id":5,"label":"5","x":18,"y":42},{"id":6,"label":"6","x":84,"y":42}],"edges":[{"a":1,"b":2},{"a":2,"b":3},{"a":2,"b":4},{"a":3,"b":5},{"a":4,"b":6}]}],"vars":{"best":0}},{"note":"Leaf 5 has nothing below it. Its bend is 0, and it returns height 1.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":72,"y":6},{"id":2,"label":"2","x":50,"y":18},{"id":3,"label":"3","x":32,"y":30},{"id":4,"label":"4","x":68,"y":30},{"id":5,"label":"5","x":18,"y":42,"st":"cur","sub":"h=1"},{"id":6,"label":"6","x":84,"y":42}],"edges":[{"a":1,"b":2},{"a":2,"b":3},{"a":2,"b":4},{"a":3,"b":5},{"a":4,"b":6}]}],"vars":{"best":0}},{"note":"Node 3 hears 1 from the left and 0 from the right. The bend is 1, and it returns 2.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":72,"y":6},{"id":2,"label":"2","x":50,"y":18},{"id":3,"label":"3","x":32,"y":30,"st":"cur","sub":"h=2"},{"id":4,"label":"4","x":68,"y":30},{"id":5,"label":"5","x":18,"y":42,"st":"ok","sub":"h=1"},{"id":6,"label":"6","x":84,"y":42}],"edges":[{"a":1,"b":2},{"a":2,"b":3},{"a":2,"b":4},{"a":3,"b":5},{"a":4,"b":6}]}],"vars":{"best":1}},{"note":"The other side works the same way. Node 6 returns 1, and node 4 returns 2.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":72,"y":6},{"id":2,"label":"2","x":50,"y":18},{"id":3,"label":"3","x":32,"y":30,"st":"ok","sub":"h=2"},{"id":4,"label":"4","x":68,"y":30,"st":"cur","sub":"h=2"},{"id":5,"label":"5","x":18,"y":42,"st":"ok","sub":"h=1"},{"id":6,"label":"6","x":84,"y":42,"st":"ok","sub":"h=1"}],"edges":[{"a":1,"b":2},{"a":2,"b":3},{"a":2,"b":4},{"a":3,"b":5},{"a":4,"b":6}]}],"vars":{"best":1},"ask":{"q":"Node 2 now hears 2 and 2. What does it return to node 1?","opts":["2","3","4"],"a":1,"why":"It returns its height: the deeper side plus itself. The 4 is the bend, and that goes into best, not up to the parent."}},{"note":"Node 2 returns height 3. On the side, it records its bend: 2 plus 2 is 4.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":72,"y":6},{"id":2,"label":"2","x":50,"y":18,"st":"cur","sub":"h=3"},{"id":3,"label":"3","x":32,"y":30,"st":"ok","sub":"h=2"},{"id":4,"label":"4","x":68,"y":30,"st":"ok","sub":"h=2"},{"id":5,"label":"5","x":18,"y":42,"st":"ok","sub":"h=1"},{"id":6,"label":"6","x":84,"y":42,"st":"ok","sub":"h=1"}],"edges":[{"a":1,"b":2},{"a":2,"b":3},{"a":2,"b":4},{"a":3,"b":5},{"a":4,"b":6}]}],"vars":{"best":4},"ask":{"q":"Node 1 hears 3 from the left and 0 from the right. Does best change?","opts":["Yes, it becomes 3","Yes, it becomes 5","No, it stays 4"],"a":2,"why":"The bend at node 1 is 3 plus 0, and that's less than 4. Checking only the root would have given the wrong answer."}},{"note":"The root returns 4, its height, but its bend is only 3. The longest path is 5, 3, 2, 4, 6. It never touches the root.","rows":[{"k":"graph","h":50,"nodes":[{"id":1,"label":"1","x":72,"y":6,"st":"dim","sub":"h=4"},{"id":2,"label":"2","x":50,"y":18,"st":"ok","sub":"h=3"},{"id":3,"label":"3","x":32,"y":30,"st":"ok","sub":"h=2"},{"id":4,"label":"4","x":68,"y":30,"st":"ok","sub":"h=2"},{"id":5,"label":"5","x":18,"y":42,"st":"ok","sub":"h=1"},{"id":6,"label":"6","x":84,"y":42,"st":"ok","sub":"h=1"}],"edges":[{"a":1,"b":2},{"a":2,"b":3},{"a":2,"b":4},{"a":3,"b":5},{"a":4,"b":6}]}],"vars":{"best":4}}]},
-  {"at":"The code","type":"order","title":"Rebuild the diameter pass","prompt":"The function returns a height and keeps the longest path, in edges, in the global `best`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode {\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\nint best = 0;","lines":["int height(TreeNode* node) {","    if (!node) return 0;","    int hl = height(node->left), hr = height(node->right);","    best = max(best, hl + hr);","    return 1 + max(hl, hr);","}"],"extra":["    return hl + hr;"],"post":"int main(){ height(nullptr); cout << best; }","hint":"Ask what the parent needs from this node.","why":"We need both heights before we can use them. And `best` must be updated before the `return`, because nothing after a `return` runs."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"A tree has root 5 with one child, 4, on the left. Is there a root-to-**leaf** path with sum 5?","opts":["Yes, just the root","No"],"a":1,"why":"The root still has a child, so it isn't a leaf and the path can't stop there. The only root-to-leaf path is 5 then 4, with sum 9. A leaf has no left child **and** no right child."}
-] }
+{
+ "items": [
+  {
+   "at": "The node: a list node with two arrows",
+   "type": "predict",
+   "q": "LeetCode gives you the tree `[1,2,3,null,4]`. Where does 4 hang?",
+   "opts": [
+    "It's the left child of 2",
+    "It's the right child of 2",
+    "It's the left child of 3"
+   ],
+   "a": 1,
+   "why": "After 1, 2 and 3, the list describes 2's children first: left is `null`, right is 4. Skipping over the `null` is what sends people to the wrong spot, so sketch the tree first."
+  },
+  {
+   "at": "Trust the recursion",
+   "type": "viz",
+   "algo": "depth",
+   "input": {
+    "a": [
+     4,
+     2,
+     5,
+     1,
+     3
+    ]
+   },
+   "say": "Same shape as our tree, with different numbers. Watch how each node only listens to its two children and never looks deeper."
+  },
+  {
+   "at": "Trust the recursion",
+   "type": "lab",
+   "lab": "height"
+  },
+  {
+   "at": "Trust the recursion",
+   "type": "type",
+   "title": "A new question, same shape",
+   "prompt": "Return the **sum of all values** in the tree. `L` and `R` are the answers from the two children.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode {\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n",
+   "code": "int total(TreeNode* node) {\n    if (!node) return 0;\n    int L = [[total(node->left)]];\n    int R = total(node->right);\n    return [[node->val + L + R||L + R + node->val||L + node->val + R||node->val + R + L||R + L + node->val||R + node->val + L]];\n}",
+   "post": "int main(){ cout << total(nullptr); }",
+   "hint": "Trust the calls. Then ask what this node adds to its children's answers.",
+   "why": "An empty tree adds up to 0. Every other node is its own value plus whatever its two sides report."
+  },
+  {
+   "at": "Pre-order, in-order, post-order",
+   "type": "viz",
+   "algo": "traverse",
+   "input": {
+    "a": [
+     4,
+     2,
+     5,
+     1,
+     3
+    ],
+    "kind": "postorder"
+   },
+   "say": "In post-order a node waits for both children. Watch when the root finally gets its turn."
+  },
+  {
+   "at": "Pre-order, in-order, post-order",
+   "type": "lab",
+   "lab": "traverse",
+   "input": {
+    "a": [
+     4,
+     2,
+     6,
+     1,
+     3,
+     5,
+     7
+    ],
+    "kind": "preorder"
+   },
+   "say": "You just watched post-order. This time it's pre-order on a bigger tree: a node takes its turn before its children."
+  },
+  {
+   "at": "Pre-order, in-order, post-order",
+   "type": "predict",
+   "q": "What does this print? Sketch the tree, then walk it.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int val; Node* left; Node* right; };\nvoid dfs(Node* node) {\n    if (!node) return;\n    dfs(node->left);\n    cout << node->val << ' ';\n    dfs(node->right);\n}\nint main() {\n    Node d = {4, nullptr, nullptr};\n    Node c = {3, nullptr, nullptr};\n    Node b = {2, nullptr, &d};   // only a right child\n    Node a = {1, &b, &c};\n    dfs(&a);\n}",
+   "opts": [
+    "4 2 1 3",
+    "1 2 4 3",
+    "4 2 3 1",
+    "2 4 1 3"
+   ],
+   "a": 3,
+   "why": "The print sits between the two calls, so this is in-order. Node 2 has no left child, so it prints itself first, and only then goes right to 4.",
+   "run": {}
+  },
+  {
+   "at": "A tree where the answer avoids the root",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Return one thing, update another",
+   "say": "Each node hands its height up to its parent. The bend through the node goes into best. Watch those two numbers go separate ways.",
+   "frames": [
+    {
+     "note": "We want the longest path, counted in edges. The children finish first, so we start at the bottom.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 72,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 50,
+         "y": 18
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 32,
+         "y": 30
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 68,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 18,
+         "y": 42
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 84,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 2,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 3,
+         "b": 5
+        },
+        {
+         "a": 4,
+         "b": 6
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "best": 0
+     }
+    },
+    {
+     "note": "Leaf 5 has nothing below it. Its bend is 0, and it returns height 1.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 72,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 50,
+         "y": 18
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 32,
+         "y": 30
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 68,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 18,
+         "y": 42,
+         "st": "cur",
+         "sub": "h=1"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 84,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 2,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 3,
+         "b": 5
+        },
+        {
+         "a": 4,
+         "b": 6
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "best": 0
+     }
+    },
+    {
+     "note": "Node 3 hears 1 from the left and 0 from the right. The bend is 1, and it returns 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 72,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 50,
+         "y": 18
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 32,
+         "y": 30,
+         "st": "cur",
+         "sub": "h=2"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 68,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 18,
+         "y": 42,
+         "st": "ok",
+         "sub": "h=1"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 84,
+         "y": 42
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 2,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 3,
+         "b": 5
+        },
+        {
+         "a": 4,
+         "b": 6
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "best": 1
+     }
+    },
+    {
+     "note": "The other side works the same way. Node 6 returns 1, and node 4 returns 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 72,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 50,
+         "y": 18
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 32,
+         "y": 30,
+         "st": "ok",
+         "sub": "h=2"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 68,
+         "y": 30,
+         "st": "cur",
+         "sub": "h=2"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 18,
+         "y": 42,
+         "st": "ok",
+         "sub": "h=1"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 84,
+         "y": 42,
+         "st": "ok",
+         "sub": "h=1"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 2,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 3,
+         "b": 5
+        },
+        {
+         "a": 4,
+         "b": 6
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "best": 1
+     },
+     "ask": {
+      "q": "Node 2 now hears 2 and 2. What does it return to node 1?",
+      "opts": [
+       "2",
+       "3",
+       "4"
+      ],
+      "a": 1,
+      "why": "It returns its height: the deeper side plus itself. The 4 is the bend, and that goes into best, not up to the parent."
+     }
+    },
+    {
+     "note": "Node 2 returns height 3. On the side, it records its bend: 2 plus 2 is 4.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 72,
+         "y": 6
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 50,
+         "y": 18,
+         "st": "cur",
+         "sub": "h=3"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 32,
+         "y": 30,
+         "st": "ok",
+         "sub": "h=2"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 68,
+         "y": 30,
+         "st": "ok",
+         "sub": "h=2"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 18,
+         "y": 42,
+         "st": "ok",
+         "sub": "h=1"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 84,
+         "y": 42,
+         "st": "ok",
+         "sub": "h=1"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 2,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 3,
+         "b": 5
+        },
+        {
+         "a": 4,
+         "b": 6
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "best": 4
+     },
+     "ask": {
+      "q": "Node 1 hears 3 from the left and 0 from the right. Does best change?",
+      "opts": [
+       "Yes, it becomes 3",
+       "Yes, it becomes 5",
+       "No, it stays 4"
+      ],
+      "a": 2,
+      "why": "The bend at node 1 is 3 plus 0, and that's less than 4. Checking only the root would have given the wrong answer."
+     }
+    },
+    {
+     "note": "The root returns 4, its height, but its bend is only 3. The longest path is 5, 3, 2, 4, 6. It never touches the root.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 50,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 72,
+         "y": 6,
+         "st": "dim",
+         "sub": "h=4"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 50,
+         "y": 18,
+         "st": "ok",
+         "sub": "h=3"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 32,
+         "y": 30,
+         "st": "ok",
+         "sub": "h=2"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 68,
+         "y": 30,
+         "st": "ok",
+         "sub": "h=2"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 18,
+         "y": 42,
+         "st": "ok",
+         "sub": "h=1"
+        },
+        {
+         "id": 6,
+         "label": "6",
+         "x": 84,
+         "y": 42,
+         "st": "ok",
+         "sub": "h=1"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 2,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 3,
+         "b": 5
+        },
+        {
+         "a": 4,
+         "b": 6
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "best": 4
+     }
+    }
+   ]
+  },
+  {
+   "at": "The code",
+   "type": "order",
+   "title": "Rebuild the diameter pass",
+   "prompt": "The function returns a height and keeps the longest path, in edges, in the global `best`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode {\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\nint best = 0;",
+   "lines": [
+    "int height(TreeNode* node) {",
+    "    if (!node) return 0;",
+    "    int hl = height(node->left), hr = height(node->right);",
+    "    best = max(best, hl + hr);",
+    "    return 1 + max(hl, hr);",
+    "}"
+   ],
+   "extra": [
+    "    return hl + hr;"
+   ],
+   "post": "int main(){ height(nullptr); cout << best; }",
+   "hint": "Ask what the parent needs from this node.",
+   "why": "We need both heights before we can use them. And `best` must be updated before the `return`, because nothing after a `return` runs."
+  },
+  {
+   "at": "The code",
+   "type": "trace",
+   "title": "Heights go up, best stays behind",
+   "say": "Sketch the tree `[1,2,3,4,null,null,5,6]` first. Then follow the calls. The children always finish before their parent.",
+   "code": "int height(Node* node) {\n    if (!node) return 0;\n    int hl = height(node->left);\n    int hr = height(node->right);\n    best = max(best, hl + hr);\n    return 1 + max(hl, hr);\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int val; Node *left = nullptr, *right = nullptr; };\nint best = 0;\n",
+   "post": "int main() {\n    Node n6{6}, n5{5}, n4{4, &n6}, n3{3, nullptr, &n5}, n2{2, &n4}, n1{1, &n2, &n3};\n    height(&n1);\n}",
+   "watch": {
+    "5": [
+     "node->val",
+     "hl",
+     "hr",
+     "best"
+    ],
+    "6": [
+     "node->val",
+     "hl",
+     "hr",
+     "best"
+    ]
+   },
+   "ask": [
+    "best",
+    "hl",
+    "hr"
+   ],
+   "why": "Every node returned its height, and `best` was updated on the side. The longest path bends at the root here: 3 edges down on the left and 2 on the right, so 5. The next tree might bend somewhere else, and the same code would find it.",
+   "turns": [
+    {
+     "l": 5,
+     "v": {
+      "node->val": "6",
+      "hl": "0",
+      "hr": "0",
+      "best": "0"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "node->val": "6",
+      "hl": "0",
+      "hr": "0",
+      "best": "0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "node->val": "4",
+      "hl": "1",
+      "hr": "0",
+      "best": "0"
+     },
+     "ask": "hl"
+    },
+    {
+     "l": 6,
+     "v": {
+      "node->val": "4",
+      "hl": "1",
+      "hr": "0",
+      "best": "1"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 5,
+     "v": {
+      "node->val": "2",
+      "hl": "2",
+      "hr": "0",
+      "best": "1"
+     },
+     "ask": "hl"
+    },
+    {
+     "l": 6,
+     "v": {
+      "node->val": "2",
+      "hl": "2",
+      "hr": "0",
+      "best": "2"
+     },
+     "ask": "best"
+    },
+    {
+     "l": 5,
+     "v": {
+      "node->val": "5",
+      "hl": "0",
+      "hr": "0",
+      "best": "2"
+     },
+     "ask": "hl"
+    },
+    {
+     "l": 6,
+     "v": {
+      "node->val": "5",
+      "hl": "0",
+      "hr": "0",
+      "best": "2"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "node->val": "3",
+      "hl": "0",
+      "hr": "1",
+      "best": "2"
+     },
+     "ask": "hr"
+    },
+    {
+     "l": 6,
+     "v": {
+      "node->val": "3",
+      "hl": "0",
+      "hr": "1",
+      "best": "2"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "node->val": "1",
+      "hl": "3",
+      "hr": "2",
+      "best": "2"
+     },
+     "ask": "hl"
+    },
+    {
+     "l": 6,
+     "v": {
+      "node->val": "1",
+      "hl": "3",
+      "hr": "2",
+      "best": "5"
+     },
+     "ask": "best"
+    }
+   ],
+   "stamp": 519
+  },
+  {
+   "at": "How to recognize which DFS shape you need",
+   "type": "sort",
+   "title": "What travels, and which way?",
+   "say": "For each question, decide what the recursion has to do.",
+   "bins": [
+    "Children report up",
+    "Pass something down",
+    "Return one thing, update another"
+   ],
+   "items": [
+    [
+     "What's the smallest value in the whole tree?",
+     0,
+     "Each child reports its own minimum. The node compares the two with its own value and reports one number up."
+    ],
+    [
+     "Print every node together with its depth.",
+     1,
+     "A node can't see how deep it is. The parent has to tell it: my depth plus one."
+    ],
+    [
+     "How many nodes does the tree have?",
+     0,
+     "Left count plus right count plus one."
+    ],
+    [
+     "Is there a path from the root down to a leaf that adds up to 20?",
+     1,
+     "Carry down what's still needed, and check it at the leaf."
+    ],
+    [
+     "Every node roots a subtree with some sum. What's the largest of those sums?",
+     2,
+     "The parent needs this subtree's own sum, but the answer may sit anywhere below. So return the sum and keep the largest on the side."
+    ],
+    [
+     "Which nodes are bigger than everything above them?",
+     1,
+     "It sounds like comparing with children, but the clue is \"above\". Pass down the largest value seen on the way."
+    ],
+    [
+     "The longest path that visits only equal values, anywhere in the tree.",
+     2,
+     "The path may bend at any node. Return the longest straight arm, and update the best bend on the side."
+    ]
+   ],
+   "why": "If the answer is exactly what a parent needs, return it. If they differ, return one and update the other. If the clue lies above the node, pass it down."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "A tree has root 5 with one child, 4, on the left. Is there a root-to-**leaf** path with sum 5?",
+   "opts": [
+    "Yes, just the root",
+    "No"
+   ],
+   "a": 1,
+   "why": "The root still has a child, so it isn't a leaf and the path can't stop there. The only root-to-leaf path is 5 then 4, with sum 9. A leaf has no left child **and** no right child."
+  }
+ ]
+}

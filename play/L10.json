@@ -1,9 +1,486 @@
-{ "items": [
-  {"at":"What \"undefined behavior\" really means","type":"viz","algo":"custom","title":"How four lines become an endless loop","say":"Read this as the optimizer. It believes your promises and draws conclusions from them.","frames":[{"note":"Here's your loop. It should run four times.","rows":[{"k":"text","t":"for (int i = 0; i < 4; i++) cout << i * 1000000000;"}],"vars":{"int limit":"about 2.1 billion"}},{"note":"The optimizer looks at the multiplication. By the rules of C++, an int multiplication in a correct program never goes past the limit. You promised that.","rows":[{"k":"text","t":"i * 1000000000 always fits in an int"},{"k":"mem","label":"largest values","boxes":[{"label":"i = 1","value":"1 billion","st":"ok"},{"label":"i = 2","value":"2 billion","st":"ok"},{"label":"i = 3","value":"3 billion","st":"no"}]}]},{"note":"So it works out what that promise says about i.","rows":[{"k":"text","t":"i * 1000000000 always fits in an int"}],"ask":{"q":"If the product always fits, how big can i be?","opts":["At most 2","At most 3","At most 4"],"a":0,"why":"3 times a billion is already beyond 2.1 billion. If the promise holds, i never gets to 3."}},{"note":"Then the check, i less than 4, is always true. A check that's always true is wasted time.","rows":[{"k":"text","t":"i is at most 2"},{"k":"mem","label":"the loop check","boxes":[{"label":"i < 4","value":"always true","st":"cur"}]}]},{"note":"So it removes the check. Every step was logical. Only the promise was false.","rows":[{"k":"text","t":"for (int i = 0; ; i++) cout << i * 1000000000;"},{"k":"mem","label":"the loop check","boxes":[{"label":"i < 4","value":"removed","st":"no"}]}]},{"note":"Now i does reach 3, and nothing is left to stop the loop. The program runs on and on. That's why you can't reason about a program after a rule is broken.","rows":[{"k":"mem","label":"what you see","boxes":[{"label":"i = 2","value":"2000000000"},{"label":"i = 3","value":"garbage","st":"no"},{"label":"i = 4","value":"garbage","st":"no"},{"label":"i = 5","value":"...","st":"no"}]}]}]},
-  {"at":"What \"undefined behavior\" really means","type":"predict","q":"`v` is empty. This program breaks no C++ rule. What does it print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v;\n    if (v.size() - 1 > 5) cout << \"huge\";\n    else cout << \"small\";\n}","opts":["small","Nothing, it crashes","huge"],"a":2,"why":"`size()` is unsigned, and unsigned 0 - 1 wraps around to a gigantic number. It's allowed, and still surprising. So a loop with `i < v.size() - 1` runs wild on an empty vector. Write `i + 1 < v.size()` instead.","run":{}},
-  {"at":"Tool 3: sanitizers","type":"predict","q":"Your code has a plain array `int a[5]` and reads `a[7]`. You compile with `-D_GLIBCXX_DEBUG`, and at run time nobody complains. Why?","opts":["Reading `a[7]` is fine if you don't write to it","Debug mode only checks library containers","Debug mode needs `-O2` to work"],"a":1,"why":"Debug mode swaps in checked versions of `vector`, `string` and friends. A plain array isn't part of the library, so there's nothing to swap. The address sanitizer watches raw memory, and it would catch this."},
-  {"at":"Tool 4: `assert` and gdb","type":"type","title":"Write down what you believe","prompt":"The statement says 1 ≤ k ≤ n. Stop the program right here if that's false. Check the lower end first.","pre":"#include <bits/stdc++.h>\n#include <cassert>\nusing namespace std;\nint main() { int n, k;","code":"cin >> n >> k;\nassert([[1 <= k && k <= n||k >= 1 && k <= n||1 <= k && n >= k||k >= 1 && n >= k]]);","post":"}","hint":"C++ has no `1 <= k <= n` that means what you want. You need two comparisons.","why":"`1 <= k <= n` compiles, but it compares the result of `1 <= k`, which is 0 or 1, with `n`. That's nearly always true, so it would guard nothing."},
-  {"at":"Step 3: the loop","type":"viz","algo":"custom","title":"Four rounds of a stress test","say":"sol is the buggy version from this lesson, brute tries every subarray. The computer only cares whether they agree.","frames":[{"note":"Round one. The generator makes a tiny array, and both programs read the same input.","rows":[{"k":"mem","label":"round 1","boxes":[{"label":"input","value":"3 -2 5","st":"cur"},{"label":"sol","value":"..."},{"label":"brute","value":"..."}]}]},{"note":"Both say 6, the sum of everything. They agree, so on to the next one.","rows":[{"k":"mem","label":"round 1","boxes":[{"label":"input","value":"3 -2 5"},{"label":"sol","value":6,"st":"ok"},{"label":"brute","value":6,"st":"ok"}]}]},{"note":"Round two. Both say 4. A negative number alone isn't enough to trip the bug.","rows":[{"k":"mem","label":"round 2","boxes":[{"label":"input","value":"-1 4"},{"label":"sol","value":4,"st":"ok"},{"label":"brute","value":4,"st":"ok"}]}]},{"note":"Round three. Both say 2.","rows":[{"k":"mem","label":"round 3","boxes":[{"label":"input","value":"2"},{"label":"sol","value":2,"st":"ok"},{"label":"brute","value":2,"st":"ok"}]}]},{"note":"Round four gives just the number minus 4. brute says minus 4, because that's the only subarray there is.","rows":[{"k":"mem","label":"round 4","boxes":[{"label":"input","value":"-4","st":"cur"},{"label":"sol","value":"?"},{"label":"brute","value":-4}]}],"ask":{"q":"sol uses cur = max(cur + x, 0) and starts best at 0. What does it say?","opts":["-4","0","4"],"a":1,"why":"cur becomes max of minus 4 and 0, so 0. best was already 0 and stays there. The code quietly allows an empty subarray."}},{"note":"They disagree, so the script stops and shows you the input. You got a bug report with a single number in it. You can check that by hand in ten seconds.","rows":[{"k":"mem","label":"round 4","boxes":[{"label":"input","value":"-4","st":"win"},{"label":"sol","value":0,"st":"no"},{"label":"brute","value":-4,"st":"ok"}]}]}]},
-  {"at":"Step 5: fix, then rerun","type":"type","title":"Never allow the empty subarray","prompt":"Repair the solution. `best` must lose against any real sum, and `cur` either extends the old subarray or starts fresh at `x`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main() { int n; cin >> n; long long x;","code":"long long best = [[LLONG_MIN]], cur = 0;\nfor (int i = 0; i < n; i++) {\n    cin >> x;\n    cur = [[max(cur + x, x)||max(x, cur + x)||x + max(cur, 0LL)||max(cur, 0LL) + x]];\n    best = max(best, cur);\n}","post":"cout << best; }","hint":"Starting fresh means that `x` itself is the whole subarray, so the 0 has no place in it.","why":"Every value of `cur` now belongs to a subarray with at least one element, so an all-negative array gives a real answer."},
-  {"at":"When the stress test needs a twist","type":"predict","q":"The task says \"print **any** valid ordering\". Your stress test reports a mismatch in round 2, but by hand both outputs look valid. What now?","opts":["Write a small checker that tests whether your output is valid","Make your solution print the same ordering as the brute force","Use bigger tests until they agree"],"a":0,"why":"Two correct programs may print different answers here, so comparing text is the wrong question. Ask instead whether your output follows the rules of the problem. Copying the brute's order would be hard work that proves nothing."}
-] }
+{
+ "items": [
+  {
+   "at": "What \"undefined behavior\" really means",
+   "type": "explore",
+   "scene": "signed",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "What \"undefined behavior\" really means",
+   "type": "viz",
+   "algo": "custom",
+   "title": "How four lines become an endless loop",
+   "say": "Read this as the optimizer. It believes your promises and draws conclusions from them.",
+   "frames": [
+    {
+     "note": "Here's your loop. It should run four times.",
+     "rows": [
+      {
+       "k": "text",
+       "t": "for (int i = 0; i < 4; i++) cout << i * 1000000000;"
+      }
+     ],
+     "vars": {
+      "int limit": "about 2.1 billion"
+     }
+    },
+    {
+     "note": "The optimizer looks at the multiplication. By the rules of C++, an int multiplication in a correct program never goes past the limit. You promised that.",
+     "rows": [
+      {
+       "k": "text",
+       "t": "i * 1000000000 always fits in an int"
+      },
+      {
+       "k": "mem",
+       "label": "largest values",
+       "boxes": [
+        {
+         "label": "i = 1",
+         "value": "1 billion",
+         "st": "ok"
+        },
+        {
+         "label": "i = 2",
+         "value": "2 billion",
+         "st": "ok"
+        },
+        {
+         "label": "i = 3",
+         "value": "3 billion",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "So it works out what that promise says about i.",
+     "rows": [
+      {
+       "k": "text",
+       "t": "i * 1000000000 always fits in an int"
+      }
+     ],
+     "ask": {
+      "q": "If the product always fits, how big can i be?",
+      "opts": [
+       "At most 2",
+       "At most 3",
+       "At most 4"
+      ],
+      "a": 0,
+      "why": "3 times a billion is already beyond 2.1 billion. If the promise holds, i never gets to 3."
+     }
+    },
+    {
+     "note": "Then the check, i less than 4, is always true. A check that's always true is wasted time.",
+     "rows": [
+      {
+       "k": "text",
+       "t": "i is at most 2"
+      },
+      {
+       "k": "mem",
+       "label": "the loop check",
+       "boxes": [
+        {
+         "label": "i < 4",
+         "value": "always true",
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "So it removes the check. Every step was logical. Only the promise was false.",
+     "rows": [
+      {
+       "k": "text",
+       "t": "for (int i = 0; ; i++) cout << i * 1000000000;"
+      },
+      {
+       "k": "mem",
+       "label": "the loop check",
+       "boxes": [
+        {
+         "label": "i < 4",
+         "value": "removed",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Now i does reach 3, and nothing is left to stop the loop. The program runs on and on. That's why you can't reason about a program after a rule is broken.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "what you see",
+       "boxes": [
+        {
+         "label": "i = 2",
+         "value": "2000000000"
+        },
+        {
+         "label": "i = 3",
+         "value": "garbage",
+         "st": "no"
+        },
+        {
+         "label": "i = 4",
+         "value": "garbage",
+         "st": "no"
+        },
+        {
+         "label": "i = 5",
+         "value": "...",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "What \"undefined behavior\" really means",
+   "type": "predict",
+   "q": "`v` is empty. This program breaks no C++ rule. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v;\n    if (v.size() - 1 > 5) cout << \"huge\";\n    else cout << \"small\";\n}",
+   "opts": [
+    "small",
+    "Nothing, it crashes",
+    "huge"
+   ],
+   "a": 2,
+   "why": "`size()` is unsigned, and unsigned 0 - 1 wraps around to a gigantic number. It's allowed, and still surprising. So a loop with `i < v.size() - 1` runs wild on an empty vector. Write `i + 1 < v.size()` instead.",
+   "run": {}
+  },
+  {
+   "at": "What \"undefined behavior\" really means",
+   "type": "sort",
+   "title": "Undefined, or just surprising?",
+   "say": "Some lines look dangerous and are perfectly legal. Others look harmless and aren't.",
+   "bins": [
+    "Undefined",
+    "Allowed"
+   ],
+   "items": [
+    [
+     "`int x = INT_MAX; x++;`",
+     0,
+     "Signed overflow. The picture shows what often happens, but nothing is promised."
+    ],
+    [
+     "`unsigned x = 0; x--;`",
+     1,
+     "Unsigned numbers wrap around by definition. You get 4294967295 every time."
+    ],
+    [
+     "`int x = 100000; long long y = x * x;`",
+     0,
+     "The product is computed as an `int` first and overflows. The `long long` comes too late."
+    ],
+    [
+     "`int x = 100000; long long y = 1LL * x * x;`",
+     1,
+     "The first factor makes the whole multiplication `long long`."
+    ],
+    [
+     "`1 << 40`",
+     0,
+     "An `int` has 32 bits, so you can't shift by 40."
+    ],
+    [
+     "Reading a global `int cnt;` that nobody ever set",
+     1,
+     "Globals start at zero."
+    ],
+    [
+     "Reading a local `int cnt;` that nobody ever set",
+     0,
+     "Locals start with whatever was in that memory."
+    ],
+    [
+     "Computing `a + n` for an array of n elements, just to compare with it",
+     1,
+     "One past the end is a legal address, as long as you don't read there."
+    ],
+    [
+     "Reading `a[n]` in that same array",
+     0,
+     "Now you do read past the end."
+    ]
+   ],
+   "why": "The rules don't follow what looks scary. So let warnings and run-time checks watch for you."
+  },
+  {
+   "at": "Tool 3: sanitizers",
+   "type": "predict",
+   "q": "Your code has a plain array `int a[5]` and reads `a[7]`. You compile with `-D_GLIBCXX_DEBUG`, and at run time nobody complains. Why?",
+   "opts": [
+    "Reading `a[7]` is fine if you don't write to it",
+    "Debug mode only checks library containers",
+    "Debug mode needs `-O2` to work"
+   ],
+   "a": 1,
+   "why": "Debug mode swaps in checked versions of `vector`, `string` and friends. A plain array isn't part of the library, so there's nothing to swap. The address sanitizer watches raw memory, and it would catch this."
+  },
+  {
+   "at": "Tool 4: `assert` and gdb",
+   "type": "type",
+   "title": "Write down what you believe",
+   "prompt": "The statement says 1 ≤ k ≤ n. Stop the program right here if that's false. Check the lower end first.",
+   "pre": "#include <bits/stdc++.h>\n#include <cassert>\nusing namespace std;\nint main() { int n, k;",
+   "code": "cin >> n >> k;\nassert([[1 <= k && k <= n||k >= 1 && k <= n||1 <= k && n >= k||k >= 1 && n >= k]]);",
+   "post": "}",
+   "hint": "C++ has no `1 <= k <= n` that means what you want. You need two comparisons.",
+   "why": "`1 <= k <= n` compiles, but it compares the result of `1 <= k`, which is 0 or 1, with `n`. That's nearly always true, so it would guard nothing."
+  },
+  {
+   "at": "Step 3: the loop",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Four rounds of a stress test",
+   "say": "sol is the buggy version from this lesson, brute tries every subarray. The computer only cares whether they agree.",
+   "frames": [
+    {
+     "note": "Round one. The generator makes a tiny array, and both programs read the same input.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "round 1",
+       "boxes": [
+        {
+         "label": "input",
+         "value": "3 -2 5",
+         "st": "cur"
+        },
+        {
+         "label": "sol",
+         "value": "..."
+        },
+        {
+         "label": "brute",
+         "value": "..."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Both say 6, the sum of everything. They agree, so on to the next one.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "round 1",
+       "boxes": [
+        {
+         "label": "input",
+         "value": "3 -2 5"
+        },
+        {
+         "label": "sol",
+         "value": 6,
+         "st": "ok"
+        },
+        {
+         "label": "brute",
+         "value": 6,
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Round two. Both say 4. A negative number alone isn't enough to trip the bug.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "round 2",
+       "boxes": [
+        {
+         "label": "input",
+         "value": "-1 4"
+        },
+        {
+         "label": "sol",
+         "value": 4,
+         "st": "ok"
+        },
+        {
+         "label": "brute",
+         "value": 4,
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Round three. Both say 2.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "round 3",
+       "boxes": [
+        {
+         "label": "input",
+         "value": "2"
+        },
+        {
+         "label": "sol",
+         "value": 2,
+         "st": "ok"
+        },
+        {
+         "label": "brute",
+         "value": 2,
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Round four gives just the number minus 4. brute says minus 4, because that's the only subarray there is.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "round 4",
+       "boxes": [
+        {
+         "label": "input",
+         "value": "-4",
+         "st": "cur"
+        },
+        {
+         "label": "sol",
+         "value": "?"
+        },
+        {
+         "label": "brute",
+         "value": -4
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "sol uses cur = max(cur + x, 0) and starts best at 0. What does it say?",
+      "opts": [
+       "-4",
+       "0",
+       "4"
+      ],
+      "a": 1,
+      "why": "cur becomes max of minus 4 and 0, so 0. best was already 0 and stays there. The code quietly allows an empty subarray."
+     }
+    },
+    {
+     "note": "They disagree, so the script stops and shows you the input. You got a bug report with a single number in it. You can check that by hand in ten seconds.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "round 4",
+       "boxes": [
+        {
+         "label": "input",
+         "value": "-4",
+         "st": "win"
+        },
+        {
+         "label": "sol",
+         "value": 0,
+         "st": "no"
+        },
+        {
+         "label": "brute",
+         "value": -4,
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Step 5: fix, then rerun",
+   "type": "type",
+   "title": "Never allow the empty subarray",
+   "prompt": "Repair the solution. `best` must lose against any real sum, and `cur` either extends the old subarray or starts fresh at `x`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() { int n; cin >> n; long long x;",
+   "code": "long long best = [[LLONG_MIN]], cur = 0;\nfor (int i = 0; i < n; i++) {\n    cin >> x;\n    cur = [[max(cur + x, x)||max(x, cur + x)||x + max(cur, 0LL)||max(cur, 0LL) + x]];\n    best = max(best, cur);\n}",
+   "post": "cout << best; }",
+   "hint": "Starting fresh means that `x` itself is the whole subarray, so the 0 has no place in it.",
+   "why": "Every value of `cur` now belongs to a subarray with at least one element, so an all-negative array gives a real answer."
+  },
+  {
+   "at": "When the stress test needs a twist",
+   "type": "predict",
+   "q": "The task says \"print **any** valid ordering\". Your stress test reports a mismatch in round 2, but by hand both outputs look valid. What now?",
+   "opts": [
+    "Write a small checker that tests whether your output is valid",
+    "Make your solution print the same ordering as the brute force",
+    "Use bigger tests until they agree"
+   ],
+   "a": 0,
+   "why": "Two correct programs may print different answers here, so comparing text is the wrong question. Ask instead whether your output follows the rules of the problem. Copying the brute's order would be hard work that proves nothing."
+  },
+  {
+   "at": "When the stress test needs a twist",
+   "type": "sort",
+   "title": "Who would catch this bug?",
+   "say": "Pick the cheapest tool that reliably finds it.",
+   "bins": [
+    "Compiler warnings",
+    "Run-time checks",
+    "Stress test"
+   ],
+   "items": [
+    [
+     "One path through an `int` function has no `return`",
+     0,
+     "`-Wreturn-type` sees it without running anything."
+    ],
+    [
+     "`v[i]`, where `i` comes from the input and is sometimes too big",
+     1,
+     "The compiler can't know the input. Debug mode checks each index while the program runs."
+    ],
+    [
+     "A greedy idea that picks the wrong item now and then",
+     2,
+     "The program breaks no C++ rule. Only a comparison with a slow, correct solution shows it."
+    ],
+    [
+     "`n * n` overflows once `n` in the input is 100000",
+     1,
+     "The undefined behaviour sanitizer reports the line as soon as it happens."
+    ],
+    [
+     "An inner `int ans` hides the outer one",
+     0,
+     "`-Wshadow` points straight at it."
+    ],
+    [
+     "The answer is 0 when all numbers are negative, but should be negative",
+     2,
+     "A clean run with a wrong answer. Tiny random tests find it fast."
+    ],
+    [
+     "An iterator is used after a `push_back` moved the vector",
+     1,
+     "Debug mode notices dead iterators."
+    ]
+   ],
+   "why": "If it's visible in the code, warnings find it. If a C++ rule breaks while running, the checks do. If the program is legal and simply wrong, you need a second opinion."
+  }
+ ]
+}

@@ -1,9 +1,419 @@
-{ "items": [
-  {"at":"Guide: choosing a collection in five questions","type":"predict","q":"A hostel hands out free lockers by size. Sizes repeat, lockers come and go, and each request wants the smallest free locker of size at least `x`. What do you reach for?","opts":["A `PriorityQueue` of sizes","A `TreeMap` from size to count","A `HashMap` from size to count"],"a":1,"why":"\"Smallest that is at least x\" needs sorted order, and that's `ceilingKey`. The counts take care of repeated sizes. A heap only shows you its very smallest item, which may be too small."},
-  {"at":"`putIfAbsent` and `computeIfAbsent`: building lists inside a map","type":"type","title":"A list for every node","prompt":"`adj` is a `Map<Integer, List<Integer>>`. Add `v` to the list of `u`, creating the list first if `u` is new.","code":"adj.[[computeIfAbsent]](u, k -> [[new ArrayList<>()||new ArrayList<Integer>()]]).add(v);","hint":"If it's absent, compute it.","why":"The method hands back the list, old or freshly made, so you can chain `.add(v)`. `putIfAbsent` would return `null` for a new key, and the chain would crash.","lang":"java","pre":"","post":""},
-  {"at":"LRU cache in a dozen lines","type":"viz","algo":"custom","title":"A cache that forgets the right thing","say":"Watch the front of the line. Whoever stands there is the next to go.","frames":[{"note":"Our cache has room for three pages. We put A, then B, then C. New arrivals join at the end.","rows":[{"k":"arr","label":"front = least recent","cells":["A","B","C"],"st":{"2":"cur"},"ptr":{"0":"next to go"},"idx":false}]},{"note":"Now we get A. In access order, a page you touch walks to the end.","rows":[{"k":"arr","label":"front = least recent","cells":["B","C","A"],"st":{"2":"cur"},"ptr":{"0":"next to go"},"idx":false}]},{"note":"We put D. That makes four, one too many.","rows":[{"k":"arr","label":"too full","cells":["B","C","A","D"],"st":{"3":"cur"},"ptr":{},"idx":false}],"ask":{"q":"Which page is thrown out?","opts":["A, it was put in first","B, nobody has touched it for the longest","C, it sits in the middle"],"a":1,"why":"A did arrive first, but we used it a moment ago. The cache looks at last use, not at arrival."}},{"note":"B leaves from the front, and we have three again.","rows":[{"k":"arr","label":"front = least recent","cells":["C","A","D"],"st":{"2":"ok"},"ptr":{"0":"next to go"},"idx":false}]},{"note":"Asking for B now misses. A miss moves nobody.","rows":[{"k":"arr","label":"front = least recent","cells":["C","A","D"],"st":{},"ptr":{"0":"next to go"},"idx":false},{"k":"text","t":"get(B) returns -1"}]}]},
-  {"at":"Ends, polling and ranges","type":"predict","q":"Equal, or strictly past it? What does this print?","code":"TreeSet<Integer> s = new TreeSet<>(List.of(10, 20, 30));\nSystem.out.println(s.higher(20) + \" \" + s.ceiling(20) + \" \" + s.lower(10));","lang":"java","opts":["`20 20 10`","`30 20 -1`","`30 20 null`"],"a":2,"why":"`higher` and `lower` are strict, so they step past an equal value. `ceiling` accepts it. Nothing is below 10, and Java says so with `null`, so check before you unbox."},
-  {"at":"Top-K in Java","type":"order","title":"The k-th largest","prompt":"Return the k-th largest number of `nums`. Keep a heap that never holds more than `k` numbers for long.","lines":["PriorityQueue<Integer> pq = new PriorityQueue<>();","for (int x : nums) {","    pq.offer(x);","    if (pq.size() > k) pq.poll();","}","return pq.peek();"],"extra":["PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.reverseOrder());"],"hint":"Who should be thrown out when there are too many? The smallest.","why":"It feels backwards: a **min**-heap for the largest. But the heap's job is to throw out the smallest of the finalists, so the smallest has to be on top.","lang":"java","pre":"","post":""},
-  {"at":"Why not `Stack` or `LinkedList`?","type":"predict","q":"One deque, two styles of adding. What does this print?","code":"Deque<Integer> d = new ArrayDeque<>();\nd.push(1);\nd.offer(2);\nd.push(3);\nSystem.out.println(d.poll() + \" \" + d);","lang":"java","opts":["`3 [1, 2]`","`1 [2, 3]`","`3 [2, 1]`"],"a":0,"why":"`push` adds at the front and `offer` at the back, so the deque grows to `3 1 2`. `poll` takes from the front. Stick to one style per deque and you never have to work this out.","pos":"start"},
-  {"at":"9. The utility belt: `Collections` and `Arrays`","type":"predict","q":"35 isn't in the array. What does Java answer?","code":"int[] a = {10, 20, 30, 40};\nSystem.out.println(Arrays.binarySearch(a, 35));","lang":"java","opts":["`-1`","`3`","`-4`"],"a":2,"why":"35 would go in at index 3, and Java returns `-(3) - 1`. So a negative answer still tells you the place, and testing for `== -1` is a bug."}
-] }
+{
+ "items": [
+  {
+   "at": "Guide: choosing a collection in five questions",
+   "type": "predict",
+   "q": "A hostel hands out free lockers by size. Sizes repeat, lockers come and go, and each request wants the smallest free locker of size at least `x`. What do you reach for?",
+   "opts": [
+    "A `PriorityQueue` of sizes",
+    "A `TreeMap` from size to count",
+    "A `HashMap` from size to count"
+   ],
+   "a": 1,
+   "why": "\"Smallest that is at least x\" needs sorted order, and that's `ceilingKey`. The counts take care of repeated sizes. A heap only shows you its very smallest item, which may be too small."
+  },
+  {
+   "at": "`putIfAbsent` and `computeIfAbsent`: building lists inside a map",
+   "type": "type",
+   "title": "A list for every node",
+   "prompt": "`adj` is a `Map<Integer, List<Integer>>`. Add `v` to the list of `u`, creating the list first if `u` is new.",
+   "code": "adj.[[computeIfAbsent]](u, k -> [[new ArrayList<>()||new ArrayList<Integer>()]]).add(v);",
+   "hint": "If it's absent, compute it.",
+   "why": "The method hands back the list, old or freshly made, so you can chain `.add(v)`. `putIfAbsent` would return `null` for a new key, and the chain would crash.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "Keys that look equal but aren't",
+   "type": "lab",
+   "lab": "hash",
+   "say": "A `HashMap` works on this idea: turn the key into a bucket number and look only there. In this small table the bucket is the key mod the table size. Tap where each key goes."
+  },
+  {
+   "at": "LRU cache in a dozen lines",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A cache that forgets the right thing",
+   "say": "Watch the front of the line. Whoever stands there is the next to go.",
+   "frames": [
+    {
+     "note": "Our cache has room for three pages. We put A, then B, then C. New arrivals join at the end.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "front = least recent",
+       "cells": [
+        "A",
+        "B",
+        "C"
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {
+        "0": "next to go"
+       },
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Now we get A. In access order, a page you touch walks to the end.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "front = least recent",
+       "cells": [
+        "B",
+        "C",
+        "A"
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {
+        "0": "next to go"
+       },
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "We put D. That makes four, one too many.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "too full",
+       "cells": [
+        "B",
+        "C",
+        "A",
+        "D"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "Which page is thrown out?",
+      "opts": [
+       "A, it was put in first",
+       "B, nobody has touched it for the longest",
+       "C, it sits in the middle"
+      ],
+      "a": 1,
+      "why": "A did arrive first, but we used it a moment ago. The cache looks at last use, not at arrival."
+     }
+    },
+    {
+     "note": "B leaves from the front, and we have three again.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "front = least recent",
+       "cells": [
+        "C",
+        "A",
+        "D"
+       ],
+       "st": {
+        "2": "ok"
+       },
+       "ptr": {
+        "0": "next to go"
+       },
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Asking for B now misses. A miss moves nobody.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "front = least recent",
+       "cells": [
+        "C",
+        "A",
+        "D"
+       ],
+       "st": {},
+       "ptr": {
+        "0": "next to go"
+       },
+       "idx": false
+      },
+      {
+       "k": "text",
+       "t": "get(B) returns -1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Ends, polling and ranges",
+   "type": "predict",
+   "q": "Equal, or strictly past it? What does this print?",
+   "code": "TreeSet<Integer> s = new TreeSet<>(List.of(10, 20, 30));\nSystem.out.println(s.higher(20) + \" \" + s.ceiling(20) + \" \" + s.lower(10));",
+   "lang": "java",
+   "opts": [
+    "`20 20 10`",
+    "`30 20 -1`",
+    "`30 20 null`"
+   ],
+   "a": 2,
+   "why": "`higher` and `lower` are strict, so they step past an equal value. `ceiling` accepts it. Nothing is below 10, and Java says so with `null`, so check before you unbox."
+  },
+  {
+   "at": "What a PriorityQueue can't do",
+   "type": "lab",
+   "lab": "heappush",
+   "say": "This is what `offer` does inside. The new value lands in the last spot, then climbs while it's smaller than its parent. Only the top is sure to be the smallest, the rest isn't sorted."
+  },
+  {
+   "at": "Top-K in Java",
+   "type": "order",
+   "title": "The k-th largest",
+   "prompt": "Return the k-th largest number of `nums`. Keep a heap that never holds more than `k` numbers for long.",
+   "lines": [
+    "PriorityQueue<Integer> pq = new PriorityQueue<>();",
+    "for (int x : nums) {",
+    "    pq.offer(x);",
+    "    if (pq.size() > k) pq.poll();",
+    "}",
+    "return pq.peek();"
+   ],
+   "extra": [
+    "PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.reverseOrder());"
+   ],
+   "hint": "Who should be thrown out when there are too many? The smallest.",
+   "why": "It feels backwards: a **min**-heap for the largest. But the heap's job is to throw out the smallest of the finalists, so the smallest has to be on top.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "Why not `Stack` or `LinkedList`?",
+   "type": "predict",
+   "q": "One deque, two styles of adding. What does this print?",
+   "code": "Deque<Integer> d = new ArrayDeque<>();\nd.push(1);\nd.offer(2);\nd.push(3);\nSystem.out.println(d.poll() + \" \" + d);",
+   "lang": "java",
+   "opts": [
+    "`3 [1, 2]`",
+    "`1 [2, 3]`",
+    "`3 [2, 1]`"
+   ],
+   "a": 0,
+   "why": "`push` adds at the front and `offer` at the back, so the deque grows to `3 1 2`. `poll` takes from the front. Stick to one style per deque and you never have to work this out.",
+   "pos": "start"
+  },
+  {
+   "type": "trace",
+   "lang": "java",
+   "pre": "int main() {",
+   "post": "}",
+   "at": "Worked example: sliding window maximum",
+   "title": "Who still has a chance?",
+   "say": "The deque holds indices, front first. A new value throws out everything at the back that isn't bigger. Write `dq` after each one has joined.",
+   "code": "int[] a = {4, 2, 1, 2, 5, 3};\nint k = 3;\nint[] res = new int[a.length - k + 1];\nDeque<Integer> dq = new ArrayDeque<>();\nfor (int i = 0; i < a.length; i++) {\n    if (!dq.isEmpty() && dq.peekFirst() <= i - k)\n        dq.pollFirst();\n    while (!dq.isEmpty() && a[dq.peekLast()] <= a[i])\n        dq.pollLast();\n    dq.offerLast(i);\n    if (i >= k - 1) res[i - k + 1] = a[dq.peekFirst()];\n}\nSystem.out.println(Arrays.toString(res));",
+   "cpp": "vector<int> a = {4, 2, 1, 2, 5, 3};\nint k = 3;\nvector<int> res(a.size() - k + 1);\ndeque<int> dq;\nfor (int i = 0; i < (int)a.size(); i++) {\n    if (!dq.empty() && dq.front() <= i - k)\n        dq.pop_front();\n    while (!dq.empty() && a[dq.back()] <= a[i])\n        dq.pop_back();\n    dq.push_back(i);\n    if (i >= k - 1) res[i - k + 1] = a[dq.front()];\n}\nfor (int v : res) cout << v << \" \";",
+   "watch": {
+    "6": [
+     "i"
+    ],
+    "11": [
+     "i",
+     "a[i]",
+     "dq"
+    ],
+    "13": [
+     "res"
+    ]
+   },
+   "ask": [
+    "dq",
+    "res"
+   ],
+   "why": "The front is always the index of the biggest value still in the window. Index 0 left because it was too old, 1 and 2 left because the second 2 made them useless. Every index comes in once and goes out at most once, so it's O(n).",
+   "turns": [
+    {
+     "l": 6,
+     "v": {
+      "i": "0"
+     }
+    },
+    {
+     "l": 11,
+     "v": {
+      "i": "0",
+      "a[i]": "4",
+      "dq": "0"
+     },
+     "ask": "dq"
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "1"
+     }
+    },
+    {
+     "l": 11,
+     "v": {
+      "i": "1",
+      "a[i]": "2",
+      "dq": "0 1"
+     },
+     "ask": "dq"
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "2"
+     }
+    },
+    {
+     "l": 11,
+     "v": {
+      "i": "2",
+      "a[i]": "1",
+      "dq": "0 1 2"
+     },
+     "ask": "dq"
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "3"
+     }
+    },
+    {
+     "l": 11,
+     "v": {
+      "i": "3",
+      "a[i]": "2",
+      "dq": "3"
+     },
+     "ask": "dq"
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "4"
+     }
+    },
+    {
+     "l": 11,
+     "v": {
+      "i": "4",
+      "a[i]": "5",
+      "dq": "4"
+     },
+     "ask": "dq"
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "5"
+     }
+    },
+    {
+     "l": 11,
+     "v": {
+      "i": "5",
+      "a[i]": "3",
+      "dq": "4 5"
+     },
+     "ask": "dq"
+    },
+    {
+     "l": 13,
+     "v": {
+      "res": "4 2 5 5"
+     },
+     "ask": "res"
+    }
+   ],
+   "stamp": 916
+  },
+  {
+   "at": "9. The utility belt: `Collections` and `Arrays`",
+   "type": "predict",
+   "q": "35 isn't in the array. What does Java answer?",
+   "code": "int[] a = {10, 20, 30, 40};\nSystem.out.println(Arrays.binarySearch(a, 35));",
+   "lang": "java",
+   "opts": [
+    "`-1`",
+    "`3`",
+    "`-4`"
+   ],
+   "a": 2,
+   "why": "35 would go in at index 3, and Java returns `-(3) - 1`. So a negative answer still tells you the place, and testing for `== -1` is a bug."
+  },
+  {
+   "at": "13. Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Which collection would you reach for?",
+   "say": "Pick the one that does the whole job well, not just part of it.",
+   "bins": [
+    "HashMap / HashSet",
+    "TreeMap / TreeSet",
+    "PriorityQueue",
+    "ArrayDeque"
+   ],
+   "items": [
+    [
+     "Count how often each word appears. The order doesn't matter",
+     0,
+     "Counting without order is exactly what hashing does in O(1) on average."
+    ],
+    [
+     "Has this ticket number been used before?",
+     0,
+     "Just a yes or no about one key. Sorting would be wasted work."
+    ],
+    [
+     "Print every word with its count, in alphabetical order",
+     1,
+     "It's still counting, but now the keys must come out sorted."
+    ],
+    [
+     "The smallest free seat number that is at least `x`",
+     1,
+     "\"The nearest one from here on\" is `ceiling`. A heap only knows its very smallest."
+    ],
+    [
+     "Read the smallest number at any time, and delete any number you're told to",
+     1,
+     "A `PriorityQueue` finds the smallest, but deleting some other number costs it O(n)."
+    ],
+    [
+     "Always treat the most urgent patient next, while new ones arrive",
+     2,
+     "You only ever need the top one. That's a heap."
+    ],
+    [
+     "Keep the 10 best scores out of a million",
+     2,
+     "A min-heap of size 10. The weakest of the best sits on top, ready to be thrown out."
+    ],
+    [
+     "Undo the last action, again and again",
+     3,
+     "Last in, first out. That's a stack, and in Java a stack is an `ArrayDeque`."
+    ],
+    [
+     "The largest value of every window of size `k`, in O(n)",
+     3,
+     "It sounds like a heap, but a deque of candidates does it with work at the two ends only."
+    ]
+   ],
+   "why": "Look for the one word that decides: sorted or nearest means a tree, only the top means a heap, only the ends means a deque, seen or how many means hashing."
+  }
+ ]
+}

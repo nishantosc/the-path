@@ -1,0 +1,61 @@
+{
+ "items": [
+  {
+   "at": "The time box for problems",
+   "type": "predict",
+   "q": "You've worked on a problem for 20 minutes. You have a slow solution and no idea how to make it faster. What now?",
+   "opts": [
+    "Keep going until you find it, however long it takes",
+    "Read the solution right away",
+    "Open Hint 1 and think for another 10 to 15 minutes",
+    "Skip it and mark it as solved"
+   ],
+   "a": 2,
+   "why": "The 20 minutes weren't wasted: now you know exactly what is missing, and one hint can fall into place. Two more hours of being stuck teach you very little, and jumping to the solution takes away the part where you find something yourself."
+  },
+  {
+   "at": "After you read a solution",
+   "type": "sort",
+   "title": "How do you mark it?",
+   "say": "The marks aren't grades. They tell the page what to show you again.",
+   "bins": [
+    "Solved",
+    "Solved with hints",
+    "Read solution"
+   ],
+   "items": [
+    [
+     "It took 18 minutes, and you opened nothing.",
+     0,
+     "All your own work."
+    ],
+    [
+     "It took 40 minutes and the code is ugly, but you opened nothing.",
+     0,
+     "Slow and ugly still counts. You found the idea yourself."
+    ],
+    [
+     "You opened Hint 1 and then finished it alone.",
+     1,
+     "One hint is help, and a good way to learn. The mark just says so."
+    ],
+    [
+     "You opened Hint 2, and it only confirmed what you already thought.",
+     1,
+     "You've seen it, so you can't be sure any more. When in doubt, take the more careful mark."
+    ],
+    [
+     "You read the solution, closed it and wrote the code yourself.",
+     2,
+     "Exactly the right way to do it. But the idea came from the page, so you want to see the problem again."
+    ],
+    [
+     "You copied the solution's code, and it was accepted.",
+     2,
+     "The judge accepted the code, not your understanding. Close it and write it yourself."
+    ]
+   ],
+   "why": "An honest mark costs you nothing and brings the right problems back at the right time. A flattering one hides the problem you need most."
+  }
+ ]
+}

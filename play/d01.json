@@ -1,22 +1,572 @@
-{ "items": [
-  { "at": "Count the steps, not the seconds", "type": "recall", "q": "A friend says: \"I timed my program at 0.3 seconds, so I know how good my algorithm is.\" What does that number miss?", "answer": "0.3 seconds is true for one computer, one compiler and **one input size**. It doesn't say what happens when N gets 1000 times bigger. Counting steps as a function of N describes the algorithm itself: if the work doubles when N doubles, that's true on every machine." },
-  { "at": "A first real speed-up: count of factors", "type": "viz", "algo": "custom", "title": "Factor pairs of 36 closing in", "say": "Watch the two ends move towards each other. The place where they meet is the reason we can stop early.", "frames": [
-    { "note": "We test i equals 1. It divides 36, and it brings its partner along: 36 divided by 1 is 36.", "rows": [ { "k": "arr", "label": "factors found", "cells": [1, "", "", "", "", "", "", "", 36], "st": { "0": "ok", "8": "ok" }, "ptr": { "0": "i", "8": "36 / i" } } ], "vars": { "i": 1, "count": 2 } },
-    { "note": "i equals 2 brings 18. One test, two factors.", "rows": [ { "k": "arr", "label": "factors found", "cells": [1, 2, "", "", "", "", "", 18, 36], "st": { "1": "ok", "7": "ok" }, "ptr": { "1": "i", "7": "36 / i" } } ], "vars": { "i": 2, "count": 4 }, "ask": { "q": "Next, i = 3. Which partner does it bring?", "opts": ["9", "12", "33"], "a": 1, "why": "The two numbers must multiply to 36, and 3 times 12 is 36." } },
-    { "note": "3 brings 12, then 4 brings 9. As i climbs, its partner falls.", "rows": [ { "k": "arr", "label": "factors found", "cells": [1, 2, 3, 4, "", 9, 12, 18, 36], "st": { "2": "win", "3": "ok", "5": "ok", "6": "win" }, "ptr": { "3": "i", "5": "36 / i" } } ], "vars": { "i": 4, "count": 8 } },
-    { "note": "5 doesn't divide 36, so nothing is added. Now comes 6.", "rows": [ { "k": "arr", "label": "factors found", "cells": [1, 2, 3, 4, "", 9, 12, 18, 36], "st": {}, "ptr": {} } ], "vars": { "i": 5, "count": 8 }, "ask": { "q": "i = 6 divides 36. How much should the count go up?", "opts": ["By 2, like every other pair", "By 1", "By 0"], "a": 1, "why": "The partner of 6 is 36 / 6 = 6, the same number. Adding 2 would count it twice." } },
-    { "note": "6 meets itself in the middle, so it counts once. That makes 9 factors.", "rows": [ { "k": "arr", "label": "factors found", "cells": [1, 2, 3, 4, 6, 9, 12, 18, 36], "st": { "4": "cur" }, "ptr": { "4": "i" } } ], "vars": { "i": 6, "count": 9 } },
-    { "note": "Past 6, any factor we meet is a partner we already wrote down. So we stop after 6 tests instead of 36.", "rows": [ { "k": "arr", "label": "factors found", "cells": [1, 2, 3, 4, 6, 9, 12, 18, 36], "st": { "5": "dim", "6": "dim", "7": "dim", "8": "dim" }, "ptr": {} } ], "vars": { "tests": 6, "count": 9 } }
-  ] },
-  { "at": "Iteration examples: the common loop shapes", "type": "viz", "algo": "custom", "title": "The loop that fills a triangle", "say": "The inner loop runs only while j is less than i. Each coloured cell is one run of the body, so count cells, not loops.", "frames": [
-    { "note": "N is 5. When i is 0, the inner loop stops at once. No cells.", "rows": [ { "k": "grid", "label": "i down, j across", "cells": [["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""]], "st": {}, "rows": true, "cols": true } ], "vars": { "i": 0, "runs": 0 } },
-    { "note": "i is 1: one run. i is 2: two more. Each row is one cell longer than the last.", "rows": [ { "k": "grid", "label": "i down, j across", "cells": [["", "", "", "", ""], ["x", "", "", "", ""], ["x", "x", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""]], "st": { "1,0": "win", "2,0": "cur", "2,1": "cur" }, "rows": true, "cols": true } ], "vars": { "i": 2, "runs": 3 }, "ask": { "q": "Rows 3 and 4 are left. How many runs will there be in total?", "opts": ["25", "15", "10"], "a": 2, "why": "0 + 1 + 2 + 3 + 4 = 10. Going up to 5 would be j <= i, and 25 would be the full square." } },
-    { "note": "Ten runs. The coloured cells make a triangle, a bit less than half of the 25 cell square.", "rows": [ { "k": "grid", "label": "i down, j across", "cells": [["", "", "", "", ""], ["x", "", "", "", ""], ["x", "x", "", "", ""], ["x", "x", "x", "", ""], ["x", "x", "x", "x", ""]], "st": { "1,0": "win", "2,0": "win", "2,1": "win", "3,0": "win", "3,1": "win", "3,2": "win", "4,0": "cur", "4,1": "cur", "4,2": "cur", "4,3": "cur" }, "rows": true, "cols": true } ], "vars": { "i": 4, "runs": 10 }, "ask": { "q": "Now double N to 10. How many runs, roughly?", "opts": ["About twice as many", "About four times as many", "About 10 more"], "a": 1, "why": "With N = 10 it's 0 + 1 + ... + 9 = 45. The triangle gets twice as tall and twice as wide." } },
-    { "note": "Doubling N took us from 10 runs to 45, roughly four times more. That's how N squared grows, so half a square is still O of N squared.", "rows": [ { "k": "bars", "label": "runs for N = 5, 10, 20", "cells": [10, 45, 190], "st": { "2": "cur" }, "ptr": {} } ], "vars": { "N = 5": 10, "N = 10": 45, "N = 20": 190 } }
-  ] },
-  { "at": "Iteration examples: the common loop shapes", "type": "predict", "q": "What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int runs = 0;\n    for (int i = 1000; i > 1; i /= 2) runs++;\n    cout << runs;\n}", "opts": ["999", "500", "31", "9"], "a": 3, "why": "i goes 1000, 500, 250, 125, 62, 31, 15, 7, 3, and then it's 1. That's 9 runs, close to log₂(1000) ≈ 10. Dividing i shrinks it far faster than subtracting: 500 would be `i -= 2`.", "run": {} },
-  { "at": "Comparing two algorithms", "type": "viz", "algo": "growth", "input": { "n": 30 }, "say": "Here n is only 30. Notice which kinds of growth are still tiny, and which one has already exploded. Then change n and try again." },
-  { "at": "Limitations of Big O", "type": "predict", "q": "N is always at most 1000. Program A does 100 · N steps. Program B does 2 · N · log₂ N steps. Which one does less work at N = 1000?", "opts": ["A, because O(N) beats O(N log N)", "B, by about five times", "They're about equal"], "a": 1, "why": "log₂(1000) is about 10, so B does about 20,000 steps and A does 100,000. O(N) only promises to win once N is big enough, and here that would take log₂ N above 50." },
-  { "at": "Worked example", "type": "type", "title": "Count factors in pairs", "prompt": "Count the factors of `n` in about √n steps. Fill in when the loop keeps going, and when a factor is its own partner. Whole numbers only, no `sqrt`.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long n = 36; int cnt = 0;", "code": "for (long long i = 1; [[i * i <= n||i <= n / i||n >= i * i||n / i >= i]]; i++)\n    if (n % i == 0) {\n        if ([[i * i == n||n == i * i||i == n / i||n / i == i]]) cnt += 1;\n        else cnt += 2;\n    }", "post": "cout << cnt; }", "hint": "The smaller number of a pair is never bigger than √n. Square both sides of that.", "why": "With `<` in the loop you'd miss the 6 in 36. Without the `if`, you'd count it twice." },
-  { "at": "The template", "type": "predict", "q": "Someone typed `<` instead of `<=` in the prime check. What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nbool isPrime(long long n) {\n    if (n < 2) return false;\n    for (long long i = 2; i * i < n; i++)\n        if (n % i == 0) return false;\n    return true;\n}\nint main() {\n    cout << isPrime(47) << isPrime(48) << isPrime(49);\n}", "opts": ["100", "101", "111", "001"], "a": 1, "why": "47 really is prime and 48 fails at 2. For 49 the loop stops after 6, because 7 · 7 < 49 is false, so it never tests the only divisor that matters. Squares of primes are the best test for this bug.", "run": {} }
-] }
+{
+ "items": [
+  {
+   "at": "Count the steps, not the seconds",
+   "type": "recall",
+   "q": "A friend says: \"I timed my program at 0.3 seconds, so I know how good my algorithm is.\" What does that number miss?",
+   "answer": "0.3 seconds is true for one computer, one compiler and **one input size**. It doesn't say what happens when N gets 1000 times bigger. Counting steps as a function of N describes the algorithm itself: if the work doubles when N doubles, that's true on every machine."
+  },
+  {
+   "at": "A first real speed-up: count of factors",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Factor pairs of 36 closing in",
+   "say": "Watch the two ends move towards each other. The place where they meet is the reason we can stop early.",
+   "frames": [
+    {
+     "note": "We test i equals 1. It divides 36, and it brings its partner along: 36 divided by 1 is 36.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "factors found",
+       "cells": [
+        1,
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        36
+       ],
+       "st": {
+        "0": "ok",
+        "8": "ok"
+       },
+       "ptr": {
+        "0": "i",
+        "8": "36 / i"
+       }
+      }
+     ],
+     "vars": {
+      "i": 1,
+      "count": 2
+     }
+    },
+    {
+     "note": "i equals 2 brings 18. One test, two factors.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "factors found",
+       "cells": [
+        1,
+        2,
+        "",
+        "",
+        "",
+        "",
+        "",
+        18,
+        36
+       ],
+       "st": {
+        "1": "ok",
+        "7": "ok"
+       },
+       "ptr": {
+        "1": "i",
+        "7": "36 / i"
+       }
+      }
+     ],
+     "vars": {
+      "i": 2,
+      "count": 4
+     },
+     "ask": {
+      "q": "Next, i = 3. Which partner does it bring?",
+      "opts": [
+       "9",
+       "12",
+       "33"
+      ],
+      "a": 1,
+      "why": "The two numbers must multiply to 36, and 3 times 12 is 36."
+     }
+    },
+    {
+     "note": "3 brings 12, then 4 brings 9. As i climbs, its partner falls.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "factors found",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        "",
+        9,
+        12,
+        18,
+        36
+       ],
+       "st": {
+        "2": "win",
+        "3": "ok",
+        "5": "ok",
+        "6": "win"
+       },
+       "ptr": {
+        "3": "i",
+        "5": "36 / i"
+       }
+      }
+     ],
+     "vars": {
+      "i": 4,
+      "count": 8
+     }
+    },
+    {
+     "note": "5 doesn't divide 36, so nothing is added. Now comes 6.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "factors found",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        "",
+        9,
+        12,
+        18,
+        36
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "i": 5,
+      "count": 8
+     },
+     "ask": {
+      "q": "i = 6 divides 36. How much should the count go up?",
+      "opts": [
+       "By 2, like every other pair",
+       "By 1",
+       "By 0"
+      ],
+      "a": 1,
+      "why": "The partner of 6 is 36 / 6 = 6, the same number. Adding 2 would count it twice."
+     }
+    },
+    {
+     "note": "6 meets itself in the middle, so it counts once. That makes 9 factors.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "factors found",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        12,
+        18,
+        36
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {
+        "4": "i"
+       }
+      }
+     ],
+     "vars": {
+      "i": 6,
+      "count": 9
+     }
+    },
+    {
+     "note": "Past 6, any factor we meet is a partner we already wrote down. So we stop after 6 tests instead of 36.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "factors found",
+       "cells": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        12,
+        18,
+        36
+       ],
+       "st": {
+        "5": "dim",
+        "6": "dim",
+        "7": "dim",
+        "8": "dim"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "tests": 6,
+      "count": 9
+     }
+    }
+   ]
+  },
+  {
+   "at": "Iteration examples: the common loop shapes",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The loop that fills a triangle",
+   "say": "The inner loop runs only while j is less than i. Each coloured cell is one run of the body, so count cells, not loops.",
+   "frames": [
+    {
+     "note": "N is 5. When i is 0, the inner loop stops at once. No cells.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "i down, j across",
+       "cells": [
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "st": {},
+       "rows": true,
+       "cols": true
+      }
+     ],
+     "vars": {
+      "i": 0,
+      "runs": 0
+     }
+    },
+    {
+     "note": "i is 1: one run. i is 2: two more. Each row is one cell longer than the last.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "i down, j across",
+       "cells": [
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "x",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "x",
+         "x",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "1,0": "win",
+        "2,0": "cur",
+        "2,1": "cur"
+       },
+       "rows": true,
+       "cols": true
+      }
+     ],
+     "vars": {
+      "i": 2,
+      "runs": 3
+     },
+     "ask": {
+      "q": "Rows 3 and 4 are left. How many runs will there be in total?",
+      "opts": [
+       "25",
+       "15",
+       "10"
+      ],
+      "a": 2,
+      "why": "0 + 1 + 2 + 3 + 4 = 10. Going up to 5 would be j <= i, and 25 would be the full square."
+     }
+    },
+    {
+     "note": "Ten runs. The coloured cells make a triangle, a bit less than half of the 25 cell square.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "i down, j across",
+       "cells": [
+        [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "x",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "x",
+         "x",
+         "",
+         "",
+         ""
+        ],
+        [
+         "x",
+         "x",
+         "x",
+         "",
+         ""
+        ],
+        [
+         "x",
+         "x",
+         "x",
+         "x",
+         ""
+        ]
+       ],
+       "st": {
+        "1,0": "win",
+        "2,0": "win",
+        "2,1": "win",
+        "3,0": "win",
+        "3,1": "win",
+        "3,2": "win",
+        "4,0": "cur",
+        "4,1": "cur",
+        "4,2": "cur",
+        "4,3": "cur"
+       },
+       "rows": true,
+       "cols": true
+      }
+     ],
+     "vars": {
+      "i": 4,
+      "runs": 10
+     },
+     "ask": {
+      "q": "Now double N to 10. How many runs, roughly?",
+      "opts": [
+       "About twice as many",
+       "About four times as many",
+       "About 10 more"
+      ],
+      "a": 1,
+      "why": "With N = 10 it's 0 + 1 + ... + 9 = 45. The triangle gets twice as tall and twice as wide."
+     }
+    },
+    {
+     "note": "Doubling N took us from 10 runs to 45, roughly four times more. That's how N squared grows, so half a square is still O of N squared.",
+     "rows": [
+      {
+       "k": "bars",
+       "label": "runs for N = 5, 10, 20",
+       "cells": [
+        10,
+        45,
+        190
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "N = 5": 10,
+      "N = 10": 45,
+      "N = 20": 190
+     }
+    }
+   ]
+  },
+  {
+   "at": "Iteration examples: the common loop shapes",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int runs = 0;\n    for (int i = 1000; i > 1; i /= 2) runs++;\n    cout << runs;\n}",
+   "opts": [
+    "999",
+    "500",
+    "31",
+    "9"
+   ],
+   "a": 3,
+   "why": "i goes 1000, 500, 250, 125, 62, 31, 15, 7, 3, and then it's 1. That's 9 runs, close to log₂(1000) ≈ 10. Dividing i shrinks it far faster than subtracting: 500 would be `i -= 2`.",
+   "run": {}
+  },
+  {
+   "at": "Why we ignore lower-order terms and constants",
+   "type": "explore",
+   "scene": "growth"
+  },
+  {
+   "at": "Comparing two algorithms",
+   "type": "viz",
+   "algo": "growth",
+   "input": {
+    "n": 30
+   },
+   "say": "Here n is only 30. Notice which kinds of growth are still tiny, and which one has already exploded. Then change n and try again."
+  },
+  {
+   "at": "Limitations of Big O",
+   "type": "predict",
+   "q": "N is always at most 1000. Program A does 100 · N steps. Program B does 2 · N · log₂ N steps. Which one does less work at N = 1000?",
+   "opts": [
+    "A, because O(N) beats O(N log N)",
+    "B, by about five times",
+    "They're about equal"
+   ],
+   "a": 1,
+   "why": "log₂(1000) is about 10, so B does about 20,000 steps and A does 100,000. O(N) only promises to win once N is big enough, and here that would take log₂ N above 50."
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "Count factors in pairs",
+   "prompt": "Count the factors of `n` in about √n steps. Fill in when the loop keeps going, and when a factor is its own partner. Whole numbers only, no `sqrt`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long n = 36; int cnt = 0;",
+   "code": "for (long long i = 1; [[i * i <= n||i <= n / i||n >= i * i||n / i >= i]]; i++)\n    if (n % i == 0) {\n        if ([[i * i == n||n == i * i||i == n / i||n / i == i]]) cnt += 1;\n        else cnt += 2;\n    }",
+   "post": "cout << cnt; }",
+   "hint": "The smaller number of a pair is never bigger than √n. Square both sides of that.",
+   "why": "With `<` in the loop you'd miss the 6 in 36. Without the `if`, you'd count it twice."
+  },
+  {
+   "at": "The template",
+   "type": "predict",
+   "q": "Someone typed `<` instead of `<=` in the prime check. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nbool isPrime(long long n) {\n    if (n < 2) return false;\n    for (long long i = 2; i * i < n; i++)\n        if (n % i == 0) return false;\n    return true;\n}\nint main() {\n    cout << isPrime(47) << isPrime(48) << isPrime(49);\n}",
+   "opts": [
+    "100",
+    "101",
+    "111",
+    "001"
+   ],
+   "a": 1,
+   "why": "47 really is prime and 48 fails at 2. For 49 the loop stops after 6, because 7 · 7 < 49 is false, so it never tests the only divisor that matters. Squares of primes are the best test for this bug.",
+   "run": {}
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "How does the work grow?",
+   "say": "Think about the worst case for a big N. Read slowly, because one loop isn't always O(N).",
+   "bins": [
+    "O(log N)",
+    "O(√N)",
+    "O(N)",
+    "O(N²)"
+   ],
+   "items": [
+    [
+     "`for (long long i = 1; i * i <= N; i++)`",
+     1,
+     "It stops as soon as i passes √N. For a million, that's 1,000 rounds."
+    ],
+    [
+     "`for (int i = 0; i < N; i += 100)`",
+     2,
+     "It runs N / 100 times. That's faster, but if N doubles, the work still doubles."
+    ],
+    [
+     "`for (long long i = 0; i < N * N; i++)`",
+     3,
+     "There's only one loop, but it runs N² times. Count the rounds, not the loops."
+    ],
+    [
+     "Every player in a club plays every other player once",
+     3,
+     "That's N(N − 1) / 2 games. Drop the half and the smaller term."
+    ],
+    [
+     "Cut a rope of N centimetres in half again and again until it's shorter than 1",
+     0,
+     "Halving is very fast. Even a million centimetres takes only 20 cuts."
+    ],
+    [
+     "Look at every digit of the number N once",
+     0,
+     "Each digit removed divides N by 10. A number up to a billion has at most 10 digits."
+    ],
+    [
+     "Look for one name in an unsorted list of N names",
+     2,
+     "In the worst case it's the last one, or it isn't there."
+    ],
+    [
+     "Try every number up to √N as a divisor of N",
+     1,
+     "This is the trick from counting factors. The partners above √N come for free."
+    ]
+   ],
+   "why": "Ask what happens to the number of steps when N doubles. One more step means log N, twice as many means N, four times as many means N²."
+  }
+ ]
+}

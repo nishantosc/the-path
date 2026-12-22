@@ -1,9 +1,614 @@
-{ "items": [
-  {"at":"1. A routine for constructive problems","type":"predict","q":"Place the numbers 1..n around a **circle** so that every two neighbours have an odd sum. Try n = 3 and n = 4 on paper first. For which n (3 or more) is it impossible?","opts":["Every odd n","Every even n","None, it always works"],"a":0,"why":"An odd sum needs one even and one odd number, so the circle must alternate even, odd, even, odd. With an odd number of places the pattern doesn't close: two of the same kind meet at the join. In a straight line, odd n would be fine. The join is where patterns break."},
-  {"at":"2. Invariants and parity","type":"viz","algo":"custom","title":"Walking a minus sign","say":"A move flips the signs of two neighbours. Keep an eye on the number of negative values.","frames":[{"note":"Two numbers are negative here. We want everything positive.","rows":[{"k":"arr","label":"a","cells":[-2,3,5,-1],"st":{"0":"no","3":"no"},"ptr":{},"idx":true}],"vars":{"negatives":2},"ask":{"q":"One move flips two neighbours. How can the number of negatives change?","opts":["By 1","By 0 or 2","By any amount"],"a":1,"why":"One of each swaps roles, so the count stays. Two alike both change, so the count moves by 2. It can never change by 1."}},{"note":"Flip the pair at index 0 and 1. The minus moves one step to the right.","rows":[{"k":"arr","label":"a","cells":[2,-3,5,-1],"st":{"0":"cur","1":"cur","3":"no"},"ptr":{},"idx":true}],"vars":{"negatives":2}},{"note":"Flip index 1 and 2. It walks on.","rows":[{"k":"arr","label":"a","cells":[2,3,-5,-1],"st":{"1":"cur","2":"cur","3":"no"},"ptr":{},"idx":true}],"vars":{"negatives":2}},{"note":"Now two minus signs stand side by side. One more flip and both disappear.","rows":[{"k":"arr","label":"a","cells":[2,3,5,1],"st":{"0":"ok","1":"ok","2":"ok","3":"ok"},"ptr":{},"idx":true}],"vars":{"negatives":0}},{"note":"Next array: three negatives this time.","rows":[{"k":"arr","label":"a","cells":[-4,-1,6,-2],"st":{"0":"no","1":"no","3":"no"},"ptr":{},"idx":true}],"vars":{"negatives":3},"ask":{"q":"Can we make all of these positive?","opts":["Yes, with enough moves","No"],"a":1,"why":"3 is odd and 0 is even, and no move changes odd to even. However long you try, it can't happen."}},{"note":"The best we can do is remove a pair. One minus always survives. You can walk it wherever you like, but you can't lose it.","rows":[{"k":"arr","label":"a","cells":[4,1,6,-2],"st":{"0":"ok","1":"ok","3":"no"},"ptr":{},"idx":true}],"vars":{"negatives":1}}]},
-  {"at":"2. Invariants and parity","type":"predict","q":"Cut two **opposite corners** off an 8 × 8 chessboard. 62 squares are left. Can 31 dominoes, each covering two neighbouring squares, cover them all?","opts":["Yes, 62 is even and 31 · 2 = 62","No","Only if you may turn the dominoes"],"a":1,"why":"Look at the colours. A domino always covers one black and one white square, so 31 dominoes need 31 of each. Opposite corners have the same colour, so 30 of one and 32 of the other are left. The area matches, but the colours don't."},
-  {"at":"3. Interactive problems: the protocol","type":"viz","algo":"custom","title":"Where did my question go?","say":"Follow the question from your program to the judge. This program printed it with a plain newline, after the usual fast input lines that untie cin from cout.","frames":[{"note":"Your program prints a question: is x at least 50?","rows":[{"k":"mem","label":"three places","boxes":[{"label":"your program","value":"prints ? 50","st":"cur"},{"label":"output buffer","value":""},{"label":"judge","value":"waiting"}]}]},{"note":"The text lands in the output buffer first. Your program goes on and waits for a reply.","rows":[{"k":"mem","label":"three places","boxes":[{"label":"your program","value":"waiting for reply"},{"label":"output buffer","value":"? 50","st":"cur"},{"label":"judge","value":"waiting"}]}],"ask":{"q":"What happens next?","opts":["The judge answers","Nothing, both sides wait","The program crashes"],"a":1,"why":"The judge can't see your buffer. It's waiting for a question that hasn't been sent, and you're waiting for its answer."}},{"note":"Both wait until the time runs out. The verdict is Idleness limit exceeded, even though your logic is fine.","rows":[{"k":"mem","label":"three places","boxes":[{"label":"your program","value":"waiting for reply","st":"no"},{"label":"output buffer","value":"? 50","st":"no"},{"label":"judge","value":"waiting","st":"no"}]}]},{"note":"Now the same line with endl, or with a flush after it. The buffer is emptied right away.","rows":[{"k":"mem","label":"three places","boxes":[{"label":"your program","value":"prints, then flushes","st":"cur"},{"label":"output buffer","value":""},{"label":"judge","value":"gets ? 50","st":"cur"}]}]},{"note":"The judge replies, you read it, and the conversation goes on. Flush the final answer too.","rows":[{"k":"mem","label":"three places","boxes":[{"label":"your program","value":"reads >=","st":"ok"},{"label":"output buffer","value":""},{"label":"judge","value":"sent >=","st":"ok"}]}]}]},
-  {"at":"4. Interactive binary search","type":"predict","q":"A prize is in one of 81 boxes in a row. You name a block of boxes, and the judge replies **left of it**, **inside it** or **right of it**. What's the fewest questions that always suffice?","opts":["7","4","27"],"a":1,"why":"Three possible replies can split the candidates into three parts: 81, 27, 9, 3, 1. That's 4 questions. If you picked 7, you used halving, which fits yes/no replies. Count the possible replies before you compare with the budget."},
-  {"at":"Example A: a constructive problem, from small cases up","type":"type","title":"The zigzag","prompt":"Build 1, n, 2, n − 1, 3, … by taking from the small end, then from the large end, until nothing is left.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 5; vector<int> p;","code":"int lo = 1, hi = n;\nwhile (lo <= hi) {\n    p.push_back([[lo++]]);\n    if ([[lo <= hi||hi >= lo]])\n        p.push_back([[hi--]]);\n}","post":"for (int x : p) cout << x << ' '; }","hint":"Use a number and move the end in one go. For odd `n`, the last round has only one number left.","why":"Without the inner check, an odd `n` would add one number too many. Each jump goes from one end to the other of a range that shrinks by one, so all gaps differ."},
-  {"at":"Example B: an interactive binary search","type":"order","title":"Ask your way to x","prompt":"Find the hidden `x` in 1..n. `atLeast(m)` asks the judge whether `x >= m`. Finish by sending the answer.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nbool atLeast(long long m) { return 7 >= m; }\nint main(){ long long n = 10;","lines":["long long lo = 1, hi = n;","while (lo < hi) {","    long long mid = lo + (hi - lo + 1) / 2;","    if (atLeast(mid))","        lo = mid;","    else","        hi = mid - 1;","}","cout << \"! \" << lo << endl;"],"extra":["    long long mid = lo + (hi - lo) / 2;","        hi = mid;"],"post":"}","hint":"Test your loop on the range [6, 7]. Does every reply shrink it?","why":"`lo = mid` needs mid rounded up. Rounded down, the range [6, 7] asks about 6 forever and burns the whole budget."}
-] }
+{
+ "items": [
+  {
+   "at": "1. A routine for constructive problems",
+   "type": "predict",
+   "q": "Place the numbers 1..n around a **circle** so that every two neighbours have an odd sum. Try n = 3 and n = 4 on paper first. For which n (3 or more) is it impossible?",
+   "opts": [
+    "Every odd n",
+    "Every even n",
+    "None, it always works"
+   ],
+   "a": 0,
+   "why": "An odd sum needs one even and one odd number, so the circle must alternate even, odd, even, odd. With an odd number of places the pattern doesn't close: two of the same kind meet at the join. In a straight line, odd n would be fine. The join is where patterns break."
+  },
+  {
+   "at": "2. Invariants and parity",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Walking a minus sign",
+   "say": "A move flips the signs of two neighbours. Keep an eye on the number of negative values.",
+   "frames": [
+    {
+     "note": "Two numbers are negative here. We want everything positive.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        -2,
+        3,
+        5,
+        -1
+       ],
+       "st": {
+        "0": "no",
+        "3": "no"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "negatives": 2
+     },
+     "ask": {
+      "q": "One move flips two neighbours. How can the number of negatives change?",
+      "opts": [
+       "By 1",
+       "By 0 or 2",
+       "By any amount"
+      ],
+      "a": 1,
+      "why": "One of each swaps roles, so the count stays. Two alike both change, so the count moves by 2. It can never change by 1."
+     }
+    },
+    {
+     "note": "Flip the pair at index 0 and 1. The minus moves one step to the right.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        -3,
+        5,
+        -1
+       ],
+       "st": {
+        "0": "cur",
+        "1": "cur",
+        "3": "no"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "negatives": 2
+     }
+    },
+    {
+     "note": "Flip index 1 and 2. It walks on.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        3,
+        -5,
+        -1
+       ],
+       "st": {
+        "1": "cur",
+        "2": "cur",
+        "3": "no"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "negatives": 2
+     }
+    },
+    {
+     "note": "Now two minus signs stand side by side. One more flip and both disappear.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        2,
+        3,
+        5,
+        1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "negatives": 0
+     }
+    },
+    {
+     "note": "Next array: three negatives this time.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        -4,
+        -1,
+        6,
+        -2
+       ],
+       "st": {
+        "0": "no",
+        "1": "no",
+        "3": "no"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "negatives": 3
+     },
+     "ask": {
+      "q": "Can we make all of these positive?",
+      "opts": [
+       "Yes, with enough moves",
+       "No"
+      ],
+      "a": 1,
+      "why": "3 is odd and 0 is even, and no move changes odd to even. However long you try, it can't happen."
+     }
+    },
+    {
+     "note": "The best we can do is remove a pair. One minus always survives. You can walk it wherever you like, but you can't lose it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        4,
+        1,
+        6,
+        -2
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "3": "no"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "negatives": 1
+     }
+    }
+   ]
+  },
+  {
+   "at": "2. Invariants and parity",
+   "type": "predict",
+   "q": "Cut two **opposite corners** off an 8 × 8 chessboard. 62 squares are left. Can 31 dominoes, each covering two neighbouring squares, cover them all?",
+   "opts": [
+    "Yes, 62 is even and 31 · 2 = 62",
+    "No",
+    "Only if you may turn the dominoes"
+   ],
+   "a": 1,
+   "why": "Look at the colours. A domino always covers one black and one white square, so 31 dominoes need 31 of each. Opposite corners have the same colour, so 30 of one and 32 of the other are left. The area matches, but the colours don't."
+  },
+  {
+   "at": "3. Interactive problems: the protocol",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Where did my question go?",
+   "say": "Follow the question from your program to the judge. This program printed it with a plain newline, after the usual fast input lines that untie cin from cout.",
+   "frames": [
+    {
+     "note": "Your program prints a question: is x at least 50?",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "three places",
+       "boxes": [
+        {
+         "label": "your program",
+         "value": "prints ? 50",
+         "st": "cur"
+        },
+        {
+         "label": "output buffer",
+         "value": ""
+        },
+        {
+         "label": "judge",
+         "value": "waiting"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The text lands in the output buffer first. Your program goes on and waits for a reply.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "three places",
+       "boxes": [
+        {
+         "label": "your program",
+         "value": "waiting for reply"
+        },
+        {
+         "label": "output buffer",
+         "value": "? 50",
+         "st": "cur"
+        },
+        {
+         "label": "judge",
+         "value": "waiting"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What happens next?",
+      "opts": [
+       "The judge answers",
+       "Nothing, both sides wait",
+       "The program crashes"
+      ],
+      "a": 1,
+      "why": "The judge can't see your buffer. It's waiting for a question that hasn't been sent, and you're waiting for its answer."
+     }
+    },
+    {
+     "note": "Both wait until the time runs out. The verdict is Idleness limit exceeded, even though your logic is fine.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "three places",
+       "boxes": [
+        {
+         "label": "your program",
+         "value": "waiting for reply",
+         "st": "no"
+        },
+        {
+         "label": "output buffer",
+         "value": "? 50",
+         "st": "no"
+        },
+        {
+         "label": "judge",
+         "value": "waiting",
+         "st": "no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Now the same line with endl, or with a flush after it. The buffer is emptied right away.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "three places",
+       "boxes": [
+        {
+         "label": "your program",
+         "value": "prints, then flushes",
+         "st": "cur"
+        },
+        {
+         "label": "output buffer",
+         "value": ""
+        },
+        {
+         "label": "judge",
+         "value": "gets ? 50",
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The judge replies, you read it, and the conversation goes on. Flush the final answer too.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "three places",
+       "boxes": [
+        {
+         "label": "your program",
+         "value": "reads >=",
+         "st": "ok"
+        },
+        {
+         "label": "output buffer",
+         "value": ""
+        },
+        {
+         "label": "judge",
+         "value": "sent >=",
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "4. Interactive binary search",
+   "pos": "start",
+   "first": true,
+   "type": "lab",
+   "lab": "guess"
+  },
+  {
+   "at": "4. Interactive binary search",
+   "type": "predict",
+   "q": "A prize is in one of 81 boxes in a row. You name a block of boxes, and the judge replies **left of it**, **inside it** or **right of it**. What's the fewest questions that always suffice?",
+   "opts": [
+    "7",
+    "4",
+    "27"
+   ],
+   "a": 1,
+   "why": "Three possible replies can split the candidates into three parts: 81, 27, 9, 3, 1. That's 4 questions. If you picked 7, you used halving, which fits yes/no replies. Count the possible replies before you compare with the budget."
+  },
+  {
+   "at": "Example A: a constructive problem, from small cases up",
+   "type": "type",
+   "title": "The zigzag",
+   "prompt": "Build 1, n, 2, n − 1, 3, … by taking from the small end, then from the large end, until nothing is left.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 5; vector<int> p;",
+   "code": "int lo = 1, hi = n;\nwhile (lo <= hi) {\n    p.push_back([[lo++]]);\n    if ([[lo <= hi||hi >= lo]])\n        p.push_back([[hi--]]);\n}",
+   "post": "for (int x : p) cout << x << ' '; }",
+   "hint": "Use a number and move the end in one go. For odd `n`, the last round has only one number left.",
+   "why": "Without the inner check, an odd `n` would add one number too many. Each jump goes from one end to the other of a range that shrinks by one, so all gaps differ."
+  },
+  {
+   "at": "Example B: an interactive binary search",
+   "type": "order",
+   "title": "Ask your way to x",
+   "prompt": "Find the hidden `x` in 1..n. `atLeast(m)` asks the judge whether `x >= m`. Finish by sending the answer.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nbool atLeast(long long m) { return 7 >= m; }\nint main(){ long long n = 10;",
+   "lines": [
+    "long long lo = 1, hi = n;",
+    "while (lo < hi) {",
+    "    long long mid = lo + (hi - lo + 1) / 2;",
+    "    if (atLeast(mid))",
+    "        lo = mid;",
+    "    else",
+    "        hi = mid - 1;",
+    "}",
+    "cout << \"! \" << lo << endl;"
+   ],
+   "extra": [
+    "    long long mid = lo + (hi - lo) / 2;",
+    "        hi = mid;"
+   ],
+   "post": "}",
+   "hint": "Test your loop on the range [6, 7]. Does every reply shrink it?",
+   "why": "`lo = mid` needs mid rounded up. Rounded down, the range [6, 7] asks about 6 forever and burns the whole budget."
+  },
+  {
+   "at": "Example B: an interactive binary search",
+   "type": "trace",
+   "title": "Seven questions for a hundred numbers",
+   "say": "The hidden number x is 37. Play both sides: atLeast asks whether x is at least mid.",
+   "code": "int lo = 1, hi = n;\nwhile (lo < hi) {\n    int mid = (lo + hi + 1) / 2;\n    if (atLeast(mid)) {\n        lo = mid;\n    } else {\n        hi = mid - 1;\n    }\n}\ncout << lo;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nbool atLeast(int m) { return 37 >= m; }\nint main() {\n    int n = 100;\n",
+   "post": "}\n",
+   "watch": {
+    "3": [
+     "lo",
+     "hi"
+    ],
+    "4": [
+     "lo",
+     "hi",
+     "mid"
+    ],
+    "10": [
+     "lo"
+    ]
+   },
+   "ask": [
+    "lo",
+    "hi",
+    "mid"
+   ],
+   "why": "Seven questions, and 2⁷ = 128 is the first power of two that covers 100 numbers. Look at the last round: lo is 36 and hi is 37. Rounding up asks about 37. Without the + 1, mid would be 36, a yes would set lo to 36 again, and the loop would never end.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "lo": "1",
+      "hi": "100"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "1",
+      "hi": "100",
+      "mid": "51"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "lo": "1",
+      "hi": "50"
+     },
+     "ask": "hi"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "1",
+      "hi": "50",
+      "mid": "26"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "lo": "26",
+      "hi": "50"
+     },
+     "ask": "lo"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "26",
+      "hi": "50",
+      "mid": "38"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "lo": "26",
+      "hi": "37"
+     },
+     "ask": "hi"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "26",
+      "hi": "37",
+      "mid": "32"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "lo": "32",
+      "hi": "37"
+     },
+     "ask": "lo"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "32",
+      "hi": "37",
+      "mid": "35"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "lo": "35",
+      "hi": "37"
+     },
+     "ask": "lo"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "35",
+      "hi": "37",
+      "mid": "36"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 3,
+     "v": {
+      "lo": "36",
+      "hi": "37"
+     },
+     "ask": "lo"
+    },
+    {
+     "l": 4,
+     "v": {
+      "lo": "36",
+      "hi": "37",
+      "mid": "37"
+     },
+     "ask": "mid"
+    },
+    {
+     "l": 10,
+     "v": {
+      "lo": "37"
+     },
+     "ask": "lo"
+    }
+   ],
+   "stamp": 367
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Possible or impossible?",
+   "say": "Before you build anything, find out whether it can work. Try to find a construction, or something that never changes.",
+   "bins": [
+    "It can be done",
+    "Impossible"
+   ],
+   "items": [
+    [
+     "Cover a 5 × 5 board with dominoes.",
+     1,
+     "A domino covers 2 squares, and 25 is odd. One square always stays open."
+    ],
+    [
+     "Cut away two **neighbouring** corners of a 6 × 6 board, then cover the rest with dominoes.",
+     0,
+     "Neighbouring corners of a 6 × 6 board have different colours, so 17 dark and 17 light squares remain. Fill the short row with 2 lying dominoes and the other five rows with 3 each."
+    ],
+    [
+     "Write 1 to 3 in a row so that neighbours always differ by at least 2.",
+     1,
+     "The 2 differs from both 1 and 3 by only 1, so it can't have any neighbour."
+    ],
+    [
+     "Write 1 to 4 in a row so that neighbours always differ by at least 2.",
+     0,
+     "2 4 1 3 works. One size bigger, and the impossible becomes possible, which is why you test several small cases."
+    ],
+    [
+     "Ten lamps are off. Each move flips exactly 2 lamps. Reach a state with exactly 5 lamps on.",
+     1,
+     "A flip of 2 changes the number of lit lamps by −2, 0 or +2. It starts even, so it stays even."
+    ],
+    [
+     "Seven cups stand upside down. Each move turns exactly 3 cups. Get all seven upright.",
+     0,
+     "Turn cups 1 2 3, then 1 4 5, then 1 6 7. Cup 1 is turned three times, the others once. The parity fits: 9 turns for 7 cups."
+    ],
+    [
+     "Split the numbers 1 to 6 into two groups with equal sums.",
+     1,
+     "They add up to 21, and an odd total can't be halved."
+    ],
+    [
+     "Split the numbers 1 to 7 into two groups with equal sums.",
+     0,
+     "The total is 28, and 7 + 6 + 1 = 14."
+    ]
+   ],
+   "why": "To show “possible”, one construction is enough. To show “impossible”, failed attempts prove nothing: you need a reason that covers every attempt, and parity is the first one to try."
+  }
+ ]
+}

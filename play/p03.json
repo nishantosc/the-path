@@ -1,9 +1,1045 @@
-{ "items": [
-  {"at":"2D prefix sums: where the formula comes from","type":"viz","algo":"prefix2d","say":"Watch the top-left block. It gets removed along with both strips, so one copy has to come back."},
-  {"at":"2D prefix sums: where the formula comes from","type":"type","title":"The four corners","prompt":"Return the sum of the rectangle from (r1, c1) to (r2, c2), both included. Subtract the strip above, then the strip to the left, then repair the overlap.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nlong long P[11][11];\nlong long sum(int r1, int c1, int r2, int c2) {","code":"return P[r2][c2]\n     - [[P[r1 - 1][c2]]]     // strip above\n     - [[P[r2][c1 - 1]]]     // strip to the left\n     + [[P[r1 - 1][c1 - 1]]];","post":"}\nint main(){ cout << sum(1, 1, 2, 2); }","hint":"The strip above ends in row r1 − 1 but still reaches all the way to column c2.","why":"Each strip starts at the corner (1, 1), so both contain the top-left block. That's why the last term is a plus."},
-  {"at":"2D difference arrays: the same idea, backwards","type":"viz","algo":"custom","title":"Fencing in one rectangle","say":"We want a 1 only in rows 2 to 3 and columns 2 to 3. The grid shows what the final sweep would give after each mark.","frames":[{"note":"One mark at row 2, column 2. After the prefix sum it spreads right and down, much too far.","rows":[{"k":"grid","label":"result so far","cells":[[0,0,0,0],[0,1,1,1],[0,1,1,1],[0,1,1,1]],"st":{"1,1":"cur","1,2":"ok","2,1":"ok","2,2":"ok","1,3":"no","2,3":"no","3,1":"no","3,2":"no","3,3":"no"},"rows":[1,2,3,4],"cols":[1,2,3,4]}],"vars":{"D[2][2]":"+1"},"ask":{"q":"Which mark clears the extra cells in column 4?","opts":["-1 at row 2, column 3","-1 at row 2, column 4","-1 at row 4, column 2"],"a":1,"why":"Column 3 still belongs to the rectangle. The switch-off goes one step past it, at c2 + 1."}},{"note":"Minus 1 at row 2, column 4 switches off everything to the right.","rows":[{"k":"grid","label":"result so far","cells":[[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0]],"st":{"1,3":"cur","3,1":"no","3,2":"no"},"rows":[1,2,3,4],"cols":[1,2,3,4]}],"vars":{"D[2][2]":"+1","D[2][4]":"-1"},"ask":{"q":"Next comes -1 at row 4, column 2. What will the corner cell (4, 4) show?","opts":["0","1","-1"],"a":2,"why":"The first switch-off already brought it to 0. The second one reaches it too and pushes it below."}},{"note":"The bottom row is clean, but the corner was switched off twice. It shows minus 1.","rows":[{"k":"grid","label":"result so far","cells":[[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,-1]],"st":{"3,1":"cur","3,3":"no"},"rows":[1,2,3,4],"cols":[1,2,3,4]}],"vars":{"D[2][2]":"+1","D[2][4]":"-1","D[4][2]":"-1"}},{"note":"Plus 1 on that corner repairs it. Four marks, whatever the size of the rectangle.","rows":[{"k":"grid","label":"result so far","cells":[[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0]],"st":{"1,1":"ok","1,2":"ok","2,1":"ok","2,2":"ok","3,3":"cur"},"rows":[1,2,3,4],"cols":[1,2,3,4]}],"vars":{"D[2][2]":"+1","D[2][4]":"-1","D[4][2]":"-1","D[4][4]":"+1"}}]},
-  {"at":"The sweep line: stop only where something changes","type":"viz","algo":"custom","title":"Three lamps on a road","say":"S is a start, E is an end. Watch how we jump from event to event and never look at the positions in between.","frames":[{"note":"Three closed segments give six events, sorted by position. Nothing is active yet.","rows":[{"k":"grid","label":"lamps","cells":[["█","█","█","","","",""],["","","█","█","█","█","█"],["","","","█","█","",""]],"st":{},"rows":["[2,5]","[4,9]","[5,7]"],"cols":["2-3","3-4","4-5","5-6","6-7","7-8","8-9"]},{"k":"arr","label":"events","cells":["2 S","4 S","5 S","5 E","7 E","9 E"],"st":{},"ptr":{}}],"vars":{"active":0,"lit":0,"best":0}},{"note":"At 2 the first lamp starts. Active becomes 1.","rows":[{"k":"grid","label":"lamps","cells":[["█","█","█","","","",""],["","","█","█","█","█","█"],["","","","█","█","",""]],"st":{},"rows":["[2,5]","[4,9]","[5,7]"],"cols":["2-3","3-4","4-5","5-6","6-7","7-8","8-9"]},{"k":"arr","label":"events","cells":["2 S","4 S","5 S","5 E","7 E","9 E"],"st":{"0":"cur"},"ptr":{}}],"vars":{"active":1,"lit":0,"best":1}},{"note":"We jump to 4. The gap from 2 to 4 had one lamp over it, so 2 more units are lit. Then the second lamp starts.","rows":[{"k":"grid","label":"lamps","cells":[["█","█","█","","","",""],["","","█","█","█","█","█"],["","","","█","█","",""]],"st":{"0,0":"cur","1,0":"cur","2,0":"cur","0,1":"cur","1,1":"cur","2,1":"cur"},"rows":["[2,5]","[4,9]","[5,7]"],"cols":["2-3","3-4","4-5","5-6","6-7","7-8","8-9"]},{"k":"arr","label":"events","cells":["2 S","4 S","5 S","5 E","7 E","9 E"],"st":{"0":"dim","1":"cur"},"ptr":{}}],"vars":{"active":2,"lit":2,"best":2},"ask":{"q":"At position 5 one lamp starts and another ends. Both segments include the point 5. Which event goes first?","opts":["The end","The start","It makes no difference"],"a":1,"why":"All three lamps shine on point 5. Handle the end first and active never reaches 3."}},{"note":"The start at 5 goes first. The gap from 4 to 5 adds 1, and active reaches 3. That's the best we'll see.","rows":[{"k":"grid","label":"lamps","cells":[["█","█","█","","","",""],["","","█","█","█","█","█"],["","","","█","█","",""]],"st":{"0,2":"cur","1,2":"cur","2,2":"cur"},"rows":["[2,5]","[4,9]","[5,7]"],"cols":["2-3","3-4","4-5","5-6","6-7","7-8","8-9"]},{"k":"arr","label":"events","cells":["2 S","4 S","5 S","5 E","7 E","9 E"],"st":{"0":"dim","1":"dim","2":"cur"},"ptr":{}}],"vars":{"active":3,"lit":3,"best":3}},{"note":"Now the end at 5. The gap from 5 to 5 has length 0, so nothing is added.","rows":[{"k":"grid","label":"lamps","cells":[["█","█","█","","","",""],["","","█","█","█","█","█"],["","","","█","█","",""]],"st":{},"rows":["[2,5]","[4,9]","[5,7]"],"cols":["2-3","3-4","4-5","5-6","6-7","7-8","8-9"]},{"k":"arr","label":"events","cells":["2 S","4 S","5 S","5 E","7 E","9 E"],"st":{"0":"dim","1":"dim","2":"dim","3":"cur"},"ptr":{}}],"vars":{"active":2,"lit":3,"best":3}},{"note":"Ends at 7 and at 9 close the last two gaps, 2 units each. In total 7 units are lit, with at most 3 lamps on one point.","rows":[{"k":"grid","label":"lamps","cells":[["█","█","█","","","",""],["","","█","█","█","█","█"],["","","","█","█","",""]],"st":{"0,3":"cur","1,3":"cur","2,3":"cur","0,4":"cur","1,4":"cur","2,4":"cur","0,5":"cur","1,5":"cur","2,5":"cur","0,6":"cur","1,6":"cur","2,6":"cur"},"rows":["[2,5]","[4,9]","[5,7]"],"cols":["2-3","3-4","4-5","5-6","6-7","7-8","8-9"]},{"k":"arr","label":"events","cells":["2 S","4 S","5 S","5 E","7 E","9 E"],"st":{"0":"dim","1":"dim","2":"dim","3":"dim","4":"cur","5":"cur"},"ptr":{}}],"vars":{"active":0,"lit":7,"best":3}}]},
-  {"at":"The sweep line: stop only where something changes","type":"predict","q":"A hotel wants the fewest rooms it needs. A guest who leaves on day 5 frees the room for a guest arriving on day 5. At equal days, which event do you process first?","opts":["Arrivals, as with the lamps","Departures","Either, the maximum is the same"],"a":1,"why":"The room is free again on the day of departure, so a stay is half-open: [arrive, leave). Arrivals first would count both guests at once and ask for a room too many. Read the statement for what happens at the touching point, then pick the order."},
-  {"at":"Worked example","type":"order","title":"The sweep loop","prompt":"Events are sorted pairs (x, type), type 0 for a start. First settle the gap behind you: add its length, then move `prevX`. Only then apply the event.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<pair<long long,int>> ev = {{1,0},{4,1}}; long long len = 0, prevX = 0; int active = 0, best = 0;","lines":["for (auto [x, type] : ev) {","    if (active > 0) len += x - prevX;","    prevX = x;","    if (type == 0) best = max(best, ++active);","    else active--;","}"],"extra":["    if (active >= 0) len += x - prevX;"],"post":"cout << len << best; }","hint":"The gap belongs to the value `active` had before this event.","why":"`active` still describes the stretch we just crossed, so we use it before changing it. With `>= 0`, dark stretches would count as lit."},
-  {"at":"How to recognize these","type":"predict","q":"A 1000 × 1000 grid gets 10⁵ operations in mixed order: \"add v to this rectangle\" and \"print the sum of that rectangle\". Which tool from this lesson does it?","opts":["2D prefix sums","2D difference array","Neither one as it stands","Sweep line over the rows"],"a":2,"why":"Prefix sums need a grid that no longer changes. A difference array gives its values only after a full pass at the end. When updates and questions alternate you'd rebuild 10⁶ cells again and again. That needs a structure like the Fenwick tree, which comes in p04."}
-] }
+{
+ "items": [
+  {
+   "at": "2D prefix sums: where the formula comes from",
+   "type": "viz",
+   "algo": "prefix2d",
+   "say": "Watch the top-left block. It gets removed along with both strips, so one copy has to come back."
+  },
+  {
+   "at": "2D prefix sums: where the formula comes from",
+   "type": "type",
+   "title": "The four corners",
+   "prompt": "Return the sum of the rectangle from (r1, c1) to (r2, c2), both included. Subtract the strip above, then the strip to the left, then repair the overlap.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nlong long P[11][11];\nlong long sum(int r1, int c1, int r2, int c2) {",
+   "code": "return P[r2][c2]\n     - [[P[r1 - 1][c2]]]     // strip above\n     - [[P[r2][c1 - 1]]]     // strip to the left\n     + [[P[r1 - 1][c1 - 1]]];",
+   "post": "}\nint main(){ cout << sum(1, 1, 2, 2); }",
+   "hint": "The strip above ends in row r1 − 1 but still reaches all the way to column c2.",
+   "why": "Each strip starts at the corner (1, 1), so both contain the top-left block. That's why the last term is a plus."
+  },
+  {
+   "at": "2D prefix sums: where the formula comes from",
+   "type": "lab",
+   "lab": "prefix2d"
+  },
+  {
+   "at": "2D difference arrays: the same idea, backwards",
+   "type": "lab",
+   "lab": "diff",
+   "pos": "start",
+   "say": "A short warm-up in one dimension. The 2D version uses the same two marks, once per direction."
+  },
+  {
+   "at": "2D difference arrays: the same idea, backwards",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Fencing in one rectangle",
+   "say": "We want a 1 only in rows 2 to 3 and columns 2 to 3. The grid shows what the final sweep would give after each mark.",
+   "frames": [
+    {
+     "note": "One mark at row 2, column 2. After the prefix sum it spreads right and down, much too far.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "result so far",
+       "cells": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         1
+        ],
+        [
+         0,
+         1,
+         1,
+         1
+        ],
+        [
+         0,
+         1,
+         1,
+         1
+        ]
+       ],
+       "st": {
+        "1,1": "cur",
+        "1,2": "ok",
+        "2,1": "ok",
+        "2,2": "ok",
+        "1,3": "no",
+        "2,3": "no",
+        "3,1": "no",
+        "3,2": "no",
+        "3,3": "no"
+       },
+       "rows": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "cols": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "vars": {
+      "D[2][2]": "+1"
+     },
+     "ask": {
+      "q": "Which mark clears the extra cells in column 4?",
+      "opts": [
+       "-1 at row 2, column 3",
+       "-1 at row 2, column 4",
+       "-1 at row 4, column 2"
+      ],
+      "a": 1,
+      "why": "Column 3 still belongs to the rectangle. The switch-off goes one step past it, at c2 + 1."
+     }
+    },
+    {
+     "note": "Minus 1 at row 2, column 4 switches off everything to the right.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "result so far",
+       "cells": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         0
+        ]
+       ],
+       "st": {
+        "1,3": "cur",
+        "3,1": "no",
+        "3,2": "no"
+       },
+       "rows": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "cols": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "vars": {
+      "D[2][2]": "+1",
+      "D[2][4]": "-1"
+     },
+     "ask": {
+      "q": "Next comes -1 at row 4, column 2. What will the corner cell (4, 4) show?",
+      "opts": [
+       "0",
+       "1",
+       "-1"
+      ],
+      "a": 2,
+      "why": "The first switch-off already brought it to 0. The second one reaches it too and pushes it below."
+     }
+    },
+    {
+     "note": "The bottom row is clean, but the corner was switched off twice. It shows minus 1.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "result so far",
+       "cells": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         -1
+        ]
+       ],
+       "st": {
+        "3,1": "cur",
+        "3,3": "no"
+       },
+       "rows": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "cols": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "vars": {
+      "D[2][2]": "+1",
+      "D[2][4]": "-1",
+      "D[4][2]": "-1"
+     }
+    },
+    {
+     "note": "Plus 1 on that corner repairs it. Four marks, whatever the size of the rectangle.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "result so far",
+       "cells": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "st": {
+        "1,1": "ok",
+        "1,2": "ok",
+        "2,1": "ok",
+        "2,2": "ok",
+        "3,3": "cur"
+       },
+       "rows": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "cols": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "vars": {
+      "D[2][2]": "+1",
+      "D[2][4]": "-1",
+      "D[4][2]": "-1",
+      "D[4][4]": "+1"
+     }
+    }
+   ]
+  },
+  {
+   "at": "The sweep line: stop only where something changes",
+   "type": "explore",
+   "scene": "sweep",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "The sweep line: stop only where something changes",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Three lamps on a road",
+   "say": "S is a start, E is an end. Watch how we jump from event to event and never look at the positions in between.",
+   "frames": [
+    {
+     "note": "Three closed segments give six events, sorted by position. Nothing is active yet.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "lamps",
+       "cells": [
+        [
+         "█",
+         "█",
+         "█",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "█",
+         "█",
+         "█",
+         "█",
+         "█"
+        ],
+        [
+         "",
+         "",
+         "",
+         "█",
+         "█",
+         "",
+         ""
+        ]
+       ],
+       "st": {},
+       "rows": [
+        "[2,5]",
+        "[4,9]",
+        "[5,7]"
+       ],
+       "cols": [
+        "2-3",
+        "3-4",
+        "4-5",
+        "5-6",
+        "6-7",
+        "7-8",
+        "8-9"
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "events",
+       "cells": [
+        "2 S",
+        "4 S",
+        "5 S",
+        "5 E",
+        "7 E",
+        "9 E"
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "active": 0,
+      "lit": 0,
+      "best": 0
+     }
+    },
+    {
+     "note": "At 2 the first lamp starts. Active becomes 1.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "lamps",
+       "cells": [
+        [
+         "█",
+         "█",
+         "█",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "█",
+         "█",
+         "█",
+         "█",
+         "█"
+        ],
+        [
+         "",
+         "",
+         "",
+         "█",
+         "█",
+         "",
+         ""
+        ]
+       ],
+       "st": {},
+       "rows": [
+        "[2,5]",
+        "[4,9]",
+        "[5,7]"
+       ],
+       "cols": [
+        "2-3",
+        "3-4",
+        "4-5",
+        "5-6",
+        "6-7",
+        "7-8",
+        "8-9"
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "events",
+       "cells": [
+        "2 S",
+        "4 S",
+        "5 S",
+        "5 E",
+        "7 E",
+        "9 E"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "active": 1,
+      "lit": 0,
+      "best": 1
+     }
+    },
+    {
+     "note": "We jump to 4. The gap from 2 to 4 had one lamp over it, so 2 more units are lit. Then the second lamp starts.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "lamps",
+       "cells": [
+        [
+         "█",
+         "█",
+         "█",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "█",
+         "█",
+         "█",
+         "█",
+         "█"
+        ],
+        [
+         "",
+         "",
+         "",
+         "█",
+         "█",
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "0,0": "cur",
+        "1,0": "cur",
+        "2,0": "cur",
+        "0,1": "cur",
+        "1,1": "cur",
+        "2,1": "cur"
+       },
+       "rows": [
+        "[2,5]",
+        "[4,9]",
+        "[5,7]"
+       ],
+       "cols": [
+        "2-3",
+        "3-4",
+        "4-5",
+        "5-6",
+        "6-7",
+        "7-8",
+        "8-9"
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "events",
+       "cells": [
+        "2 S",
+        "4 S",
+        "5 S",
+        "5 E",
+        "7 E",
+        "9 E"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "active": 2,
+      "lit": 2,
+      "best": 2
+     },
+     "ask": {
+      "q": "At position 5 one lamp starts and another ends. Both segments include the point 5. Which event goes first?",
+      "opts": [
+       "The end",
+       "The start",
+       "It makes no difference"
+      ],
+      "a": 1,
+      "why": "All three lamps shine on point 5. Handle the end first and active never reaches 3."
+     }
+    },
+    {
+     "note": "The start at 5 goes first. The gap from 4 to 5 adds 1, and active reaches 3. That's the best we'll see.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "lamps",
+       "cells": [
+        [
+         "█",
+         "█",
+         "█",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "█",
+         "█",
+         "█",
+         "█",
+         "█"
+        ],
+        [
+         "",
+         "",
+         "",
+         "█",
+         "█",
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "0,2": "cur",
+        "1,2": "cur",
+        "2,2": "cur"
+       },
+       "rows": [
+        "[2,5]",
+        "[4,9]",
+        "[5,7]"
+       ],
+       "cols": [
+        "2-3",
+        "3-4",
+        "4-5",
+        "5-6",
+        "6-7",
+        "7-8",
+        "8-9"
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "events",
+       "cells": [
+        "2 S",
+        "4 S",
+        "5 S",
+        "5 E",
+        "7 E",
+        "9 E"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "active": 3,
+      "lit": 3,
+      "best": 3
+     }
+    },
+    {
+     "note": "Now the end at 5. The gap from 5 to 5 has length 0, so nothing is added.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "lamps",
+       "cells": [
+        [
+         "█",
+         "█",
+         "█",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "█",
+         "█",
+         "█",
+         "█",
+         "█"
+        ],
+        [
+         "",
+         "",
+         "",
+         "█",
+         "█",
+         "",
+         ""
+        ]
+       ],
+       "st": {},
+       "rows": [
+        "[2,5]",
+        "[4,9]",
+        "[5,7]"
+       ],
+       "cols": [
+        "2-3",
+        "3-4",
+        "4-5",
+        "5-6",
+        "6-7",
+        "7-8",
+        "8-9"
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "events",
+       "cells": [
+        "2 S",
+        "4 S",
+        "5 S",
+        "5 E",
+        "7 E",
+        "9 E"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "active": 2,
+      "lit": 3,
+      "best": 3
+     }
+    },
+    {
+     "note": "Ends at 7 and at 9 close the last two gaps, 2 units each. In total 7 units are lit, with at most 3 lamps on one point.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "lamps",
+       "cells": [
+        [
+         "█",
+         "█",
+         "█",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "█",
+         "█",
+         "█",
+         "█",
+         "█"
+        ],
+        [
+         "",
+         "",
+         "",
+         "█",
+         "█",
+         "",
+         ""
+        ]
+       ],
+       "st": {
+        "0,3": "cur",
+        "1,3": "cur",
+        "2,3": "cur",
+        "0,4": "cur",
+        "1,4": "cur",
+        "2,4": "cur",
+        "0,5": "cur",
+        "1,5": "cur",
+        "2,5": "cur",
+        "0,6": "cur",
+        "1,6": "cur",
+        "2,6": "cur"
+       },
+       "rows": [
+        "[2,5]",
+        "[4,9]",
+        "[5,7]"
+       ],
+       "cols": [
+        "2-3",
+        "3-4",
+        "4-5",
+        "5-6",
+        "6-7",
+        "7-8",
+        "8-9"
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "events",
+       "cells": [
+        "2 S",
+        "4 S",
+        "5 S",
+        "5 E",
+        "7 E",
+        "9 E"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "cur",
+        "5": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "active": 0,
+      "lit": 7,
+      "best": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "The sweep line: stop only where something changes",
+   "type": "predict",
+   "q": "A hotel wants the fewest rooms it needs. A guest who leaves on day 5 frees the room for a guest arriving on day 5. At equal days, which event do you process first?",
+   "opts": [
+    "Arrivals, as with the lamps",
+    "Departures",
+    "Either, the maximum is the same"
+   ],
+   "a": 1,
+   "why": "The room is free again on the day of departure, so a stay is half-open: [arrive, leave). Arrivals first would count both guests at once and ask for a room too many. Read the statement for what happens at the touching point, then pick the order."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "The sweep loop",
+   "prompt": "Events are sorted pairs (x, type), type 0 for a start. First settle the gap behind you: add its length, then move `prevX`. Only then apply the event.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<pair<long long,int>> ev = {{1,0},{4,1}}; long long len = 0, prevX = 0; int active = 0, best = 0;",
+   "lines": [
+    "for (auto [x, type] : ev) {",
+    "    if (active > 0) len += x - prevX;",
+    "    prevX = x;",
+    "    if (type == 0) best = max(best, ++active);",
+    "    else active--;",
+    "}"
+   ],
+   "extra": [
+    "    if (active >= 0) len += x - prevX;"
+   ],
+   "post": "cout << len << best; }",
+   "hint": "The gap belongs to the value `active` had before this event.",
+   "why": "`active` still describes the stretch we just crossed, so we use it before changing it. With `>= 0`, dark stretches would count as lit."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Sweep three lamps",
+   "say": "The segments are [1, 3], [3, 5] and [8, 9]. Each event is a pair (x, type), where 0 means start and 1 means end.",
+   "code": "for (auto [x, type] : ev) {\n    if (active > 0) len += x - prevX;\n    prevX = x;\n    if (type == 0) best = max(best, ++active);\n    else active--;\n}\ncout << len << \" \" << best;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<pair<int,int>> ev = {{1,0},{3,0},{3,1},{5,1},{8,0},{9,1}};\n    int active = 0, best = 0, len = 0, prevX = 0;",
+   "post": "}",
+   "watch": {
+    "2": [
+     "ev",
+     "x",
+     "type",
+     "prevX",
+     "active",
+     "len",
+     "best"
+    ],
+    "3": [
+     "ev",
+     "x",
+     "type",
+     "prevX",
+     "active",
+     "len",
+     "best"
+    ],
+    "7": [
+     "len",
+     "best"
+    ]
+   },
+   "ask": [
+    "active",
+    "len",
+    "best"
+   ],
+   "why": "The gap from 5 to 8 adds nothing, because no lamp is active there. And at x = 3 the start came first, so `active` reached 2 on the touching point.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "1",
+      "type": "0",
+      "prevX": "0",
+      "active": "0",
+      "len": "0",
+      "best": "0"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "1",
+      "type": "0",
+      "prevX": "0",
+      "active": "0",
+      "len": "0",
+      "best": "0"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "3",
+      "type": "0",
+      "prevX": "1",
+      "active": "1",
+      "len": "0",
+      "best": "1"
+     },
+     "ask": "active"
+    },
+    {
+     "l": 3,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "3",
+      "type": "0",
+      "prevX": "1",
+      "active": "1",
+      "len": "2",
+      "best": "1"
+     },
+     "ask": "len"
+    },
+    {
+     "l": 2,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "3",
+      "type": "1",
+      "prevX": "3",
+      "active": "2",
+      "len": "2",
+      "best": "2"
+     },
+     "ask": "active"
+    },
+    {
+     "l": 3,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "3",
+      "type": "1",
+      "prevX": "3",
+      "active": "2",
+      "len": "2",
+      "best": "2"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "5",
+      "type": "1",
+      "prevX": "3",
+      "active": "1",
+      "len": "2",
+      "best": "2"
+     },
+     "ask": "active"
+    },
+    {
+     "l": 3,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "5",
+      "type": "1",
+      "prevX": "3",
+      "active": "1",
+      "len": "4",
+      "best": "2"
+     },
+     "ask": "len"
+    },
+    {
+     "l": 2,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "8",
+      "type": "0",
+      "prevX": "5",
+      "active": "0",
+      "len": "4",
+      "best": "2"
+     },
+     "ask": "active"
+    },
+    {
+     "l": 3,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "8",
+      "type": "0",
+      "prevX": "5",
+      "active": "0",
+      "len": "4",
+      "best": "2"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "9",
+      "type": "1",
+      "prevX": "8",
+      "active": "1",
+      "len": "4",
+      "best": "2"
+     },
+     "ask": "active"
+    },
+    {
+     "l": 3,
+     "v": {
+      "ev": "(1, 0) (3, 0) (3, 1) (5, 1) (8, 0) (9, 1)",
+      "x": "9",
+      "type": "1",
+      "prevX": "8",
+      "active": "1",
+      "len": "5",
+      "best": "2"
+     },
+     "ask": "len"
+    },
+    {
+     "l": 7,
+     "v": {
+      "len": "5",
+      "best": "2"
+     }
+    }
+   ],
+   "stamp": 507
+  },
+  {
+   "at": "How to recognize these",
+   "type": "predict",
+   "q": "A 1000 × 1000 grid gets 10⁵ operations in mixed order: \"add v to this rectangle\" and \"print the sum of that rectangle\". Which tool from this lesson does it?",
+   "opts": [
+    "2D prefix sums",
+    "2D difference array",
+    "Neither one as it stands",
+    "Sweep line over the rows"
+   ],
+   "a": 2,
+   "why": "Prefix sums need a grid that no longer changes. A difference array gives its values only after a full pass at the end. When updates and questions alternate you'd rebuild 10⁶ cells again and again. That needs a structure like the Fenwick tree, which comes in p04."
+  }
+ ]
+}

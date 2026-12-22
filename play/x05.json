@@ -1,11 +1,1804 @@
-{ "items": [
-  {"at":"1. Read the constraints first: small n means exponential is fine","type":"predict","q":"There are 9 cities, and you want the cheapest order to visit all of them. You plan to try every order. How many orders is that?","opts":["81","512","About 363 thousand","About 4 billion"],"a":2,"why":"Orders are permutations, so it's 9! = 362,880. That's tiny for a computer. 512 is 2⁹, which counts subsets: which cities you pick, not the order you visit them in."},
-  {"at":"2. The bitmask loop: all subsets without recursion","type":"predict","q":"One mask, one subset. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {5, 8, 2, 7};\n    int mask = 10, sum = 0;   // 10 is 1010 in binary\n    for (int i = 0; i < 4; i++)\n        if ((mask >> i) & 1) sum += a[i];\n    cout << sum;\n}","opts":["7","15","22","10"],"a":1,"why":"Bit 0 is the **rightmost** bit. In 1010, bits 1 and 3 are on, so we add a[1] + a[3] = 8 + 7. If you got 7, you read the bits from left to right.","run":{}},
-  {"at":"2. The bitmask loop: all subsets without recursion","type":"type","title":"Two bit tricks for your fingers","prompt":"Go through every subset of `n` items. For each one, add up the items whose bit is on.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3; vector<int> a = {1,2,3}; long long best = 0;","code":"for (int mask = 0; mask < [[(1 << n)||1 << n]]; mask++) {\n    long long sum = 0;\n    for (int i = 0; i < n; i++)\n        if ([[(mask >> i) & 1||mask >> i & 1||((mask >> i) & 1)||mask & (1 << i)||(mask & (1 << i))||mask & 1 << i||(1 << i) & mask]]) sum += a[i];\n    best = max(best, sum);\n}","post":"cout << best; }","hint":"The first gap is 2ⁿ written as a shift. The second brings bit `i` to the end and keeps only that bit.","why":"The outer loop counts through all 2ⁿ patterns. The inner test reads one yes or no answer out of the pattern."},
-  {"at":"3. Pruning: stop walking dead branches","type":"viz","algo":"custom","title":"Pruning a take or skip search","say":"We want subsets of 8, 6, 5, 3 that add up to 11. Left means take, right means skip. Watch how early the dead branches get cut.","frames":[{"note":"Each circle shows the sum so far. We start at 0, and all four items together are worth 22, so 11 is still possible.","rows":[{"k":"arr","label":"items","cells":[8,6,5,3],"st":{"0":"cur"},"ptr":{},"idx":false},{"k":"graph","h":62,"nodes":[{"id":"r","label":"0","x":50,"y":7,"st":"cur"},{"id":"a","label":"8","x":28,"y":19,"st":"dim"},{"id":"b","label":"0","x":76,"y":19,"st":"dim"},{"id":"c","label":"14","x":14,"y":31,"st":"dim"},{"id":"d","label":"8","x":40,"y":31,"st":"dim"},{"id":"e","label":"6","x":66,"y":31,"st":"dim"},{"id":"f","label":"0","x":90,"y":31,"st":"dim"},{"id":"h","label":"13","x":28,"y":43,"st":"dim"},{"id":"i","label":"8","x":48,"y":43,"st":"dim"},{"id":"j","label":"11","x":62,"y":43,"st":"dim"},{"id":"k","label":"6","x":78,"y":43,"st":"dim"},{"id":"l","label":"11","x":40,"y":55,"st":"dim"},{"id":"m","label":"8","x":56,"y":55,"st":"dim"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"a","b":"d"},{"a":"b","b":"e"},{"a":"b","b":"f"},{"a":"d","b":"h"},{"a":"d","b":"i"},{"a":"e","b":"j"},{"a":"e","b":"k"},{"a":"i","b":"l"},{"a":"i","b":"m"}]}],"vars":{"T":11,"rest":22}},{"note":"Take 8, then take 6. The sum is 14.","rows":[{"k":"arr","label":"items","cells":[8,6,5,3],"st":{"2":"cur"},"ptr":{},"idx":false},{"k":"graph","h":62,"nodes":[{"id":"r","label":"0","x":50,"y":7,"st":"win"},{"id":"a","label":"8","x":28,"y":19,"st":"win"},{"id":"b","label":"0","x":76,"y":19,"st":"dim"},{"id":"c","label":"14","x":14,"y":31,"st":"cur"},{"id":"d","label":"8","x":40,"y":31,"st":"dim"},{"id":"e","label":"6","x":66,"y":31,"st":"dim"},{"id":"f","label":"0","x":90,"y":31,"st":"dim"},{"id":"h","label":"13","x":28,"y":43,"st":"dim"},{"id":"i","label":"8","x":48,"y":43,"st":"dim"},{"id":"j","label":"11","x":62,"y":43,"st":"dim"},{"id":"k","label":"6","x":78,"y":43,"st":"dim"},{"id":"l","label":"11","x":40,"y":55,"st":"dim"},{"id":"m","label":"8","x":56,"y":55,"st":"dim"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"a","b":"d"},{"a":"b","b":"e"},{"a":"b","b":"f"},{"a":"d","b":"h"},{"a":"d","b":"i"},{"a":"e","b":"j"},{"a":"e","b":"k"},{"a":"i","b":"l"},{"a":"i","b":"m"}]}],"vars":{"T":11,"sum":14},"ask":{"q":"The sum is 14 and we need 11. All items are positive. What now?","opts":["Go on, a later item may fix it","Cut this branch"],"a":1,"why":"Positive items only make the sum bigger. Nothing below here can come back down to 11."}},{"note":"Cut. We go back, skip 6 and try 5. That makes 13, so it's cut too.","rows":[{"k":"arr","label":"items","cells":[8,6,5,3],"st":{"3":"cur"},"ptr":{},"idx":false},{"k":"graph","h":62,"nodes":[{"id":"r","label":"0","x":50,"y":7,"st":"win"},{"id":"a","label":"8","x":28,"y":19,"st":"win"},{"id":"b","label":"0","x":76,"y":19,"st":"dim"},{"id":"c","label":"14","x":14,"y":31,"st":"no"},{"id":"d","label":"8","x":40,"y":31,"st":"win"},{"id":"e","label":"6","x":66,"y":31,"st":"dim"},{"id":"f","label":"0","x":90,"y":31,"st":"dim"},{"id":"h","label":"13","x":28,"y":43,"st":"no"},{"id":"i","label":"8","x":48,"y":43,"st":"dim"},{"id":"j","label":"11","x":62,"y":43,"st":"dim"},{"id":"k","label":"6","x":78,"y":43,"st":"dim"},{"id":"l","label":"11","x":40,"y":55,"st":"dim"},{"id":"m","label":"8","x":56,"y":55,"st":"dim"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"a","b":"d"},{"a":"b","b":"e"},{"a":"b","b":"f"},{"a":"d","b":"h"},{"a":"d","b":"i"},{"a":"e","b":"j"},{"a":"e","b":"k"},{"a":"i","b":"l"},{"a":"i","b":"m"}]}],"vars":{"T":11,"sum":13}},{"note":"Skip 5 and take 3. The sum is exactly 11, so we count the subset 8 and 3.","rows":[{"k":"arr","label":"items","cells":[8,6,5,3],"st":{},"ptr":{},"idx":false},{"k":"graph","h":62,"nodes":[{"id":"r","label":"0","x":50,"y":7,"st":"win"},{"id":"a","label":"8","x":28,"y":19,"st":"win"},{"id":"b","label":"0","x":76,"y":19,"st":"dim"},{"id":"c","label":"14","x":14,"y":31,"st":"no"},{"id":"d","label":"8","x":40,"y":31,"st":"win"},{"id":"e","label":"6","x":66,"y":31,"st":"dim"},{"id":"f","label":"0","x":90,"y":31,"st":"dim"},{"id":"h","label":"13","x":28,"y":43,"st":"no"},{"id":"i","label":"8","x":48,"y":43,"st":"win"},{"id":"j","label":"11","x":62,"y":43,"st":"dim"},{"id":"k","label":"6","x":78,"y":43,"st":"dim"},{"id":"l","label":"11","x":40,"y":55,"st":"ok"},{"id":"m","label":"8","x":56,"y":55,"st":"no"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"a","b":"d"},{"a":"b","b":"e"},{"a":"b","b":"f"},{"a":"d","b":"h"},{"a":"d","b":"i"},{"a":"e","b":"j"},{"a":"e","b":"k"},{"a":"i","b":"l"},{"a":"i","b":"m"}]}],"vars":{"T":11,"ways":1}},{"note":"Now the other side: skip 8, take 6, take 5. That's 11 again.","rows":[{"k":"arr","label":"items","cells":[8,6,5,3],"st":{"3":"cur"},"ptr":{},"idx":false},{"k":"graph","h":62,"nodes":[{"id":"r","label":"0","x":50,"y":7,"st":"win"},{"id":"a","label":"8","x":28,"y":19,"st":"dim"},{"id":"b","label":"0","x":76,"y":19,"st":"win"},{"id":"c","label":"14","x":14,"y":31,"st":"no"},{"id":"d","label":"8","x":40,"y":31,"st":"dim"},{"id":"e","label":"6","x":66,"y":31,"st":"win"},{"id":"f","label":"0","x":90,"y":31,"st":"dim"},{"id":"h","label":"13","x":28,"y":43,"st":"no"},{"id":"i","label":"8","x":48,"y":43,"st":"dim"},{"id":"j","label":"11","x":62,"y":43,"st":"ok"},{"id":"k","label":"6","x":78,"y":43,"st":"dim"},{"id":"l","label":"11","x":40,"y":55,"st":"ok"},{"id":"m","label":"8","x":56,"y":55,"st":"no"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"a","b":"d"},{"a":"b","b":"e"},{"a":"b","b":"f"},{"a":"d","b":"h"},{"a":"d","b":"i"},{"a":"e","b":"j"},{"a":"e","b":"k"},{"a":"i","b":"l"},{"a":"i","b":"m"}]}],"vars":{"T":11,"ways":2}},{"note":"Next we try 6 without 5. The sum is 6, and only the item 3 is left.","rows":[{"k":"arr","label":"items","cells":[8,6,5,3],"st":{"3":"cur"},"ptr":{},"idx":false},{"k":"graph","h":62,"nodes":[{"id":"r","label":"0","x":50,"y":7,"st":"win"},{"id":"a","label":"8","x":28,"y":19,"st":"dim"},{"id":"b","label":"0","x":76,"y":19,"st":"win"},{"id":"c","label":"14","x":14,"y":31,"st":"no"},{"id":"d","label":"8","x":40,"y":31,"st":"dim"},{"id":"e","label":"6","x":66,"y":31,"st":"win"},{"id":"f","label":"0","x":90,"y":31,"st":"dim"},{"id":"h","label":"13","x":28,"y":43,"st":"no"},{"id":"i","label":"8","x":48,"y":43,"st":"dim"},{"id":"j","label":"11","x":62,"y":43,"st":"ok"},{"id":"k","label":"6","x":78,"y":43,"st":"cur"},{"id":"l","label":"11","x":40,"y":55,"st":"ok"},{"id":"m","label":"8","x":56,"y":55,"st":"no"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"a","b":"d"},{"a":"b","b":"e"},{"a":"b","b":"f"},{"a":"d","b":"h"},{"a":"d","b":"i"},{"a":"e","b":"j"},{"a":"e","b":"k"},{"a":"i","b":"l"},{"a":"i","b":"m"}]}],"vars":{"T":11,"sum":6,"rest":3},"ask":{"q":"Sum 6, and at most 3 more to come. Do we need to look below?","opts":["Yes, we haven't tried item 3 yet","No, even taking everything gives only 9"],"a":1,"why":"This is the bound cut. The best possible ending still falls short of 11."}},{"note":"The last branch skips both 8 and 6. What's left is worth 8, so it's cut at once. We made 13 calls instead of 31 and missed nothing.","rows":[{"k":"arr","label":"items","cells":[8,6,5,3],"st":{},"ptr":{},"idx":false},{"k":"graph","h":62,"nodes":[{"id":"r","label":"0","x":50,"y":7,"st":"dim"},{"id":"a","label":"8","x":28,"y":19,"st":"dim"},{"id":"b","label":"0","x":76,"y":19,"st":"dim"},{"id":"c","label":"14","x":14,"y":31,"st":"no"},{"id":"d","label":"8","x":40,"y":31,"st":"dim"},{"id":"e","label":"6","x":66,"y":31,"st":"dim"},{"id":"f","label":"0","x":90,"y":31,"st":"no"},{"id":"h","label":"13","x":28,"y":43,"st":"no"},{"id":"i","label":"8","x":48,"y":43,"st":"dim"},{"id":"j","label":"11","x":62,"y":43,"st":"ok"},{"id":"k","label":"6","x":78,"y":43,"st":"no"},{"id":"l","label":"11","x":40,"y":55,"st":"ok"},{"id":"m","label":"8","x":56,"y":55,"st":"no"}],"edges":[{"a":"r","b":"a"},{"a":"r","b":"b"},{"a":"a","b":"c"},{"a":"a","b":"d"},{"a":"b","b":"e"},{"a":"b","b":"f"},{"a":"d","b":"h"},{"a":"d","b":"i"},{"a":"e","b":"j"},{"a":"e","b":"k"},{"a":"i","b":"l"},{"a":"i","b":"m"}]}],"vars":{"T":11,"ways":2}}]},
-  {"at":"3. Pruning: stop walking dead branches","type":"predict","q":"The problem changes: items may now be **negative** too. You keep the line `if (sum > T) return;`. Is it still a safe cut?","opts":["Yes, too big is too big","Yes, as long as the items are sorted","No, a later item could bring the sum back down"],"a":2,"why":"The cut was safe only because every remaining item made the sum bigger. With a −4 still to come, a sum of 15 can drop back to 11, and you'd have thrown that answer away. When the input rules change, check your cuts again."},
-  {"at":"5. All permutations: `next_permutation`","type":"predict","q":"We forgot to sort first. How many strings does the loop see?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string s = \"bac\";\n    int count = 0;\n    do {\n        count++;\n    } while (next_permutation(s.begin(), s.end()));\n    cout << count;\n}","opts":["6","3","4","1"],"a":2,"why":"It only moves forward in dictionary order: bac, bca, cab, cba. The two strings before `bac`, which are abc and acb, are never seen. Sort first to get all 6.","run":{}},
-  {"at":"Worked example","type":"viz","algo":"custom","title":"Pairing the two halves","say":"For each sum from the left half, we look for the biggest partner that still fits under 31. Try to spot the partner yourself first.","frames":[{"note":"Six items became two lists of eight sums. Take the sum 0 from A. The partner may be up to 31, so the biggest one, 29, fits.","rows":[{"k":"arr","label":"sums of A","cells":[0,12,7,19,20,32,27,39],"st":{"0":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"sums of B, sorted","cells":[0,6,9,14,15,20,23,29],"st":{"0":"win","1":"win","2":"win","3":"win","4":"win","5":"win","6":"win","7":"ok"},"ptr":{},"idx":false}],"vars":{"T":31,"best":29}},{"note":"Next, 12 from A. The partner may be at most 19.","rows":[{"k":"arr","label":"sums of A","cells":[0,12,7,19,20,32,27,39],"st":{"1":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"sums of B, sorted","cells":[0,6,9,14,15,20,23,29],"st":{},"ptr":{},"idx":false}],"vars":{"T":31,"best":29},"ask":{"q":"Which sum of B goes best with 12?","opts":["14","15","20"],"a":1,"why":"15 is the largest value that's at most 19. With 20 we'd get 32, which is over the limit."}},{"note":"12 plus 15 is 27. That doesn't beat 29.","rows":[{"k":"arr","label":"sums of A","cells":[0,12,7,19,20,32,27,39],"st":{"1":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"sums of B, sorted","cells":[0,6,9,14,15,20,23,29],"st":{"0":"win","1":"win","2":"win","3":"win","4":"ok"},"ptr":{},"idx":false}],"vars":{"T":31,"best":29}},{"note":"Next, 7. There's room for 24, so the partner is 23. That gives 30, our new best.","rows":[{"k":"arr","label":"sums of A","cells":[0,12,7,19,20,32,27,39],"st":{"2":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"sums of B, sorted","cells":[0,6,9,14,15,20,23,29],"st":{"0":"win","1":"win","2":"win","3":"win","4":"win","5":"win","6":"ok"},"ptr":{},"idx":false}],"vars":{"T":31,"best":30}},{"note":"Next comes 32, which is over the limit on its own.","rows":[{"k":"arr","label":"sums of A","cells":[0,12,7,19,20,32,27,39],"st":{"5":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"sums of B, sorted","cells":[0,6,9,14,15,20,23,29],"st":{"0":"no","1":"no","2":"no","3":"no","4":"no","5":"no","6":"no","7":"no"},"ptr":{},"idx":false}],"vars":{"T":31,"best":30},"ask":{"q":"What do we do with 32?","opts":["Pair it with 0","Skip it"],"a":1,"why":"Even the empty choice from B leaves us at 32, over the limit of 31."}},{"note":"The other sums don't beat 30 either. We checked every left sum with its best partner, so no subset was missed.","rows":[{"k":"arr","label":"sums of A","cells":[0,12,7,19,20,32,27,39],"st":{"2":"ok"},"ptr":{},"idx":false},{"k":"arr","label":"sums of B, sorted","cells":[0,6,9,14,15,20,23,29],"st":{"6":"ok"},"ptr":{},"idx":false}],"vars":{"T":31,"best":30}}]},
-  {"at":"Worked example","type":"type","title":"Find the best partner","prompt":"`SB` is sorted and contains 0, and `a <= T`. Find the largest `b` in `SB` with `a + b <= T`, then update `best`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long T = 31, a = 7, best = 0; vector<long long> SB = {0,6,9,14,15,20,23,29};","code":"auto it = upper_bound(SB.begin(), SB.end(), [[T - a]]);\nbest = max(best, a + [[*prev(it)||*(it - 1)||it[-1]||*std::prev(it)]]);","post":"cout << best; }","hint":"`upper_bound` stops one step too far: at the first value that's too big.","why":"`upper_bound` gives the first element greater than the room we have. The one just before it is the biggest that fits."},
-  {"at":"How to recognize which one","type":"predict","q":"You have n ≤ 36 coins with values up to 10⁹. Can they be split into two groups with equal sums? What do you reach for?","opts":["A bitmask loop over all subsets","Meet in the middle","`next_permutation`","A DP table over all sums"],"a":1,"why":"2³⁶ is about 7 · 10¹⁰, too many to loop over. The sums are too big for a table. But two halves of 18 coins give only 2¹⁸ sums each, about 260 thousand."}
-] }
+{
+ "items": [
+  {
+   "at": "1. Read the constraints first: small n means exponential is fine",
+   "type": "predict",
+   "q": "There are 9 cities, and you want the cheapest order to visit all of them. You plan to try every order. How many orders is that?",
+   "opts": [
+    "81",
+    "512",
+    "About 363 thousand",
+    "About 4 billion"
+   ],
+   "a": 2,
+   "why": "Orders are permutations, so it's 9! = 362,880. That's tiny for a computer. 512 is 2⁹, which counts subsets: which cities you pick, not the order you visit them in."
+  },
+  {
+   "at": "2. The bitmask loop: all subsets without recursion",
+   "type": "predict",
+   "q": "One mask, one subset. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {5, 8, 2, 7};\n    int mask = 10, sum = 0;   // 10 is 1010 in binary\n    for (int i = 0; i < 4; i++)\n        if ((mask >> i) & 1) sum += a[i];\n    cout << sum;\n}",
+   "opts": [
+    "7",
+    "15",
+    "22",
+    "10"
+   ],
+   "a": 1,
+   "why": "Bit 0 is the **rightmost** bit. In 1010, bits 1 and 3 are on, so we add a[1] + a[3] = 8 + 7. If you got 7, you read the bits from left to right.",
+   "run": {}
+  },
+  {
+   "at": "2. The bitmask loop: all subsets without recursion",
+   "type": "lab",
+   "lab": "mask",
+   "input": {
+    "n": 4,
+    "q": [
+     6,
+     9,
+     13
+    ]
+   },
+   "say": "Here the items are four cities. Bit 0 is on the right, and it belongs to A."
+  },
+  {
+   "at": "2. The bitmask loop: all subsets without recursion",
+   "type": "type",
+   "title": "Two bit tricks for your fingers",
+   "prompt": "Go through every subset of `n` items. For each one, add up the items whose bit is on.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3; vector<int> a = {1,2,3}; long long best = 0;",
+   "code": "for (int mask = 0; mask < [[(1 << n)||1 << n]]; mask++) {\n    long long sum = 0;\n    for (int i = 0; i < n; i++)\n        if ([[(mask >> i) & 1||mask >> i & 1||((mask >> i) & 1)||mask & (1 << i)||(mask & (1 << i))||mask & 1 << i||(1 << i) & mask]]) sum += a[i];\n    best = max(best, sum);\n}",
+   "post": "cout << best; }",
+   "hint": "The first gap is 2ⁿ written as a shift. The second brings bit `i` to the end and keeps only that bit.",
+   "why": "The outer loop counts through all 2ⁿ patterns. The inner test reads one yes or no answer out of the pattern."
+  },
+  {
+   "at": "3. Pruning: stop walking dead branches",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Pruning a take or skip search",
+   "say": "We want subsets of 8, 6, 5, 3 that add up to 11. Left means take, right means skip. Watch how early the dead branches get cut.",
+   "frames": [
+    {
+     "note": "Each circle shows the sum so far. We start at 0, and all four items together are worth 22, so 11 is still possible.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "items",
+       "cells": [
+        8,
+        6,
+        5,
+        3
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "cur"
+        },
+        {
+         "id": "a",
+         "label": "8",
+         "x": 28,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "b",
+         "label": "0",
+         "x": 76,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "c",
+         "label": "14",
+         "x": 14,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "d",
+         "label": "8",
+         "x": 40,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "e",
+         "label": "6",
+         "x": 66,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "f",
+         "label": "0",
+         "x": 90,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "h",
+         "label": "13",
+         "x": 28,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "i",
+         "label": "8",
+         "x": 48,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "j",
+         "label": "11",
+         "x": 62,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "k",
+         "label": "6",
+         "x": 78,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "l",
+         "label": "11",
+         "x": 40,
+         "y": 55,
+         "st": "dim"
+        },
+        {
+         "id": "m",
+         "label": "8",
+         "x": 56,
+         "y": 55,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "a",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "b",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "e",
+         "b": "j"
+        },
+        {
+         "a": "e",
+         "b": "k"
+        },
+        {
+         "a": "i",
+         "b": "l"
+        },
+        {
+         "a": "i",
+         "b": "m"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "T": 11,
+      "rest": 22
+     }
+    },
+    {
+     "note": "Take 8, then take 6. The sum is 14.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "items",
+       "cells": [
+        8,
+        6,
+        5,
+        3
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "win"
+        },
+        {
+         "id": "a",
+         "label": "8",
+         "x": 28,
+         "y": 19,
+         "st": "win"
+        },
+        {
+         "id": "b",
+         "label": "0",
+         "x": 76,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "c",
+         "label": "14",
+         "x": 14,
+         "y": 31,
+         "st": "cur"
+        },
+        {
+         "id": "d",
+         "label": "8",
+         "x": 40,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "e",
+         "label": "6",
+         "x": 66,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "f",
+         "label": "0",
+         "x": 90,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "h",
+         "label": "13",
+         "x": 28,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "i",
+         "label": "8",
+         "x": 48,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "j",
+         "label": "11",
+         "x": 62,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "k",
+         "label": "6",
+         "x": 78,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "l",
+         "label": "11",
+         "x": 40,
+         "y": 55,
+         "st": "dim"
+        },
+        {
+         "id": "m",
+         "label": "8",
+         "x": 56,
+         "y": 55,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "a",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "b",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "e",
+         "b": "j"
+        },
+        {
+         "a": "e",
+         "b": "k"
+        },
+        {
+         "a": "i",
+         "b": "l"
+        },
+        {
+         "a": "i",
+         "b": "m"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "T": 11,
+      "sum": 14
+     },
+     "ask": {
+      "q": "The sum is 14 and we need 11. All items are positive. What now?",
+      "opts": [
+       "Go on, a later item may fix it",
+       "Cut this branch"
+      ],
+      "a": 1,
+      "why": "Positive items only make the sum bigger. Nothing below here can come back down to 11."
+     }
+    },
+    {
+     "note": "Cut. We go back, skip 6 and try 5. That makes 13, so it's cut too.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "items",
+       "cells": [
+        8,
+        6,
+        5,
+        3
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "win"
+        },
+        {
+         "id": "a",
+         "label": "8",
+         "x": 28,
+         "y": 19,
+         "st": "win"
+        },
+        {
+         "id": "b",
+         "label": "0",
+         "x": 76,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "c",
+         "label": "14",
+         "x": 14,
+         "y": 31,
+         "st": "no"
+        },
+        {
+         "id": "d",
+         "label": "8",
+         "x": 40,
+         "y": 31,
+         "st": "win"
+        },
+        {
+         "id": "e",
+         "label": "6",
+         "x": 66,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "f",
+         "label": "0",
+         "x": 90,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "h",
+         "label": "13",
+         "x": 28,
+         "y": 43,
+         "st": "no"
+        },
+        {
+         "id": "i",
+         "label": "8",
+         "x": 48,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "j",
+         "label": "11",
+         "x": 62,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "k",
+         "label": "6",
+         "x": 78,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "l",
+         "label": "11",
+         "x": 40,
+         "y": 55,
+         "st": "dim"
+        },
+        {
+         "id": "m",
+         "label": "8",
+         "x": 56,
+         "y": 55,
+         "st": "dim"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "a",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "b",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "e",
+         "b": "j"
+        },
+        {
+         "a": "e",
+         "b": "k"
+        },
+        {
+         "a": "i",
+         "b": "l"
+        },
+        {
+         "a": "i",
+         "b": "m"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "T": 11,
+      "sum": 13
+     }
+    },
+    {
+     "note": "Skip 5 and take 3. The sum is exactly 11, so we count the subset 8 and 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "items",
+       "cells": [
+        8,
+        6,
+        5,
+        3
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "win"
+        },
+        {
+         "id": "a",
+         "label": "8",
+         "x": 28,
+         "y": 19,
+         "st": "win"
+        },
+        {
+         "id": "b",
+         "label": "0",
+         "x": 76,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "c",
+         "label": "14",
+         "x": 14,
+         "y": 31,
+         "st": "no"
+        },
+        {
+         "id": "d",
+         "label": "8",
+         "x": 40,
+         "y": 31,
+         "st": "win"
+        },
+        {
+         "id": "e",
+         "label": "6",
+         "x": 66,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "f",
+         "label": "0",
+         "x": 90,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "h",
+         "label": "13",
+         "x": 28,
+         "y": 43,
+         "st": "no"
+        },
+        {
+         "id": "i",
+         "label": "8",
+         "x": 48,
+         "y": 43,
+         "st": "win"
+        },
+        {
+         "id": "j",
+         "label": "11",
+         "x": 62,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "k",
+         "label": "6",
+         "x": 78,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "l",
+         "label": "11",
+         "x": 40,
+         "y": 55,
+         "st": "ok"
+        },
+        {
+         "id": "m",
+         "label": "8",
+         "x": 56,
+         "y": 55,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "a",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "b",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "e",
+         "b": "j"
+        },
+        {
+         "a": "e",
+         "b": "k"
+        },
+        {
+         "a": "i",
+         "b": "l"
+        },
+        {
+         "a": "i",
+         "b": "m"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "T": 11,
+      "ways": 1
+     }
+    },
+    {
+     "note": "Now the other side: skip 8, take 6, take 5. That's 11 again.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "items",
+       "cells": [
+        8,
+        6,
+        5,
+        3
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "win"
+        },
+        {
+         "id": "a",
+         "label": "8",
+         "x": 28,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "b",
+         "label": "0",
+         "x": 76,
+         "y": 19,
+         "st": "win"
+        },
+        {
+         "id": "c",
+         "label": "14",
+         "x": 14,
+         "y": 31,
+         "st": "no"
+        },
+        {
+         "id": "d",
+         "label": "8",
+         "x": 40,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "e",
+         "label": "6",
+         "x": 66,
+         "y": 31,
+         "st": "win"
+        },
+        {
+         "id": "f",
+         "label": "0",
+         "x": 90,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "h",
+         "label": "13",
+         "x": 28,
+         "y": 43,
+         "st": "no"
+        },
+        {
+         "id": "i",
+         "label": "8",
+         "x": 48,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "j",
+         "label": "11",
+         "x": 62,
+         "y": 43,
+         "st": "ok"
+        },
+        {
+         "id": "k",
+         "label": "6",
+         "x": 78,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "l",
+         "label": "11",
+         "x": 40,
+         "y": 55,
+         "st": "ok"
+        },
+        {
+         "id": "m",
+         "label": "8",
+         "x": 56,
+         "y": 55,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "a",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "b",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "e",
+         "b": "j"
+        },
+        {
+         "a": "e",
+         "b": "k"
+        },
+        {
+         "a": "i",
+         "b": "l"
+        },
+        {
+         "a": "i",
+         "b": "m"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "T": 11,
+      "ways": 2
+     }
+    },
+    {
+     "note": "Next we try 6 without 5. The sum is 6, and only the item 3 is left.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "items",
+       "cells": [
+        8,
+        6,
+        5,
+        3
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "win"
+        },
+        {
+         "id": "a",
+         "label": "8",
+         "x": 28,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "b",
+         "label": "0",
+         "x": 76,
+         "y": 19,
+         "st": "win"
+        },
+        {
+         "id": "c",
+         "label": "14",
+         "x": 14,
+         "y": 31,
+         "st": "no"
+        },
+        {
+         "id": "d",
+         "label": "8",
+         "x": 40,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "e",
+         "label": "6",
+         "x": 66,
+         "y": 31,
+         "st": "win"
+        },
+        {
+         "id": "f",
+         "label": "0",
+         "x": 90,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "h",
+         "label": "13",
+         "x": 28,
+         "y": 43,
+         "st": "no"
+        },
+        {
+         "id": "i",
+         "label": "8",
+         "x": 48,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "j",
+         "label": "11",
+         "x": 62,
+         "y": 43,
+         "st": "ok"
+        },
+        {
+         "id": "k",
+         "label": "6",
+         "x": 78,
+         "y": 43,
+         "st": "cur"
+        },
+        {
+         "id": "l",
+         "label": "11",
+         "x": 40,
+         "y": 55,
+         "st": "ok"
+        },
+        {
+         "id": "m",
+         "label": "8",
+         "x": 56,
+         "y": 55,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "a",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "b",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "e",
+         "b": "j"
+        },
+        {
+         "a": "e",
+         "b": "k"
+        },
+        {
+         "a": "i",
+         "b": "l"
+        },
+        {
+         "a": "i",
+         "b": "m"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "T": 11,
+      "sum": 6,
+      "rest": 3
+     },
+     "ask": {
+      "q": "Sum 6, and at most 3 more to come. Do we need to look below?",
+      "opts": [
+       "Yes, we haven't tried item 3 yet",
+       "No, even taking everything gives only 9"
+      ],
+      "a": 1,
+      "why": "This is the bound cut. The best possible ending still falls short of 11."
+     }
+    },
+    {
+     "note": "The last branch skips both 8 and 6. What's left is worth 8, so it's cut at once. We made 13 calls instead of 31 and missed nothing.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "items",
+       "cells": [
+        8,
+        6,
+        5,
+        3
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "graph",
+       "h": 62,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "0",
+         "x": 50,
+         "y": 7,
+         "st": "dim"
+        },
+        {
+         "id": "a",
+         "label": "8",
+         "x": 28,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "b",
+         "label": "0",
+         "x": 76,
+         "y": 19,
+         "st": "dim"
+        },
+        {
+         "id": "c",
+         "label": "14",
+         "x": 14,
+         "y": 31,
+         "st": "no"
+        },
+        {
+         "id": "d",
+         "label": "8",
+         "x": 40,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "e",
+         "label": "6",
+         "x": 66,
+         "y": 31,
+         "st": "dim"
+        },
+        {
+         "id": "f",
+         "label": "0",
+         "x": 90,
+         "y": 31,
+         "st": "no"
+        },
+        {
+         "id": "h",
+         "label": "13",
+         "x": 28,
+         "y": 43,
+         "st": "no"
+        },
+        {
+         "id": "i",
+         "label": "8",
+         "x": 48,
+         "y": 43,
+         "st": "dim"
+        },
+        {
+         "id": "j",
+         "label": "11",
+         "x": 62,
+         "y": 43,
+         "st": "ok"
+        },
+        {
+         "id": "k",
+         "label": "6",
+         "x": 78,
+         "y": 43,
+         "st": "no"
+        },
+        {
+         "id": "l",
+         "label": "11",
+         "x": 40,
+         "y": 55,
+         "st": "ok"
+        },
+        {
+         "id": "m",
+         "label": "8",
+         "x": 56,
+         "y": 55,
+         "st": "no"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "a"
+        },
+        {
+         "a": "r",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "a",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "b",
+         "b": "f"
+        },
+        {
+         "a": "d",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "e",
+         "b": "j"
+        },
+        {
+         "a": "e",
+         "b": "k"
+        },
+        {
+         "a": "i",
+         "b": "l"
+        },
+        {
+         "a": "i",
+         "b": "m"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "T": 11,
+      "ways": 2
+     }
+    }
+   ]
+  },
+  {
+   "at": "3. Pruning: stop walking dead branches",
+   "type": "predict",
+   "q": "The problem changes: items may now be **negative** too. You keep the line `if (sum > T) return;`. Is it still a safe cut?",
+   "opts": [
+    "Yes, too big is too big",
+    "Yes, as long as the items are sorted",
+    "No, a later item could bring the sum back down"
+   ],
+   "a": 2,
+   "why": "The cut was safe only because every remaining item made the sum bigger. With a −4 still to come, a sum of 15 can drop back to 11, and you'd have thrown that answer away. When the input rules change, check your cuts again."
+  },
+  {
+   "at": "4. Meet in the middle",
+   "type": "trace",
+   "title": "Watch the list double",
+   "say": "The weights 12, 7 and 20 arrive one by one. Type a list as numbers with spaces between them.",
+   "code": "vector<int> s = {0};\nfor (int x : v) {\n    int sz = s.size();\n    for (int i = 0; i < sz; i++) {\n        s.push_back(s[i] + x);\n    }\n}\ncout << s.size();",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> v = {12, 7, 20};",
+   "post": "}",
+   "watch": {
+    "3": [
+     "x",
+     "s"
+    ],
+    "4": [
+     "x",
+     "s",
+     "sz"
+    ],
+    "8": [
+     "s"
+    ]
+   },
+   "ask": [
+    "s",
+    "sz"
+   ],
+   "why": "Each item keeps the old sums and adds a shifted copy of them. Three items give 2³ = 8 sums. Without the saved `sz`, the loop would chase its own tail and never end.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "x": "12",
+      "s": "0"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "12",
+      "s": "0",
+      "sz": "1"
+     },
+     "ask": "sz"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "7",
+      "s": "0 12"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "7",
+      "s": "0 12",
+      "sz": "2"
+     },
+     "ask": "sz"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "20",
+      "s": "0 12 7 19"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "20",
+      "s": "0 12 7 19",
+      "sz": "4"
+     },
+     "ask": "sz"
+    },
+    {
+     "l": 8,
+     "v": {
+      "s": "0 12 7 19 20 32 27 39"
+     },
+     "ask": "s"
+    }
+   ],
+   "stamp": 315
+  },
+  {
+   "at": "5. All permutations: `next_permutation`",
+   "type": "predict",
+   "q": "We forgot to sort first. How many strings does the loop see?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string s = \"bac\";\n    int count = 0;\n    do {\n        count++;\n    } while (next_permutation(s.begin(), s.end()));\n    cout << count;\n}",
+   "opts": [
+    "6",
+    "3",
+    "4",
+    "1"
+   ],
+   "a": 2,
+   "why": "It only moves forward in dictionary order: bac, bca, cab, cba. The two strings before `bac`, which are abc and acb, are never seen. Sort first to get all 6.",
+   "run": {}
+  },
+  {
+   "at": "Worked example",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Pairing the two halves",
+   "say": "For each sum from the left half, we look for the biggest partner that still fits under 31. Try to spot the partner yourself first.",
+   "frames": [
+    {
+     "note": "Six items became two lists of eight sums. Take the sum 0 from A. The partner may be up to 31, so the biggest one, 29, fits.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "sums of A",
+       "cells": [
+        0,
+        12,
+        7,
+        19,
+        20,
+        32,
+        27,
+        39
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "sums of B, sorted",
+       "cells": [
+        0,
+        6,
+        9,
+        14,
+        15,
+        20,
+        23,
+        29
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "win",
+        "6": "win",
+        "7": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "T": 31,
+      "best": 29
+     }
+    },
+    {
+     "note": "Next, 12 from A. The partner may be at most 19.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "sums of A",
+       "cells": [
+        0,
+        12,
+        7,
+        19,
+        20,
+        32,
+        27,
+        39
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "sums of B, sorted",
+       "cells": [
+        0,
+        6,
+        9,
+        14,
+        15,
+        20,
+        23,
+        29
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "T": 31,
+      "best": 29
+     },
+     "ask": {
+      "q": "Which sum of B goes best with 12?",
+      "opts": [
+       "14",
+       "15",
+       "20"
+      ],
+      "a": 1,
+      "why": "15 is the largest value that's at most 19. With 20 we'd get 32, which is over the limit."
+     }
+    },
+    {
+     "note": "12 plus 15 is 27. That doesn't beat 29.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "sums of A",
+       "cells": [
+        0,
+        12,
+        7,
+        19,
+        20,
+        32,
+        27,
+        39
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "sums of B, sorted",
+       "cells": [
+        0,
+        6,
+        9,
+        14,
+        15,
+        20,
+        23,
+        29
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "T": 31,
+      "best": 29
+     }
+    },
+    {
+     "note": "Next, 7. There's room for 24, so the partner is 23. That gives 30, our new best.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "sums of A",
+       "cells": [
+        0,
+        12,
+        7,
+        19,
+        20,
+        32,
+        27,
+        39
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "sums of B, sorted",
+       "cells": [
+        0,
+        6,
+        9,
+        14,
+        15,
+        20,
+        23,
+        29
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win",
+        "4": "win",
+        "5": "win",
+        "6": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "T": 31,
+      "best": 30
+     }
+    },
+    {
+     "note": "Next comes 32, which is over the limit on its own.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "sums of A",
+       "cells": [
+        0,
+        12,
+        7,
+        19,
+        20,
+        32,
+        27,
+        39
+       ],
+       "st": {
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "sums of B, sorted",
+       "cells": [
+        0,
+        6,
+        9,
+        14,
+        15,
+        20,
+        23,
+        29
+       ],
+       "st": {
+        "0": "no",
+        "1": "no",
+        "2": "no",
+        "3": "no",
+        "4": "no",
+        "5": "no",
+        "6": "no",
+        "7": "no"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "T": 31,
+      "best": 30
+     },
+     "ask": {
+      "q": "What do we do with 32?",
+      "opts": [
+       "Pair it with 0",
+       "Skip it"
+      ],
+      "a": 1,
+      "why": "Even the empty choice from B leaves us at 32, over the limit of 31."
+     }
+    },
+    {
+     "note": "The other sums don't beat 30 either. We checked every left sum with its best partner, so no subset was missed.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "sums of A",
+       "cells": [
+        0,
+        12,
+        7,
+        19,
+        20,
+        32,
+        27,
+        39
+       ],
+       "st": {
+        "2": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "sums of B, sorted",
+       "cells": [
+        0,
+        6,
+        9,
+        14,
+        15,
+        20,
+        23,
+        29
+       ],
+       "st": {
+        "6": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "vars": {
+      "T": 31,
+      "best": 30
+     }
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "Find the best partner",
+   "prompt": "`SB` is sorted and contains 0, and `a <= T`. Find the largest `b` in `SB` with `a + b <= T`, then update `best`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long T = 31, a = 7, best = 0; vector<long long> SB = {0,6,9,14,15,20,23,29};",
+   "code": "auto it = upper_bound(SB.begin(), SB.end(), [[T - a]]);\nbest = max(best, a + [[*prev(it)||*(it - 1)||it[-1]||*std::prev(it)]]);",
+   "post": "cout << best; }",
+   "hint": "`upper_bound` stops one step too far: at the first value that's too big.",
+   "why": "`upper_bound` gives the first element greater than the room we have. The one just before it is the biggest that fits."
+  },
+  {
+   "at": "How to recognize which one",
+   "type": "predict",
+   "q": "You have n ≤ 36 coins with values up to 10⁹. Can they be split into two groups with equal sums? What do you reach for?",
+   "opts": [
+    "A bitmask loop over all subsets",
+    "Meet in the middle",
+    "`next_permutation`",
+    "A DP table over all sums"
+   ],
+   "a": 1,
+   "why": "2³⁶ is about 7 · 10¹⁰, too many to loop over. The sums are too big for a table. But two halves of 18 coins give only 2¹⁸ sums each, about 260 thousand."
+  },
+  {
+   "at": "How to recognize which one",
+   "type": "sort",
+   "title": "How would you try everything?",
+   "say": "Look at the size first, then at what one candidate is: an order, a yes or no for each item, or something you build step by step.",
+   "bins": [
+    "`next_permutation`",
+    "Bitmask loop",
+    "Recursion with cuts",
+    "Meet in the middle"
+   ],
+   "items": [
+    [
+     "8 jobs, and the total cost depends on their order. Find the cheapest order.",
+     0,
+     "A candidate is an order, and 8! is only 40,320."
+    ],
+    [
+     "15 friends, each joins team A or team B. Check every possible split.",
+     1,
+     "One yes or no per friend, and 2¹⁵ is about 33,000."
+    ],
+    [
+     "Print every different arrangement of the letters in BANANA",
+     0,
+     "Sort the letters first. Then repeated letters are handled for you, and each word comes out once."
+    ],
+    [
+     "18 switches, each on or off. Try all settings and keep the best.",
+     1,
+     "2¹⁸ is about 262,000, and every setting must be looked at anyway."
+    ],
+    [
+     "Fill in a 9 × 9 sudoku",
+     2,
+     "There are far too many full grids, but a wrong digit shows up at once. Cut there and step back."
+    ],
+    [
+     "Put 14 people in a line so that no two neighbours dislike each other. One valid line is enough.",
+     2,
+     "It smells like permutations, but 14! is about 87 billion. A bad pair at the front lets you drop all the lines that start that way."
+    ],
+    [
+     "34 numbers up to 10¹². Find the largest subset sum that stays below a limit.",
+     3,
+     "2³⁴ is too many, but two halves of 17 give only 131,072 sums each."
+    ],
+    [
+     "40 weights up to 10⁹. How many subsets weigh exactly T?",
+     3,
+     "Two halves of 20 weights, about a million sums each. For each left sum, count the partners on the right."
+    ]
+   ],
+   "why": "n up to 10 allows all orders, n up to 20 allows all subsets, n up to 40 allows two halves. If partial answers fail early, cut."
+  }
+ ]
+}

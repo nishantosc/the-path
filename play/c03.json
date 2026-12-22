@@ -1,9 +1,697 @@
-{ "items": [
-  {"at":"A quick refresher: what a vector gives you","type":"viz","algo":"dynarr","say":"push_back looks like magic, but the memory behind it has a fixed size. Watch what happens when it's full, and count the copies."},
-  {"at":"2D vectors: grids","type":"type","title":"Make a grid","prompt":"Create `g` with `n` rows and `m` columns, every cell -1. Then set the bottom right cell to 0.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","code":"int n = 3, m = 4;\nvector<vector<int>> g([[n, vector<int>(m, -1)]]);\n[[g[n - 1][m - 1]||g.back().back()||g[g.size() - 1][g[0].size() - 1]]] = 0;","post":"cout << g[2][3]; }","hint":"How many rows, then what one row looks like. Remember that counting starts at 0.","why":"The outer vector takes a count and one sample row, and copies that row `n` times. The last valid indices are `n - 1` and `m - 1`."},
-  {"at":"Passing to functions: the hidden copy","type":"predict","q":"You write a function that removes all spaces from the caller's own text, which can be a million characters long. Which parameter fits?","opts":["`string s`","`const string &s`","`string &s`"],"a":2,"why":"It has to change the caller's string, so it needs `&`. With `const` the compiler would refuse the change, and without `&` you'd clean up a copy that vanishes when the function ends."},
-  {"at":"string: a vector of characters, with extras","type":"predict","q":"What does this print? (1 means true, 0 means false.)","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string a = \"10\", b = \"9\";\n    cout << (a < b) << (stoi(a) < stoi(b));\n}","opts":["10","01","00","11"],"a":0,"why":"As text, only the first characters matter here: `'1'` comes before `'9'`, so `\"10\" < \"9\"` is true. As numbers, 10 is not less than 9. Convert with `stoi` before you compare numbers.","run":{}},
-  {"at":"Characters are small numbers","type":"type","title":"Shift the alphabet","prompt":"Replace a lowercase letter by the next one: `b` becomes `c`, and `z` wraps around to `a`. No `if` needed.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){","code":"char c = 'z';\nc = [['a' + (c - 'a' + 1) % 26||(c - 'a' + 1) % 26 + 'a'||char('a' + (c - 'a' + 1) % 26)||'a' + (c + 1 - 'a') % 26||(char)('a' + (c - 'a' + 1) % 26)]];","post":"cout << c; }","hint":"Turn the letter into 0 to 25, move one step, wrap with `% 26`, then turn it back.","why":"For `z` the index is 25, plus 1 is 26, and 26 % 26 is 0, which is `a` again."},
-  {"at":"The frequency array","type":"viz","algo":"custom","title":"Counting the letters of decade","say":"Only the first five of the 26 counters are drawn. Each letter should jump straight to its own counter.","frames":[{"note":"Every counter starts at 0. Our word is decade.","rows":[{"k":"arr","label":"word","cells":["d","e","c","a","d","e"],"st":{},"ptr":{},"idx":true},{"k":"arr","label":"counter for","cells":["a","b","c","d","e"],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"cnt","cells":[0,0,0,0,0],"st":{},"ptr":{},"idx":true}],"ask":{"q":"The first letter is d. Which counter goes up?","opts":["cnt[0], it's the first letter we read","cnt[3]","cnt[4]"],"a":1,"why":"d minus a is 3. The place in the word doesn't matter, only the letter does."}},{"note":"d minus a is 3, so counter 3 goes up. No searching.","rows":[{"k":"arr","label":"word","cells":["d","e","c","a","d","e"],"st":{"0":"cur"},"ptr":{},"idx":true},{"k":"arr","label":"counter for","cells":["a","b","c","d","e"],"st":{"3":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"cnt","cells":[0,0,0,1,0],"st":{"3":"ok"},"ptr":{},"idx":true}]},{"note":"e is 4 steps after a, so counter 4 goes up.","rows":[{"k":"arr","label":"word","cells":["d","e","c","a","d","e"],"st":{"1":"cur"},"ptr":{},"idx":true},{"k":"arr","label":"counter for","cells":["a","b","c","d","e"],"st":{"4":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"cnt","cells":[0,0,0,1,1],"st":{"4":"ok"},"ptr":{},"idx":true}]},{"note":"c goes to counter 2.","rows":[{"k":"arr","label":"word","cells":["d","e","c","a","d","e"],"st":{"2":"cur"},"ptr":{},"idx":true},{"k":"arr","label":"counter for","cells":["a","b","c","d","e"],"st":{"2":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"cnt","cells":[0,0,1,1,1],"st":{"2":"ok"},"ptr":{},"idx":true}]},{"note":"a goes to counter 0.","rows":[{"k":"arr","label":"word","cells":["d","e","c","a","d","e"],"st":{"3":"cur"},"ptr":{},"idx":true},{"k":"arr","label":"counter for","cells":["a","b","c","d","e"],"st":{"0":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"cnt","cells":[1,0,1,1,1],"st":{"0":"ok"},"ptr":{},"idx":true}],"ask":{"q":"Next is d again. What will cnt[3] be?","opts":["1","2","3"],"a":1,"why":"It already holds 1 from the first d."}},{"note":"The second d lands on the same counter, which is now 2.","rows":[{"k":"arr","label":"word","cells":["d","e","c","a","d","e"],"st":{"4":"cur"},"ptr":{},"idx":true},{"k":"arr","label":"counter for","cells":["a","b","c","d","e"],"st":{"3":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"cnt","cells":[1,0,1,2,1],"st":{"3":"ok"},"ptr":{},"idx":true}]},{"note":"The last e makes counter 4 a 2. One pass, and we're done.","rows":[{"k":"arr","label":"word","cells":["d","e","c","a","d","e"],"st":{"5":"cur"},"ptr":{},"idx":true},{"k":"arr","label":"counter for","cells":["a","b","c","d","e"],"st":{"4":"cur"},"ptr":{},"idx":false},{"k":"arr","label":"cnt","cells":[1,0,1,2,2],"st":{"4":"ok"},"ptr":{},"idx":true}],"ask":{"q":"How do you get the number of different letters from cnt?","opts":["Add up all the counters","Count the counters that aren't 0","Take the biggest counter"],"a":1,"why":"Each letter that appeared has a counter above 0. Adding them all up gives the length of the word instead."}},{"note":"Four counters are above 0, so decade uses 4 different letters.","rows":[{"k":"arr","label":"counter for","cells":["a","b","c","d","e"],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"cnt","cells":[1,0,1,2,2],"st":{"0":"ok","1":"dim","2":"ok","3":"ok","4":"ok"},"ptr":{},"idx":true}]}]},
-  {"at":"The template","type":"order","title":"First letter that never repeats","prompt":"Return the first letter of `s`, reading left to right, that appears exactly once. For `level` that's `v`. Return `?` if there is none.","pre":"#include <bits/stdc++.h>\nusing namespace std;\n","lines":["char firstSingle(const string &s) {","    int cnt[26] = {};","    for (char c : s) cnt[c - 'a']++;","    for (char c : s) if (cnt[c - 'a'] == 1) return c;","    return '?';","}"],"extra":["    for (int i = 0; i < 26; i++) if (cnt[i] == 1) return 'a' + i;"],"post":"int main(){ cout << firstSingle(\"level\"); }","hint":"You can't know a letter is single until you've counted everything. After that, which order should you check in?","why":"Count first, then walk the string again. Walking the counters instead would find the smallest letter in the alphabet, not the first one in the word."}
-] }
+{
+ "items": [
+  {
+   "at": "A quick refresher: what a vector gives you",
+   "pos": "start",
+   "type": "explore",
+   "scene": "address",
+   "first": true
+  },
+  {
+   "at": "A quick refresher: what a vector gives you",
+   "type": "viz",
+   "algo": "dynarr",
+   "say": "push_back looks like magic, but the memory behind it has a fixed size. Watch what happens when it's full, and count the copies."
+  },
+  {
+   "at": "A quick refresher: what a vector gives you",
+   "type": "lab",
+   "lab": "vecgrow",
+   "say": "Now you're the vector. Decide when it has to move, and how much it has to carry."
+  },
+  {
+   "at": "2D vectors: grids",
+   "type": "type",
+   "title": "Make a grid",
+   "prompt": "Create `g` with `n` rows and `m` columns, every cell -1. Then set the bottom right cell to 0.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "code": "int n = 3, m = 4;\nvector<vector<int>> g([[n, vector<int>(m, -1)]]);\n[[g[n - 1][m - 1]||g.back().back()||g[g.size() - 1][g[0].size() - 1]]] = 0;",
+   "post": "cout << g[2][3]; }",
+   "hint": "How many rows, then what one row looks like. Remember that counting starts at 0.",
+   "why": "The outer vector takes a count and one sample row, and copies that row `n` times. The last valid indices are `n - 1` and `m - 1`."
+  },
+  {
+   "at": "Passing to functions: the hidden copy",
+   "type": "predict",
+   "q": "You write a function that removes all spaces from the caller's own text, which can be a million characters long. Which parameter fits?",
+   "opts": [
+    "`string s`",
+    "`const string &s`",
+    "`string &s`"
+   ],
+   "a": 2,
+   "why": "It has to change the caller's string, so it needs `&`. With `const` the compiler would refuse the change, and without `&` you'd clean up a copy that vanishes when the function ends."
+  },
+  {
+   "at": "Passing to functions: the hidden copy",
+   "type": "sort",
+   "title": "How should it come in?",
+   "say": "Pick the best way to pass the parameter.",
+   "bins": [
+    "By value",
+    "By `const &`",
+    "By `&`"
+   ],
+   "items": [
+    [
+     "One `int` that the function only reads",
+     0,
+     "Copying an `int` costs nothing. A reference would only add clutter."
+    ],
+    [
+     "A vector of a million numbers that the function adds up",
+     1,
+     "No copy, and a promise that nothing changes."
+    ],
+    [
+     "A vector the function has to sort for the caller",
+     2,
+     "The caller wants to see the change, so the function needs the real vector."
+    ],
+    [
+     "A long string in which the function counts the vowels",
+     1,
+     "It only looks. Without the `&`, every call would copy the whole text."
+    ],
+    [
+     "Two numbers the function should swap for the caller",
+     2,
+     "With copies you'd swap the copies, and the caller would notice nothing."
+    ],
+    [
+     "A single `char` to check for being a vowel",
+     0,
+     "It's one byte. Just copy it."
+    ],
+    [
+     "A vector the function sorts for itself, while the caller's must stay as it is",
+     0,
+     "Here you really want a copy, and passing by value makes it for you."
+    ]
+   ],
+   "why": "Two questions are enough. Should the caller see the change? Then `&`. If not, is it big? Then `const &`. Otherwise a plain copy."
+  },
+  {
+   "at": "string: a vector of characters, with extras",
+   "type": "predict",
+   "q": "What does this print? (1 means true, 0 means false.)",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    string a = \"10\", b = \"9\";\n    cout << (a < b) << (stoi(a) < stoi(b));\n}",
+   "opts": [
+    "10",
+    "01",
+    "00",
+    "11"
+   ],
+   "a": 0,
+   "why": "As text, only the first characters matter here: `'1'` comes before `'9'`, so `\"10\" < \"9\"` is true. As numbers, 10 is not less than 9. Convert with `stoi` before you compare numbers.",
+   "run": {}
+  },
+  {
+   "at": "Characters are small numbers",
+   "type": "type",
+   "title": "Shift the alphabet",
+   "prompt": "Replace a lowercase letter by the next one: `b` becomes `c`, and `z` wraps around to `a`. No `if` needed.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){",
+   "code": "char c = 'z';\nc = [['a' + (c - 'a' + 1) % 26||(c - 'a' + 1) % 26 + 'a'||char('a' + (c - 'a' + 1) % 26)||'a' + (c + 1 - 'a') % 26||(char)('a' + (c - 'a' + 1) % 26)]];",
+   "post": "cout << c; }",
+   "hint": "Turn the letter into 0 to 25, move one step, wrap with `% 26`, then turn it back.",
+   "why": "For `z` the index is 25, plus 1 is 26, and 26 % 26 is 0, which is `a` again."
+  },
+  {
+   "at": "Characters are small numbers",
+   "type": "trace",
+   "title": "From text to number",
+   "say": "The text `3082` becomes the number 3082, one character at a time. This is what `stoi` does for you.",
+   "code": "string s = \"3082\";\nint num = 0;\nfor (char c : s) {\n    int d = c - '0';\n    num = num * 10 + d;\n}\ncout << num;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n",
+   "post": "}",
+   "watch": {
+    "4": [
+     "c",
+     "num"
+    ],
+    "5": [
+     "c",
+     "d",
+     "num"
+    ],
+    "7": [
+     "num"
+    ]
+   },
+   "ask": [
+    "d",
+    "num"
+   ],
+   "why": "`c - '0'` turns the character into its digit. Multiplying by 10 moves everything one place to the left, so the new digit fits at the end.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "c": "3",
+      "num": "0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "c": "3",
+      "d": "3",
+      "num": "0"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 4,
+     "v": {
+      "c": "0",
+      "num": "3"
+     },
+     "ask": "num"
+    },
+    {
+     "l": 5,
+     "v": {
+      "c": "0",
+      "d": "0",
+      "num": "3"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 4,
+     "v": {
+      "c": "8",
+      "num": "30"
+     },
+     "ask": "num"
+    },
+    {
+     "l": 5,
+     "v": {
+      "c": "8",
+      "d": "8",
+      "num": "30"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 4,
+     "v": {
+      "c": "2",
+      "num": "308"
+     },
+     "ask": "num"
+    },
+    {
+     "l": 5,
+     "v": {
+      "c": "2",
+      "d": "2",
+      "num": "308"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 7,
+     "v": {
+      "num": "3082"
+     },
+     "ask": "num"
+    }
+   ],
+   "stamp": 246
+  },
+  {
+   "at": "The frequency array",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Counting the letters of decade",
+   "say": "Only the first five of the 26 counters are drawn. Each letter should jump straight to its own counter.",
+   "frames": [
+    {
+     "note": "Every counter starts at 0. Our word is decade.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "word",
+       "cells": [
+        "d",
+        "e",
+        "c",
+        "a",
+        "d",
+        "e"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "counter for",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "cnt",
+       "cells": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "The first letter is d. Which counter goes up?",
+      "opts": [
+       "cnt[0], it's the first letter we read",
+       "cnt[3]",
+       "cnt[4]"
+      ],
+      "a": 1,
+      "why": "d minus a is 3. The place in the word doesn't matter, only the letter does."
+     }
+    },
+    {
+     "note": "d minus a is 3, so counter 3 goes up. No searching.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "word",
+       "cells": [
+        "d",
+        "e",
+        "c",
+        "a",
+        "d",
+        "e"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "counter for",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "cnt",
+       "cells": [
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       "st": {
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "e is 4 steps after a, so counter 4 goes up.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "word",
+       "cells": [
+        "d",
+        "e",
+        "c",
+        "a",
+        "d",
+        "e"
+       ],
+       "st": {
+        "1": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "counter for",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "cnt",
+       "cells": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "st": {
+        "4": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "c goes to counter 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "word",
+       "cells": [
+        "d",
+        "e",
+        "c",
+        "a",
+        "d",
+        "e"
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "counter for",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "st": {
+        "2": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "cnt",
+       "cells": [
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "2": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "a goes to counter 0.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "word",
+       "cells": [
+        "d",
+        "e",
+        "c",
+        "a",
+        "d",
+        "e"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "counter for",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "cnt",
+       "cells": [
+        1,
+        0,
+        1,
+        1,
+        1
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "Next is d again. What will cnt[3] be?",
+      "opts": [
+       "1",
+       "2",
+       "3"
+      ],
+      "a": 1,
+      "why": "It already holds 1 from the first d."
+     }
+    },
+    {
+     "note": "The second d lands on the same counter, which is now 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "word",
+       "cells": [
+        "d",
+        "e",
+        "c",
+        "a",
+        "d",
+        "e"
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "counter for",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "st": {
+        "3": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "cnt",
+       "cells": [
+        1,
+        0,
+        1,
+        2,
+        1
+       ],
+       "st": {
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "The last e makes counter 4 a 2. One pass, and we're done.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "word",
+       "cells": [
+        "d",
+        "e",
+        "c",
+        "a",
+        "d",
+        "e"
+       ],
+       "st": {
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "counter for",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "st": {
+        "4": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "cnt",
+       "cells": [
+        1,
+        0,
+        1,
+        2,
+        2
+       ],
+       "st": {
+        "4": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "How do you get the number of different letters from cnt?",
+      "opts": [
+       "Add up all the counters",
+       "Count the counters that aren't 0",
+       "Take the biggest counter"
+      ],
+      "a": 1,
+      "why": "Each letter that appeared has a counter above 0. Adding them all up gives the length of the word instead."
+     }
+    },
+    {
+     "note": "Four counters are above 0, so decade uses 4 different letters.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "counter for",
+       "cells": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "cnt",
+       "cells": [
+        1,
+        0,
+        1,
+        2,
+        2
+       ],
+       "st": {
+        "0": "ok",
+        "1": "dim",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "First letter that never repeats",
+   "prompt": "Return the first letter of `s`, reading left to right, that appears exactly once. For `level` that's `v`. Return `?` if there is none.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\n",
+   "lines": [
+    "char firstSingle(const string &s) {",
+    "    int cnt[26] = {};",
+    "    for (char c : s) cnt[c - 'a']++;",
+    "    for (char c : s) if (cnt[c - 'a'] == 1) return c;",
+    "    return '?';",
+    "}"
+   ],
+   "extra": [
+    "    for (int i = 0; i < 26; i++) if (cnt[i] == 1) return 'a' + i;"
+   ],
+   "post": "int main(){ cout << firstSingle(\"level\"); }",
+   "hint": "You can't know a letter is single until you've counted everything. After that, which order should you check in?",
+   "why": "Count first, then walk the string again. Walking the counters instead would find the smallest letter in the alphabet, not the first one in the word."
+  }
+ ]
+}

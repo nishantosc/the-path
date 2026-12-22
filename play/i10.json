@@ -1,10 +1,727 @@
-{ "items": [
-  {"at":"Discovering level order","type":"viz","algo":"custom","title":"The queue keeps the rows in order","say":"Watch where new nodes join the queue. That one rule keeps the rows from mixing.","frames":[{"note":"We start with only the root in the queue.","rows":[{"k":"graph","h":38,"nodes":[{"id":1,"label":"1","x":60,"y":6,"st":"win"},{"id":2,"label":"2","x":36,"y":18},{"id":3,"label":"3","x":84,"y":18},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":52,"y":30}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5}]},{"k":"arr","label":"queue, front on the left","cells":[1],"st":{"0":"win"},"ptr":{},"idx":false}]},{"note":"Visit 1. Its children, 2 and 3, join at the back.","rows":[{"k":"graph","h":38,"nodes":[{"id":1,"label":"1","x":60,"y":6,"st":"cur"},{"id":2,"label":"2","x":36,"y":18,"st":"win"},{"id":3,"label":"3","x":84,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30},{"id":5,"label":"5","x":52,"y":30}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5}]},{"k":"arr","label":"queue, front on the left","cells":[2,3],"st":{"0":"win"},"ptr":{},"idx":false}]},{"note":"Visit 2. We discover 4 and 5, and they join at the back too.","rows":[{"k":"graph","h":38,"nodes":[{"id":1,"label":"1","x":60,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"cur"},{"id":3,"label":"3","x":84,"y":18,"st":"win"},{"id":4,"label":"4","x":20,"y":30,"st":"win"},{"id":5,"label":"5","x":52,"y":30,"st":"win"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5}]},{"k":"arr","label":"queue, front on the left","cells":[3,4,5],"st":{"0":"win"},"ptr":{},"idx":false}],"ask":{"q":"Who do we visit next?","opts":["4, the child of 2","3, still waiting from the row above"],"a":1,"why":"3 joined before 4 and 5 did, so it's at the front. Going to 4 now would be depth-first."}},{"note":"Visit 3. It has no children, so nobody joins. The queue now holds exactly the last row.","rows":[{"k":"graph","h":38,"nodes":[{"id":1,"label":"1","x":60,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"ok"},{"id":3,"label":"3","x":84,"y":18,"st":"cur"},{"id":4,"label":"4","x":20,"y":30,"st":"win"},{"id":5,"label":"5","x":52,"y":30,"st":"win"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5}]},{"k":"arr","label":"queue, front on the left","cells":[4,5],"st":{"0":"win"},"ptr":{},"idx":false}]},{"note":"Visit 4. It's a leaf too.","rows":[{"k":"graph","h":38,"nodes":[{"id":1,"label":"1","x":60,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"ok"},{"id":3,"label":"3","x":84,"y":18,"st":"ok"},{"id":4,"label":"4","x":20,"y":30,"st":"cur"},{"id":5,"label":"5","x":52,"y":30,"st":"win"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5}]},{"k":"arr","label":"queue, front on the left","cells":[5],"st":{"0":"win"},"ptr":{},"idx":false}]},{"note":"Visit 5, and the queue is empty. The order was 1, 2, 3, 4, 5, row by row.","rows":[{"k":"graph","h":38,"nodes":[{"id":1,"label":"1","x":60,"y":6,"st":"ok"},{"id":2,"label":"2","x":36,"y":18,"st":"ok"},{"id":3,"label":"3","x":84,"y":18,"st":"ok"},{"id":4,"label":"4","x":20,"y":30,"st":"ok"},{"id":5,"label":"5","x":52,"y":30,"st":"cur"}],"edges":[{"a":1,"b":2},{"a":1,"b":3},{"a":2,"b":4},{"a":2,"b":5}]},{"k":"arr","label":"queue, front on the left","cells":["empty"],"st":{"0":"dim"},"ptr":{},"idx":false}]}]},
-  {"at":"The BST property","type":"viz","algo":"bst","input":{"a":[8,3,10,1,6,14],"x":7},"say":"We look for 7, and it isn't there. Count how many nodes we need to look at before we can be sure."},
-  {"at":"The BST property","type":"predict","q":"In the tree with root 8, node 10 has no left child yet. Which value could go there?","opts":["7","9","12"],"a":1,"why":"Two rules apply at once. Left of 10 means smaller than 10, and the right side of 8 means bigger than 8. Only 9 fits. With 7, the pair 7 and 10 looks fine, but the rule at 8 is broken."},
-  {"at":"Worked example","type":"type","title":"The heart of level order","prompt":"Fence off one level, take each of its nodes from the front, and let the left child join the queue.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode {\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\nint main(){ queue<TreeNode*> q; q.push(new TreeNode(1)); while (!q.empty()) {","code":"int sz = [[q.size()||(int)q.size()]];\nfor (int i = 0; i < sz; i++) {\n    TreeNode* node = [[q.front()]]; q.pop();\n    if (node->left)  [[q.push(node->left)]];\n    if (node->right) q.push(node->right);\n}","post":"} }","hint":"Look at the front first, then pop. `pop()` gives nothing back.","why":"The size is saved before anything moves, so children pushed in this round wait for the next one."},
-  {"at":"The template","type":"order","title":"Walk down a BST","prompt":"Return the node that holds `x`, or `nullptr` if it isn't in the tree.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode {\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n","lines":["TreeNode* searchBST(TreeNode* node, int x) {","    while (node && node->val != x) {","        if (x < node->val) node = node->left;","        else node = node->right;","    }","    return node;","}"],"extra":["    while (node->val != x) {"],"post":"int main(){ cout << (searchBST(nullptr, 3) == nullptr); }","hint":"What happens when `x` is missing and we fall off the bottom?","why":"The loop stops for two reasons: we found `x`, or we ran out of tree. `return node` is right in both cases. Without the `node &&` check, a missing value crashes the program."},
-  {"at":"How to recognize which tool you need","type":"predict","q":"You want the leaf closest to the root. The left side of the tree is a chain of 100,000 nodes, and the right child of the root is a leaf. What's the advantage of BFS here?","opts":["It can stop at the first leaf it meets","It uses recursion, so the code is shorter","There's none, both must visit every node"],"a":0,"why":"BFS visits nodes in order of distance, so the first leaf it meets is a closest one. Here that's after a few nodes. A plain DFS going left first would walk the whole chain before it even looks right."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"The tree is `[3,9,20,null,null,15,7]`, but the loop checks `q.size()` live. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int val; Node* left; Node* right; };\nint main() {\n    Node e = {7, nullptr, nullptr}, d = {15, nullptr, nullptr};\n    Node c = {20, &d, &e}, b = {9, nullptr, nullptr};\n    Node a = {3, &b, &c};\n    queue<Node*> q;\n    q.push(&a);\n    while (!q.empty()) {\n        for (int i = 0; i < (int)q.size(); i++) {\n            Node* node = q.front(); q.pop();\n            cout << node->val << ' ';\n            if (node->left)  q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n        cout << \"| \";   // end of a \"level\"\n    }\n}","opts":["3 | 9 20 | 15 7 |","3 9 | 20 15 | 7 |","3 9 20 15 7 |"],"a":1,"why":"After visiting 3, the queue has size 2 and `i` is 1, so the loop keeps going and grabs 9 as well. The visiting order is still right, but the fences are in the wrong places. Save the size before the loop.","run":{}},
-  {"at":"Common traps (and how to dodge them)","type":"recall","q":"Someone checks a BST by comparing every node with its two children. Which kind of wrong tree gets through, and what would you check instead?","answer":"A tree where a deep node breaks the rule of an ancestor further up, like 9 below 3 on the left side of 8. Each pair of parent and child looks fine. Instead, give every node an **allowed range**: going left lowers the top limit, and going right raises the bottom limit."}
-] }
+{
+ "items": [
+  {
+   "at": "Discovering level order",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The queue keeps the rows in order",
+   "say": "Watch where new nodes join the queue. That one rule keeps the rows from mixing.",
+   "frames": [
+    {
+     "note": "We start with only the root in the queue.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 38,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 60,
+         "y": 6,
+         "st": "win"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 84,
+         "y": 18
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 52,
+         "y": 30
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "queue, front on the left",
+       "cells": [
+        1
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Visit 1. Its children, 2 and 3, join at the back.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 38,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 60,
+         "y": 6,
+         "st": "cur"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 84,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 52,
+         "y": 30
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "queue, front on the left",
+       "cells": [
+        2,
+        3
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Visit 2. We discover 4 and 5, and they join at the back too.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 38,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 60,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "cur"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 84,
+         "y": 18,
+         "st": "win"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 52,
+         "y": 30,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "queue, front on the left",
+       "cells": [
+        3,
+        4,
+        5
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "Who do we visit next?",
+      "opts": [
+       "4, the child of 2",
+       "3, still waiting from the row above"
+      ],
+      "a": 1,
+      "why": "3 joined before 4 and 5 did, so it's at the front. Going to 4 now would be depth-first."
+     }
+    },
+    {
+     "note": "Visit 3. It has no children, so nobody joins. The queue now holds exactly the last row.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 38,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 60,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 84,
+         "y": 18,
+         "st": "cur"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "win"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 52,
+         "y": 30,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "queue, front on the left",
+       "cells": [
+        4,
+        5
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Visit 4. It's a leaf too.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 38,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 60,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 84,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "cur"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 52,
+         "y": 30,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "queue, front on the left",
+       "cells": [
+        5
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Visit 5, and the queue is empty. The order was 1, 2, 3, 4, 5, row by row.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 38,
+       "nodes": [
+        {
+         "id": 1,
+         "label": "1",
+         "x": 60,
+         "y": 6,
+         "st": "ok"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 36,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 84,
+         "y": 18,
+         "st": "ok"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 20,
+         "y": 30,
+         "st": "ok"
+        },
+        {
+         "id": 5,
+         "label": "5",
+         "x": 52,
+         "y": 30,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        },
+        {
+         "a": 2,
+         "b": 5
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "queue, front on the left",
+       "cells": [
+        "empty"
+       ],
+       "st": {
+        "0": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "The BST property",
+   "type": "explore",
+   "scene": "balance"
+  },
+  {
+   "at": "The BST property",
+   "type": "viz",
+   "algo": "bst",
+   "input": {
+    "a": [
+     8,
+     3,
+     10,
+     1,
+     6,
+     14
+    ],
+    "x": 7
+   },
+   "say": "We look for 7, and it isn't there. Count how many nodes we need to look at before we can be sure."
+  },
+  {
+   "at": "The BST property",
+   "type": "predict",
+   "q": "In the tree with root 8, node 10 has no left child yet. Which value could go there?",
+   "opts": [
+    "7",
+    "9",
+    "12"
+   ],
+   "a": 1,
+   "why": "Two rules apply at once. Left of 10 means smaller than 10, and the right side of 8 means bigger than 8. Only 9 fits. With 7, the pair 7 and 10 looks fine, but the rule at 8 is broken."
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "The heart of level order",
+   "prompt": "Fence off one level, take each of its nodes from the front, and let the left child join the queue.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode {\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\nint main(){ queue<TreeNode*> q; q.push(new TreeNode(1)); while (!q.empty()) {",
+   "code": "int sz = [[q.size()||(int)q.size()]];\nfor (int i = 0; i < sz; i++) {\n    TreeNode* node = [[q.front()]]; q.pop();\n    if (node->left)  [[q.push(node->left)]];\n    if (node->right) q.push(node->right);\n}",
+   "post": "} }",
+   "hint": "Look at the front first, then pop. `pop()` gives nothing back.",
+   "why": "The size is saved before anything moves, so children pushed in this round wait for the next one."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "What's waiting in the queue?",
+   "say": "The tree is `[1,2,3,null,4,5,6]`: 1 has children 2 and 3, 2 has only a right child 4, and 3 has children 5 and 6. Type the queue from front to back, or `empty`.",
+   "code": "queue<int> q; q.push(1);\nwhile (!q.empty()) {\n    int sz = q.size();\n    for (int i = 0; i < sz; i++) {\n        int u = q.front(); q.pop();\n        for (int c : kids[u]) q.push(c);\n    }\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<vector<int>> kids(7);\n    kids[1] = {2, 3}; kids[2] = {4}; kids[3] = {5, 6};",
+   "post": "}",
+   "watch": {
+    "4": [
+     "q",
+     "sz"
+    ],
+    "6": [
+     "u",
+     "q"
+    ]
+   },
+   "ask": [
+    "q"
+   ],
+   "why": "Each time line 4 is reached, the queue holds exactly one row: 1, then 2 3, then 4 5 6. In between, two rows are mixed, and the saved `sz` is what keeps them apart.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "q": "1",
+      "sz": "1"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "u": "1",
+      "q": "empty"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 4,
+     "v": {
+      "q": "2 3",
+      "sz": "2"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 6,
+     "v": {
+      "u": "2",
+      "q": "3"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 6,
+     "v": {
+      "u": "3",
+      "q": "4"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 4,
+     "v": {
+      "q": "4 5 6",
+      "sz": "3"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 6,
+     "v": {
+      "u": "4",
+      "q": "5 6"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 6,
+     "v": {
+      "u": "5",
+      "q": "6"
+     },
+     "ask": "q"
+    },
+    {
+     "l": 6,
+     "v": {
+      "u": "6",
+      "q": "empty"
+     },
+     "ask": "q"
+    }
+   ],
+   "stamp": 392
+  },
+  {
+   "at": "The template",
+   "type": "lab",
+   "lab": "bst",
+   "say": "One comparison per level, and each one throws away a whole side of the tree."
+  },
+  {
+   "at": "The template",
+   "type": "order",
+   "title": "Walk down a BST",
+   "prompt": "Return the node that holds `x`, or `nullptr` if it isn't in the tree.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct TreeNode {\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n};\n",
+   "lines": [
+    "TreeNode* searchBST(TreeNode* node, int x) {",
+    "    while (node && node->val != x) {",
+    "        if (x < node->val) node = node->left;",
+    "        else node = node->right;",
+    "    }",
+    "    return node;",
+    "}"
+   ],
+   "extra": [
+    "    while (node->val != x) {"
+   ],
+   "post": "int main(){ cout << (searchBST(nullptr, 3) == nullptr); }",
+   "hint": "What happens when `x` is missing and we fall off the bottom?",
+   "why": "The loop stops for two reasons: we found `x`, or we ran out of tree. `return node` is right in both cases. Without the `node &&` check, a missing value crashes the program."
+  },
+  {
+   "at": "How to recognize which tool you need",
+   "type": "predict",
+   "q": "You want the leaf closest to the root. The left side of the tree is a chain of 100,000 nodes, and the right child of the root is a leaf. What's the advantage of BFS here?",
+   "opts": [
+    "It can stop at the first leaf it meets",
+    "It uses recursion, so the code is shorter",
+    "There's none, both must visit every node"
+   ],
+   "a": 0,
+   "why": "BFS visits nodes in order of distance, so the first leaf it meets is a closest one. Here that's after a few nodes. A plain DFS going left first would walk the whole chain before it even looks right."
+  },
+  {
+   "at": "How to recognize which tool you need",
+   "type": "sort",
+   "title": "Which walk do you need?",
+   "say": "Two clues decide: does the question talk about rows, and is the tree a search tree?",
+   "bins": [
+    "BFS, row by row",
+    "Walk down one path",
+    "In-order traversal"
+   ],
+   "items": [
+    [
+     "The average value on each level of a tree",
+     0,
+     "It asks per level. Save the queue size and you have one level at a time."
+    ],
+    [
+     "The 3rd smallest value in a search tree",
+     2,
+     "In-order visits a search tree from small to large. Stop at the third."
+    ],
+    [
+     "The place where 12 should be inserted in a search tree",
+     1,
+     "Compare, go left or right, and stop at the first gap."
+    ],
+    [
+     "The leftmost value in the deepest row",
+     0,
+     "Remember the first node of each row. The last one you remembered is the answer."
+    ],
+    [
+     "The smallest value in a search tree",
+     1,
+     "It sounds like sorted order, but you don't need the whole order. Keep going left until you can't."
+    ],
+    [
+     "The smallest difference between any two values in a search tree",
+     2,
+     "The closest pair are neighbours in sorted order, so compare each value with the one visited just before it."
+    ],
+    [
+     "The fewest steps from the root down to any leaf",
+     0,
+     "BFS meets the closest leaf first and can stop there."
+    ]
+   ],
+   "why": "Rows mean BFS. In a search tree, one value means one path, and questions about sorted order mean in-order."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "The tree is `[3,9,20,null,null,15,7]`, but the loop checks `q.size()` live. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int val; Node* left; Node* right; };\nint main() {\n    Node e = {7, nullptr, nullptr}, d = {15, nullptr, nullptr};\n    Node c = {20, &d, &e}, b = {9, nullptr, nullptr};\n    Node a = {3, &b, &c};\n    queue<Node*> q;\n    q.push(&a);\n    while (!q.empty()) {\n        for (int i = 0; i < (int)q.size(); i++) {\n            Node* node = q.front(); q.pop();\n            cout << node->val << ' ';\n            if (node->left)  q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n        cout << \"| \";   // end of a \"level\"\n    }\n}",
+   "opts": [
+    "3 | 9 20 | 15 7 |",
+    "3 9 | 20 15 | 7 |",
+    "3 9 20 15 7 |"
+   ],
+   "a": 1,
+   "why": "After visiting 3, the queue has size 2 and `i` is 1, so the loop keeps going and grabs 9 as well. The visiting order is still right, but the fences are in the wrong places. Save the size before the loop.",
+   "run": {}
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "Someone checks a BST by comparing every node with its two children. Which kind of wrong tree gets through, and what would you check instead?",
+   "answer": "A tree where a deep node breaks the rule of an ancestor further up, like 9 below 3 on the left side of 8. Each pair of parent and child looks fine. Instead, give every node an **allowed range**: going left lowers the top limit, and going right raises the bottom limit."
+  }
+ ]
+}

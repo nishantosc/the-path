@@ -1,9 +1,719 @@
-{ "items": [
-  {"at":"From orderings to sets","type":"predict","q":"Two partial routes: A is 0 → 1 → 2 → 3 with cost 10, B is 0 → 2 → 3 → 1 with cost 8. Can we throw A away?","opts":["Yes, B visited the same cities and is cheaper","No, A might still win","Yes, but only if city 0 is the goal"],"a":1,"why":"They visited the same set but stand in different places, A at city 3 and B at city 1. If the next flight from 3 is cheap and from 1 expensive, A ends up ahead. We may only compare routes with the same set **and** the same last city."},
-  {"at":"Designing the state: two questions","type":"predict","q":"You fill a shelf from left to right with n different books. Book j in position p scores s[j][p]. What's the smallest state that still works?","opts":["dp[mask][last book]","dp[mask][position]","dp[position]","dp[mask]"],"a":3,"why":"If the mask has k books in it, positions 0 to k − 1 are full and the next one is k, so the position comes for free from the popcount. The last book doesn't matter, because no score depends on neighbours. The position alone would forget which books are used up."},
-  {"at":"Why do submasks cost 3^n?","type":"viz","algo":"custom","title":"Walking down the submasks of 1011","say":"Subtract 1, then keep only the bits of the mask. Watch the bit that isn't allowed: it gets switched on once and removed at once.","frames":[{"note":"We start with the mask itself, 1011. That's the biggest submask.","rows":[{"k":"arr","label":"mask","cells":["1","0","1","1"],"st":{},"ptr":{}},{"k":"arr","label":"sub","cells":["1","0","1","1"],"st":{},"ptr":{}}]},{"note":"Subtracting 1 gives 1010, then 1001, then 1000. All of them fit inside the mask, so nothing had to be removed.","rows":[{"k":"arr","label":"mask","cells":["1","0","1","1"],"st":{},"ptr":{}},{"k":"arr","label":"sub","cells":["1","0","0","0"],"st":{},"ptr":{}}],"vars":{"visited so far":"1011, 1010, 1001, 1000"},"ask":{"q":"1000 minus 1 is 0111. What do we get after AND with the mask 1011?","opts":["0111","0011","0000"],"a":1,"why":"Bit 2 is not in the mask, so it is switched off again. The two lower bits survive."}},{"note":"0111 has a bit that the mask doesn't have. The AND removes it, and 0011 is left.","rows":[{"k":"arr","label":"mask","cells":["1","0","1","1"],"st":{},"ptr":{}},{"k":"arr","label":"sub - 1","cells":["0","1","1","1"],"st":{"1":"no"},"ptr":{}},{"k":"arr","label":"sub","cells":["0","0","1","1"],"st":{"2":"cur","3":"cur"},"ptr":{}}]},{"note":"Then come 0010 and 0001. The next step would be 0, and the loop stops there.","rows":[{"k":"arr","label":"mask","cells":["1","0","1","1"],"st":{},"ptr":{}},{"k":"arr","label":"sub","cells":["0","0","0","1"],"st":{},"ptr":{}}],"ask":{"q":"The mask has three bits. How many non-empty submasks did we visit?","opts":["3","8","7"],"a":2,"why":"Each of the three bits can be in or out, which makes 8, and the empty one is left out."}},{"note":"Seven submasks, each visited once, in decreasing order. We never even looked at a number with bit 2 on.","rows":[{"k":"arr","label":"mask","cells":["1","0","1","1"],"st":{},"ptr":{}},{"k":"arr","label":"sub","cells":["0","0","0","0"],"st":{},"ptr":{}}],"vars":{"visited":"1011, 1010, 1001, 1000, 0011, 0010, 0001"}}]},
-  {"at":"SOS DP: sum over subsets, for every mask at once","type":"viz","algo":"custom","title":"Two bits, two sweeps","say":"The four masks hold 1, 2, 3 and 4. Every mask should end up with the sum over its submasks. Then see what goes wrong with the loops swapped.","frames":[{"note":"At the start every mask knows only itself.","rows":[{"k":"arr","label":"mask","cells":["00","01","10","11"],"st":{},"ptr":{}},{"k":"arr","label":"g","cells":[1,2,3,4],"st":{},"ptr":{}}]},{"note":"First bit 0. Every mask with bit 0 on adds the mask without it: 01 takes from 00, and 11 takes from 10.","rows":[{"k":"arr","label":"mask","cells":["00","01","10","11"],"st":{},"ptr":{}},{"k":"arr","label":"g","cells":[1,3,3,7],"st":{"1":"cur","3":"cur"},"ptr":{}}],"vars":{"bit":0},"ask":{"q":"Now bit 1. Mask 11 adds the value of 01. What does it become?","opts":["10","9","11"],"a":0,"why":"01 already holds 3, its own 2 plus the 1 from 00. So 7 plus 3."}},{"note":"Then bit 1. 10 takes from 00, and 11 takes from 01. Mask 11 has 10, which is 1 plus 2 plus 3 plus 4.","rows":[{"k":"arr","label":"mask","cells":["00","01","10","11"],"st":{},"ptr":{}},{"k":"arr","label":"g","cells":[1,3,4,10],"st":{"2":"cur","3":"ok"},"ptr":{}}],"vars":{"bit":1}},{"note":"Now swap the loops: finish one mask completely before the next. 01 becomes 3 and 10 becomes 4. Fine so far.","rows":[{"k":"arr","label":"mask","cells":["00","01","10","11"],"st":{},"ptr":{}},{"k":"arr","label":"g","cells":[1,3,4,4],"st":{"1":"cur","2":"cur"},"ptr":{}}],"vars":{"outer loop":"masks"},"ask":{"q":"Mask 11 now adds 10 and then 01. Whose value gets in twice?","opts":["The one of 11","The one of 00","Nobody's"],"a":1,"why":"Both 10 and 01 have already swallowed the value of 00."}},{"note":"11 ends with 11 instead of 10, because 00 came in through both neighbours. That's why the bit loop has to be outside.","rows":[{"k":"arr","label":"mask","cells":["00","01","10","11"],"st":{},"ptr":{}},{"k":"arr","label":"g","cells":[1,3,4,11],"st":{"3":"no"},"ptr":{}}],"vars":{"outer loop":"masks"}}]},
-  {"at":"Worked example","type":"order","title":"Assign jobs with an implied worker","prompt":"`dp[mask]` is the best cost with the jobs in `mask` taken. Work out who is next, then try every free job for them.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3; vector<vector<long long>> c = {{9,2,7},{6,4,3},{5,8,1}}; vector<long long> dp(1 << n, 1000000000000LL); dp[0] = 0;","lines":["for (int mask = 0; mask < (1 << n); mask++) {","    int i = __builtin_popcount(mask);","    for (int j = 0; j < n; j++)","        if (!(mask >> j & 1))","            dp[mask | 1 << j] = min(dp[mask | 1 << j], dp[mask] + c[i][j]);","}"],"extra":["        if (mask >> j & 1)"],"post":"cout << dp[(1 << n) - 1]; }","hint":"A job is free when its bit is 0.","why":"The popcount tells us which worker is next, so there's no loop over workers. For the full mask no job is free, so `c[n]` is never touched."},
-  {"at":"The template","type":"type","title":"One step of the path DP","prompt":"We've visited `mask` and stand at `v`. Going to the unvisited city `u` costs `w[v][u]`. Name the state we reach, then improve it.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3, mask = 1, v = 0, u = 2; vector<vector<long long>> dp(1 << n, vector<long long>(n, 1000)), w(n, vector<long long>(n, 5)); dp[1][0] = 0;","code":"long long& best = [[dp[mask | 1 << u][u]||dp[mask | (1 << u)][u]||dp[mask + (1 << u)][u]||dp[mask ^ (1 << u)][u]||dp[mask ^ 1 << u][u]]];\nbest = min(best, [[dp[mask][v] + w[v][u]||w[v][u] + dp[mask][v]]]);","post":"cout << dp[5][2]; }","hint":"Two things change: the set gains u, and we now stand at u.","why":"The new state has both parts updated. Leaving `[v]` as the last city is the classic slip, and then every later flight starts from the wrong place."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"This counts the ways to split 2 people into groups. The right answer is 2: together or apart. What does it print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int dp[4] = {1, 0, 0, 0};\n    for (int mask = 1; mask < 4; mask++)\n        for (int sub = mask; sub > 0; sub = (sub - 1) & mask)\n            dp[mask] += dp[mask ^ sub];\n    cout << dp[3];\n}","opts":["2","4","3","1"],"a":2,"why":"The split into {A} and {B} is found twice, once with A's group chosen first and once with B's. Force the chosen group to contain the lowest person of `mask`, and each split has only one possible first group.","run":{}}
-] }
+{
+ "items": [
+  {
+   "at": "From orderings to sets",
+   "type": "predict",
+   "q": "Two partial routes: A is 0 → 1 → 2 → 3 with cost 10, B is 0 → 2 → 3 → 1 with cost 8. Can we throw A away?",
+   "opts": [
+    "Yes, B visited the same cities and is cheaper",
+    "No, A might still win",
+    "Yes, but only if city 0 is the goal"
+   ],
+   "a": 1,
+   "why": "They visited the same set but stand in different places, A at city 3 and B at city 1. If the next flight from 3 is cheap and from 1 expensive, A ends up ahead. We may only compare routes with the same set **and** the same last city."
+  },
+  {
+   "at": "A set fits in an integer",
+   "type": "lab",
+   "lab": "mask"
+  },
+  {
+   "at": "Designing the state: two questions",
+   "type": "predict",
+   "q": "You fill a shelf from left to right with n different books. Book j in position p scores s[j][p]. What's the smallest state that still works?",
+   "opts": [
+    "dp[mask][last book]",
+    "dp[mask][position]",
+    "dp[position]",
+    "dp[mask]"
+   ],
+   "a": 3,
+   "why": "If the mask has k books in it, positions 0 to k − 1 are full and the next one is k, so the position comes for free from the popcount. The last book doesn't matter, because no score depends on neighbours. The position alone would forget which books are used up."
+  },
+  {
+   "at": "Why do submasks cost 3^n?",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Walking down the submasks of 1011",
+   "say": "Subtract 1, then keep only the bits of the mask. Watch the bit that isn't allowed: it gets switched on once and removed at once.",
+   "frames": [
+    {
+     "note": "We start with the mask itself, 1011. That's the biggest submask.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "sub",
+       "cells": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Subtracting 1 gives 1010, then 1001, then 1000. All of them fit inside the mask, so nothing had to be removed.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "sub",
+       "cells": [
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "visited so far": "1011, 1010, 1001, 1000"
+     },
+     "ask": {
+      "q": "1000 minus 1 is 0111. What do we get after AND with the mask 1011?",
+      "opts": [
+       "0111",
+       "0011",
+       "0000"
+      ],
+      "a": 1,
+      "why": "Bit 2 is not in the mask, so it is switched off again. The two lower bits survive."
+     }
+    },
+    {
+     "note": "0111 has a bit that the mask doesn't have. The AND removes it, and 0011 is left.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "sub - 1",
+       "cells": [
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       "st": {
+        "1": "no"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "sub",
+       "cells": [
+        "0",
+        "0",
+        "1",
+        "1"
+       ],
+       "st": {
+        "2": "cur",
+        "3": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Then come 0010 and 0001. The next step would be 0, and the loop stops there.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "sub",
+       "cells": [
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "The mask has three bits. How many non-empty submasks did we visit?",
+      "opts": [
+       "3",
+       "8",
+       "7"
+      ],
+      "a": 2,
+      "why": "Each of the three bits can be in or out, which makes 8, and the empty one is left out."
+     }
+    },
+    {
+     "note": "Seven submasks, each visited once, in decreasing order. We never even looked at a number with bit 2 on.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "sub",
+       "cells": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "visited": "1011, 1010, 1001, 1000, 0011, 0010, 0001"
+     }
+    }
+   ]
+  },
+  {
+   "at": "SOS DP: sum over subsets, for every mask at once",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Two bits, two sweeps",
+   "say": "The four masks hold 1, 2, 3 and 4. Every mask should end up with the sum over its submasks. Then see what goes wrong with the loops swapped.",
+   "frames": [
+    {
+     "note": "At the start every mask knows only itself.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "00",
+        "01",
+        "10",
+        "11"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "g",
+       "cells": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "st": {},
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "First bit 0. Every mask with bit 0 on adds the mask without it: 01 takes from 00, and 11 takes from 10.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "00",
+        "01",
+        "10",
+        "11"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "g",
+       "cells": [
+        1,
+        3,
+        3,
+        7
+       ],
+       "st": {
+        "1": "cur",
+        "3": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "bit": 0
+     },
+     "ask": {
+      "q": "Now bit 1. Mask 11 adds the value of 01. What does it become?",
+      "opts": [
+       "10",
+       "9",
+       "11"
+      ],
+      "a": 0,
+      "why": "01 already holds 3, its own 2 plus the 1 from 00. So 7 plus 3."
+     }
+    },
+    {
+     "note": "Then bit 1. 10 takes from 00, and 11 takes from 01. Mask 11 has 10, which is 1 plus 2 plus 3 plus 4.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "00",
+        "01",
+        "10",
+        "11"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "g",
+       "cells": [
+        1,
+        3,
+        4,
+        10
+       ],
+       "st": {
+        "2": "cur",
+        "3": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "bit": 1
+     }
+    },
+    {
+     "note": "Now swap the loops: finish one mask completely before the next. 01 becomes 3 and 10 becomes 4. Fine so far.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "00",
+        "01",
+        "10",
+        "11"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "g",
+       "cells": [
+        1,
+        3,
+        4,
+        4
+       ],
+       "st": {
+        "1": "cur",
+        "2": "cur"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "outer loop": "masks"
+     },
+     "ask": {
+      "q": "Mask 11 now adds 10 and then 01. Whose value gets in twice?",
+      "opts": [
+       "The one of 11",
+       "The one of 00",
+       "Nobody's"
+      ],
+      "a": 1,
+      "why": "Both 10 and 01 have already swallowed the value of 00."
+     }
+    },
+    {
+     "note": "11 ends with 11 instead of 10, because 00 came in through both neighbours. That's why the bit loop has to be outside.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "mask",
+       "cells": [
+        "00",
+        "01",
+        "10",
+        "11"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "g",
+       "cells": [
+        1,
+        3,
+        4,
+        11
+       ],
+       "st": {
+        "3": "no"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "outer loop": "masks"
+     }
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Assign jobs with an implied worker",
+   "prompt": "`dp[mask]` is the best cost with the jobs in `mask` taken. Work out who is next, then try every free job for them.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3; vector<vector<long long>> c = {{9,2,7},{6,4,3},{5,8,1}}; vector<long long> dp(1 << n, 1000000000000LL); dp[0] = 0;",
+   "lines": [
+    "for (int mask = 0; mask < (1 << n); mask++) {",
+    "    int i = __builtin_popcount(mask);",
+    "    for (int j = 0; j < n; j++)",
+    "        if (!(mask >> j & 1))",
+    "            dp[mask | 1 << j] = min(dp[mask | 1 << j], dp[mask] + c[i][j]);",
+    "}"
+   ],
+   "extra": [
+    "        if (mask >> j & 1)"
+   ],
+   "post": "cout << dp[(1 << n) - 1]; }",
+   "hint": "A job is free when its bit is 0.",
+   "why": "The popcount tells us which worker is next, so there's no loop over workers. For the full mask no job is free, so `c[n]` is never touched."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Push from set to set",
+   "say": "Three workers, three jobs. `c[i]` is the cost row of the worker who is next, and `dp` lists the best cost for masks 0 to 7. An entry of 99 means not reached yet.",
+   "code": "for (int mask = 0; mask < 7; mask++) {\n    int i = __builtin_popcount(mask);\n    for (int j = 0; j < 3; j++) {\n        if (mask >> j & 1) continue;\n        int to = mask | 1 << j;\n        int cand = dp[mask] + c[i][j];\n        dp[to] = min(dp[to], cand);\n    }\n}\ncout << dp[7];",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<vector<int>> c = {{5, 3, 8}, {4, 7, 2}, {6, 1, 9}}; vector<int> dp(8, 99); dp[0] = 0;",
+   "post": "}",
+   "watch": {
+    "7": [
+     "dp",
+     "mask",
+     "i",
+     "c[i]",
+     "j",
+     "to",
+     "cand"
+    ],
+    "10": [
+     "dp[7]"
+    ]
+   },
+   "ask": [
+    "cand",
+    "to",
+    "dp[7]"
+   ],
+   "why": "Mask 3 is reached twice, first with 12 and then with 7, and only the 7 is passed on. Every mask that pushes into a set is a smaller number, so the set's value is final when the loop gets there.",
+   "turns": [
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 99 99 99 99 99 99 99",
+      "mask": "0",
+      "i": "0",
+      "c[i]": "5 3 8",
+      "j": "0",
+      "to": "1",
+      "cand": "5"
+     }
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 99 99 99 99 99 99",
+      "mask": "0",
+      "i": "0",
+      "c[i]": "5 3 8",
+      "j": "1",
+      "to": "2",
+      "cand": "3"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 99 99 99 99 99",
+      "mask": "0",
+      "i": "0",
+      "c[i]": "5 3 8",
+      "j": "2",
+      "to": "4",
+      "cand": "8"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 99 8 99 99 99",
+      "mask": "1",
+      "i": "1",
+      "c[i]": "4 7 2",
+      "j": "1",
+      "to": "3",
+      "cand": "12"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 12 8 99 99 99",
+      "mask": "1",
+      "i": "1",
+      "c[i]": "4 7 2",
+      "j": "2",
+      "to": "5",
+      "cand": "7"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 12 8 7 99 99",
+      "mask": "2",
+      "i": "1",
+      "c[i]": "4 7 2",
+      "j": "0",
+      "to": "3",
+      "cand": "7"
+     },
+     "ask": "to"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 7 8 7 99 99",
+      "mask": "2",
+      "i": "1",
+      "c[i]": "4 7 2",
+      "j": "2",
+      "to": "6",
+      "cand": "5"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 7 8 7 5 99",
+      "mask": "3",
+      "i": "2",
+      "c[i]": "6 1 9",
+      "j": "2",
+      "to": "7",
+      "cand": "16"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 7 8 7 5 16",
+      "mask": "4",
+      "i": "1",
+      "c[i]": "4 7 2",
+      "j": "0",
+      "to": "5",
+      "cand": "12"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 7 8 7 5 16",
+      "mask": "4",
+      "i": "1",
+      "c[i]": "4 7 2",
+      "j": "1",
+      "to": "6",
+      "cand": "15"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 7 8 7 5 16",
+      "mask": "5",
+      "i": "2",
+      "c[i]": "6 1 9",
+      "j": "1",
+      "to": "7",
+      "cand": "8"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 7,
+     "v": {
+      "dp": "0 5 3 7 8 7 5 8",
+      "mask": "6",
+      "i": "2",
+      "c[i]": "6 1 9",
+      "j": "0",
+      "to": "7",
+      "cand": "11"
+     },
+     "ask": "cand"
+    },
+    {
+     "l": 10,
+     "v": {
+      "dp[7]": "8"
+     },
+     "ask": "dp[7]"
+    }
+   ],
+   "stamp": 522
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "One step of the path DP",
+   "prompt": "We've visited `mask` and stand at `v`. Going to the unvisited city `u` costs `w[v][u]`. Name the state we reach, then improve it.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3, mask = 1, v = 0, u = 2; vector<vector<long long>> dp(1 << n, vector<long long>(n, 1000)), w(n, vector<long long>(n, 5)); dp[1][0] = 0;",
+   "code": "long long& best = [[dp[mask | 1 << u][u]||dp[mask | (1 << u)][u]||dp[mask + (1 << u)][u]||dp[mask ^ (1 << u)][u]||dp[mask ^ 1 << u][u]]];\nbest = min(best, [[dp[mask][v] + w[v][u]||w[v][u] + dp[mask][v]]]);",
+   "post": "cout << dp[5][2]; }",
+   "hint": "Two things change: the set gains u, and we now stand at u.",
+   "why": "The new state has both parts updated. Leaving `[v]` as the last city is the classic slip, and then every later flight starts from the wrong place."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "What shape is the state?",
+   "say": "All of these have small limits. Decide what has to be remembered.",
+   "bins": [
+    "dp[mask][last]",
+    "dp[mask]",
+    "Submasks, 3ⁿ",
+    "SOS"
+   ],
+   "items": [
+    [
+     "The shortest route through 17 cities",
+     0,
+     "The next flight depends on where you stand, so the last city belongs in the state."
+    ],
+    [
+     "Give 18 jobs to 18 workers, with a cost for every pair",
+     1,
+     "Workers go in a fixed order, so the number of taken jobs tells you who is next."
+    ],
+    [
+     "Order 16 songs so that neighbouring songs clash as little as possible",
+     0,
+     "The cost sits between neighbours. The next one depends on the last song."
+    ],
+    [
+     "Give 20 guests the chairs 1 to 20. Each guest has a score for every chair",
+     1,
+     "Fill the chairs in order. The popcount says which chair comes next, and neighbours don't matter."
+    ],
+    [
+     "Split 15 children into teams, with a score for every possible team",
+     2,
+     "The next team can be any subset of the children who are left, so you go through submasks."
+    ],
+    [
+     "For every x below 2²⁰: how many of the inputs use only bits that x has?",
+     3,
+     "That's a sum over all submasks, for every mask at once."
+    ],
+    [
+     "For every x below 2²⁰: how many of the inputs have all the bits of x?",
+     3,
+     "The same trick with supermasks: flip the condition on the bit."
+    ]
+   ],
+   "why": "Ask whether the next step's cost looks at the last item. If it doesn't, the set alone is often enough."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "This counts the ways to split 2 people into groups. The right answer is 2: together or apart. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int dp[4] = {1, 0, 0, 0};\n    for (int mask = 1; mask < 4; mask++)\n        for (int sub = mask; sub > 0; sub = (sub - 1) & mask)\n            dp[mask] += dp[mask ^ sub];\n    cout << dp[3];\n}",
+   "opts": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "a": 2,
+   "why": "The split into {A} and {B} is found twice, once with A's group chosen first and once with B's. Force the chosen group to contain the lowest person of `mask`, and each split has only one possible first group.",
+   "run": {}
+  }
+ ]
+}

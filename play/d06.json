@@ -1,9 +1,159 @@
-{ "items": [
-  { "at": "Warm-up: ways to select 2 elements (nC2)", "type": "predict", "q": "Six teams play a league. Every two teams meet twice, once at each home ground. How many matches?", "opts": ["15", "30", "36"], "a": 1, "why": "Each of the 6 teams hosts the other 5, so 6 · 5 = 30. We halve only when A with B and B with A are the same thing. Here they're two different matches. 36 would let a team play itself." },
-  { "at": "Count of subarrays containing an element", "type": "predict", "q": "An array has indices 0 to 4. How many subarrays contain **both** index 1 and index 3?", "opts": ["4", "6", "8", "16"], "a": 0, "why": "The start must be at or before 1 (0 or 1), and the end at or after 3 (3 or 4). That's 2 · 2 = 4. The rule isn't really a formula to memorize. It's \"allowed starts times allowed ends\"." },
-  { "at": "The flip: sum of all subarray sums by contribution", "type": "viz", "algo": "contribution", "input": { "a": [2, 4, 1] }, "say": "For each element, look left for possible starts and right for possible ends. Their product is how often that element is counted." },
-  { "at": "Step 4: watch the sizes", "type": "predict", "q": "`i` and `n` are `int`, and n is 10⁵. Which line computes the count safely?", "opts": ["`long long t = (i + 1) * (n - i);`", "`long long t = (long long)((i + 1) * (n - i));`", "`long long t = 1LL * (i + 1) * (n - i);`"], "a": 2, "why": "C++ picks the type of a multiplication from its two factors, not from where the result goes. In the first two lines both factors are `int`, so the damage is done before the conversion. `1LL *` makes the first factor 64 bits wide." },
-  { "at": "The second tool: max subarray sum of length K (sliding window)", "type": "viz", "algo": "winfix", "input": { "a": [1, 12, -5, -6, 50, 3], "k": 4 }, "say": "Keep your eyes on the two edges. One number enters, one leaves, and the middle is never added again." },
-  { "at": "The template", "type": "type", "title": "Slide the window", "prompt": "Find the largest sum of `K` neighbours. The first window is already summed. Choose a safe starting value for `best`, then slide: `a[i]` enters and the oldest element leaves.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<long long> a = {1,12,-5,-6,50,3}; int n = 6, K = 4; long long sum = 0; for (int i = 0; i < K; i++) sum += a[i];", "code": "long long best = [[sum]];\nfor (int i = K; i < n; i++) {\n    sum += a[i] - [[a[i - K]]];\n    best = [[max(best, sum)||max(sum, best)||best > sum ? best : sum||sum > best ? sum : best]];\n}", "post": "cout << best; }", "hint": "When i is K, the element that leaves is the very first one, `a[0]`.", "why": "Starting `best` at 0 would break when every window is negative. The first window is a real candidate, so it's always safe." },
-  { "at": "Common traps (and how to dodge them)", "type": "recall", "q": "You want the sum of the **maximum** of every subarray. Why can't you just add a[i] · (i + 1) · (n − i)?", "answer": "That count includes every subarray containing a[i], but a[i] only matters in the ones where it is the maximum. In `[1, 5]` the 1 is in two subarrays and is the maximum of only one of them. The idea still works, but you need a new count: in how many subarrays is a[i] the largest?" }
-] }
+{
+ "items": [
+  {
+   "at": "Warm-up: ways to select 2 elements (nC2)",
+   "type": "predict",
+   "q": "Six teams play a league. Every two teams meet twice, once at each home ground. How many matches?",
+   "opts": [
+    "15",
+    "30",
+    "36"
+   ],
+   "a": 1,
+   "why": "Each of the 6 teams hosts the other 5, so 6 · 5 = 30. We halve only when A with B and B with A are the same thing. Here they're two different matches. 36 would let a team play itself."
+  },
+  {
+   "at": "Count of subarrays containing an element",
+   "type": "predict",
+   "q": "An array has indices 0 to 4. How many subarrays contain **both** index 1 and index 3?",
+   "opts": [
+    "4",
+    "6",
+    "8",
+    "16"
+   ],
+   "a": 0,
+   "why": "The start must be at or before 1 (0 or 1), and the end at or after 3 (3 or 4). That's 2 · 2 = 4. The rule isn't really a formula to memorize. It's \"allowed starts times allowed ends\"."
+  },
+  {
+   "at": "The flip: sum of all subarray sums by contribution",
+   "type": "viz",
+   "algo": "contribution",
+   "input": {
+    "a": [
+     2,
+     4,
+     1
+    ]
+   },
+   "say": "For each element, look left for possible starts and right for possible ends. Their product is how often that element is counted."
+  },
+  {
+   "at": "The flip: sum of all subarray sums by contribution",
+   "type": "lab",
+   "lab": "contribution",
+   "input": {
+    "a": [
+     3,
+     1,
+     4,
+     2
+    ]
+   },
+   "say": "Count the starts, count the ends, multiply. Do it for each element."
+  },
+  {
+   "at": "Step 4: watch the sizes",
+   "type": "predict",
+   "q": "`i` and `n` are `int`, and n is 10⁵. Which line computes the count safely?",
+   "opts": [
+    "`long long t = (i + 1) * (n - i);`",
+    "`long long t = (long long)((i + 1) * (n - i));`",
+    "`long long t = 1LL * (i + 1) * (n - i);`"
+   ],
+   "a": 2,
+   "why": "C++ picks the type of a multiplication from its two factors, not from where the result goes. In the first two lines both factors are `int`, so the damage is done before the conversion. `1LL *` makes the first factor 64 bits wide."
+  },
+  {
+   "at": "The second tool: max subarray sum of length K (sliding window)",
+   "pos": "start",
+   "type": "explore",
+   "scene": "train",
+   "first": true
+  },
+  {
+   "at": "The second tool: max subarray sum of length K (sliding window)",
+   "type": "viz",
+   "algo": "winfix",
+   "input": {
+    "a": [
+     1,
+     12,
+     -5,
+     -6,
+     50,
+     3
+    ],
+    "k": 4
+   },
+   "say": "Keep your eyes on the two edges. One number enters, one leaves, and the middle is never added again."
+  },
+  {
+   "at": "The second tool: max subarray sum of length K (sliding window)",
+   "type": "lab",
+   "lab": "winfix",
+   "say": "One in, one out. Fix the old sum instead of adding everything again."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "Slide the window",
+   "prompt": "Find the largest sum of `K` neighbours. The first window is already summed. Choose a safe starting value for `best`, then slide: `a[i]` enters and the oldest element leaves.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<long long> a = {1,12,-5,-6,50,3}; int n = 6, K = 4; long long sum = 0; for (int i = 0; i < K; i++) sum += a[i];",
+   "code": "long long best = [[sum]];\nfor (int i = K; i < n; i++) {\n    sum += a[i] - [[a[i - K]]];\n    best = [[max(best, sum)||max(sum, best)||best > sum ? best : sum||sum > best ? sum : best]];\n}",
+   "post": "cout << best; }",
+   "hint": "When i is K, the element that leaves is the very first one, `a[0]`.",
+   "why": "Starting `best` at 0 would break when every window is negative. The first window is a real candidate, so it's always safe."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "You want the sum of the **maximum** of every subarray. Why can't you just add a[i] · (i + 1) · (n − i)?",
+   "answer": "That count includes every subarray containing a[i], but a[i] only matters in the ones where it is the maximum. In `[1, 5]` the 1 is in two subarrays and is the maximum of only one of them. The idea still works, but you need a new count: in how many subarrays is a[i] the largest?"
+  },
+  {
+   "at": "Common questions",
+   "type": "sort",
+   "title": "Contribution, window, or neither?",
+   "say": "Decide from the question alone.",
+   "bins": [
+    "Contribution",
+    "Fixed window",
+    "Neither"
+   ],
+   "items": [
+    [
+     "Add up the sums of all subarrays",
+     0,
+     "Ask each element how many subarrays contain it."
+    ],
+    [
+     "The warmest 7 days in a row",
+     1,
+     "Every candidate has the same length, so one day enters and one leaves."
+    ],
+    [
+     "The total distance between all pairs of houses on a street",
+     0,
+     "Ask each piece of road how many pairs cross it: houses on its left times houses on its right."
+    ],
+    [
+     "How many windows of 10 minutes had more than 500 visitors?",
+     1,
+     "Slide the window and check each sum. You count windows instead of looking for the best."
+    ],
+    [
+     "The largest sum of any 3 numbers, which don't have to be neighbours",
+     2,
+     "A window only sees neighbours. Take the three largest values."
+    ],
+    [
+     "The largest sum of a subarray of any length, with negative numbers",
+     2,
+     "The length isn't fixed, so you don't know when something has to leave. That's a different tool, which you'll meet in d08."
+    ]
+   ],
+   "why": "\"Sum over all\" is the sign for contribution. \"In a row\" with a fixed length is the sign for a window."
+  }
+ ]
+}

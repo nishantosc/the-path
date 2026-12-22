@@ -1,10 +1,836 @@
-{ "items": [
-  {"at":"2. Extract the state","type":"predict","q":"An elevator reads a list of floors and goes to each in turn. At the end you print the total number of floors travelled. What's the smallest state you need while reading?","opts":["Every floor visited so far, in order","The current floor and the total so far","Only the total so far","How often it stopped on each floor"],"a":1,"why":"The next trip adds |new floor − current floor|, so you need where you are and what you have. The total alone can't tell you how long the next trip is, and the older floors never matter again."},
-  {"at":"3. Choose representations that make the code short","type":"type","title":"Directions you can trust","prompt":"Clockwise order: up, right, down, left. Fill in the column changes, then turn the robot 90° to the **left** without ever going negative.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int d = 0, r = 5, c = 5;","code":"const int dr[4] = {-1, 0, 1, 0};\nconst int dc[4] = [[{0, 1, 0, -1}]];\nr += dr[d]; c += dc[d];    // step forward\nd = [[(d + 3) % 4||(d - 1 + 4) % 4||(d + 4 - 1) % 4||(3 + d) % 4]];    // turn left","post":"cout << r << c << d; }","hint":"Three right turns are one left turn.","why":"With d = 0, `(d - 1) % 4` is -1 in C++, and `dr[-1]` reads outside the array. Adding 3 gives the same turn and stays positive."},
-  {"at":"4. Simulate step by step, or jump?","type":"viz","algo":"custom","title":"100 steps without walking 100 steps","say":"Each room sends you to the next one. Watch the notebook of first visits: it tells us when we're going in circles.","frames":[{"note":"We start in room 1 and want to know where we are after 100 steps. We write down the step at which we first enter each room.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":8,"y":28,"st":"cur"},{"id":"2","label":"2","x":30,"y":28},{"id":"3","label":"3","x":52,"y":28},{"id":"4","label":"4","x":76,"y":12},{"id":"5","label":"5","x":76,"y":44}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true},{"a":"5","b":"3","dir":true}]},{"k":"map","label":"first seen","pairs":[["1",0]],"hot":"1"}],"vars":{"t":0,"k":100}},{"note":"One step brings us to room 2. The next one brings us to room 3.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":8,"y":28,"st":"win"},{"id":"2","label":"2","x":30,"y":28,"st":"win"},{"id":"3","label":"3","x":52,"y":28,"st":"cur"},{"id":"4","label":"4","x":76,"y":12},{"id":"5","label":"5","x":76,"y":44}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true},{"a":"5","b":"3","dir":true}]},{"k":"map","label":"first seen","pairs":[["1",0],["2",1],["3",2]],"hot":"3"}],"vars":{"t":2,"k":100}},{"note":"Then rooms 4 and 5. All of them are new so far.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":8,"y":28,"st":"win"},{"id":"2","label":"2","x":30,"y":28,"st":"win"},{"id":"3","label":"3","x":52,"y":28,"st":"win"},{"id":"4","label":"4","x":76,"y":12,"st":"win"},{"id":"5","label":"5","x":76,"y":44,"st":"cur"}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true},{"a":"5","b":"3","dir":true}]},{"k":"map","label":"first seen","pairs":[["1",0],["2",1],["3",2],["4",3],["5",4]],"hot":"5"}],"vars":{"t":4,"k":100}},{"note":"Step 5 brings us back to room 3, and the notebook says we were here at step 2.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":8,"y":28},{"id":"2","label":"2","x":30,"y":28},{"id":"3","label":"3","x":52,"y":28,"st":"cur"},{"id":"4","label":"4","x":76,"y":12,"st":"win"},{"id":"5","label":"5","x":76,"y":44,"st":"win"}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true},{"a":"5","b":"3","dir":true}]},{"k":"map","label":"first seen","pairs":[["1",0],["2",1],["3",2],["4",3],["5",4]],"hot":"3"}],"vars":{"t":5,"k":100},"ask":{"q":"How long is the cycle?","opts":["5 steps","2 steps","3 steps"],"a":2,"why":"From step 2 to step 5 is 3 steps. Rooms 1 and 2 are only the tail, we never see them again."}},{"note":"The cycle has length 3, and 95 steps remain. Whole rounds change nothing, so only 95 mod 3 matters.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":8,"y":28},{"id":"2","label":"2","x":30,"y":28},{"id":"3","label":"3","x":52,"y":28,"st":"cur"},{"id":"4","label":"4","x":76,"y":12,"st":"win"},{"id":"5","label":"5","x":76,"y":44,"st":"win"}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true},{"a":"5","b":"3","dir":true}]},{"k":"text","t":"95 = 31 · 3 + 2"}],"vars":{"t":5,"left":95,"len":3},"ask":{"q":"Two steps are left after the whole rounds. Where do we end up?","opts":["Room 5","Room 4","Room 3"],"a":0,"why":"From room 3 we go to 4, then to 5."}},{"note":"Two more steps, and we stand in room 5. That was 7 steps of work instead of 100, and a huge k would cost no more.","rows":[{"k":"graph","h":56,"nodes":[{"id":"1","label":"1","x":8,"y":28},{"id":"2","label":"2","x":30,"y":28},{"id":"3","label":"3","x":52,"y":28},{"id":"4","label":"4","x":76,"y":12},{"id":"5","label":"5","x":76,"y":44,"st":"cur"}],"edges":[{"a":"1","b":"2","dir":true},{"a":"2","b":"3","dir":true},{"a":"3","b":"4","dir":true},{"a":"4","b":"5","dir":true},{"a":"5","b":"3","dir":true}]}],"vars":{"t":100}}]},
-  {"at":"5. Dates and times: turn them into one number","type":"predict","q":"A train leaves at 23:50 (minute 1430) and arrives at 00:15 (minute 15). What does this travel time print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int dep = 1430, arr = 15;\n    cout << (arr - dep) % 1440;\n}","opts":["25","-1415","1415","-25"],"a":1,"why":"The difference is -1415, and in C++ `%` keeps the sign of the left side, so nothing wraps. Write `((arr - dep) % 1440 + 1440) % 1440` and you get the 25 minutes you wanted.","run":{}},
-  {"at":"6. Parse the input carefully","type":"predict","q":"The input is the single line `7 Ana Maria`. What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n;\n    string name;\n    cin >> n;\n    getline(cin, name);\n    cout << name.size();\n}","opts":["9","3","0","10"],"a":3,"why":"`cin >> n` stops right after the 7, so the space is still waiting and `getline` takes it along: \" Ana Maria\" has 10 characters. Put `cin >> ws;` in between and you get the 9 you expected. 3 would be the result of `cin >> name`, which reads one word.","run":{"stdin":"7 Ana Maria\n"}},
-  {"at":"The code","type":"type","title":"The jump","prompt":"At step `t` we stand in a state we first saw at step `seen`. Compute the cycle length, then move `t` forward by as many whole cycles as fit before `k`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long k = 100, t = 5, seen = 2;","code":"long long len = [[t - seen]];\nt += [[(k - t) / len * len||(k - t) / len * (t - seen)||len * ((k - t) / len)||k - t - (k - t) % len||(k - t) - (k - t) % len]];\n// now k - t is smaller than len","post":"cout << t; }","hint":"Integer division tells you how many whole cycles fit into the steps that are left.","why":"Dividing and then multiplying isn't a no-op with integers: it rounds down to a multiple of `len`, and that's what keeps us in the same state."},
-  {"at":"Testing it before you submit","type":"recall","q":"Your fast program and your brute force agree on 500 random tests, and you still get Wrong Answer. What kind of mistake can't this test find, and what would have caught it?","answer":"A **misread rule**. You wrote both programs from the same understanding, so they're wrong together and agree perfectly. Working out the samples by hand from your written rule list catches that. The random tests also only cover small inputs, so overflow and time limits need their own check."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"Four players in a row hold the balls 1 2 3 4. At the same moment, everyone passes their ball to the right (the first player also keeps a copy). What does this loop make of it?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 2, 3, 4};\n    for (int i = 0; i + 1 < 4; i++) a[i + 1] = a[i];\n    for (int x : a) cout << x << \" \";\n}","opts":["1 1 2 3","1 1 1 1","1 2 3 4","4 1 2 3"],"a":1,"why":"The loop overwrites the 2 before player 2 has passed it on, so the 1 travels all the way through. For moves that happen at the same time, read from the old state and write into a copy (or go from right to left here). Then you get 1 1 2 3.","run":{}}
-] }
+{
+ "items": [
+  {
+   "at": "2. Extract the state",
+   "type": "predict",
+   "q": "An elevator reads a list of floors and goes to each in turn. At the end you print the total number of floors travelled. What's the smallest state you need while reading?",
+   "opts": [
+    "Every floor visited so far, in order",
+    "The current floor and the total so far",
+    "Only the total so far",
+    "How often it stopped on each floor"
+   ],
+   "a": 1,
+   "why": "The next trip adds |new floor − current floor|, so you need where you are and what you have. The total alone can't tell you how long the next trip is, and the older floors never matter again."
+  },
+  {
+   "at": "3. Choose representations that make the code short",
+   "type": "type",
+   "title": "Directions you can trust",
+   "prompt": "Clockwise order: up, right, down, left. Fill in the column changes, then turn the robot 90° to the **left** without ever going negative.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int d = 0, r = 5, c = 5;",
+   "code": "const int dr[4] = {-1, 0, 1, 0};\nconst int dc[4] = [[{0, 1, 0, -1}]];\nr += dr[d]; c += dc[d];    // step forward\nd = [[(d + 3) % 4||(d - 1 + 4) % 4||(d + 4 - 1) % 4||(3 + d) % 4]];    // turn left",
+   "post": "cout << r << c << d; }",
+   "hint": "Three right turns are one left turn.",
+   "why": "With d = 0, `(d - 1) % 4` is -1 in C++, and `dr[-1]` reads outside the array. Adding 3 gives the same turn and stays positive."
+  },
+  {
+   "at": "3. Choose representations that make the code short",
+   "type": "lab",
+   "lab": "modring",
+   "input": {
+    "m": 4,
+    "q": [
+     [
+      3,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "say": "The numbers 0 to 3 are up, right, down and left. A right turn is one step forward, a left turn is one step back, and turning around is two steps."
+  },
+  {
+   "at": "4. Simulate step by step, or jump?",
+   "type": "viz",
+   "algo": "custom",
+   "title": "100 steps without walking 100 steps",
+   "say": "Each room sends you to the next one. Watch the notebook of first visits: it tells us when we're going in circles.",
+   "frames": [
+    {
+     "note": "We start in room 1 and want to know where we are after 100 steps. We write down the step at which we first enter each room.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 30,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 52,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 76,
+         "y": 12
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 76,
+         "y": 44
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "map",
+       "label": "first seen",
+       "pairs": [
+        [
+         "1",
+         0
+        ]
+       ],
+       "hot": "1"
+      }
+     ],
+     "vars": {
+      "t": 0,
+      "k": 100
+     }
+    },
+    {
+     "note": "One step brings us to room 2. The next one brings us to room 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 30,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 52,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 76,
+         "y": 12
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 76,
+         "y": 44
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "map",
+       "label": "first seen",
+       "pairs": [
+        [
+         "1",
+         0
+        ],
+        [
+         "2",
+         1
+        ],
+        [
+         "3",
+         2
+        ]
+       ],
+       "hot": "3"
+      }
+     ],
+     "vars": {
+      "t": 2,
+      "k": 100
+     }
+    },
+    {
+     "note": "Then rooms 4 and 5. All of them are new so far.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 30,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 52,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 76,
+         "y": 12,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 76,
+         "y": 44,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "map",
+       "label": "first seen",
+       "pairs": [
+        [
+         "1",
+         0
+        ],
+        [
+         "2",
+         1
+        ],
+        [
+         "3",
+         2
+        ],
+        [
+         "4",
+         3
+        ],
+        [
+         "5",
+         4
+        ]
+       ],
+       "hot": "5"
+      }
+     ],
+     "vars": {
+      "t": 4,
+      "k": 100
+     }
+    },
+    {
+     "note": "Step 5 brings us back to room 3, and the notebook says we were here at step 2.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 30,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 52,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 76,
+         "y": 12,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 76,
+         "y": 44,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "map",
+       "label": "first seen",
+       "pairs": [
+        [
+         "1",
+         0
+        ],
+        [
+         "2",
+         1
+        ],
+        [
+         "3",
+         2
+        ],
+        [
+         "4",
+         3
+        ],
+        [
+         "5",
+         4
+        ]
+       ],
+       "hot": "3"
+      }
+     ],
+     "vars": {
+      "t": 5,
+      "k": 100
+     },
+     "ask": {
+      "q": "How long is the cycle?",
+      "opts": [
+       "5 steps",
+       "2 steps",
+       "3 steps"
+      ],
+      "a": 2,
+      "why": "From step 2 to step 5 is 3 steps. Rooms 1 and 2 are only the tail, we never see them again."
+     }
+    },
+    {
+     "note": "The cycle has length 3, and 95 steps remain. Whole rounds change nothing, so only 95 mod 3 matters.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 30,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 52,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 76,
+         "y": 12,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 76,
+         "y": 44,
+         "st": "win"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "t": "95 = 31 · 3 + 2"
+      }
+     ],
+     "vars": {
+      "t": 5,
+      "left": 95,
+      "len": 3
+     },
+     "ask": {
+      "q": "Two steps are left after the whole rounds. Where do we end up?",
+      "opts": [
+       "Room 5",
+       "Room 4",
+       "Room 3"
+      ],
+      "a": 0,
+      "why": "From room 3 we go to 4, then to 5."
+     }
+    },
+    {
+     "note": "Two more steps, and we stand in room 5. That was 7 steps of work instead of 100, and a huge k would cost no more.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 56,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 8,
+         "y": 28
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 30,
+         "y": 28
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 52,
+         "y": 28
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 76,
+         "y": 12
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 76,
+         "y": 44,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "dir": true
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "dir": true
+        },
+        {
+         "a": "5",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "t": 100
+     }
+    }
+   ]
+  },
+  {
+   "at": "5. Dates and times: turn them into one number",
+   "type": "predict",
+   "q": "A train leaves at 23:50 (minute 1430) and arrives at 00:15 (minute 15). What does this travel time print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int dep = 1430, arr = 15;\n    cout << (arr - dep) % 1440;\n}",
+   "opts": [
+    "25",
+    "-1415",
+    "1415",
+    "-25"
+   ],
+   "a": 1,
+   "why": "The difference is -1415, and in C++ `%` keeps the sign of the left side, so nothing wraps. Write `((arr - dep) % 1440 + 1440) % 1440` and you get the 25 minutes you wanted.",
+   "run": {}
+  },
+  {
+   "at": "6. Parse the input carefully",
+   "type": "predict",
+   "q": "The input is the single line `7 Ana Maria`. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n;\n    string name;\n    cin >> n;\n    getline(cin, name);\n    cout << name.size();\n}",
+   "opts": [
+    "9",
+    "3",
+    "0",
+    "10"
+   ],
+   "a": 3,
+   "why": "`cin >> n` stops right after the 7, so the space is still waiting and `getline` takes it along: \" Ana Maria\" has 10 characters. Put `cin >> ws;` in between and you get the 9 you expected. 3 would be the result of `cin >> name`, which reads one word.",
+   "run": {
+    "stdin": "7 Ana Maria\n"
+   }
+  },
+  {
+   "at": "First, the slow version",
+   "type": "trace",
+   "title": "Be the robot",
+   "say": "The room has one row with 2 free cells, and `#` is wall all around. The rows of g are listed one after another. Directions 0, 1, 2, 3 are up, right, down, left.",
+   "code": "for (int t = 0; t < 6; t++) {\n    int nr = r + dr[d], nc = c + dc[d];\n    if (g[nr][nc] == '#') {\n        d = (d + 1) % 4;\n    } else {\n        r = nr; c = nc;\n    }\n}\ncout << r << \" \" << c << \" \" << d;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<string> g = {\"####\", \"#..#\", \"####\"};\n    int dr[4] = {-1, 0, 1, 0}, dc[4] = {0, 1, 0, -1};\n    int r = 1, c = 1, d = 0;",
+   "post": "}",
+   "watch": {
+    "2": [
+     "g",
+     "t",
+     "r",
+     "c",
+     "d"
+    ],
+    "9": [
+     "r",
+     "c",
+     "d"
+    ]
+   },
+   "ask": [
+    "d",
+    "c",
+    "r"
+   ],
+   "why": "The robot turns, walks, turns twice, walks back, and turns again to face up. No bounds check was needed, because the frame around the room answers like any other wall.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "g": "#### #..# ####",
+      "t": "0",
+      "r": "1",
+      "c": "1",
+      "d": "0"
+     }
+    },
+    {
+     "l": 2,
+     "v": {
+      "g": "#### #..# ####",
+      "t": "1",
+      "r": "1",
+      "c": "1",
+      "d": "1"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 2,
+     "v": {
+      "g": "#### #..# ####",
+      "t": "2",
+      "r": "1",
+      "c": "2",
+      "d": "1"
+     },
+     "ask": "c"
+    },
+    {
+     "l": 2,
+     "v": {
+      "g": "#### #..# ####",
+      "t": "3",
+      "r": "1",
+      "c": "2",
+      "d": "2"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 2,
+     "v": {
+      "g": "#### #..# ####",
+      "t": "4",
+      "r": "1",
+      "c": "2",
+      "d": "3"
+     },
+     "ask": "d"
+    },
+    {
+     "l": 2,
+     "v": {
+      "g": "#### #..# ####",
+      "t": "5",
+      "r": "1",
+      "c": "1",
+      "d": "3"
+     },
+     "ask": "c"
+    },
+    {
+     "l": 9,
+     "v": {
+      "r": "1",
+      "c": "1",
+      "d": "0"
+     },
+     "ask": "d"
+    }
+   ],
+   "stamp": 477
+  },
+  {
+   "at": "The code",
+   "type": "type",
+   "title": "The jump",
+   "prompt": "At step `t` we stand in a state we first saw at step `seen`. Compute the cycle length, then move `t` forward by as many whole cycles as fit before `k`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long k = 100, t = 5, seen = 2;",
+   "code": "long long len = [[t - seen]];\nt += [[(k - t) / len * len||(k - t) / len * (t - seen)||len * ((k - t) / len)||k - t - (k - t) % len||(k - t) - (k - t) % len]];\n// now k - t is smaller than len",
+   "post": "cout << t; }",
+   "hint": "Integer division tells you how many whole cycles fit into the steps that are left.",
+   "why": "Dividing and then multiplying isn't a no-op with integers: it rounds down to a multiple of `len`, and that's what keeps us in the same state."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which habit saves you here?",
+   "say": "Each card is a line from a statement. Pick the habit that keeps the bug away.",
+   "bins": [
+    "Jump over cycles",
+    "One single number",
+    "Next state in a copy",
+    "Just simulate"
+   ],
+   "items": [
+    [
+     "A lamp switches between 5 modes by a fixed table. Which mode after 10¹⁵ presses?",
+     0,
+     "Only 5 states, so one repeats within 6 steps. Then skip whole rounds."
+    ],
+    [
+     "How many minutes from 22:40 to 06:15 the next morning?",
+     1,
+     "Turn both into minutes since midnight, subtract, and wrap around with 1440."
+    ],
+    [
+     "Every cell of a board turns on or off depending on its neighbours, all at the same time",
+     2,
+     "If you overwrite cells while scanning, later cells read new values instead of old ones."
+    ],
+    [
+     "A robot follows a list of 10,000 commands",
+     3,
+     "Ten thousand cheap steps are nothing. A plain loop is the safest code."
+    ],
+    [
+     "How many days between 3 March 1996 and 14 July 2005?",
+     1,
+     "Count the days since a fixed date for both, then subtract. Leap years are handled in one helper."
+    ],
+    [
+     "A token on a 50 × 50 board moves by a fixed arrow in each cell. Where is it after 10¹⁸ moves?",
+     0,
+     "There are only 2500 cells, so the walk must run in circles soon."
+    ],
+    [
+     "In the same second, everyone in the line passes their card to the right",
+     2,
+     "Each person must pass on the old card, so read from the old line and write into a new one."
+    ]
+   ],
+   "why": "A step count far above the number of states means a cycle. \"At the same time\" means a copy. Dates and times want one number. Everything else can simply be simulated."
+  },
+  {
+   "at": "Testing it before you submit",
+   "type": "recall",
+   "q": "Your fast program and your brute force agree on 500 random tests, and you still get Wrong Answer. What kind of mistake can't this test find, and what would have caught it?",
+   "answer": "A **misread rule**. You wrote both programs from the same understanding, so they're wrong together and agree perfectly. Working out the samples by hand from your written rule list catches that. The random tests also only cover small inputs, so overflow and time limits need their own check."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "Four players in a row hold the balls 1 2 3 4. At the same moment, everyone passes their ball to the right (the first player also keeps a copy). What does this loop make of it?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 2, 3, 4};\n    for (int i = 0; i + 1 < 4; i++) a[i + 1] = a[i];\n    for (int x : a) cout << x << \" \";\n}",
+   "opts": [
+    "1 1 2 3",
+    "1 1 1 1",
+    "1 2 3 4",
+    "4 1 2 3"
+   ],
+   "a": 1,
+   "why": "The loop overwrites the 2 before player 2 has passed it on, so the 1 travels all the way through. For moves that happen at the same time, read from the old state and write into a copy (or go from right to left here). Then you get 1 1 2 3.",
+   "run": {}
+  }
+ ]
+}

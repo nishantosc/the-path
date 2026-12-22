@@ -1,9 +1,597 @@
-{ "items": [
-  {"at":"2. What a 2D array really is","type":"viz","algo":"custom","title":"The backup that isn't one","say":"A matrix is a list of arrows to rows. Ask yourself what the clone really copied.","frames":[{"note":"The outer array of a has two slots, and each slot is an arrow to a row.","rows":[{"k":"mem","label":"a's outer array","boxes":[{"label":"a[0]","value":"arrow","to":"row 0"},{"label":"a[1]","value":"arrow","to":"row 1"}]},{"k":"arr","label":"row 0","cells":[1,2],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"row 1","cells":[3,4],"st":{},"ptr":{},"idx":false}]},{"note":"We write b equals a dot clone. The outer array is copied, so b gets its own two arrows.","rows":[{"k":"mem","label":"a's outer array","boxes":[{"label":"a[0]","value":"arrow","to":"row 0"},{"label":"a[1]","value":"arrow","to":"row 1"}]},{"k":"mem","label":"b's outer array","boxes":[{"label":"b[0]","value":"arrow","to":"row 0","st":"cur"},{"label":"b[1]","value":"arrow","to":"row 1","st":"cur"}]},{"k":"arr","label":"row 0","cells":[1,2],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"row 1","cells":[3,4],"st":{},"ptr":{},"idx":false}],"ask":{"q":"We set `b[0][0] = 9`. What is `a[0][0]` now?","opts":["1","9","0"],"a":1,"why":"The arrows were copied, the rows weren't. Both outer arrays lead to the same row 0."}},{"note":"The nine lands in the shared row, so our backup and the original changed together.","rows":[{"k":"mem","label":"a's outer array","boxes":[{"label":"a[0]","value":"arrow","to":"row 0"},{"label":"a[1]","value":"arrow","to":"row 1"}]},{"k":"mem","label":"b's outer array","boxes":[{"label":"b[0]","value":"arrow","to":"row 0","st":"cur"},{"label":"b[1]","value":"arrow","to":"row 1"}]},{"k":"arr","label":"row 0","cells":[9,2],"st":{"0":"no"},"ptr":{},"idx":false},{"k":"arr","label":"row 1","cells":[3,4],"st":{},"ptr":{},"idx":false}]},{"note":"For a real backup we also clone each row. Here b zero gets a row of its own.","rows":[{"k":"mem","label":"a's outer array","boxes":[{"label":"a[0]","value":"arrow","to":"row 0"},{"label":"a[1]","value":"arrow","to":"row 1"}]},{"k":"mem","label":"b's outer array","boxes":[{"label":"b[0]","value":"arrow","to":"copy of row 0","st":"ok"},{"label":"b[1]","value":"arrow","to":"row 1"}]},{"k":"arr","label":"row 0","cells":[9,2],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"copy of row 0","cells":[9,2],"st":{"0":"ok","1":"ok"},"ptr":{},"idx":false},{"k":"arr","label":"row 1","cells":[3,4],"st":{},"ptr":{},"idx":false}]},{"note":"Do the same for every row, and the two matrices share nothing.","rows":[{"k":"mem","label":"a's outer array","boxes":[{"label":"a[0]","value":"arrow","to":"row 0"},{"label":"a[1]","value":"arrow","to":"row 1"}]},{"k":"mem","label":"b's outer array","boxes":[{"label":"b[0]","value":"arrow","to":"copy of row 0","st":"ok"},{"label":"b[1]","value":"arrow","to":"copy of row 1","st":"ok"}]},{"k":"arr","label":"row 0","cells":[9,2],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"copy of row 0","cells":[9,2],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"row 1","cells":[3,4],"st":{},"ptr":{},"idx":false},{"k":"arr","label":"copy of row 1","cells":[3,4],"st":{"0":"ok","1":"ok"},"ptr":{},"idx":false}]}]},
-  {"at":"3. Jagged arrays","type":"type","title":"Rows of their own length","prompt":"Give row `i` exactly `i + 1` cells, then fill that row with ones.","code":"int[][] tri = new int[4][];\nfor (int i = 0; i < 4; i++) {\n    tri[i] = [[new int[i + 1]]];\n    for (int j = 0; j < [[tri[i].length]]; j++) tri[i][j] = 1;\n}","hint":"Each row is an ordinary array, with its own `length`.","why":"`new int[4][]` makes only the outer array, so every row starts as `null` until you create it.","lang":"java","pre":"","post":""},
-  {"at":"4. Row-wise vs column-wise traversal","type":"predict","q":"What does this print?","code":"int[][] m = {{1, 2, 3}, {4, 5, 6}};\nfor (int j = 0; j < 3; j++)\n    for (int i = 0; i < 2; i++)\n        System.out.print(m[i][j] + \" \");","lang":"java","opts":["`1 2 3 4 5 6`","`1 4 2 5 3 6`","It crashes, the indices are swapped"],"a":1,"why":"`j` is outside, so the column stays fixed while the row moves: 1 and 4, then 2 and 5, then 3 and 6. The access is still row first, so nothing goes out of bounds."},
-  {"at":"5e. Spiral order (the classic)","type":"viz","algo":"spiral","input":{"n":3,"m":4},"say":"The same 3 by 4 matrix as above. Keep an eye on which wall moves after each side."},
-  {"at":"5g. Rotate a square matrix 90° clockwise (in place)","type":"viz","algo":"rotate","input":{"n":3},"say":"First the flip across the diagonal, then the flip of each row. Follow the 1: it should end up in the top right corner."},
-  {"at":"5g. Rotate a square matrix 90° clockwise (in place)","type":"predict","q":"You mix up the order: first reverse each row, then transpose. What do you get? Try it with the rows `1 2` and `3 4`.","opts":["Still a clockwise turn, the order doesn't matter","The original matrix","An anticlockwise turn"],"a":2,"why":"Reversing gives `2 1` and `4 3`. Transposing that gives `2 4` and `1 3`, and there the 2 has moved to the top left. That's a turn to the left."},
-  {"at":"5h. Search in a row- and column-sorted matrix (staircase)","type":"viz","algo":"staircase","input":{"x":9},"say":"We're looking for 9, starting at the top right. Watch how much of the matrix each comparison crosses out."}
-] }
+{
+ "items": [
+  {
+   "at": "2. What a 2D array really is",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The backup that isn't one",
+   "say": "A matrix is a list of arrows to rows. Ask yourself what the clone really copied.",
+   "frames": [
+    {
+     "note": "The outer array of a has two slots, and each slot is an arrow to a row.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "a's outer array",
+       "boxes": [
+        {
+         "label": "a[0]",
+         "value": "arrow",
+         "to": "row 0"
+        },
+        {
+         "label": "a[1]",
+         "value": "arrow",
+         "to": "row 1"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "row 0",
+       "cells": [
+        1,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "row 1",
+       "cells": [
+        3,
+        4
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "We write b equals a dot clone. The outer array is copied, so b gets its own two arrows.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "a's outer array",
+       "boxes": [
+        {
+         "label": "a[0]",
+         "value": "arrow",
+         "to": "row 0"
+        },
+        {
+         "label": "a[1]",
+         "value": "arrow",
+         "to": "row 1"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "b's outer array",
+       "boxes": [
+        {
+         "label": "b[0]",
+         "value": "arrow",
+         "to": "row 0",
+         "st": "cur"
+        },
+        {
+         "label": "b[1]",
+         "value": "arrow",
+         "to": "row 1",
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "row 0",
+       "cells": [
+        1,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "row 1",
+       "cells": [
+        3,
+        4
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "We set `b[0][0] = 9`. What is `a[0][0]` now?",
+      "opts": [
+       "1",
+       "9",
+       "0"
+      ],
+      "a": 1,
+      "why": "The arrows were copied, the rows weren't. Both outer arrays lead to the same row 0."
+     }
+    },
+    {
+     "note": "The nine lands in the shared row, so our backup and the original changed together.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "a's outer array",
+       "boxes": [
+        {
+         "label": "a[0]",
+         "value": "arrow",
+         "to": "row 0"
+        },
+        {
+         "label": "a[1]",
+         "value": "arrow",
+         "to": "row 1"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "b's outer array",
+       "boxes": [
+        {
+         "label": "b[0]",
+         "value": "arrow",
+         "to": "row 0",
+         "st": "cur"
+        },
+        {
+         "label": "b[1]",
+         "value": "arrow",
+         "to": "row 1"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "row 0",
+       "cells": [
+        9,
+        2
+       ],
+       "st": {
+        "0": "no"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "row 1",
+       "cells": [
+        3,
+        4
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "For a real backup we also clone each row. Here b zero gets a row of its own.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "a's outer array",
+       "boxes": [
+        {
+         "label": "a[0]",
+         "value": "arrow",
+         "to": "row 0"
+        },
+        {
+         "label": "a[1]",
+         "value": "arrow",
+         "to": "row 1"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "b's outer array",
+       "boxes": [
+        {
+         "label": "b[0]",
+         "value": "arrow",
+         "to": "copy of row 0",
+         "st": "ok"
+        },
+        {
+         "label": "b[1]",
+         "value": "arrow",
+         "to": "row 1"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "row 0",
+       "cells": [
+        9,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "copy of row 0",
+       "cells": [
+        9,
+        2
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "row 1",
+       "cells": [
+        3,
+        4
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "Do the same for every row, and the two matrices share nothing.",
+     "rows": [
+      {
+       "k": "mem",
+       "label": "a's outer array",
+       "boxes": [
+        {
+         "label": "a[0]",
+         "value": "arrow",
+         "to": "row 0"
+        },
+        {
+         "label": "a[1]",
+         "value": "arrow",
+         "to": "row 1"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "b's outer array",
+       "boxes": [
+        {
+         "label": "b[0]",
+         "value": "arrow",
+         "to": "copy of row 0",
+         "st": "ok"
+        },
+        {
+         "label": "b[1]",
+         "value": "arrow",
+         "to": "copy of row 1",
+         "st": "ok"
+        }
+       ]
+      },
+      {
+       "k": "arr",
+       "label": "row 0",
+       "cells": [
+        9,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "copy of row 0",
+       "cells": [
+        9,
+        2
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "row 1",
+       "cells": [
+        3,
+        4
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "copy of row 1",
+       "cells": [
+        3,
+        4
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2. What a 2D array really is",
+   "type": "sort",
+   "title": "Three rows of five",
+   "say": "We have `int[][] m = new int[3][5];`. What does each expression give?",
+   "bins": [
+    "3",
+    "5",
+    "0",
+    "Crashes"
+   ],
+   "items": [
+    [
+     "`m.length`",
+     0,
+     "The outer array holds one arrow per row, and there are 3 rows."
+    ],
+    [
+     "`m[0].length`",
+     1,
+     "`m[0]` is the first row, and each row has 5 cells."
+    ],
+    [
+     "`m[2].length`",
+     1,
+     "`m[2]` is the last row. All rows here are equally long."
+    ],
+    [
+     "`m[3].length`",
+     3,
+     "Rows are numbered 0, 1, 2. There is no row 3 to ask."
+    ],
+    [
+     "`m[2][4]`",
+     2,
+     "Last row, last column. It exists, and Java fills new int arrays with 0."
+    ],
+    [
+     "`m[4][2]`",
+     3,
+     "Row and column are swapped. Row 4 doesn't exist, but `m[2][4]` does."
+    ],
+    [
+     "`m[1].clone().length`",
+     1,
+     "A row is an ordinary `int[]`, so its copy has 5 cells too."
+    ],
+    [
+     "`m.clone().length`",
+     0,
+     "This copies the outer array, which has 3 slots."
+    ]
+   ],
+   "why": "Read from left to right: `m` is the array of rows, `m[i]` is one row, `m[i][j]` is one number."
+  },
+  {
+   "at": "3. Jagged arrays",
+   "type": "type",
+   "title": "Rows of their own length",
+   "prompt": "Give row `i` exactly `i + 1` cells, then fill that row with ones.",
+   "code": "int[][] tri = new int[4][];\nfor (int i = 0; i < 4; i++) {\n    tri[i] = [[new int[i + 1]]];\n    for (int j = 0; j < [[tri[i].length]]; j++) tri[i][j] = 1;\n}",
+   "hint": "Each row is an ordinary array, with its own `length`.",
+   "why": "`new int[4][]` makes only the outer array, so every row starts as `null` until you create it.",
+   "lang": "java",
+   "pre": "",
+   "post": ""
+  },
+  {
+   "at": "4. Row-wise vs column-wise traversal",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "int[][] m = {{1, 2, 3}, {4, 5, 6}};\nfor (int j = 0; j < 3; j++)\n    for (int i = 0; i < 2; i++)\n        System.out.print(m[i][j] + \" \");",
+   "lang": "java",
+   "opts": [
+    "`1 2 3 4 5 6`",
+    "`1 4 2 5 3 6`",
+    "It crashes, the indices are swapped"
+   ],
+   "a": 1,
+   "why": "`j` is outside, so the column stays fixed while the row moves: 1 and 4, then 2 and 5, then 3 and 6. The access is still row first, so nothing goes out of bounds."
+  },
+  {
+   "type": "trace",
+   "lang": "java",
+   "pre": "int main() {",
+   "post": "}",
+   "at": "5c. Diagonal sums (square n x n)",
+   "title": "Two diagonals, one loop",
+   "say": "Find the two cells of each row in the matrix, then keep the running sums `p` and `s`.",
+   "code": "int[][] m = {{2, 1, 3}, {4, 5, 6}, {7, 8, 9}};\nint n = m.length, p = 0, s = 0;\nfor (int i = 0; i < n; i++) {\n    p += m[i][i];\n    s += m[i][n - 1 - i];\n}\nint both = p + s;\nif (n % 2 == 1) {\n    both -= m[n / 2][n / 2];\n}\nSystem.out.println(both);",
+   "cpp": "vector<vector<int>> m = {{2, 1, 3}, {4, 5, 6}, {7, 8, 9}};\nint n = m.size(), p = 0, s = 0;\nfor (int i = 0; i < n; i++) {\n    p += m[i][i];\n    s += m[i][n - 1 - i];\n}\nint both = p + s;\nif (n % 2 == 1) {\n    both -= m[n / 2][n / 2];\n}\ncout << both;",
+   "watch": {
+    "4": [
+     "i",
+     "p",
+     "s"
+    ],
+    "5": [
+     "i",
+     "p",
+     "s"
+    ],
+    "7": [
+     "p",
+     "s"
+    ],
+    "9": [
+     "both"
+    ],
+    "11": [
+     "both"
+    ]
+   },
+   "ask": [
+    "p",
+    "s",
+    "both"
+   ],
+   "why": "In row `i` the second diagonal sits at column `n - 1 - i`. With an odd size both diagonals meet in the centre, so the 5 was counted twice and has to come off once.",
+   "turns": [
+    {
+     "l": 4,
+     "v": {
+      "i": "0",
+      "p": "0",
+      "s": "0"
+     }
+    },
+    {
+     "l": 5,
+     "v": {
+      "i": "0",
+      "p": "2",
+      "s": "0"
+     },
+     "ask": "p"
+    },
+    {
+     "l": 4,
+     "v": {
+      "i": "1",
+      "p": "2",
+      "s": "3"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 5,
+     "v": {
+      "i": "1",
+      "p": "7",
+      "s": "3"
+     },
+     "ask": "p"
+    },
+    {
+     "l": 4,
+     "v": {
+      "i": "2",
+      "p": "7",
+      "s": "8"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 5,
+     "v": {
+      "i": "2",
+      "p": "16",
+      "s": "8"
+     },
+     "ask": "p"
+    },
+    {
+     "l": 7,
+     "v": {
+      "p": "16",
+      "s": "15"
+     },
+     "ask": "s"
+    },
+    {
+     "l": 9,
+     "v": {
+      "both": "31"
+     },
+     "ask": "both"
+    },
+    {
+     "l": 11,
+     "v": {
+      "both": "26"
+     },
+     "ask": "both"
+    }
+   ],
+   "stamp": 619
+  },
+  {
+   "at": "5e. Spiral order (the classic)",
+   "type": "viz",
+   "algo": "spiral",
+   "input": {
+    "n": 3,
+    "m": 4
+   },
+   "say": "The same 3 by 4 matrix as above. Keep an eye on which wall moves after each side."
+  },
+  {
+   "at": "5e. Spiral order (the classic)",
+   "type": "lab",
+   "lab": "spiral"
+  },
+  {
+   "at": "5g. Rotate a square matrix 90° clockwise (in place)",
+   "type": "viz",
+   "algo": "rotate",
+   "input": {
+    "n": 3
+   },
+   "say": "First the flip across the diagonal, then the flip of each row. Follow the 1: it should end up in the top right corner."
+  },
+  {
+   "at": "5g. Rotate a square matrix 90° clockwise (in place)",
+   "type": "predict",
+   "q": "You mix up the order: first reverse each row, then transpose. What do you get? Try it with the rows `1 2` and `3 4`.",
+   "opts": [
+    "Still a clockwise turn, the order doesn't matter",
+    "The original matrix",
+    "An anticlockwise turn"
+   ],
+   "a": 2,
+   "why": "Reversing gives `2 1` and `4 3`. Transposing that gives `2 4` and `1 3`, and there the 2 has moved to the top left. That's a turn to the left."
+  },
+  {
+   "at": "5g. Rotate a square matrix 90° clockwise (in place)",
+   "type": "lab",
+   "lab": "rotate"
+  },
+  {
+   "at": "5h. Search in a row- and column-sorted matrix (staircase)",
+   "type": "viz",
+   "algo": "staircase",
+   "input": {
+    "x": 9
+   },
+   "say": "We're looking for 9, starting at the top right. Watch how much of the matrix each comparison crosses out."
+  }
+ ]
+}

@@ -1,10 +1,512 @@
-{ "items": [
-  {"at":"2. A trie is a tree of letters","type":"predict","q":"A trie holds only one word: `cart`. What do `search(\"car\")` and `startsWith(\"car\")` return?","opts":["true and true","false and true","false and false"],"a":1,"why":"The path c, a, r exists, because `cart` runs through it. That's enough for `startsWith`. But no word **ends** at r, so the end flag there is off and `search` says no."},
-  {"at":"3. Watching a trie grow","type":"viz","algo":"trie","input":{"s":"car cat ca do"},"say":"Count the new nodes for each word. The third word is the interesting one."},
-  {"at":"5. Design problems: how to think about them","type":"predict","q":"In the min stack we push 4, then 6, then 2. Which pair is stored for the 6?","opts":["(6, 4)","(6, 6)","(6, 2)"],"a":0,"why":"It remembers the minimum at the moment it was pushed: only 4 and 6 were there. The 2 comes later and sits above it. When the 2 is popped, this pair already knows the answer is 4 again."},
-  {"at":"5. Design problems: how to think about them","type":"recall","q":"An interviewer says: \"Design a class that stores exam scores and returns the best one.\" What do you say before you write any code?","answer":"First I ask about the API and edge cases: can scores be removed or changed, and what should an empty class return? Then I list each operation with its **target cost**. Only then do I pick a structure for each operation, and combine two if one isn't enough."},
-  {"at":"6. The classic combination: hash map + doubly linked list","type":"viz","algo":"custom","title":"An LRU cache with room for two","say":"The list keeps the order of use, and the map finds nodes fast. Before each eviction, guess which key has to go.","frames":[{"note":"We put key 1, then key 2. The newest is at the front.","rows":[{"k":"arr","label":"list, most recent first","cells":["head","2","1","tail"],"st":{"0":"dim","3":"dim"},"ptr":{},"idx":false},{"k":"map","label":"map: key to its node","pairs":[[1,"node 1"],[2,"node 2"]]}]},{"note":"Get key 1. The map takes us straight to its node, and we move it to the front.","rows":[{"k":"arr","label":"list, most recent first","cells":["head","1","2","tail"],"st":{"0":"dim","1":"cur","3":"dim"},"ptr":{},"idx":false},{"k":"map","label":"map: key to its node","pairs":[[1,"node 1"],[2,"node 2"]],"hot":1}],"ask":{"q":"Now we put key 3, but the cache is full. Who leaves?","opts":["Key 1, it came in first","Key 2, it was used longest ago"],"a":1,"why":"Reading key 1 counted as a use, and that protects it. We go by last use, not by arrival."}},{"note":"Key 2 leaves from the back. Its node knows its key, so we can erase it from the map as well. Key 3 goes to the front.","rows":[{"k":"arr","label":"list, most recent first","cells":["head","3","1","tail"],"st":{"0":"dim","1":"cur","3":"dim"},"ptr":{},"idx":false},{"k":"map","label":"map: key to its node","pairs":[[1,"node 1"],[3,"node 3"]],"hot":3}]},{"note":"Now we put key 1 again with a new value.","rows":[{"k":"arr","label":"list, most recent first","cells":["head","3","1","tail"],"st":{"0":"dim","2":"win","3":"dim"},"ptr":{},"idx":false},{"k":"map","label":"map: key to its node","pairs":[[1,"node 1"],[3,"node 3"]],"hot":1}],"ask":{"q":"The cache is full. What happens?","opts":["Key 1 gets its new value and moves to the front","Key 1 is evicted, then inserted again","Key 3 is evicted to make room"],"a":0,"why":"Key 1 already exists, so the size doesn't grow and nobody leaves. A write is a use too, so it moves to the front."}},{"note":"Key 1 is at the front with its new value. Nothing was evicted.","rows":[{"k":"arr","label":"list, most recent first","cells":["head","1","3","tail"],"st":{"0":"dim","1":"cur","3":"dim"},"ptr":{},"idx":false},{"k":"map","label":"map: key to its node","pairs":[[1,"node 1"],[3,"node 3"]],"hot":1}]},{"note":"Put key 4. This time the back of the list is key 3, so that's the one we drop.","rows":[{"k":"arr","label":"list, most recent first","cells":["head","4","1","tail"],"st":{"0":"dim","1":"cur","3":"dim"},"ptr":{},"idx":false},{"k":"map","label":"map: key to its node","pairs":[[1,"node 1"],[4,"node 4"]],"hot":4}]}]},
-  {"at":"Worked example","type":"order","title":"get, in O(1)","prompt":"Find the key, mark it as just used, and return its value. Return −1 if it isn't there.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int key, val; Node *prev = nullptr, *next = nullptr; };\nunordered_map<int, Node*> pos;\nvoid unlink(Node*) {}\nvoid pushFront(Node*) {}","lines":["int get(int key) {","    auto it = pos.find(key);","    if (it == pos.end()) return -1;","    Node* x = it->second;","    unlink(x);","    pushFront(x);","    return x->val;","}"],"extra":["    pos.erase(key);"],"post":"int main(){ cout << get(1); }","hint":"The node only changes its place in the list. Does the map need to know?","why":"We cut the node out before we insert it at the front. The map still points to the same node, so it doesn't change at all."},
-  {"at":"Worked example","type":"predict","q":"Someone writes `pushFront` in this order. What goes wrong?","code":"x->prev = head;\nhead->next = x;\nx->next = head->next;\nhead->next->prev = x;","opts":["Nothing, the four writes can go in any order","The new node lands at the back","x ends up pointing to itself, and the rest of the list is lost"],"a":2,"why":"After `head->next = x`, the old first node can't be reached through `head` any more. The next line then sets `x->next` to x. Read the old link before you overwrite it."},
-  {"at":"The template","type":"type","title":"Insert a word","prompt":"Walk down one letter at a time, create a node if it's missing, and mark where the word ends.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { Node* child[26] = {}; bool isEnd = false; };\nNode* root = new Node();\nvoid insert(const string& w) { Node* cur = root;","code":"for (char ch : w) {\n    int c = [[ch - 'a']];\n    if (!cur->child[c]) cur->child[c] = [[new Node()||new Node||new Node{}]];\n    cur = cur->child[c];\n}\n[[cur->isEnd = true]];","post":"}\nint main(){ insert(\"car\"); }","hint":"Letters become slots 0 to 25. The last gap comes after the loop.","why":"Without the flag, the path is there but nobody knows that a word ends on it. `search` would never find anything."}
-] }
+{
+ "items": [
+  {
+   "at": "2. A trie is a tree of letters",
+   "type": "predict",
+   "q": "A trie holds only one word: `cart`. What do `search(\"car\")` and `startsWith(\"car\")` return?",
+   "opts": [
+    "true and true",
+    "false and true",
+    "false and false"
+   ],
+   "a": 1,
+   "why": "The path c, a, r exists, because `cart` runs through it. That's enough for `startsWith`. But no word **ends** at r, so the end flag there is off and `search` says no."
+  },
+  {
+   "at": "3. Watching a trie grow",
+   "type": "viz",
+   "algo": "trie",
+   "input": {
+    "s": "car cat ca do"
+   },
+   "say": "Count the new nodes for each word. The third word is the interesting one."
+  },
+  {
+   "at": "3. Watching a trie grow",
+   "type": "lab",
+   "lab": "trie",
+   "input": {
+    "w": [
+     "she",
+     "shell",
+     "sea",
+     "so"
+    ]
+   }
+  },
+  {
+   "at": "5. Design problems: how to think about them",
+   "type": "predict",
+   "q": "In the min stack we push 4, then 6, then 2. Which pair is stored for the 6?",
+   "opts": [
+    "(6, 4)",
+    "(6, 6)",
+    "(6, 2)"
+   ],
+   "a": 0,
+   "why": "It remembers the minimum at the moment it was pushed: only 4 and 6 were there. The 2 comes later and sits above it. When the 2 is popped, this pair already knows the answer is 4 again."
+  },
+  {
+   "at": "5. Design problems: how to think about them",
+   "type": "trace",
+   "title": "A stack that remembers its minimum",
+   "say": "The operations are 6, 4, 9, pop, 3, pop, pop, 5, pop. In the code, 0 stands for pop. Keep the stack of pairs on paper.",
+   "code": "for (int x : ops) {\n    if (x == 0) st.pop();\n    else {\n        int low = x;\n        if (!st.empty()) low = min(x, st.top().second);\n        st.push({x, low});\n    }\n    int mn = st.top().second;\n    cout << mn << ' ';\n}",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> ops = {6, 4, 9, 0, 3, 0, 0, 5, 0};\n    stack<pair<int,int>> st;",
+   "post": "}",
+   "watch": {
+    "9": [
+     "x",
+     "st.size()",
+     "mn"
+    ]
+   },
+   "ask": [
+    "mn"
+   ],
+   "why": "After every pop, the pair underneath already knew the right minimum. Nobody had to search for it.",
+   "turns": [
+    {
+     "l": 9,
+     "v": {
+      "x": "6",
+      "st.size()": "1",
+      "mn": "6"
+     }
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "4",
+      "st.size()": "2",
+      "mn": "4"
+     },
+     "ask": "mn"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "9",
+      "st.size()": "3",
+      "mn": "4"
+     }
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "0",
+      "st.size()": "2",
+      "mn": "4"
+     }
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "3",
+      "st.size()": "3",
+      "mn": "3"
+     },
+     "ask": "mn"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "0",
+      "st.size()": "2",
+      "mn": "4"
+     },
+     "ask": "mn"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "0",
+      "st.size()": "1",
+      "mn": "6"
+     },
+     "ask": "mn"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "5",
+      "st.size()": "2",
+      "mn": "5"
+     },
+     "ask": "mn"
+    },
+    {
+     "l": 9,
+     "v": {
+      "x": "0",
+      "st.size()": "1",
+      "mn": "6"
+     },
+     "ask": "mn"
+    }
+   ],
+   "stamp": 417
+  },
+  {
+   "at": "5. Design problems: how to think about them",
+   "type": "recall",
+   "q": "An interviewer says: \"Design a class that stores exam scores and returns the best one.\" What do you say before you write any code?",
+   "answer": "First I ask about the API and edge cases: can scores be removed or changed, and what should an empty class return? Then I list each operation with its **target cost**. Only then do I pick a structure for each operation, and combine two if one isn't enough."
+  },
+  {
+   "at": "6. The classic combination: hash map + doubly linked list",
+   "type": "viz",
+   "algo": "custom",
+   "title": "An LRU cache with room for two",
+   "say": "The list keeps the order of use, and the map finds nodes fast. Before each eviction, guess which key has to go.",
+   "frames": [
+    {
+     "note": "We put key 1, then key 2. The newest is at the front.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "list, most recent first",
+       "cells": [
+        "head",
+        "2",
+        "1",
+        "tail"
+       ],
+       "st": {
+        "0": "dim",
+        "3": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "map",
+       "label": "map: key to its node",
+       "pairs": [
+        [
+         1,
+         "node 1"
+        ],
+        [
+         2,
+         "node 2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Get key 1. The map takes us straight to its node, and we move it to the front.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "list, most recent first",
+       "cells": [
+        "head",
+        "1",
+        "2",
+        "tail"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur",
+        "3": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "map",
+       "label": "map: key to its node",
+       "pairs": [
+        [
+         1,
+         "node 1"
+        ],
+        [
+         2,
+         "node 2"
+        ]
+       ],
+       "hot": 1
+      }
+     ],
+     "ask": {
+      "q": "Now we put key 3, but the cache is full. Who leaves?",
+      "opts": [
+       "Key 1, it came in first",
+       "Key 2, it was used longest ago"
+      ],
+      "a": 1,
+      "why": "Reading key 1 counted as a use, and that protects it. We go by last use, not by arrival."
+     }
+    },
+    {
+     "note": "Key 2 leaves from the back. Its node knows its key, so we can erase it from the map as well. Key 3 goes to the front.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "list, most recent first",
+       "cells": [
+        "head",
+        "3",
+        "1",
+        "tail"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur",
+        "3": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "map",
+       "label": "map: key to its node",
+       "pairs": [
+        [
+         1,
+         "node 1"
+        ],
+        [
+         3,
+         "node 3"
+        ]
+       ],
+       "hot": 3
+      }
+     ]
+    },
+    {
+     "note": "Now we put key 1 again with a new value.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "list, most recent first",
+       "cells": [
+        "head",
+        "3",
+        "1",
+        "tail"
+       ],
+       "st": {
+        "0": "dim",
+        "2": "win",
+        "3": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "map",
+       "label": "map: key to its node",
+       "pairs": [
+        [
+         1,
+         "node 1"
+        ],
+        [
+         3,
+         "node 3"
+        ]
+       ],
+       "hot": 1
+      }
+     ],
+     "ask": {
+      "q": "The cache is full. What happens?",
+      "opts": [
+       "Key 1 gets its new value and moves to the front",
+       "Key 1 is evicted, then inserted again",
+       "Key 3 is evicted to make room"
+      ],
+      "a": 0,
+      "why": "Key 1 already exists, so the size doesn't grow and nobody leaves. A write is a use too, so it moves to the front."
+     }
+    },
+    {
+     "note": "Key 1 is at the front with its new value. Nothing was evicted.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "list, most recent first",
+       "cells": [
+        "head",
+        "1",
+        "3",
+        "tail"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur",
+        "3": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "map",
+       "label": "map: key to its node",
+       "pairs": [
+        [
+         1,
+         "node 1"
+        ],
+        [
+         3,
+         "node 3"
+        ]
+       ],
+       "hot": 1
+      }
+     ]
+    },
+    {
+     "note": "Put key 4. This time the back of the list is key 3, so that's the one we drop.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "list, most recent first",
+       "cells": [
+        "head",
+        "4",
+        "1",
+        "tail"
+       ],
+       "st": {
+        "0": "dim",
+        "1": "cur",
+        "3": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "map",
+       "label": "map: key to its node",
+       "pairs": [
+        [
+         1,
+         "node 1"
+        ],
+        [
+         4,
+         "node 4"
+        ]
+       ],
+       "hot": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "get, in O(1)",
+   "prompt": "Find the key, mark it as just used, and return its value. Return −1 if it isn't there.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int key, val; Node *prev = nullptr, *next = nullptr; };\nunordered_map<int, Node*> pos;\nvoid unlink(Node*) {}\nvoid pushFront(Node*) {}",
+   "lines": [
+    "int get(int key) {",
+    "    auto it = pos.find(key);",
+    "    if (it == pos.end()) return -1;",
+    "    Node* x = it->second;",
+    "    unlink(x);",
+    "    pushFront(x);",
+    "    return x->val;",
+    "}"
+   ],
+   "extra": [
+    "    pos.erase(key);"
+   ],
+   "post": "int main(){ cout << get(1); }",
+   "hint": "The node only changes its place in the list. Does the map need to know?",
+   "why": "We cut the node out before we insert it at the front. The map still points to the same node, so it doesn't change at all."
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "Someone writes `pushFront` in this order. What goes wrong?",
+   "code": "x->prev = head;\nhead->next = x;\nx->next = head->next;\nhead->next->prev = x;",
+   "opts": [
+    "Nothing, the four writes can go in any order",
+    "The new node lands at the back",
+    "x ends up pointing to itself, and the rest of the list is lost"
+   ],
+   "a": 2,
+   "why": "After `head->next = x`, the old first node can't be reached through `head` any more. The next line then sets `x->next` to x. Read the old link before you overwrite it."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "Insert a word",
+   "prompt": "Walk down one letter at a time, create a node if it's missing, and mark where the word ends.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { Node* child[26] = {}; bool isEnd = false; };\nNode* root = new Node();\nvoid insert(const string& w) { Node* cur = root;",
+   "code": "for (char ch : w) {\n    int c = [[ch - 'a']];\n    if (!cur->child[c]) cur->child[c] = [[new Node()||new Node||new Node{}]];\n    cur = cur->child[c];\n}\n[[cur->isEnd = true]];",
+   "post": "}\nint main(){ insert(\"car\"); }",
+   "hint": "Letters become slots 0 to 25. The last gap comes after the loop.",
+   "why": "Without the flag, the path is there but nobody knows that a word ends on it. `search` would never find anything."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which structure does the job?",
+   "say": "Read what has to be fast, and pick the simplest structure that gives you that.",
+   "bins": [
+    "Trie",
+    "Hash map alone",
+    "Hash map + linked list",
+    "Queue"
+   ],
+   "items": [
+    [
+     "Suggest words while someone is typing",
+     0,
+     "Each typed letter is one step down. Everything below that node is a suggestion."
+    ],
+    [
+     "Is this exact word in the dictionary? Nothing else is ever asked.",
+     1,
+     "It's about words, but not about prefixes. A hash set is simpler and just as fast."
+    ],
+    [
+     "How many stored words start with `pre`?",
+     0,
+     "Keep a counter in each node and read it after three steps."
+    ],
+    [
+     "How often does each word appear in a text?",
+     1,
+     "One counter per word. The order doesn't matter."
+    ],
+    [
+     "Memory for 100 web pages. When it's full, drop the one that hasn't been looked at for the longest time.",
+     2,
+     "Looking at a page moves it to the front. You need to find it fast and move it fast."
+    ],
+    [
+     "Count the visits in the last 5 minutes",
+     3,
+     "Visits expire in the order they arrived, so the oldest is always at the front."
+    ],
+    [
+     "Each login code dies 30 minutes after it was made, used or not. Throw out the dead ones.",
+     3,
+     "It looks like a cache, but using a code doesn't move it. They leave in the order they came."
+    ],
+    [
+     "Find all stored words that match `c.t`, where the dot is any letter",
+     0,
+     "Walk down, and try every child at the dot."
+    ],
+    [
+     "A photo app keeps the 50 pictures you opened most recently. Opening one again counts.",
+     2,
+     "Opening an old picture takes it out of the middle and puts it in front. That's the linked list's job."
+    ]
+   ],
+   "why": "Prefixes need a trie. Order of last use needs a map and a list. If things simply leave in the order they came, a queue is enough."
+  }
+ ]
+}

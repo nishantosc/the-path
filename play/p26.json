@@ -1,10 +1,696 @@
-{ "items": [
-  {"at":"Step 1: a polynomial is also its values","type":"predict","q":"A has 100 coefficients and B has 50. You want the product by evaluating both and multiplying the values. How many points do you need at least?","opts":["100, the longer one","149","5000"],"a":1,"why":"The points must pin down the **product**, not the inputs. The highest powers are 99 and 49, so the product goes up to x¹⁴⁸, and that's 149 coefficients. With only 100 points, many different polynomials would fit."},
-  {"at":"Step 2: points that come in ± pairs","type":"viz","algo":"custom","title":"Two values for the price of one","say":"The polynomial is 3 + x + 2x² + 4x³. Watch what we compute only once for a pair of points.","frames":[{"note":"Split the coefficients by position: even positions go to E, odd positions go to O.","rows":[{"k":"arr","label":"A","cells":[3,1,2,4],"st":{"0":"ok","1":"win","2":"ok","3":"win"},"ptr":{},"idx":true},{"k":"arr","label":"E(y) = 3 + 2y","cells":[3,2],"st":{"0":"ok","1":"ok"},"ptr":{}},{"k":"arr","label":"O(y) = 1 + 4y","cells":[1,4],"st":{"0":"win","1":"win"},"ptr":{}}]},{"note":"Now take the points 2 and minus 2. Both have the square 4, so E and O are needed only at 4: 3 plus 8 is 11, and 1 plus 16 is 17.","rows":[{"k":"arr","label":"E(y) = 3 + 2y","cells":[3,2],"st":{},"ptr":{}},{"k":"arr","label":"O(y) = 1 + 4y","cells":[1,4],"st":{},"ptr":{}},{"k":"text","t":"E(4) = 11,  O(4) = 17"}]},{"note":"At x equal to 2 we get 11 plus 2 times 17, which is 45.","rows":[{"k":"text","t":"A(2) = 11 + 2 · 17 = 45"}],"ask":{"q":"What's A(−2)?","opts":["−45","11 − 34 = −23","We have to evaluate again"],"a":1,"why":"The square is the same, so 11 and 17 stay. Only the x in front of O changes its sign."}},{"note":"The points 1 and minus 1 work the same way with the square 1. So four values of A cost two values of E and two of O.","rows":[{"k":"text","t":"E(1) = 5,  O(1) = 5"},{"k":"text","t":"A(1) = 5 + 5 = 10,  A(−1) = 5 − 5 = 0"}]},{"note":"To save again one level down, E and O need their own points to be a plus-minus pair. Their points are the squares, 4 and 1.","rows":[{"k":"arr","label":"points for A","cells":[2,-2,1,-1],"st":{"0":"ok","1":"ok","2":"win","3":"win"},"ptr":{}},{"k":"arr","label":"points for E and O","cells":[4,1],"st":{"0":"no","1":"no"},"ptr":{}}],"ask":{"q":"Could other real numbers fix this?","opts":["Yes, with a smarter choice","No, a square is never negative"],"a":1,"why":"One of the two squares would have to be the negative of the other. Real squares can't do that, and that's the only reason complex numbers enter the story."}},{"note":"So we need points whose squares pair up again, on every level. The next step finds them on a circle.","rows":[{"k":"arr","label":"points for E and O","cells":[4,1],"st":{"0":"no","1":"no"},"ptr":{}}]}]},
-  {"at":"Step 3: where do such points come from?","type":"viz","algo":"custom","title":"Squaring on the circle","say":"Eight points on the unit circle, named by their angle. Squaring a point doubles its angle.","frames":[{"note":"Opposite points are negatives of each other. 45 and 225 degrees are one pair. The eight points make four pairs.","rows":[{"k":"graph","h":60,"nodes":[{"id":"0","label":"0°","x":72,"y":29},{"id":"45","label":"45°","x":65.6,"y":13.4,"st":"cur"},{"id":"90","label":"90°","x":50,"y":7},{"id":"135","label":"135°","x":34.4,"y":13.4},{"id":"180","label":"180°","x":28,"y":29},{"id":"225","label":"225°","x":34.4,"y":44.6,"st":"cur"},{"id":"270","label":"270°","x":50,"y":51},{"id":"315","label":"315°","x":65.6,"y":44.6}],"edges":[]}]},{"note":"Square both: 45 becomes 90. And 225 becomes 450, which is one full turn plus 90. They land on the same point.","rows":[{"k":"graph","h":60,"nodes":[{"id":"0","label":"0°","x":72,"y":29},{"id":"45","label":"45°","x":65.6,"y":13.4,"st":"win"},{"id":"90","label":"90°","x":50,"y":7,"st":"ok"},{"id":"135","label":"135°","x":34.4,"y":13.4},{"id":"180","label":"180°","x":28,"y":29},{"id":"225","label":"225°","x":34.4,"y":44.6,"st":"win"},{"id":"270","label":"270°","x":50,"y":51},{"id":"315","label":"315°","x":65.6,"y":44.6}],"edges":[]}],"ask":{"q":"Where does the point at 135° land?","opts":["At 270°","At 180°","At 315°"],"a":0,"why":"Double the angle: 270. Its opposite, 315, gives 630, and that's 270 again after a full turn."}},{"note":"After squaring, only four points are left: 0, 90, 180 and 270.","rows":[{"k":"graph","h":60,"nodes":[{"id":"0","label":"0°","x":72,"y":29,"st":"ok"},{"id":"45","label":"45°","x":65.6,"y":13.4,"st":"dim"},{"id":"90","label":"90°","x":50,"y":7,"st":"ok"},{"id":"135","label":"135°","x":34.4,"y":13.4,"st":"dim"},{"id":"180","label":"180°","x":28,"y":29,"st":"ok"},{"id":"225","label":"225°","x":34.4,"y":44.6,"st":"dim"},{"id":"270","label":"270°","x":50,"y":51,"st":"ok"},{"id":"315","label":"315°","x":65.6,"y":44.6,"st":"dim"}],"edges":[]}],"ask":{"q":"Do these four still come in opposite pairs?","opts":["Yes","No"],"a":0,"why":"0 with 180, and 90 with 270. That's what failed with real numbers, and here it keeps working."}},{"note":"Square again, and only 0 and 180 are left. In numbers, that's 1 and minus 1. Still a pair.","rows":[{"k":"graph","h":60,"nodes":[{"id":"0","label":"0°","x":72,"y":29,"st":"ok"},{"id":"45","label":"45°","x":65.6,"y":13.4,"st":"dim"},{"id":"90","label":"90°","x":50,"y":7,"st":"dim"},{"id":"135","label":"135°","x":34.4,"y":13.4,"st":"dim"},{"id":"180","label":"180°","x":28,"y":29,"st":"ok"},{"id":"225","label":"225°","x":34.4,"y":44.6,"st":"dim"},{"id":"270","label":"270°","x":50,"y":51,"st":"dim"},{"id":"315","label":"315°","x":65.6,"y":44.6,"st":"dim"}],"edges":[]}]},{"note":"One last time, and we're at the single point 1. The count halved every time: 8, 4, 2, 1. That's why the size must be a power of two.","rows":[{"k":"graph","h":60,"nodes":[{"id":"0","label":"0°","x":72,"y":29,"st":"ok"},{"id":"45","label":"45°","x":65.6,"y":13.4,"st":"dim"},{"id":"90","label":"90°","x":50,"y":7,"st":"dim"},{"id":"135","label":"135°","x":34.4,"y":13.4,"st":"dim"},{"id":"180","label":"180°","x":28,"y":29,"st":"dim"},{"id":"225","label":"225°","x":34.4,"y":44.6,"st":"dim"},{"id":"270","label":"270°","x":50,"y":51,"st":"dim"},{"id":"315","label":"315°","x":65.6,"y":44.6,"st":"dim"}],"edges":[]}]}]},
-  {"at":"Step 7: when doubles stop being exact","type":"predict","q":"You need exact products. Which one is **not** safe with complex FFT?","opts":["Length 200,000 with values up to 1000","Two numbers with 200,000 decimal digits","Length 1000 with values up to 1,000,000"],"a":2,"why":"Look at the largest result: length times value times value. The short one reaches 10³ · 10¹² = 10¹⁵, above the budget of 10¹⁴. The long ones reach only about 2 · 10¹¹ and 2 · 10⁷. A short array isn't a safe array."},
-  {"at":"Worked example","type":"order","title":"The whole multiplication","prompt":"`fa` and `fb` hold the coefficients, and the product has `need` of them. Put the steps in order. `fft(x, true)` is the inverse and already divides by `n`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nusing cd = complex<double>;\nvoid fft(vector<cd>& a, bool invert) { if (invert) a[0] *= 1; }\nint main(){ int need = 4; vector<cd> fa(2), fb(3); vector<long long> res(need);","lines":["int n = 1; while (n < need) n <<= 1;","fa.resize(n); fb.resize(n);","fft(fa, false); fft(fb, false);","for (int i = 0; i < n; i++)","    fa[i] *= fb[i];","fft(fa, true);","for (int i = 0; i < need; i++)","    res[i] = llround(fa[i].real());"],"extra":["    res[i] = (long long)fa[i].real();"],"post":"cout << res[0]; }","hint":"Coefficients, values, multiply, back to coefficients.","why":"The size comes from the output, and both arrays need it before the transform. At the end 7 may come out as 6.9999999, and a cast would turn that into 6."},
-  {"at":"The template","type":"type","title":"One NTT butterfly","prompt":"`u` comes from the even half and `v` from the odd half, already times the root. Write the value at `w` and the value at `−w`, both kept in `0..MOD − 1`.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 998244353;\nint main(){ vector<long long> a = {3, 5}; int i = 0, half = 1; long long root = 1;","code":"long long u = a[i], v = a[i + half] * root % MOD;\na[i]        = [[(u + v) % MOD||(v + u) % MOD]];\na[i + half] = [[(u - v + MOD) % MOD||(u + MOD - v) % MOD||(MOD + u - v) % MOD]];","post":"cout << a[0] << a[1]; }","hint":"In C++, `%` of a negative number stays negative.","why":"These are the two lines from Step 2, plus and minus. `u − v` can drop below 0, so add `MOD` before the remainder."},
-  {"at":"The template","type":"recall","q":"A statement asks: for **every** total s, how many ways are there to pick one value from list A and one from list B? Why is that a polynomial product?","answer":"Let the coefficient of xᵛ be **how often v appears** in the list. Multiplying xᵃ by xᵇ gives xᵃ⁺ᵇ, so every pick lands on the power that is its total. The coefficient of xˢ in the product then counts all the ways to reach s, for all s at once."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"The true product is `1 2 3 2 1`, five coefficients. By mistake you run the transform with size 4. What comes out?","opts":["1 2 3 2","2 2 3 2","A crash"],"a":1,"why":"Nothing is cut off, it **wraps around**. Index 4 lands on index 0, so the last 1 is added to the first 1. There's no crash and most numbers look right, which makes this bug hard to see. Go up to size 8."}
-] }
+{
+ "items": [
+  {
+   "at": "Step 1: a polynomial is also its values",
+   "pos": "start",
+   "first": true,
+   "type": "lab",
+   "lab": "polymul",
+   "input": {
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     3,
+     1,
+     4
+    ]
+   },
+   "say": "First multiply the slow way, 1 + 2x times 3 + x + 4x². Notice that every number of A meets every number of B."
+  },
+  {
+   "at": "Step 1: a polynomial is also its values",
+   "type": "predict",
+   "q": "A has 100 coefficients and B has 50. You want the product by evaluating both and multiplying the values. How many points do you need at least?",
+   "opts": [
+    "100, the longer one",
+    "149",
+    "5000"
+   ],
+   "a": 1,
+   "why": "The points must pin down the **product**, not the inputs. The highest powers are 99 and 49, so the product goes up to x¹⁴⁸, and that's 149 coefficients. With only 100 points, many different polynomials would fit."
+  },
+  {
+   "at": "Step 2: points that come in ± pairs",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Two values for the price of one",
+   "say": "The polynomial is 3 + x + 2x² + 4x³. Watch what we compute only once for a pair of points.",
+   "frames": [
+    {
+     "note": "Split the coefficients by position: even positions go to E, odd positions go to O.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "A",
+       "cells": [
+        3,
+        1,
+        2,
+        4
+       ],
+       "st": {
+        "0": "ok",
+        "1": "win",
+        "2": "ok",
+        "3": "win"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "arr",
+       "label": "E(y) = 3 + 2y",
+       "cells": [
+        3,
+        2
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "O(y) = 1 + 4y",
+       "cells": [
+        1,
+        4
+       ],
+       "st": {
+        "0": "win",
+        "1": "win"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Now take the points 2 and minus 2. Both have the square 4, so E and O are needed only at 4: 3 plus 8 is 11, and 1 plus 16 is 17.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "E(y) = 3 + 2y",
+       "cells": [
+        3,
+        2
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "O(y) = 1 + 4y",
+       "cells": [
+        1,
+        4
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "text",
+       "t": "E(4) = 11,  O(4) = 17"
+      }
+     ]
+    },
+    {
+     "note": "At x equal to 2 we get 11 plus 2 times 17, which is 45.",
+     "rows": [
+      {
+       "k": "text",
+       "t": "A(2) = 11 + 2 · 17 = 45"
+      }
+     ],
+     "ask": {
+      "q": "What's A(−2)?",
+      "opts": [
+       "−45",
+       "11 − 34 = −23",
+       "We have to evaluate again"
+      ],
+      "a": 1,
+      "why": "The square is the same, so 11 and 17 stay. Only the x in front of O changes its sign."
+     }
+    },
+    {
+     "note": "The points 1 and minus 1 work the same way with the square 1. So four values of A cost two values of E and two of O.",
+     "rows": [
+      {
+       "k": "text",
+       "t": "E(1) = 5,  O(1) = 5"
+      },
+      {
+       "k": "text",
+       "t": "A(1) = 5 + 5 = 10,  A(−1) = 5 − 5 = 0"
+      }
+     ]
+    },
+    {
+     "note": "To save again one level down, E and O need their own points to be a plus-minus pair. Their points are the squares, 4 and 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "points for A",
+       "cells": [
+        2,
+        -2,
+        1,
+        -1
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "win",
+        "3": "win"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "arr",
+       "label": "points for E and O",
+       "cells": [
+        4,
+        1
+       ],
+       "st": {
+        "0": "no",
+        "1": "no"
+       },
+       "ptr": {}
+      }
+     ],
+     "ask": {
+      "q": "Could other real numbers fix this?",
+      "opts": [
+       "Yes, with a smarter choice",
+       "No, a square is never negative"
+      ],
+      "a": 1,
+      "why": "One of the two squares would have to be the negative of the other. Real squares can't do that, and that's the only reason complex numbers enter the story."
+     }
+    },
+    {
+     "note": "So we need points whose squares pair up again, on every level. The next step finds them on a circle.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "points for E and O",
+       "cells": [
+        4,
+        1
+       ],
+       "st": {
+        "0": "no",
+        "1": "no"
+       },
+       "ptr": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Step 3: where do such points come from?",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Squaring on the circle",
+   "say": "Eight points on the unit circle, named by their angle. Squaring a point doubles its angle.",
+   "frames": [
+    {
+     "note": "Opposite points are negatives of each other. 45 and 225 degrees are one pair. The eight points make four pairs.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0°",
+         "x": 72,
+         "y": 29
+        },
+        {
+         "id": "45",
+         "label": "45°",
+         "x": 65.6,
+         "y": 13.4,
+         "st": "cur"
+        },
+        {
+         "id": "90",
+         "label": "90°",
+         "x": 50,
+         "y": 7
+        },
+        {
+         "id": "135",
+         "label": "135°",
+         "x": 34.4,
+         "y": 13.4
+        },
+        {
+         "id": "180",
+         "label": "180°",
+         "x": 28,
+         "y": 29
+        },
+        {
+         "id": "225",
+         "label": "225°",
+         "x": 34.4,
+         "y": 44.6,
+         "st": "cur"
+        },
+        {
+         "id": "270",
+         "label": "270°",
+         "x": 50,
+         "y": 51
+        },
+        {
+         "id": "315",
+         "label": "315°",
+         "x": 65.6,
+         "y": 44.6
+        }
+       ],
+       "edges": []
+      }
+     ]
+    },
+    {
+     "note": "Square both: 45 becomes 90. And 225 becomes 450, which is one full turn plus 90. They land on the same point.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0°",
+         "x": 72,
+         "y": 29
+        },
+        {
+         "id": "45",
+         "label": "45°",
+         "x": 65.6,
+         "y": 13.4,
+         "st": "win"
+        },
+        {
+         "id": "90",
+         "label": "90°",
+         "x": 50,
+         "y": 7,
+         "st": "ok"
+        },
+        {
+         "id": "135",
+         "label": "135°",
+         "x": 34.4,
+         "y": 13.4
+        },
+        {
+         "id": "180",
+         "label": "180°",
+         "x": 28,
+         "y": 29
+        },
+        {
+         "id": "225",
+         "label": "225°",
+         "x": 34.4,
+         "y": 44.6,
+         "st": "win"
+        },
+        {
+         "id": "270",
+         "label": "270°",
+         "x": 50,
+         "y": 51
+        },
+        {
+         "id": "315",
+         "label": "315°",
+         "x": 65.6,
+         "y": 44.6
+        }
+       ],
+       "edges": []
+      }
+     ],
+     "ask": {
+      "q": "Where does the point at 135° land?",
+      "opts": [
+       "At 270°",
+       "At 180°",
+       "At 315°"
+      ],
+      "a": 0,
+      "why": "Double the angle: 270. Its opposite, 315, gives 630, and that's 270 again after a full turn."
+     }
+    },
+    {
+     "note": "After squaring, only four points are left: 0, 90, 180 and 270.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0°",
+         "x": 72,
+         "y": 29,
+         "st": "ok"
+        },
+        {
+         "id": "45",
+         "label": "45°",
+         "x": 65.6,
+         "y": 13.4,
+         "st": "dim"
+        },
+        {
+         "id": "90",
+         "label": "90°",
+         "x": 50,
+         "y": 7,
+         "st": "ok"
+        },
+        {
+         "id": "135",
+         "label": "135°",
+         "x": 34.4,
+         "y": 13.4,
+         "st": "dim"
+        },
+        {
+         "id": "180",
+         "label": "180°",
+         "x": 28,
+         "y": 29,
+         "st": "ok"
+        },
+        {
+         "id": "225",
+         "label": "225°",
+         "x": 34.4,
+         "y": 44.6,
+         "st": "dim"
+        },
+        {
+         "id": "270",
+         "label": "270°",
+         "x": 50,
+         "y": 51,
+         "st": "ok"
+        },
+        {
+         "id": "315",
+         "label": "315°",
+         "x": 65.6,
+         "y": 44.6,
+         "st": "dim"
+        }
+       ],
+       "edges": []
+      }
+     ],
+     "ask": {
+      "q": "Do these four still come in opposite pairs?",
+      "opts": [
+       "Yes",
+       "No"
+      ],
+      "a": 0,
+      "why": "0 with 180, and 90 with 270. That's what failed with real numbers, and here it keeps working."
+     }
+    },
+    {
+     "note": "Square again, and only 0 and 180 are left. In numbers, that's 1 and minus 1. Still a pair.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0°",
+         "x": 72,
+         "y": 29,
+         "st": "ok"
+        },
+        {
+         "id": "45",
+         "label": "45°",
+         "x": 65.6,
+         "y": 13.4,
+         "st": "dim"
+        },
+        {
+         "id": "90",
+         "label": "90°",
+         "x": 50,
+         "y": 7,
+         "st": "dim"
+        },
+        {
+         "id": "135",
+         "label": "135°",
+         "x": 34.4,
+         "y": 13.4,
+         "st": "dim"
+        },
+        {
+         "id": "180",
+         "label": "180°",
+         "x": 28,
+         "y": 29,
+         "st": "ok"
+        },
+        {
+         "id": "225",
+         "label": "225°",
+         "x": 34.4,
+         "y": 44.6,
+         "st": "dim"
+        },
+        {
+         "id": "270",
+         "label": "270°",
+         "x": 50,
+         "y": 51,
+         "st": "dim"
+        },
+        {
+         "id": "315",
+         "label": "315°",
+         "x": 65.6,
+         "y": 44.6,
+         "st": "dim"
+        }
+       ],
+       "edges": []
+      }
+     ]
+    },
+    {
+     "note": "One last time, and we're at the single point 1. The count halved every time: 8, 4, 2, 1. That's why the size must be a power of two.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 60,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0°",
+         "x": 72,
+         "y": 29,
+         "st": "ok"
+        },
+        {
+         "id": "45",
+         "label": "45°",
+         "x": 65.6,
+         "y": 13.4,
+         "st": "dim"
+        },
+        {
+         "id": "90",
+         "label": "90°",
+         "x": 50,
+         "y": 7,
+         "st": "dim"
+        },
+        {
+         "id": "135",
+         "label": "135°",
+         "x": 34.4,
+         "y": 13.4,
+         "st": "dim"
+        },
+        {
+         "id": "180",
+         "label": "180°",
+         "x": 28,
+         "y": 29,
+         "st": "dim"
+        },
+        {
+         "id": "225",
+         "label": "225°",
+         "x": 34.4,
+         "y": 44.6,
+         "st": "dim"
+        },
+        {
+         "id": "270",
+         "label": "270°",
+         "x": 50,
+         "y": 51,
+         "st": "dim"
+        },
+        {
+         "id": "315",
+         "label": "315°",
+         "x": 65.6,
+         "y": 44.6,
+         "st": "dim"
+        }
+       ],
+       "edges": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Step 3: where do such points come from?",
+   "type": "explore",
+   "scene": "roots"
+  },
+  {
+   "at": "Step 7: when doubles stop being exact",
+   "type": "predict",
+   "q": "You need exact products. Which one is **not** safe with complex FFT?",
+   "opts": [
+    "Length 200,000 with values up to 1000",
+    "Two numbers with 200,000 decimal digits",
+    "Length 1000 with values up to 1,000,000"
+   ],
+   "a": 2,
+   "why": "Look at the largest result: length times value times value. The short one reaches 10³ · 10¹² = 10¹⁵, above the budget of 10¹⁴. The long ones reach only about 2 · 10¹¹ and 2 · 10⁷. A short array isn't a safe array."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "The whole multiplication",
+   "prompt": "`fa` and `fb` hold the coefficients, and the product has `need` of them. Put the steps in order. `fft(x, true)` is the inverse and already divides by `n`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nusing cd = complex<double>;\nvoid fft(vector<cd>& a, bool invert) { if (invert) a[0] *= 1; }\nint main(){ int need = 4; vector<cd> fa(2), fb(3); vector<long long> res(need);",
+   "lines": [
+    "int n = 1; while (n < need) n <<= 1;",
+    "fa.resize(n); fb.resize(n);",
+    "fft(fa, false); fft(fb, false);",
+    "for (int i = 0; i < n; i++)",
+    "    fa[i] *= fb[i];",
+    "fft(fa, true);",
+    "for (int i = 0; i < need; i++)",
+    "    res[i] = llround(fa[i].real());"
+   ],
+   "extra": [
+    "    res[i] = (long long)fa[i].real();"
+   ],
+   "post": "cout << res[0]; }",
+   "hint": "Coefficients, values, multiply, back to coefficients.",
+   "why": "The size comes from the output, and both arrays need it before the transform. At the end 7 may come out as 6.9999999, and a cast would turn that into 6."
+  },
+  {
+   "at": "The template",
+   "type": "type",
+   "title": "One NTT butterfly",
+   "prompt": "`u` comes from the even half and `v` from the odd half, already times the root. Write the value at `w` and the value at `−w`, both kept in `0..MOD − 1`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 998244353;\nint main(){ vector<long long> a = {3, 5}; int i = 0, half = 1; long long root = 1;",
+   "code": "long long u = a[i], v = a[i + half] * root % MOD;\na[i]        = [[(u + v) % MOD||(v + u) % MOD]];\na[i + half] = [[(u - v + MOD) % MOD||(u + MOD - v) % MOD||(MOD + u - v) % MOD]];",
+   "post": "cout << a[0] << a[1]; }",
+   "hint": "In C++, `%` of a negative number stays negative.",
+   "why": "These are the two lines from Step 2, plus and minus. `u − v` can drop below 0, so add `MOD` before the remainder."
+  },
+  {
+   "at": "The template",
+   "type": "recall",
+   "q": "A statement asks: for **every** total s, how many ways are there to pick one value from list A and one from list B? Why is that a polynomial product?",
+   "answer": "Let the coefficient of xᵛ be **how often v appears** in the list. Multiplying xᵃ by xᵇ gives xᵃ⁺ᵇ, so every pick lands on the power that is its total. The coefficient of xˢ in the product then counts all the ways to reach s, for all s at once."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "The true product is `1 2 3 2 1`, five coefficients. By mistake you run the transform with size 4. What comes out?",
+   "opts": [
+    "1 2 3 2",
+    "2 2 3 2",
+    "A crash"
+   ],
+   "a": 1,
+   "why": "Nothing is cut off, it **wraps around**. Index 4 lands on index 0, so the last 1 is added to the first 1. There's no crash and most numbers look right, which makes this bug hard to see. Go up to size 8."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Is it a product in disguise?",
+   "say": "A product collects pairs whose positions add up. Check each task for that.",
+   "bins": [
+    "A product as it stands",
+    "Reverse one list first",
+    "FFT doesn't help here"
+   ],
+   "items": [
+    [
+     "For every total s: in how many ways can you buy one drink from list A and one snack from list B for exactly s?",
+     0,
+     "Put the number of items with price p at position p. Prices add up to s, just like positions in a product."
+    ],
+    [
+     "Two dice with unusual faces are rolled. What's the chance of each total?",
+     0,
+     "Chances multiply, faces add up. That's a product of two polynomials."
+    ],
+    [
+     "Multiply two numbers with 200,000 digits each.",
+     0,
+     "Digits are coefficients with x = 10. Multiply the polynomials, then take care of the carries."
+    ],
+    [
+     "For every shift k: the sum of a[i] · b[i + k].",
+     1,
+     "Here the positions differ by k instead of adding up. Reverse a, and the difference turns into a sum."
+    ],
+    [
+     "For every d: how many pairs, one value from A and one from B, have b − a = d?",
+     1,
+     "A difference again. Flip A, so a sits at position M − a, and then the positions add up to M + d."
+    ],
+    [
+     "Slide a short 0/1 pattern along a long 0/1 text. How many 1s meet a 1 at each position?",
+     1,
+     "Position i of the pattern meets position i + k of the text. That's the shift from before, dressed as a picture."
+    ],
+    [
+     "The sum of a[i] · b[i] over all i. Just this one number.",
+     2,
+     "One loop does it in O(n). A product would compute thousands of other sums you never asked for."
+    ],
+    [
+     "For every s: the **largest** a[i] + b[j] with i + j = s.",
+     2,
+     "The positions add up, but the values are combined with “largest” instead of a sum of products. The points trick only works for adding and multiplying."
+    ]
+   ],
+   "why": "Look for “for every s” together with positions that add up to s, and a sum of products inside. If the positions differ by k, reverse one list. If you only need one number, or a maximum, leave FFT in the notebook."
+  }
+ ]
+}

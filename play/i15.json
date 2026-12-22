@@ -1,10 +1,227 @@
-{ "items": [
-  { "at": "A slow program that's slow for a silly reason", "type": "viz", "algo": "fibtree", "input": { "n": 5, "memo": "on" }, "say": "Look for numbers that appear more than once in the tree. Every repeat is a question we already answered." },
-  { "at": "When does this trick apply?", "type": "predict", "q": "You write binary search as a recursive function. Would adding a memo make one search faster?", "opts": ["Yes, every recursion gets faster with a memo", "No, one search never looks at the same range twice", "Yes, but only on big arrays"], "a": 1, "why": "Each call moves to a smaller range and never comes back. No question repeats, so the memo would store answers nobody asks for again. Recursion alone isn't enough: you need repeats." },
-  { "at": "Stage 2: memoization (remember answers)", "type": "type", "title": "Add the memo", "prompt": "Turn the slow recursion into a fast one. In `memo`, -1 means \"not computed yet\".", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> memo;", "code": "int ways(int n) {\n    if (n <= 1) return 1;\n    if ([[memo[n] != -1||memo[n] >= 0||memo[n] > -1||memo[n] > 0]]) return memo[n];\n    return [[memo[n]]] = ways(n - 1) + ways(n - 2);\n}", "post": "int main(){ memo.assign(11, -1); cout << ways(10); }", "hint": "Check before you compute, and store before you return.", "why": "Forgetting to store is the classic slip. The answers stay correct, but every call computes from scratch and the program is as slow as before." },
-  { "at": "Stage 3: tabulation (fill a table in order)", "type": "viz", "algo": "climb", "input": { "n": 5 }, "say": "The same numbers as the memo, but filled left to right. Each cell only looks at the two cells before it." },
-  { "at": "Second example: when the last move is a *choice* (min instead of +)", "type": "order", "title": "The frog's table", "prompt": "Build the loop that prints the cheapest cost to reach the last stone. The heights are in `h`.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> h = {10,30,40,20}; int n = h.size();", "lines": ["vector<int> dp(n); dp[0] = 0;", "for (int i = 1; i < n; i++) {", "    dp[i] = dp[i - 1] + abs(h[i] - h[i - 1]);", "    if (i >= 2)", "        dp[i] = min(dp[i], dp[i - 2] + abs(h[i] - h[i - 2]));", "}", "cout << dp[n - 1];"], "extra": ["cout << dp[n];"], "post": "}", "hint": "Stones are numbered from 0, so which one is last?", "why": "The one-stone jump always exists, so it goes in first. The two-stone jump only exists from stone 2 on, and it replaces the first value only when it's cheaper." },
-  { "at": "Why is this correct? (Two short arguments you can reuse)", "type": "predict", "q": "For 3 steps, someone counts the climbs that contain a 1-step, then adds the climbs that contain a 2-step. What do they get?", "opts": ["3, which is correct", "5, which is too many", "2, which is too few"], "a": 1, "why": "All three climbs contain a 1-step, and two of them (1+2 and 2+1) also contain a 2-step. That's 3 + 2 = 5, with two climbs counted twice. Splitting by the **last** move is safe because every climb has exactly one last move." },
-  { "at": "A repeatable recipe: four questions, in words, before code", "type": "predict", "q": "New rule for the stairs: you may never make two 2-step moves in a row. Is `dp[i]` = \"number of ways to reach step i\" still enough?", "opts": ["Yes, only the base cases change", "Yes, just subtract the bad ways at the end", "No, we must also know whether the last move was a 2-step"], "a": 2, "why": "Standing on step i, whether you may take a 2-step depends on how you got there. So the state has to say it: ways to reach step i ending with a 1, and ways ending with a 2. That's \"what do I need to know about before?\" at work." },
-  { "at": "Common traps (and how to dodge them)", "type": "recall", "q": "Some problems have states whose true answer is 0. Why is 0 a bad \"not computed yet\" mark in the memo?", "answer": "The check can't tell \"unknown\" from \"computed, and it's 0\". So those states look empty and get **computed again every time**, and the slow repeated tree comes back. The answers are still right, so you only notice it as a timeout. Use a value that can never be an answer, like -1." }
-] }
+{
+ "items": [
+  {
+   "at": "A slow program that's slow for a silly reason",
+   "type": "explore",
+   "scene": "memo",
+   "pos": "start",
+   "first": true
+  },
+  {
+   "at": "A slow program that's slow for a silly reason",
+   "type": "viz",
+   "algo": "fibtree",
+   "input": {
+    "n": 5,
+    "memo": "on"
+   },
+   "say": "Look for numbers that appear more than once in the tree. Every repeat is a question we already answered."
+  },
+  {
+   "at": "When does this trick apply?",
+   "type": "predict",
+   "q": "You write binary search as a recursive function. Would adding a memo make one search faster?",
+   "opts": [
+    "Yes, every recursion gets faster with a memo",
+    "No, one search never looks at the same range twice",
+    "Yes, but only on big arrays"
+   ],
+   "a": 1,
+   "why": "Each call moves to a smaller range and never comes back. No question repeats, so the memo would store answers nobody asks for again. Recursion alone isn't enough: you need repeats."
+  },
+  {
+   "at": "Stage 2: memoization (remember answers)",
+   "type": "type",
+   "title": "Add the memo",
+   "prompt": "Turn the slow recursion into a fast one. In `memo`, -1 means \"not computed yet\".",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> memo;",
+   "code": "int ways(int n) {\n    if (n <= 1) return 1;\n    if ([[memo[n] != -1||memo[n] >= 0||memo[n] > -1||memo[n] > 0]]) return memo[n];\n    return [[memo[n]]] = ways(n - 1) + ways(n - 2);\n}",
+   "post": "int main(){ memo.assign(11, -1); cout << ways(10); }",
+   "hint": "Check before you compute, and store before you return.",
+   "why": "Forgetting to store is the classic slip. The answers stay correct, but every call computes from scratch and the program is as slow as before."
+  },
+  {
+   "at": "Stage 3: tabulation (fill a table in order)",
+   "type": "viz",
+   "algo": "climb",
+   "input": {
+    "n": 5
+   },
+   "say": "The same numbers as the memo, but filled left to right. Each cell only looks at the two cells before it."
+  },
+  {
+   "at": "Stage 3: tabulation (fill a table in order)",
+   "type": "lab",
+   "lab": "climb"
+  },
+  {
+   "at": "Second example: when the last move is a *choice* (min instead of +)",
+   "type": "order",
+   "title": "The frog's table",
+   "prompt": "Build the loop that prints the cheapest cost to reach the last stone. The heights are in `h`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> h = {10,30,40,20}; int n = h.size();",
+   "lines": [
+    "vector<int> dp(n); dp[0] = 0;",
+    "for (int i = 1; i < n; i++) {",
+    "    dp[i] = dp[i - 1] + abs(h[i] - h[i - 1]);",
+    "    if (i >= 2)",
+    "        dp[i] = min(dp[i], dp[i - 2] + abs(h[i] - h[i - 2]));",
+    "}",
+    "cout << dp[n - 1];"
+   ],
+   "extra": [
+    "cout << dp[n];"
+   ],
+   "post": "}",
+   "hint": "Stones are numbered from 0, so which one is last?",
+   "why": "The one-stone jump always exists, so it goes in first. The two-stone jump only exists from stone 2 on, and it replaces the first value only when it's cheaper."
+  },
+  {
+   "at": "Second example: when the last move is a *choice* (min instead of +)",
+   "type": "trace",
+   "title": "The frog on five stones",
+   "say": "The heights are 20, 40, 30, 5, 35. For each stone, work out both ways to arrive. 1000 means there's no such jump.",
+   "code": "dp[0] = 0;\nfor (int i = 1; i < n; i++) {\n    int one = dp[i - 1] + abs(h[i] - h[i - 1]);\n    int two = 1000;\n    if (i >= 2) two = dp[i - 2] + abs(h[i] - h[i - 2]);\n    dp[i] = min(one, two);\n}\ncout << dp[n - 1];",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n = 5; vector<int> h = {20, 40, 30, 5, 35}, dp(5);",
+   "post": "}",
+   "watch": {
+    "5": [
+     "h",
+     "i",
+     "one"
+    ],
+    "6": [
+     "i",
+     "one",
+     "two"
+    ],
+    "8": [
+     "dp"
+    ]
+   },
+   "ask": [
+    "one",
+    "two",
+    "dp"
+   ],
+   "why": "The cheapest route skips stone 3 altogether, although stone 3 was next in line: 20 to 30 costs 10, and 30 to 35 costs 5. Because `dp` keeps the best cost of every stone, it could reach back to it.",
+   "turns": [
+    {
+     "l": 5,
+     "v": {
+      "h": "20 40 30 5 35",
+      "i": "1",
+      "one": "20"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "1",
+      "one": "20",
+      "two": "1000"
+     },
+     "ask": "two"
+    },
+    {
+     "l": 5,
+     "v": {
+      "h": "20 40 30 5 35",
+      "i": "2",
+      "one": "30"
+     },
+     "ask": "one"
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "2",
+      "one": "30",
+      "two": "10"
+     },
+     "ask": "two"
+    },
+    {
+     "l": 5,
+     "v": {
+      "h": "20 40 30 5 35",
+      "i": "3",
+      "one": "35"
+     },
+     "ask": "one"
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "3",
+      "one": "35",
+      "two": "55"
+     },
+     "ask": "two"
+    },
+    {
+     "l": 5,
+     "v": {
+      "h": "20 40 30 5 35",
+      "i": "4",
+      "one": "65"
+     },
+     "ask": "one"
+    },
+    {
+     "l": 6,
+     "v": {
+      "i": "4",
+      "one": "65",
+      "two": "15"
+     },
+     "ask": "two"
+    },
+    {
+     "l": 8,
+     "v": {
+      "dp": "0 20 10 35 15"
+     },
+     "ask": "dp"
+    }
+   ],
+   "stamp": 410
+  },
+  {
+   "at": "Why is this correct? (Two short arguments you can reuse)",
+   "type": "predict",
+   "q": "For 3 steps, someone counts the climbs that contain a 1-step, then adds the climbs that contain a 2-step. What do they get?",
+   "opts": [
+    "3, which is correct",
+    "5, which is too many",
+    "2, which is too few"
+   ],
+   "a": 1,
+   "why": "All three climbs contain a 1-step, and two of them (1+2 and 2+1) also contain a 2-step. That's 3 + 2 = 5, with two climbs counted twice. Splitting by the **last** move is safe because every climb has exactly one last move."
+  },
+  {
+   "at": "A repeatable recipe: four questions, in words, before code",
+   "type": "predict",
+   "q": "New rule for the stairs: you may never make two 2-step moves in a row. Is `dp[i]` = \"number of ways to reach step i\" still enough?",
+   "opts": [
+    "Yes, only the base cases change",
+    "Yes, just subtract the bad ways at the end",
+    "No, we must also know whether the last move was a 2-step"
+   ],
+   "a": 2,
+   "why": "Standing on step i, whether you may take a 2-step depends on how you got there. So the state has to say it: ways to reach step i ending with a 1, and ways ending with a 2. That's \"what do I need to know about before?\" at work."
+  },
+  {
+   "at": "A repeatable recipe: four questions, in words, before code",
+   "type": "lab",
+   "lab": "coin",
+   "say": "Try the recipe on something new. State: the fewest coins that make exactly this amount. Last choice: which coin went in last?"
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "recall",
+   "q": "Some problems have states whose true answer is 0. Why is 0 a bad \"not computed yet\" mark in the memo?",
+   "answer": "The check can't tell \"unknown\" from \"computed, and it's 0\". So those states look empty and get **computed again every time**, and the slow repeated tree comes back. The answers are still right, so you only notice it as a timeout. Use a value that can never be an answer, like -1."
+  }
+ ]
+}

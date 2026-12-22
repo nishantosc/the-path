@@ -1,20 +1,910 @@
-{ "items": [
-  { "at": "XOR undoes itself: prefix XOR", "type": "type", "title": "XOR of a range", "prompt": "Build the prefix XORs (`p[0] = 0`, values start at `a[1]`), then get the XOR of `a[l..r]`.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3, l = 2, r = 3; vector<int> a = {0,3,5,6}, p(n + 1, 0);", "code": "for (int i = 1; i <= n; i++)\n    p[i] = [[p[i - 1] ^ a[i]||a[i] ^ p[i - 1]]];\n\nint range = [[p[r] ^ p[l - 1]||p[l - 1] ^ p[r]]];", "post": "cout << range; }", "hint": "It's the prefix sum formula, with one operator doing the job of both plus and minus.", "why": "Everything before `l` is in both prefixes. XOR-ing it twice removes it, so only `a[l..r]` is left." },
-  { "at": "One bit at a time", "type": "predict", "q": "For which pair is `a & b` at least as big as `a ^ b`?", "opts": ["8 and 7", "3 and 4", "8 and 15", "1 and 2"], "a": 2, "why": "8 is `1000` and 15 is `1111`, so they share their top bit: AND gives 8 and XOR gives 7. 8 and 7 look close in decimal, but they share no bit at all, so AND gives 0. Look at the top bit, not at the distance." },
-  { "at": "Builtins and 64-bit pitfalls", "type": "predict", "q": "`x` has exactly one 1 bit, high up. What does this print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    long long x = 1LL << 35;\n    cout << __builtin_popcount(x) << \" \";\n    cout << __builtin_popcountll(x);\n}", "opts": ["1 1", "0 1", "1 0", "35 35"], "a": 1, "why": "The plain version takes a 32-bit value, so bit 35 is cut off before anything gets counted. Nothing warns you by default. With a `long long`, use the version that ends in `ll`.", "run": {} },
-  { "at": "Iterating over submasks", "type": "viz", "algo": "custom", "title": "Jumping from submask to submask", "say": "The mask is 1011, so bit 2 is forbidden. Subtracting 1 may switch that bit on, and the AND switches it straight off again.", "frames": [
-    { "note": "We start with s equal to the whole mask, 1011. The column worth 4 is not allowed.", "rows": [{"k":"grid","rows":["mask","s"],"cols":["8","4","2","1"],"cells":[[1,0,1,1],[1,0,1,1]],"st":{"0,1":"dim","1,1":"dim"}}], "vars": {"s":11} },
-    { "note": "Subtract 1 and AND with the mask: 1010. After that comes 1001, and then 1000.", "rows": [{"k":"grid","rows":["mask","2nd s","3rd s","4th s"],"cols":["8","4","2","1"],"cells":[[1,0,1,1],[1,0,1,0],[1,0,0,1],[1,0,0,0]],"st":{"0,1":"dim","1,1":"dim","2,1":"dim","3,1":"dim","3,0":"cur"}}], "vars": {"s":8} },
-    { "note": "Now s is 1000. Subtracting 1 gives 0111, which switches on the forbidden 4.", "rows": [{"k":"grid","rows":["mask","s","s - 1"],"cols":["8","4","2","1"],"cells":[[1,0,1,1],[1,0,0,0],[0,1,1,1]],"st":{"0,1":"dim","1,0":"cur","2,1":"no"}}], "vars": {"s":8}, "ask": {"q":"After the AND with 1011, what is the next s?","opts":["0111","0011","0110"],"a":1,"why":"The AND removes only the forbidden 4. The 2 and the 1 stay on."} },
-    { "note": "The AND removes the 4, and we land on 0011. In one step we jumped over 7, 6, 5 and 4, which all use the forbidden bit.", "rows": [{"k":"grid","rows":["mask","s - 1","next s"],"cols":["8","4","2","1"],"cells":[[1,0,1,1],[0,1,1,1],[0,0,1,1]],"st":{"0,1":"dim","1,1":"no","2,2":"ok","2,3":"ok"}}], "vars": {"s":3} },
-    { "note": "Then 0010, then 0001, then 0, where the loop stops. That's all 7 non-empty submasks, each visited once.", "rows": [{"k":"grid","rows":["mask","6th s","7th s","stop"],"cols":["8","4","2","1"],"cells":[[1,0,1,1],[0,0,1,0],[0,0,0,1],[0,0,0,0]],"st":{"0,1":"dim","1,2":"ok","2,3":"ok"}}], "vars": {"s":0} }
-  ] },
-  { "at": "A first bitmask DP", "type": "viz", "algo": "custom", "title": "Routes through all four cities", "say": "Each entry says which cities we've visited, where we stand, and how many routes get there. Watch where two routes end up in the same final entry.", "frames": [
-    { "note": "Start: only city 0 is visited, and we stand there. That's one route.", "rows": [{"k":"graph","h":52,"nodes":[{"id":"0","label":"0","x":12,"y":26,"st":"cur"},{"id":"1","label":"1","x":50,"y":9},{"id":"2","label":"2","x":50,"y":43},{"id":"3","label":"3","x":88,"y":26}],"edges":[{"a":"0","b":"1","dir":true},{"a":"0","b":"2","dir":true},{"a":"1","b":"2","dir":true,"bend":true},{"a":"2","b":"1","dir":true,"bend":true},{"a":"1","b":"3","dir":true},{"a":"2","b":"3","dir":true}]},{"k":"map","label":"visited, standing at","pairs":[["{0} at 0",1]],"hot":"{0} at 0"}] },
-    { "note": "One flight later we've visited 0 and 1, or 0 and 2. One route each.", "rows": [{"k":"graph","h":52,"nodes":[{"id":"0","label":"0","x":12,"y":26,"st":"ok"},{"id":"1","label":"1","x":50,"y":9,"st":"cur"},{"id":"2","label":"2","x":50,"y":43,"st":"cur"},{"id":"3","label":"3","x":88,"y":26}],"edges":[{"a":"0","b":"1","dir":true,"st":"cur"},{"a":"0","b":"2","dir":true,"st":"cur"},{"a":"1","b":"2","dir":true,"bend":true},{"a":"2","b":"1","dir":true,"bend":true},{"a":"1","b":"3","dir":true},{"a":"2","b":"3","dir":true}]},{"k":"map","label":"visited, standing at","pairs":[["{0} at 0",1],["{0,1} at 1",1],["{0,2} at 2",1]]}], "ask": {"q":"Which entry leads to: visited {0,1,2}, standing at 1?","opts":["{0,1} at 1","{0,2} at 2","{0} at 0"],"a":1,"why":"Take city 1 back out of the set. What's left is {0,2}, and we flew in from 2."} },
-    { "note": "The set 0, 1, 2 has two entries, one for each city we could be standing at. Their futures differ, so we keep them apart.", "rows": [{"k":"graph","h":52,"nodes":[{"id":"0","label":"0","x":12,"y":26,"st":"ok"},{"id":"1","label":"1","x":50,"y":9,"st":"cur"},{"id":"2","label":"2","x":50,"y":43,"st":"cur"},{"id":"3","label":"3","x":88,"y":26}],"edges":[{"a":"0","b":"1","dir":true},{"a":"0","b":"2","dir":true},{"a":"1","b":"2","dir":true,"bend":true,"st":"cur"},{"a":"2","b":"1","dir":true,"bend":true,"st":"cur"},{"a":"1","b":"3","dir":true},{"a":"2","b":"3","dir":true}]},{"k":"map","label":"visited, standing at","pairs":[["{0,1} at 1",1],["{0,2} at 2",1],["{0,1,2} at 1",1],["{0,1,2} at 2",1]]}], "ask": {"q":"Now fly to city 3. How many routes for: all visited, standing at 3?","opts":["1","2","4"],"a":1,"why":"Add the entries we can come from: 1 from city 1 and 1 from city 2."} },
-    { "note": "Both flights into city 3 add up to 2. From now on nobody needs to know which of the two routes it was.", "rows": [{"k":"graph","h":52,"nodes":[{"id":"0","label":"0","x":12,"y":26,"st":"ok"},{"id":"1","label":"1","x":50,"y":9,"st":"ok"},{"id":"2","label":"2","x":50,"y":43,"st":"ok"},{"id":"3","label":"3","x":88,"y":26,"st":"cur"}],"edges":[{"a":"0","b":"1","dir":true},{"a":"0","b":"2","dir":true},{"a":"1","b":"2","dir":true,"bend":true},{"a":"2","b":"1","dir":true,"bend":true},{"a":"1","b":"3","dir":true,"st":"cur"},{"a":"2","b":"3","dir":true,"st":"cur"}]},{"k":"map","label":"visited, standing at","pairs":[["{0,1,2} at 1",1],["{0,1,2} at 2",1],["all at 3",2]],"hot":"all at 3"}] }
-  ] },
-  { "at": "A first bitmask DP", "type": "type", "title": "Where did we come from?", "prompt": "`in[v]` lists the cities with a flight into `v`. Add up all routes that visit exactly `mask` and end at `v`.", "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int mask = 3, v = 1; vector<vector<int>> in = {{},{0}}; vector<vector<long long>> dp(4, vector<long long>(2, 0)); dp[1][0] = 1;", "code": "int prev = [[mask ^ (1 << v)||mask & ~(1 << v)||mask - (1 << v)]];\nfor (int u : in[v])\n    if ((prev >> u) & 1)\n        dp[mask][v] += [[dp[prev][u]]];", "post": "cout << dp[3][1]; }", "hint": "Before the last flight, `v` hadn't been visited yet.", "why": "Taking `v` out of the set gives the cities visited before the last flight. That's always a smaller number, so looping over masks from small to large has it ready." },
-  { "at": "Worked example", "type": "predict", "q": "This counts the subarrays whose XOR is 0. What does it print?", "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 1, 1};\n    int k = 0, p = 0, count = 0;\n    map<int, int> seen;\n    seen[0] = 1;\n    for (int x : a) {\n        p ^= x;\n        count += seen[p ^ k];\n        seen[p]++;\n    }\n    cout << count;\n}", "opts": ["0", "1", "3", "2"], "a": 3, "why": "The prefixes are 0, 1, 0, 1. Two equal prefixes mean the part between them has XOR 0. There's one pair of 0s and one pair of 1s: the first two elements, and the last two.", "run": {} }
-] }
+{
+ "items": [
+  {
+   "at": "XOR undoes itself: prefix XOR",
+   "type": "type",
+   "title": "XOR of a range",
+   "prompt": "Build the prefix XORs (`p[0] = 0`, values start at `a[1]`), then get the XOR of `a[l..r]`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int n = 3, l = 2, r = 3; vector<int> a = {0,3,5,6}, p(n + 1, 0);",
+   "code": "for (int i = 1; i <= n; i++)\n    p[i] = [[p[i - 1] ^ a[i]||a[i] ^ p[i - 1]]];\n\nint range = [[p[r] ^ p[l - 1]||p[l - 1] ^ p[r]]];",
+   "post": "cout << range; }",
+   "hint": "It's the prefix sum formula, with one operator doing the job of both plus and minus.",
+   "why": "Everything before `l` is in both prefixes. XOR-ing it twice removes it, so only `a[l..r]` is left."
+  },
+  {
+   "at": "One bit at a time",
+   "type": "predict",
+   "q": "For which pair is `a & b` at least as big as `a ^ b`?",
+   "opts": [
+    "8 and 7",
+    "3 and 4",
+    "8 and 15",
+    "1 and 2"
+   ],
+   "a": 2,
+   "why": "8 is `1000` and 15 is `1111`, so they share their top bit: AND gives 8 and XOR gives 7. 8 and 7 look close in decimal, but they share no bit at all, so AND gives 0. Look at the top bit, not at the distance."
+  },
+  {
+   "at": "Builtins and 64-bit pitfalls",
+   "type": "predict",
+   "q": "`x` has exactly one 1 bit, high up. What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    long long x = 1LL << 35;\n    cout << __builtin_popcount(x) << \" \";\n    cout << __builtin_popcountll(x);\n}",
+   "opts": [
+    "1 1",
+    "0 1",
+    "1 0",
+    "35 35"
+   ],
+   "a": 1,
+   "why": "The plain version takes a 32-bit value, so bit 35 is cut off before anything gets counted. Nothing warns you by default. With a `long long`, use the version that ends in `ll`.",
+   "run": {}
+  },
+  {
+   "at": "Iterating over submasks",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Jumping from submask to submask",
+   "say": "The mask is 1011, so bit 2 is forbidden. Subtracting 1 may switch that bit on, and the AND switches it straight off again.",
+   "frames": [
+    {
+     "note": "We start with s equal to the whole mask, 1011. The column worth 4 is not allowed.",
+     "rows": [
+      {
+       "k": "grid",
+       "rows": [
+        "mask",
+        "s"
+       ],
+       "cols": [
+        "8",
+        "4",
+        "2",
+        "1"
+       ],
+       "cells": [
+        [
+         1,
+         0,
+         1,
+         1
+        ],
+        [
+         1,
+         0,
+         1,
+         1
+        ]
+       ],
+       "st": {
+        "0,1": "dim",
+        "1,1": "dim"
+       }
+      }
+     ],
+     "vars": {
+      "s": 11
+     }
+    },
+    {
+     "note": "Subtract 1 and AND with the mask: 1010. After that comes 1001, and then 1000.",
+     "rows": [
+      {
+       "k": "grid",
+       "rows": [
+        "mask",
+        "2nd s",
+        "3rd s",
+        "4th s"
+       ],
+       "cols": [
+        "8",
+        "4",
+        "2",
+        "1"
+       ],
+       "cells": [
+        [
+         1,
+         0,
+         1,
+         1
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ],
+       "st": {
+        "0,1": "dim",
+        "1,1": "dim",
+        "2,1": "dim",
+        "3,1": "dim",
+        "3,0": "cur"
+       }
+      }
+     ],
+     "vars": {
+      "s": 8
+     }
+    },
+    {
+     "note": "Now s is 1000. Subtracting 1 gives 0111, which switches on the forbidden 4.",
+     "rows": [
+      {
+       "k": "grid",
+       "rows": [
+        "mask",
+        "s",
+        "s - 1"
+       ],
+       "cols": [
+        "8",
+        "4",
+        "2",
+        "1"
+       ],
+       "cells": [
+        [
+         1,
+         0,
+         1,
+         1
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         1,
+         1
+        ]
+       ],
+       "st": {
+        "0,1": "dim",
+        "1,0": "cur",
+        "2,1": "no"
+       }
+      }
+     ],
+     "vars": {
+      "s": 8
+     },
+     "ask": {
+      "q": "After the AND with 1011, what is the next s?",
+      "opts": [
+       "0111",
+       "0011",
+       "0110"
+      ],
+      "a": 1,
+      "why": "The AND removes only the forbidden 4. The 2 and the 1 stay on."
+     }
+    },
+    {
+     "note": "The AND removes the 4, and we land on 0011. In one step we jumped over 7, 6, 5 and 4, which all use the forbidden bit.",
+     "rows": [
+      {
+       "k": "grid",
+       "rows": [
+        "mask",
+        "s - 1",
+        "next s"
+       ],
+       "cols": [
+        "8",
+        "4",
+        "2",
+        "1"
+       ],
+       "cells": [
+        [
+         1,
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         1,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         1,
+         1
+        ]
+       ],
+       "st": {
+        "0,1": "dim",
+        "1,1": "no",
+        "2,2": "ok",
+        "2,3": "ok"
+       }
+      }
+     ],
+     "vars": {
+      "s": 3
+     }
+    },
+    {
+     "note": "Then 0010, then 0001, then 0, where the loop stops. That's all 7 non-empty submasks, each visited once.",
+     "rows": [
+      {
+       "k": "grid",
+       "rows": [
+        "mask",
+        "6th s",
+        "7th s",
+        "stop"
+       ],
+       "cols": [
+        "8",
+        "4",
+        "2",
+        "1"
+       ],
+       "cells": [
+        [
+         1,
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         1,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "st": {
+        "0,1": "dim",
+        "1,2": "ok",
+        "2,3": "ok"
+       }
+      }
+     ],
+     "vars": {
+      "s": 0
+     }
+    }
+   ]
+  },
+  {
+   "at": "A first bitmask DP",
+   "type": "lab",
+   "lab": "mask",
+   "say": "Before the DP, get used to reading a set of cities from one number. The last question is the DP's step to a new city."
+  },
+  {
+   "at": "A first bitmask DP",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Routes through all four cities",
+   "say": "Each entry says which cities we've visited, where we stand, and how many routes get there. Watch where two routes end up in the same final entry.",
+   "frames": [
+    {
+     "note": "Start: only city 0 is visited, and we stand there. That's one route.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 12,
+         "y": 26,
+         "st": "cur"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 9
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 43
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 88,
+         "y": 26
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "0",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "2",
+         "b": "1",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "map",
+       "label": "visited, standing at",
+       "pairs": [
+        [
+         "{0} at 0",
+         1
+        ]
+       ],
+       "hot": "{0} at 0"
+      }
+     ]
+    },
+    {
+     "note": "One flight later we've visited 0 and 1, or 0 and 2. One route each.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 12,
+         "y": 26,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 9,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 43,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 88,
+         "y": 26
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "0",
+         "b": "2",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "2",
+         "b": "1",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "map",
+       "label": "visited, standing at",
+       "pairs": [
+        [
+         "{0} at 0",
+         1
+        ],
+        [
+         "{0,1} at 1",
+         1
+        ],
+        [
+         "{0,2} at 2",
+         1
+        ]
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Which entry leads to: visited {0,1,2}, standing at 1?",
+      "opts": [
+       "{0,1} at 1",
+       "{0,2} at 2",
+       "{0} at 0"
+      ],
+      "a": 1,
+      "why": "Take city 1 back out of the set. What's left is {0,2}, and we flew in from 2."
+     }
+    },
+    {
+     "note": "The set 0, 1, 2 has two entries, one for each city we could be standing at. Their futures differ, so we keep them apart.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 12,
+         "y": 26,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 9,
+         "st": "cur"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 43,
+         "st": "cur"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 88,
+         "y": 26
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "0",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true,
+         "bend": true,
+         "st": "cur"
+        },
+        {
+         "a": "2",
+         "b": "1",
+         "dir": true,
+         "bend": true,
+         "st": "cur"
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true
+        }
+       ]
+      },
+      {
+       "k": "map",
+       "label": "visited, standing at",
+       "pairs": [
+        [
+         "{0,1} at 1",
+         1
+        ],
+        [
+         "{0,2} at 2",
+         1
+        ],
+        [
+         "{0,1,2} at 1",
+         1
+        ],
+        [
+         "{0,1,2} at 2",
+         1
+        ]
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Now fly to city 3. How many routes for: all visited, standing at 3?",
+      "opts": [
+       "1",
+       "2",
+       "4"
+      ],
+      "a": 1,
+      "why": "Add the entries we can come from: 1 from city 1 and 1 from city 2."
+     }
+    },
+    {
+     "note": "Both flights into city 3 add up to 2. From now on nobody needs to know which of the two routes it was.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 52,
+       "nodes": [
+        {
+         "id": "0",
+         "label": "0",
+         "x": 12,
+         "y": 26,
+         "st": "ok"
+        },
+        {
+         "id": "1",
+         "label": "1",
+         "x": 50,
+         "y": 9,
+         "st": "ok"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 50,
+         "y": 43,
+         "st": "ok"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 88,
+         "y": 26,
+         "st": "cur"
+        }
+       ],
+       "edges": [
+        {
+         "a": "0",
+         "b": "1",
+         "dir": true
+        },
+        {
+         "a": "0",
+         "b": "2",
+         "dir": true
+        },
+        {
+         "a": "1",
+         "b": "2",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "2",
+         "b": "1",
+         "dir": true,
+         "bend": true
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "dir": true,
+         "st": "cur"
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "dir": true,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "map",
+       "label": "visited, standing at",
+       "pairs": [
+        [
+         "{0,1,2} at 1",
+         1
+        ],
+        [
+         "{0,1,2} at 2",
+         1
+        ],
+        [
+         "all at 3",
+         2
+        ]
+       ],
+       "hot": "all at 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "A first bitmask DP",
+   "type": "type",
+   "title": "Where did we come from?",
+   "prompt": "`in[v]` lists the cities with a flight into `v`. Add up all routes that visit exactly `mask` and end at `v`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ int mask = 3, v = 1; vector<vector<int>> in = {{},{0}}; vector<vector<long long>> dp(4, vector<long long>(2, 0)); dp[1][0] = 1;",
+   "code": "int prev = [[mask ^ (1 << v)||mask & ~(1 << v)||mask - (1 << v)]];\nfor (int u : in[v])\n    if ((prev >> u) & 1)\n        dp[mask][v] += [[dp[prev][u]]];",
+   "post": "cout << dp[3][1]; }",
+   "hint": "Before the last flight, `v` hadn't been visited yet.",
+   "why": "Taking `v` out of the set gives the cities visited before the last flight. That's always a smaller number, so looping over masks from small to large has it ready."
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "This counts the subarrays whose XOR is 0. What does it print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 1, 1};\n    int k = 0, p = 0, count = 0;\n    map<int, int> seen;\n    seen[0] = 1;\n    for (int x : a) {\n        p ^= x;\n        count += seen[p ^ k];\n        seen[p]++;\n    }\n    cout << count;\n}",
+   "opts": [
+    "0",
+    "1",
+    "3",
+    "2"
+   ],
+   "a": 3,
+   "why": "The prefixes are 0, 1, 0, 1. Two equal prefixes mean the part between them has XOR 0. There's one pair of 0s and one pair of 1s: the first two elements, and the last two.",
+   "run": {}
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "Count subarrays with XOR 3",
+   "say": "The array is 3, 1, 2, 3, 5 and k is 3. `seen` shows prefix:count. An entry with count 0 was only looked up, never seen.",
+   "code": "for (int x : a) {\n    p ^= x;\n    count += seen[p ^ k];\n    seen[p]++;\n}\ncout << count;",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<int> a = {3, 1, 2, 3, 5}; int k = 3, p = 0, count = 0;\n    map<int, int> seen; seen[0] = 1;",
+   "post": "}",
+   "watch": {
+    "3": [
+     "x",
+     "p",
+     "p ^ k",
+     "seen"
+    ],
+    "4": [
+     "p",
+     "count"
+    ],
+    "6": [
+     "count"
+    ]
+   },
+   "ask": [
+    "p ^ k",
+    "count"
+   ],
+   "why": "The fourth element added two at once, because prefix 0 had been seen twice. The four subarrays are [3], [1, 2], [3, 1, 2, 3] and the second [3].",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "x": "3",
+      "p": "3",
+      "p ^ k": "0",
+      "seen": "0:1"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "p": "3",
+      "count": "1"
+     },
+     "ask": "count"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "1",
+      "p": "2",
+      "p ^ k": "1",
+      "seen": "0:1, 3:1"
+     },
+     "ask": "p ^ k"
+    },
+    {
+     "l": 4,
+     "v": {
+      "p": "2",
+      "count": "1"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "2",
+      "p": "0",
+      "p ^ k": "3",
+      "seen": "0:1, 1:0, 2:1, 3:1"
+     },
+     "ask": "p ^ k"
+    },
+    {
+     "l": 4,
+     "v": {
+      "p": "0",
+      "count": "2"
+     },
+     "ask": "count"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "3",
+      "p": "3",
+      "p ^ k": "0",
+      "seen": "0:2, 1:0, 2:1, 3:1"
+     },
+     "ask": "p ^ k"
+    },
+    {
+     "l": 4,
+     "v": {
+      "p": "3",
+      "count": "4"
+     },
+     "ask": "count"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "5",
+      "p": "6",
+      "p ^ k": "5",
+      "seen": "0:2, 1:0, 2:1, 3:2"
+     },
+     "ask": "p ^ k"
+    },
+    {
+     "l": 4,
+     "v": {
+      "p": "6",
+      "count": "4"
+     }
+    },
+    {
+     "l": 6,
+     "v": {
+      "count": "4"
+     }
+    }
+   ],
+   "stamp": 336
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which bit tool?",
+   "say": "Look at the size of n, and at whether the question is about ranges, single bits, or sets.",
+   "bins": [
+    "Prefix XOR",
+    "One bit at a time",
+    "Bitmask DP",
+    "All submasks"
+   ],
+   "items": [
+    [
+     "100,000 questions: what's the XOR of `a[l..r]`?",
+     0,
+     "Two prefixes, one XOR per question."
+    ],
+    [
+     "The largest group of numbers whose AND isn't 0",
+     1,
+     "All of them must share one bit. Try each bit and count who has it."
+    ],
+    [
+     "Give 16 workers 16 jobs so that the total cost is lowest.",
+     2,
+     "The state is the set of jobs already given away. Its size tells you which worker is next."
+    ],
+    [
+     "How many subarrays have XOR 0?",
+     0,
+     "Two equal prefixes mean the part between them cancels out."
+    ],
+    [
+     "For **every** group of 14 people, try all ways to split it into two rooms.",
+     3,
+     "Every set and every part of it: 3¹⁴ is about 4.8 million."
+    ],
+    [
+     "The sum of `a ^ b` over all pairs in an array of 100,000 numbers",
+     1,
+     "It has XOR in it, but no ranges. For each bit: ones times zeros times the worth of that bit."
+    ],
+    [
+     "The shortest trip that visits 18 cities, each exactly once",
+     2,
+     "Remember which cities are visited and where you stand. The order so far doesn't matter."
+    ],
+    [
+     "15 jobs go into batches, and every possible batch has a known price. What's the cheapest way to cover all jobs?",
+     3,
+     "For each set of jobs, try every part of it as the last batch."
+    ]
+   ],
+   "why": "Ranges cancel with prefixes. AND, OR and sums over pairs split into bits. Small n with sets needs masks, and sets of parts of sets need the submask loop."
+  }
+ ]
+}

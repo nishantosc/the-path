@@ -1,9 +1,452 @@
-{ "items": [
-  {"at":"An operator is just a function with a special name","type":"type","title":"Teach + to your struct","prompt":"`a + b` should give a **new** point and leave `a` alone, even when `a` is `const`.","pre":"#include <bits/stdc++.h>\nusing namespace std;","code":"struct Point {\n    long long x, y;\n    Point operator+(const Point &o) [[const]] {\n        return [[{x + o.x, y + o.y}||Point{x + o.x, y + o.y}||{o.x + x, o.y + y}]];\n    }\n};","post":"int main() { const Point a{1, 2}; Point b{4, -1}; cout << (a + b).x; }","hint":"The first gap is one word: the promise not to change the object.","why":"`x` and `y` belong to the left side, `o` is the right side. You build a fresh point from both."},
-  {"at":"operator<: teaching C++ how to order your struct","type":"order","title":"Which movie comes first?","prompt":"Higher rating first. If ratings tie, the shorter movie first. If those tie too, by title A to Z.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct Movie { string title; int rating, minutes;","lines":["bool operator<(const Movie &o) const {","    if (rating != o.rating) return rating > o.rating;","    if (minutes != o.minutes) return minutes < o.minutes;","    return title < o.title;","}"],"extra":["    if (rating != o.rating) return rating < o.rating;","    return title <= o.title;"],"post":"};\nint main() { vector<Movie> v = {{\"a\", 5, 90}, {\"b\", 7, 80}}; sort(v.begin(), v.end()); cout << v[0].title; }","hint":"Read `a < b` as \"a comes before b\".","why":"The most important field decides first, and you only move on when it's a tie. The last line stays strict, so a movie never comes before itself."},
-  {"at":"operator<<: printing your struct","type":"predict","q":"`Point` has a working `==` and `<<`. You write `cout << a == b << '\\n';`. What happens?","opts":["You see 1 or 0","It doesn't compile","You see the point a, then the point b"],"a":1,"why":"`<<` binds tighter than `==`, so C++ reads `(cout << a) == (b << '\\n')`, and that makes no sense. The error message is long and confusing, but the fix is short: `cout << (a == b)`."},
-  {"at":"How a set decides two keys are \"the same\"","type":"viz","algo":"custom","title":"The student who never got in","say":"This set only compares scores. Look at the two questions it asks for every new element.","frames":[{"note":"The set orders students by score and nothing else. Amy with 90 goes in first.","rows":[{"k":"arr","label":"set, by score","cells":["amy 90"],"st":{"0":"cur"},"ptr":{}}]},{"note":"Bob has 70. Is 70 less than 90? Yes, so he goes before Amy.","rows":[{"k":"arr","label":"set, by score","cells":["bob 70","amy 90"],"st":{"0":"cur"},"ptr":{}}]},{"note":"Now Cat arrives, also with 70. First question: does Bob come before Cat? 70 less than 70 is false.","rows":[{"k":"arr","label":"set, by score","cells":["bob 70","amy 90"],"st":{"0":"win"},"ptr":{}},{"k":"mem","label":"new","boxes":[{"label":"cat","value":70,"st":"cur"}]},{"k":"mem","label":"questions","boxes":[{"label":"bob before cat?","value":"no","st":"cur"}]}]},{"note":"Second question: does Cat come before Bob? Again false.","rows":[{"k":"arr","label":"set, by score","cells":["bob 70","amy 90"],"st":{"0":"win"},"ptr":{}},{"k":"mem","label":"new","boxes":[{"label":"cat","value":70,"st":"cur"}]},{"k":"mem","label":"questions","boxes":[{"label":"bob before cat?","value":"no"},{"label":"cat before bob?","value":"no","st":"cur"}]}],"ask":{"q":"What does the set conclude?","opts":["They tie, so it keeps both","The names differ, so it compares names next","They're the same key, so Cat isn't inserted"],"a":2,"why":"The set only has your comparator. If neither comes first, the two keys count as equal, and a set keeps one of each."}},{"note":"Cat is dropped. There's no error and no warning. The size stays 2.","rows":[{"k":"arr","label":"set, by score","cells":["bob 70","amy 90"],"st":{},"ptr":{}},{"k":"mem","label":"not inserted","boxes":[{"label":"cat","value":70,"st":"no"}]}],"vars":{"size":2}},{"note":"The repair is a tie-breaker. Compare scores first, then names. Now Bob comes before Cat, so they're different keys.","rows":[{"k":"arr","label":"set, by score then name","cells":["bob 70","cat 70","amy 90"],"st":{"1":"ok"},"ptr":{}}],"vars":{"size":3}}]},
-  {"at":"priority_queue: the comparator works \"backwards\"","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    auto cmp = [](int a, int b) { return abs(a) > abs(b); };\n    priority_queue<int, vector<int>, decltype(cmp)> pq(cmp);\n    for (int x : {-7, 2, -1, 5}) pq.push(x);\n    while (!pq.empty()) { cout << pq.top() << ' '; pq.pop(); }\n}","opts":["-7 5 2 -1","-1 2 5 -7","5 2 -1 -7","-7 -1 2 5"],"a":1,"why":"Ask \"should `a` sit below `b`?\". Here, yes, when `a` is further from zero. So big distances sink and the number closest to zero comes out first.","run":{}},
-  {"at":"The one rule: strict weak ordering","type":"predict","q":"Which of these is safe to give to `sort` for a vector of positive ints?","opts":["`return a <= b;`","`return a != b;`","`return a % 10 < b % 10;`","`return a < b + 3;`"],"a":2,"why":"Sorting by last digit is fine. 13 and 23 tie, and ties are allowed as long as both directions say false. `a <= b` and `a < b + 3` are true for `a` with itself. `a != b` says that 1 comes before 2 **and** 2 comes before 1."},
-  {"at":"Worked example","type":"predict","q":"Each pair is (solved, penalty). What does this print?","code":"#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<pair<int, int>> v = {{2, 30}, {3, 50}, {3, 40}};\n    sort(v.begin(), v.end(), [](const auto &a, const auto &b) {\n        return tie(b.first, a.second) < tie(a.first, b.second);\n    });\n    for (const auto &p : v) cout << p.second << ' ';\n}","opts":["30 40 50","50 40 30","30 50 40","40 50 30"],"a":3,"why":"`first` has its sides swapped, so more solved comes first. `second` isn't swapped, so a lower penalty comes first among ties. That's the scoreboard rule in one line.","run":{}}
-] }
+{
+ "items": [
+  {
+   "at": "An operator is just a function with a special name",
+   "type": "type",
+   "title": "Teach + to your struct",
+   "prompt": "`a + b` should give a **new** point and leave `a` alone, even when `a` is `const`.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;",
+   "code": "struct Point {\n    long long x, y;\n    Point operator+(const Point &o) [[const]] {\n        return [[{x + o.x, y + o.y}||Point{x + o.x, y + o.y}||{o.x + x, o.y + y}]];\n    }\n};",
+   "post": "int main() { const Point a{1, 2}; Point b{4, -1}; cout << (a + b).x; }",
+   "hint": "The first gap is one word: the promise not to change the object.",
+   "why": "`x` and `y` belong to the left side, `o` is the right side. You build a fresh point from both."
+  },
+  {
+   "at": "operator<: teaching C++ how to order your struct",
+   "type": "order",
+   "title": "Which movie comes first?",
+   "prompt": "Higher rating first. If ratings tie, the shorter movie first. If those tie too, by title A to Z.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Movie { string title; int rating, minutes;",
+   "lines": [
+    "bool operator<(const Movie &o) const {",
+    "    if (rating != o.rating) return rating > o.rating;",
+    "    if (minutes != o.minutes) return minutes < o.minutes;",
+    "    return title < o.title;",
+    "}"
+   ],
+   "extra": [
+    "    if (rating != o.rating) return rating < o.rating;",
+    "    return title <= o.title;"
+   ],
+   "post": "};\nint main() { vector<Movie> v = {{\"a\", 5, 90}, {\"b\", 7, 80}}; sort(v.begin(), v.end()); cout << v[0].title; }",
+   "hint": "Read `a < b` as \"a comes before b\".",
+   "why": "The most important field decides first, and you only move on when it's a tie. The last line stays strict, so a movie never comes before itself."
+  },
+  {
+   "at": "operator<<: printing your struct",
+   "type": "predict",
+   "q": "`Point` has a working `==` and `<<`. You write `cout << a == b << '\\n';`. What happens?",
+   "opts": [
+    "You see 1 or 0",
+    "It doesn't compile",
+    "You see the point a, then the point b"
+   ],
+   "a": 1,
+   "why": "`<<` binds tighter than `==`, so C++ reads `(cout << a) == (b << '\\n')`, and that makes no sense. The error message is long and confusing, but the fix is short: `cout << (a == b)`."
+  },
+  {
+   "at": "How a set decides two keys are \"the same\"",
+   "type": "viz",
+   "algo": "custom",
+   "title": "The student who never got in",
+   "say": "This set only compares scores. Look at the two questions it asks for every new element.",
+   "frames": [
+    {
+     "note": "The set orders students by score and nothing else. Amy with 90 goes in first.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "set, by score",
+       "cells": [
+        "amy 90"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Bob has 70. Is 70 less than 90? Yes, so he goes before Amy.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "set, by score",
+       "cells": [
+        "bob 70",
+        "amy 90"
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {}
+      }
+     ]
+    },
+    {
+     "note": "Now Cat arrives, also with 70. First question: does Bob come before Cat? 70 less than 70 is false.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "set, by score",
+       "cells": [
+        "bob 70",
+        "amy 90"
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "mem",
+       "label": "new",
+       "boxes": [
+        {
+         "label": "cat",
+         "value": 70,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "questions",
+       "boxes": [
+        {
+         "label": "bob before cat?",
+         "value": "no",
+         "st": "cur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Second question: does Cat come before Bob? Again false.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "set, by score",
+       "cells": [
+        "bob 70",
+        "amy 90"
+       ],
+       "st": {
+        "0": "win"
+       },
+       "ptr": {}
+      },
+      {
+       "k": "mem",
+       "label": "new",
+       "boxes": [
+        {
+         "label": "cat",
+         "value": 70,
+         "st": "cur"
+        }
+       ]
+      },
+      {
+       "k": "mem",
+       "label": "questions",
+       "boxes": [
+        {
+         "label": "bob before cat?",
+         "value": "no"
+        },
+        {
+         "label": "cat before bob?",
+         "value": "no",
+         "st": "cur"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "What does the set conclude?",
+      "opts": [
+       "They tie, so it keeps both",
+       "The names differ, so it compares names next",
+       "They're the same key, so Cat isn't inserted"
+      ],
+      "a": 2,
+      "why": "The set only has your comparator. If neither comes first, the two keys count as equal, and a set keeps one of each."
+     }
+    },
+    {
+     "note": "Cat is dropped. There's no error and no warning. The size stays 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "set, by score",
+       "cells": [
+        "bob 70",
+        "amy 90"
+       ],
+       "st": {},
+       "ptr": {}
+      },
+      {
+       "k": "mem",
+       "label": "not inserted",
+       "boxes": [
+        {
+         "label": "cat",
+         "value": 70,
+         "st": "no"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "size": 2
+     }
+    },
+    {
+     "note": "The repair is a tie-breaker. Compare scores first, then names. Now Bob comes before Cat, so they're different keys.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "set, by score then name",
+       "cells": [
+        "bob 70",
+        "cat 70",
+        "amy 90"
+       ],
+       "st": {
+        "1": "ok"
+       },
+       "ptr": {}
+      }
+     ],
+     "vars": {
+      "size": 3
+     }
+    }
+   ]
+  },
+  {
+   "at": "priority_queue: the comparator works \"backwards\"",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    auto cmp = [](int a, int b) { return abs(a) > abs(b); };\n    priority_queue<int, vector<int>, decltype(cmp)> pq(cmp);\n    for (int x : {-7, 2, -1, 5}) pq.push(x);\n    while (!pq.empty()) { cout << pq.top() << ' '; pq.pop(); }\n}",
+   "opts": [
+    "-7 5 2 -1",
+    "-1 2 5 -7",
+    "5 2 -1 -7",
+    "-7 -1 2 5"
+   ],
+   "a": 1,
+   "why": "Ask \"should `a` sit below `b`?\". Here, yes, when `a` is further from zero. So big distances sink and the number closest to zero comes out first.",
+   "run": {}
+  },
+  {
+   "at": "priority_queue: the comparator works \"backwards\"",
+   "type": "trace",
+   "title": "Keep the three biggest",
+   "say": "A min-heap that never holds more than three numbers. Work out who sits on top.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    priority_queue<int, vector<int>, greater<int>> pq;",
+   "code": "for (int x : {5, 2, 8, 1, 6, 9}) {\n    pq.push(x);\n    if (pq.size() > 3) pq.pop();\n    cout << pq.top() << ' ';\n}",
+   "post": "}",
+   "watch": {
+    "3": [
+     "x",
+     "pq.size()",
+     "pq.top()"
+    ],
+    "4": [
+     "x",
+     "pq.size()",
+     "pq.top()"
+    ]
+   },
+   "ask": [
+    "pq.top()"
+   ],
+   "why": "The smallest of the four always gets thrown out, so the three biggest remain. The top is then the third biggest so far. Funny but true: to keep the biggest, you use a min-heap.",
+   "turns": [
+    {
+     "l": 3,
+     "v": {
+      "x": "5",
+      "pq.size()": "1",
+      "pq.top()": "5"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "5",
+      "pq.size()": "1",
+      "pq.top()": "5"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "2",
+      "pq.size()": "2",
+      "pq.top()": "2"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "2",
+      "pq.size()": "2",
+      "pq.top()": "2"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "8",
+      "pq.size()": "3",
+      "pq.top()": "2"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "8",
+      "pq.size()": "3",
+      "pq.top()": "2"
+     }
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "1",
+      "pq.size()": "4",
+      "pq.top()": "1"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "1",
+      "pq.size()": "3",
+      "pq.top()": "2"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "6",
+      "pq.size()": "4",
+      "pq.top()": "2"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "6",
+      "pq.size()": "3",
+      "pq.top()": "5"
+     },
+     "ask": "pq.top()"
+    },
+    {
+     "l": 3,
+     "v": {
+      "x": "9",
+      "pq.size()": "4",
+      "pq.top()": "5"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "x": "9",
+      "pq.size()": "3",
+      "pq.top()": "6"
+     },
+     "ask": "pq.top()"
+    }
+   ],
+   "stamp": 318
+  },
+  {
+   "at": "The one rule: strict weak ordering",
+   "type": "predict",
+   "q": "Which of these is safe to give to `sort` for a vector of positive ints?",
+   "opts": [
+    "`return a <= b;`",
+    "`return a != b;`",
+    "`return a % 10 < b % 10;`",
+    "`return a < b + 3;`"
+   ],
+   "a": 2,
+   "why": "Sorting by last digit is fine. 13 and 23 tie, and ties are allowed as long as both directions say false. `a <= b` and `a < b + 3` are true for `a` with itself. `a != b` says that 1 comes before 2 **and** 2 comes before 1."
+  },
+  {
+   "at": "Worked example",
+   "type": "predict",
+   "q": "Each pair is (solved, penalty). What does this print?",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<pair<int, int>> v = {{2, 30}, {3, 50}, {3, 40}};\n    sort(v.begin(), v.end(), [](const auto &a, const auto &b) {\n        return tie(b.first, a.second) < tie(a.first, b.second);\n    });\n    for (const auto &p : v) cout << p.second << ' ';\n}",
+   "opts": [
+    "30 40 50",
+    "50 40 30",
+    "30 50 40",
+    "40 50 30"
+   ],
+   "a": 3,
+   "why": "`first` has its sides swapped, so more solved comes first. `second` isn't swapped, so a lower penalty comes first among ties. That's the scoreboard rule in one line.",
+   "run": {}
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Can you trust this comparator?",
+   "say": "Try `comp(a, a)` first. Then look for two elements that each want to come first.",
+   "bins": [
+    "Safe",
+    "Broken"
+   ],
+   "items": [
+    [
+     "ints: `return a > b;`",
+     0,
+     "Strict, just descending."
+    ],
+    [
+     "ints: `return a >= b;`",
+     1,
+     "With two equal numbers, each comes before the other."
+    ],
+    [
+     "ints: `return abs(a) < abs(b);`",
+     0,
+     "3 and -3 tie, and both directions say false. Ties are allowed."
+    ],
+    [
+     "ints: `return a % 2 == 0;`",
+     1,
+     "For 4 and 4 it says true, so an element comes before itself. It never even looks at `b`."
+    ],
+    [
+     "ints: `return a % 2 < b % 2;` for positive numbers",
+     0,
+     "Even numbers first. Two even numbers compare as 0 < 0, which is false both ways."
+    ],
+    [
+     "pairs: `return a.first < b.first || a.second < b.second;`",
+     1,
+     "Take (1, 5) and (2, 3). Each one comes before the other."
+    ],
+    [
+     "pairs: `return a.first != b.first ? a.first < b.first : a.second < b.second;`",
+     0,
+     "The second field only gets a say when the first is a tie."
+    ]
+   ],
+   "why": "Ties are fine as long as both directions say false. What's never allowed is that two elements both come first."
+  }
+ ]
+}

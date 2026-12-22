@@ -1,0 +1,134 @@
+{
+ "items": [
+  {
+   "at": "Your four kinds of options",
+   "type": "predict",
+   "q": "You have one finished project on GitHub, a few hundred solved problems and no contacts. It's March. Where are your chances best right now?",
+   "opts": [
+    "Big-tech programs for first-years",
+    "Startups",
+    "Nowhere, it's too late for this summer"
+   ],
+   "a": 1,
+   "why": "Many big programs have closed by then, and they're crowded even when they're open. Startups often hire a few weeks to two months ahead, and a project they can run matters more to them than your year. Apply to more than one kind, but start where the door is open."
+  },
+  {
+   "at": "A one-page resume for a first-year",
+   "type": "sort",
+   "title": "Keep the line or rewrite it?",
+   "say": "A reader has 20 seconds. Does this line give them something to believe?",
+   "bins": [
+    "Keep it",
+    "Cut or rewrite"
+   ],
+   "items": [
+    [
+     "\"Built an attendance calculator in C++ that reads a CSV file and warns below 75%.\"",
+     0,
+     "It's a small project, but you can see what it does and with what."
+    ],
+    [
+     "\"Worked on a chat app using cutting-edge technologies to enhance the user experience.\"",
+     1,
+     "It sounds bigger than the line above and says less. What did you build, and with what?"
+    ],
+    [
+     "\"Codeforces: 1180, 25 rated contests\" with a link",
+     0,
+     "It's not a star rating, but anyone can check it with one click. That's worth more than an adjective."
+    ],
+    [
+     "\"Excellent problem solver and quick learner\"",
+     1,
+     "Everyone can write that. Show a number or a project and let the reader conclude it."
+    ],
+    [
+     "\"C++ ★★★★☆\"",
+     1,
+     "Four stars out of what? Write \"C++ (STL)\" and be ready for questions."
+    ],
+    [
+     "\"Fixed a time zone bug in an open-source calendar, merged after review\" with a link",
+     0,
+     "One fix is enough. It proves you can work in code that others wrote."
+    ],
+    [
+     "\"Machine Learning\" under Skills, after one video course",
+     1,
+     "Whatever you list, they may ask about. Leave out what you couldn't discuss for five minutes."
+    ],
+    [
+     "\"Objective: a challenging position in a reputed organisation\"",
+     1,
+     "It costs two lines and would fit anybody. Give the space to a project."
+    ]
+   ],
+   "why": "Good lines are specific and can be checked. Being modest doesn't hurt you, being vague does."
+  },
+  {
+   "at": "Referrals and cold messages",
+   "type": "predict",
+   "q": "Nine days ago you wrote to a senior who interned at a company you like. No reply. What now?",
+   "opts": [
+    "One short, friendly follow-up, then leave it",
+    "Nothing, silence means no",
+    "A reminder every two days until they answer"
+   ],
+   "a": 0,
+   "why": "Most silence means busy, not no. One follow-up after about a week is polite and often works. After that, put your energy into the next person."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "sort",
+   "title": "Carry on or walk away?",
+   "say": "Eight messages about internships. Some look odd and are fine, some look nice and aren't.",
+   "bins": [
+    "Carry on",
+    "Walk away"
+   ],
+   "items": [
+    [
+     "\"You're selected! Pay a refundable registration fee to confirm.\"",
+     1,
+     "A real internship never asks you for money. \"Refundable\" changes nothing."
+    ],
+    [
+     "A startup sends you a small take-home task before the first call.",
+     0,
+     "That's a normal way to hire at a small company. If the task grows into weeks of work, ask."
+    ],
+    [
+     "An offer letter with a logo, from a Gmail address. You never had an interview.",
+     1,
+     "Real offers follow real interviews and come from the company's own domain. A logo is easy to copy."
+    ],
+    [
+     "A professor at your college: unpaid, but one meeting a week and a clear topic.",
+     0,
+     "It's unpaid, but you get guidance and something real for your resume. That can be a fair trade."
+    ],
+    [
+     "Unpaid, full time for five months on their product, and nobody there to guide you.",
+     1,
+     "That's a job without a salary. You give a lot and get nothing back, not even teaching."
+    ],
+    [
+     "\"Internship with certificate\", four weeks, for a fee",
+     1,
+     "That's a course with another name."
+    ],
+    [
+     "A recruiter writes from the company's domain and asks for two times for a call.",
+     0,
+     "Nothing strange here. Answer quickly and name the time zone."
+    ],
+    [
+     "A blog says a program you like closes in January. The official page says November.",
+     0,
+     "The program is fine, only the blog is out of date. Trust the official page and put November in your calendar."
+    ]
+   ],
+   "why": "Follow the money and the address. If they want money from you, leave. If they want an unpaid worker and offer no guidance, leave too."
+  }
+ ]
+}

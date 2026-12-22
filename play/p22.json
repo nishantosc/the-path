@@ -1,10 +1,1607 @@
-{ "items": [
-  {"at":"1. The ordered set (`__gnu_pbds`)","type":"predict","q":"What does this print?","code":"#include <bits/stdc++.h>\n#include <ext/pb_ds/assoc_container.hpp>\n#include <ext/pb_ds/tree_policy.hpp>\nusing namespace std;\nusing namespace __gnu_pbds;\ntemplate <class T>\nusing ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;\n\nint main() {\n    ordered_set<int> s;\n    for (int x : {20, 9, 4, 9, 15}) s.insert(x);\n    cout << *s.find_by_order(1) << \" \"\n         << s.order_of_key(15) << \" \"\n         << s.order_of_key(16);\n}","opts":["4 2 3","9 2 3","9 3 3","9 3 4"],"a":1,"why":"The second 9 is ignored, so the set is 4, 9, 15, 20. Index 1 is the second element, 9. Below 15 there are two elements, because 15 itself doesn't count. Below 16 there are three.","run":{}},
-  {"at":"Duplicates: the pair trick","type":"type","title":"A multiset out of pairs","prompt":"Insert `x` with a fresh id, then count the stored elements that are strictly smaller than `x`.","pre":"#include <bits/stdc++.h>\n#include <ext/pb_ds/assoc_container.hpp>\n#include <ext/pb_ds/tree_policy.hpp>\nusing namespace std;\nusing namespace __gnu_pbds;\ntemplate <class T>\nusing ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;\nint main(){ ordered_set<pair<int,int>> s; int id = 0, x = 5;","code":"s.insert({x, [[id++||++id]]});\nint smaller = s.order_of_key({x, [[INT_MIN]]});","post":"cout << smaller; }","hint":"You want a pair that sits right before every copy of `x`.","why":"Pairs compare by value first, then by id. With the smallest possible id, the pair stands in front of all copies of `x`, so none of them gets counted."},
-  {"at":"2. The merge sort tree: sorted lists in every node","type":"viz","algo":"custom","title":"Count without looking at every element","say":"Circles show positions, the list below shows the same elements in sorted order. Watch how many nodes the query really touches.","frames":[{"note":"At the bottom, every node holds a single element of the array.","rows":[{"k":"arr","label":"a","cells":[5,1,4,1,3],"st":{},"ptr":{},"idx":true},{"k":"graph","h":66,"nodes":[{"id":"a","label":"0-4","x":52,"y":8},{"id":"b","label":"0-2","x":30,"y":25},{"id":"c","label":"3-4","x":78,"y":25},{"id":"d","label":"0-1","x":19,"y":42},{"id":"e","label":"2","x":42,"y":42,"sub":"4"},{"id":"g","label":"3","x":69,"y":42,"sub":"1"},{"id":"h","label":"4","x":88,"y":42,"sub":"3"},{"id":"i","label":"0","x":11,"y":58,"sub":"5"},{"id":"j","label":"1","x":28,"y":58,"sub":"1"}],"edges":[{"a":"a","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"b","b":"e"},{"a":"c","b":"g"},{"a":"c","b":"h"},{"a":"d","b":"i"},{"a":"d","b":"j"}]}]},{"note":"Merge upwards, as in merge sort. Every parent holds the elements of its children, in sorted order.","rows":[{"k":"arr","label":"a","cells":[5,1,4,1,3],"st":{},"ptr":{},"idx":true},{"k":"graph","h":66,"nodes":[{"id":"a","label":"0-4","x":52,"y":8,"sub":"1 1 3 4 5"},{"id":"b","label":"0-2","x":30,"y":25,"sub":"1 4 5"},{"id":"c","label":"3-4","x":78,"y":25,"sub":"1 3"},{"id":"d","label":"0-1","x":19,"y":42,"sub":"1 5"},{"id":"e","label":"2","x":42,"y":42,"sub":"4"},{"id":"g","label":"3","x":69,"y":42,"sub":"1"},{"id":"h","label":"4","x":88,"y":42,"sub":"3"},{"id":"i","label":"0","x":11,"y":58,"sub":"5"},{"id":"j","label":"1","x":28,"y":58,"sub":"1"}],"edges":[{"a":"a","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"b","b":"e"},{"a":"c","b":"g"},{"a":"c","b":"h"},{"a":"d","b":"i"},{"a":"d","b":"j"}]}]},{"note":"Query: how many of positions 0 to 3 are at most 3? Those are the elements 5, 1, 4, 1.","rows":[{"k":"arr","label":"a","cells":[5,1,4,1,3],"st":{"0":"win","1":"win","2":"win","3":"win"},"ptr":{},"idx":true},{"k":"graph","h":66,"nodes":[{"id":"a","label":"0-4","x":52,"y":8,"sub":"1 1 3 4 5"},{"id":"b","label":"0-2","x":30,"y":25,"sub":"1 4 5"},{"id":"c","label":"3-4","x":78,"y":25,"sub":"1 3"},{"id":"d","label":"0-1","x":19,"y":42,"sub":"1 5"},{"id":"e","label":"2","x":42,"y":42,"sub":"4"},{"id":"g","label":"3","x":69,"y":42,"sub":"1"},{"id":"h","label":"4","x":88,"y":42,"sub":"3"},{"id":"i","label":"0","x":11,"y":58,"sub":"5"},{"id":"j","label":"1","x":28,"y":58,"sub":"1"}],"edges":[{"a":"a","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"b","b":"e"},{"a":"c","b":"g"},{"a":"c","b":"h"},{"a":"d","b":"i"},{"a":"d","b":"j"}]}],"ask":{"q":"Which nodes cover positions 0 to 3 exactly?","opts":["The four single positions","0-2 and 3","The root, 0-4"],"a":1,"why":"As in any segment tree, we take the biggest nodes that fit fully inside the range. The root also contains position 4, so it is too big."}},{"note":"In node 0-2 the list is 1, 4, 5. A binary search says one element is at most 3.","rows":[{"k":"arr","label":"a","cells":[5,1,4,1,3],"st":{"0":"cur","1":"cur","2":"cur","3":"win"},"ptr":{},"idx":true},{"k":"graph","h":66,"nodes":[{"id":"a","label":"0-4","x":52,"y":8,"sub":"1 1 3 4 5"},{"id":"b","label":"0-2","x":30,"y":25,"st":"cur","sub":"1 4 5"},{"id":"c","label":"3-4","x":78,"y":25,"sub":"1 3"},{"id":"d","label":"0-1","x":19,"y":42,"sub":"1 5"},{"id":"e","label":"2","x":42,"y":42,"sub":"4"},{"id":"g","label":"3","x":69,"y":42,"st":"win","sub":"1"},{"id":"h","label":"4","x":88,"y":42,"sub":"3"},{"id":"i","label":"0","x":11,"y":58,"sub":"5"},{"id":"j","label":"1","x":28,"y":58,"sub":"1"}],"edges":[{"a":"a","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"b","b":"e"},{"a":"c","b":"g"},{"a":"c","b":"h"},{"a":"d","b":"i"},{"a":"d","b":"j"}]}],"vars":{"count":1}},{"note":"In node 3 the list is just 1, which counts as well. The total is 2.","rows":[{"k":"arr","label":"a","cells":[5,1,4,1,3],"st":{"0":"ok","1":"ok","2":"ok","3":"ok"},"ptr":{},"idx":true},{"k":"graph","h":66,"nodes":[{"id":"a","label":"0-4","x":52,"y":8,"sub":"1 1 3 4 5"},{"id":"b","label":"0-2","x":30,"y":25,"st":"ok","sub":"1 4 5"},{"id":"c","label":"3-4","x":78,"y":25,"sub":"1 3"},{"id":"d","label":"0-1","x":19,"y":42,"sub":"1 5"},{"id":"e","label":"2","x":42,"y":42,"sub":"4"},{"id":"g","label":"3","x":69,"y":42,"st":"ok","sub":"1"},{"id":"h","label":"4","x":88,"y":42,"sub":"3"},{"id":"i","label":"0","x":11,"y":58,"sub":"5"},{"id":"j","label":"1","x":28,"y":58,"sub":"1"}],"edges":[{"a":"a","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"b","b":"e"},{"a":"c","b":"g"},{"a":"c","b":"h"},{"a":"d","b":"i"},{"a":"d","b":"j"}]}],"vars":{"count":2}},{"note":"Why sorted lists and not one number per node? Because x changes with every query. A sorted list can answer for any x.","rows":[{"k":"graph","h":66,"nodes":[{"id":"a","label":"0-4","x":52,"y":8,"sub":"1 1 3 4 5"},{"id":"b","label":"0-2","x":30,"y":25,"sub":"1 4 5"},{"id":"c","label":"3-4","x":78,"y":25,"sub":"1 3"},{"id":"d","label":"0-1","x":19,"y":42,"sub":"1 5"},{"id":"e","label":"2","x":42,"y":42,"sub":"4"},{"id":"g","label":"3","x":69,"y":42,"sub":"1"},{"id":"h","label":"4","x":88,"y":42,"sub":"3"},{"id":"i","label":"0","x":11,"y":58,"sub":"5"},{"id":"j","label":"1","x":28,"y":58,"sub":"1"}],"edges":[{"a":"a","b":"b"},{"a":"a","b":"c"},{"a":"b","b":"d"},{"a":"b","b":"e"},{"a":"c","b":"g"},{"a":"c","b":"h"},{"a":"d","b":"i"},{"a":"d","b":"j"}]}]}]},
-  {"at":"3. A segment tree on values","type":"predict","q":"You look for the 5th smallest. At a node, the left child holds 3 elements and the right child holds 4. What do you do?","opts":["Go right and look for the 5th smallest","Go right and look for the 2nd smallest","Go left and look for the 3rd smallest"],"a":1,"why":"The 3 smallest are all on the left, so the 5th isn't there. On the right, those 3 are no longer in front of us, so the 5th overall is the 2nd over there."},
-  {"at":"4. Persistence: keep every version","type":"viz","algo":"custom","title":"One insertion, three new nodes","say":"The number in a circle is how many elements its value range holds. Watch what the new version builds, and what it borrows.","frames":[{"note":"Version 3 holds 5, 1 and 4. The leaves count the values 1, 3, 4 and 5.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"3","x":27,"y":8,"sub":"version 3"},{"id":"l","label":"1","x":14,"y":28},{"id":"R","label":"2","x":44,"y":28},{"id":"q0","label":"1","x":8,"y":48,"sub":"value 1"},{"id":"q1","label":"0","x":22,"y":48,"sub":"value 3"},{"id":"q2","label":"1","x":38,"y":48,"sub":"value 4"},{"id":"q3","label":"1","x":54,"y":48,"sub":"value 5"}],"edges":[{"a":"r","b":"l","dir":true},{"a":"r","b":"R","dir":true},{"a":"l","b":"q0","dir":true},{"a":"l","b":"q1","dir":true},{"a":"R","b":"q2","dir":true},{"a":"R","b":"q3","dir":true}]}]},{"note":"Now we insert another 1, and version 3 must survive. Only the counts from the root down to the leaf for value 1 would change.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"3","x":27,"y":8,"st":"cur","sub":"version 3"},{"id":"l","label":"1","x":14,"y":28,"st":"cur"},{"id":"R","label":"2","x":44,"y":28},{"id":"q0","label":"1","x":8,"y":48,"st":"cur","sub":"value 1"},{"id":"q1","label":"0","x":22,"y":48,"sub":"value 3"},{"id":"q2","label":"1","x":38,"y":48,"sub":"value 4"},{"id":"q3","label":"1","x":54,"y":48,"sub":"value 5"}],"edges":[{"a":"r","b":"l","dir":true},{"a":"r","b":"R","dir":true},{"a":"l","b":"q0","dir":true},{"a":"l","b":"q1","dir":true},{"a":"R","b":"q2","dir":true},{"a":"R","b":"q3","dir":true}]}],"ask":{"q":"How many new nodes does version 4 need?","opts":["1","3","7"],"a":1,"why":"One per level on that path: the root, its left child and the leaf. All the other counts are the same in both versions."}},{"note":"So we copy those three nodes, each with its count raised by one.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"3","x":27,"y":8,"sub":"version 3"},{"id":"l","label":"1","x":14,"y":28},{"id":"R","label":"2","x":44,"y":28},{"id":"q0","label":"1","x":8,"y":48,"sub":"value 1"},{"id":"q1","label":"0","x":22,"y":48,"sub":"value 3"},{"id":"q2","label":"1","x":38,"y":48,"sub":"value 4"},{"id":"q3","label":"1","x":54,"y":48,"sub":"value 5"},{"id":"r2","label":"4","x":72,"y":8,"st":"ok","sub":"version 4"},{"id":"l2","label":"2","x":84,"y":28,"st":"ok"},{"id":"n0","label":"2","x":93,"y":48,"st":"ok","sub":"value 1"}],"edges":[{"a":"r","b":"l","dir":true},{"a":"r","b":"R","dir":true},{"a":"l","b":"q0","dir":true},{"a":"l","b":"q1","dir":true},{"a":"R","b":"q2","dir":true},{"a":"R","b":"q3","dir":true},{"a":"r2","b":"l2","dir":true},{"a":"l2","b":"n0","dir":true}]}]},{"note":"Their other children haven't changed, so the new nodes simply point at the old ones.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"3","x":27,"y":8,"sub":"version 3"},{"id":"l","label":"1","x":14,"y":28},{"id":"R","label":"2","x":44,"y":28,"st":"win"},{"id":"q0","label":"1","x":8,"y":48,"sub":"value 1"},{"id":"q1","label":"0","x":22,"y":48,"st":"win","sub":"value 3"},{"id":"q2","label":"1","x":38,"y":48,"sub":"value 4"},{"id":"q3","label":"1","x":54,"y":48,"sub":"value 5"},{"id":"r2","label":"4","x":72,"y":8,"st":"ok","sub":"version 4"},{"id":"l2","label":"2","x":84,"y":28,"st":"ok"},{"id":"n0","label":"2","x":93,"y":48,"st":"ok","sub":"value 1"}],"edges":[{"a":"r","b":"l","dir":true},{"a":"r","b":"R","dir":true},{"a":"l","b":"q0","dir":true},{"a":"l","b":"q1","dir":true},{"a":"R","b":"q2","dir":true},{"a":"R","b":"q3","dir":true},{"a":"r2","b":"l2","dir":true},{"a":"r2","b":"R","dir":true,"st":"ok"},{"a":"l2","b":"n0","dir":true},{"a":"l2","b":"q1","dir":true,"st":"ok"}]}]},{"note":"Start at the right root and you see 4 elements. Start at the left root and you still see 3. Both versions live side by side.","rows":[{"k":"graph","h":58,"nodes":[{"id":"r","label":"3","x":27,"y":8,"st":"cur","sub":"version 3"},{"id":"l","label":"1","x":14,"y":28},{"id":"R","label":"2","x":44,"y":28},{"id":"q0","label":"1","x":8,"y":48,"sub":"value 1"},{"id":"q1","label":"0","x":22,"y":48,"sub":"value 3"},{"id":"q2","label":"1","x":38,"y":48,"sub":"value 4"},{"id":"q3","label":"1","x":54,"y":48,"sub":"value 5"},{"id":"r2","label":"4","x":72,"y":8,"st":"ok","sub":"version 4"},{"id":"l2","label":"2","x":84,"y":28},{"id":"n0","label":"2","x":93,"y":48,"sub":"value 1"}],"edges":[{"a":"r","b":"l","dir":true},{"a":"r","b":"R","dir":true},{"a":"l","b":"q0","dir":true},{"a":"l","b":"q1","dir":true},{"a":"R","b":"q2","dir":true},{"a":"R","b":"q3","dir":true},{"a":"r2","b":"l2","dir":true},{"a":"r2","b":"R","dir":true},{"a":"l2","b":"n0","dir":true},{"a":"l2","b":"q1","dir":true}]}]}]},
-  {"at":"Worked example","type":"type","title":"Descend two versions at once","prompt":"`a` is the older root, `b` the newer one. Count the range's elements in the left half, then fix `k` when you go right.","pre":"#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int l, r, cnt; };\nint main(){ vector<Node> t(1, {0, 0, 0}); int a = 0, b = 0, k = 1, l = 0, r = 1, mid = 0;","code":"int left = [[t[t[b].l].cnt - t[t[a].l].cnt]];\nif (k <= left) {\n    a = t[a].l; b = t[b].l; r = mid;\n} else {\n    [[k -= left||k = k - left]];\n    a = t[a].r; b = t[b].r; l = mid + 1;\n}","post":"cout << l << r << a << b << k; }","hint":"`t[b].l` is the left child of `b`. You want its `cnt`, minus the same thing for `a`.","why":"The newer version counts a longer prefix. Taking away the older one leaves exactly the elements of the range, and we do it one node at a time."},
-  {"at":"The template","type":"predict","q":"A game keeps a live scoreboard. Scores come and go all the time, and players keep asking \"what's my rank?\" Which tool fits?","opts":["Ordered set","Merge sort tree","Persistent segment tree"],"a":0,"why":"The data changes, and the question is about everyone, not about a subarray. That is `order_of_key` on an ordered set, with pairs for equal scores. The other two are built once, over a fixed array."},
-  {"at":"Common traps (and how to dodge them)","type":"predict","q":"`root[i]` holds the first `i` elements. For the 1-based range 2 to 4 you use `root[4]` minus `root[2]`. Which elements do you really count?","opts":["Elements 2 to 4","Elements 3 and 4","Elements 1 to 4"],"a":1,"why":"`root[2]` already holds elements 1 and 2, so taking it away throws out element 2 as well. You want to remove only what comes before the range, and that is `root[1]`."}
-] }
+{
+ "items": [
+  {
+   "at": "1. The ordered set (`__gnu_pbds`)",
+   "type": "predict",
+   "q": "What does this print?",
+   "code": "#include <bits/stdc++.h>\n#include <ext/pb_ds/assoc_container.hpp>\n#include <ext/pb_ds/tree_policy.hpp>\nusing namespace std;\nusing namespace __gnu_pbds;\ntemplate <class T>\nusing ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;\n\nint main() {\n    ordered_set<int> s;\n    for (int x : {20, 9, 4, 9, 15}) s.insert(x);\n    cout << *s.find_by_order(1) << \" \"\n         << s.order_of_key(15) << \" \"\n         << s.order_of_key(16);\n}",
+   "opts": [
+    "4 2 3",
+    "9 2 3",
+    "9 3 3",
+    "9 3 4"
+   ],
+   "a": 1,
+   "why": "The second 9 is ignored, so the set is 4, 9, 15, 20. Index 1 is the second element, 9. Below 15 there are two elements, because 15 itself doesn't count. Below 16 there are three.",
+   "run": {}
+  },
+  {
+   "at": "Duplicates: the pair trick",
+   "type": "type",
+   "title": "A multiset out of pairs",
+   "prompt": "Insert `x` with a fresh id, then count the stored elements that are strictly smaller than `x`.",
+   "pre": "#include <bits/stdc++.h>\n#include <ext/pb_ds/assoc_container.hpp>\n#include <ext/pb_ds/tree_policy.hpp>\nusing namespace std;\nusing namespace __gnu_pbds;\ntemplate <class T>\nusing ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;\nint main(){ ordered_set<pair<int,int>> s; int id = 0, x = 5;",
+   "code": "s.insert({x, [[id++||++id]]});\nint smaller = s.order_of_key({x, [[INT_MIN]]});",
+   "post": "cout << smaller; }",
+   "hint": "You want a pair that sits right before every copy of `x`.",
+   "why": "Pairs compare by value first, then by id. With the smallest possible id, the pair stands in front of all copies of `x`, so none of them gets counted."
+  },
+  {
+   "at": "2. The merge sort tree: sorted lists in every node",
+   "type": "lab",
+   "lab": "segtree",
+   "pos": "start",
+   "input": {
+    "a": [
+     5,
+     1,
+     4,
+     1,
+     3,
+     2
+    ],
+    "l": 2,
+    "r": 5
+   },
+   "say": "A short refresher on which nodes a range uses. The merge sort tree picks its nodes in the same way, it only stores more in each of them."
+  },
+  {
+   "at": "2. The merge sort tree: sorted lists in every node",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Count without looking at every element",
+   "say": "Circles show positions, the list below shows the same elements in sorted order. Watch how many nodes the query really touches.",
+   "frames": [
+    {
+     "note": "At the bottom, every node holds a single element of the array.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        5,
+        1,
+        4,
+        1,
+        3
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "0-4",
+         "x": 52,
+         "y": 8
+        },
+        {
+         "id": "b",
+         "label": "0-2",
+         "x": 30,
+         "y": 25
+        },
+        {
+         "id": "c",
+         "label": "3-4",
+         "x": 78,
+         "y": 25
+        },
+        {
+         "id": "d",
+         "label": "0-1",
+         "x": 19,
+         "y": 42
+        },
+        {
+         "id": "e",
+         "label": "2",
+         "x": 42,
+         "y": 42,
+         "sub": "4"
+        },
+        {
+         "id": "g",
+         "label": "3",
+         "x": 69,
+         "y": 42,
+         "sub": "1"
+        },
+        {
+         "id": "h",
+         "label": "4",
+         "x": 88,
+         "y": 42,
+         "sub": "3"
+        },
+        {
+         "id": "i",
+         "label": "0",
+         "x": 11,
+         "y": 58,
+         "sub": "5"
+        },
+        {
+         "id": "j",
+         "label": "1",
+         "x": 28,
+         "y": 58,
+         "sub": "1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "g"
+        },
+        {
+         "a": "c",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "d",
+         "b": "j"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Merge upwards, as in merge sort. Every parent holds the elements of its children, in sorted order.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        5,
+        1,
+        4,
+        1,
+        3
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "0-4",
+         "x": 52,
+         "y": 8,
+         "sub": "1 1 3 4 5"
+        },
+        {
+         "id": "b",
+         "label": "0-2",
+         "x": 30,
+         "y": 25,
+         "sub": "1 4 5"
+        },
+        {
+         "id": "c",
+         "label": "3-4",
+         "x": 78,
+         "y": 25,
+         "sub": "1 3"
+        },
+        {
+         "id": "d",
+         "label": "0-1",
+         "x": 19,
+         "y": 42,
+         "sub": "1 5"
+        },
+        {
+         "id": "e",
+         "label": "2",
+         "x": 42,
+         "y": 42,
+         "sub": "4"
+        },
+        {
+         "id": "g",
+         "label": "3",
+         "x": 69,
+         "y": 42,
+         "sub": "1"
+        },
+        {
+         "id": "h",
+         "label": "4",
+         "x": 88,
+         "y": 42,
+         "sub": "3"
+        },
+        {
+         "id": "i",
+         "label": "0",
+         "x": 11,
+         "y": 58,
+         "sub": "5"
+        },
+        {
+         "id": "j",
+         "label": "1",
+         "x": 28,
+         "y": 58,
+         "sub": "1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "g"
+        },
+        {
+         "a": "c",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "d",
+         "b": "j"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Query: how many of positions 0 to 3 are at most 3? Those are the elements 5, 1, 4, 1.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        5,
+        1,
+        4,
+        1,
+        3
+       ],
+       "st": {
+        "0": "win",
+        "1": "win",
+        "2": "win",
+        "3": "win"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "0-4",
+         "x": 52,
+         "y": 8,
+         "sub": "1 1 3 4 5"
+        },
+        {
+         "id": "b",
+         "label": "0-2",
+         "x": 30,
+         "y": 25,
+         "sub": "1 4 5"
+        },
+        {
+         "id": "c",
+         "label": "3-4",
+         "x": 78,
+         "y": 25,
+         "sub": "1 3"
+        },
+        {
+         "id": "d",
+         "label": "0-1",
+         "x": 19,
+         "y": 42,
+         "sub": "1 5"
+        },
+        {
+         "id": "e",
+         "label": "2",
+         "x": 42,
+         "y": 42,
+         "sub": "4"
+        },
+        {
+         "id": "g",
+         "label": "3",
+         "x": 69,
+         "y": 42,
+         "sub": "1"
+        },
+        {
+         "id": "h",
+         "label": "4",
+         "x": 88,
+         "y": 42,
+         "sub": "3"
+        },
+        {
+         "id": "i",
+         "label": "0",
+         "x": 11,
+         "y": 58,
+         "sub": "5"
+        },
+        {
+         "id": "j",
+         "label": "1",
+         "x": 28,
+         "y": 58,
+         "sub": "1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "g"
+        },
+        {
+         "a": "c",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "d",
+         "b": "j"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Which nodes cover positions 0 to 3 exactly?",
+      "opts": [
+       "The four single positions",
+       "0-2 and 3",
+       "The root, 0-4"
+      ],
+      "a": 1,
+      "why": "As in any segment tree, we take the biggest nodes that fit fully inside the range. The root also contains position 4, so it is too big."
+     }
+    },
+    {
+     "note": "In node 0-2 the list is 1, 4, 5. A binary search says one element is at most 3.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        5,
+        1,
+        4,
+        1,
+        3
+       ],
+       "st": {
+        "0": "cur",
+        "1": "cur",
+        "2": "cur",
+        "3": "win"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "0-4",
+         "x": 52,
+         "y": 8,
+         "sub": "1 1 3 4 5"
+        },
+        {
+         "id": "b",
+         "label": "0-2",
+         "x": 30,
+         "y": 25,
+         "st": "cur",
+         "sub": "1 4 5"
+        },
+        {
+         "id": "c",
+         "label": "3-4",
+         "x": 78,
+         "y": 25,
+         "sub": "1 3"
+        },
+        {
+         "id": "d",
+         "label": "0-1",
+         "x": 19,
+         "y": 42,
+         "sub": "1 5"
+        },
+        {
+         "id": "e",
+         "label": "2",
+         "x": 42,
+         "y": 42,
+         "sub": "4"
+        },
+        {
+         "id": "g",
+         "label": "3",
+         "x": 69,
+         "y": 42,
+         "st": "win",
+         "sub": "1"
+        },
+        {
+         "id": "h",
+         "label": "4",
+         "x": 88,
+         "y": 42,
+         "sub": "3"
+        },
+        {
+         "id": "i",
+         "label": "0",
+         "x": 11,
+         "y": 58,
+         "sub": "5"
+        },
+        {
+         "id": "j",
+         "label": "1",
+         "x": 28,
+         "y": 58,
+         "sub": "1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "g"
+        },
+        {
+         "a": "c",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "d",
+         "b": "j"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "count": 1
+     }
+    },
+    {
+     "note": "In node 3 the list is just 1, which counts as well. The total is 2.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "a",
+       "cells": [
+        5,
+        1,
+        4,
+        1,
+        3
+       ],
+       "st": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok",
+        "3": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      },
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "0-4",
+         "x": 52,
+         "y": 8,
+         "sub": "1 1 3 4 5"
+        },
+        {
+         "id": "b",
+         "label": "0-2",
+         "x": 30,
+         "y": 25,
+         "st": "ok",
+         "sub": "1 4 5"
+        },
+        {
+         "id": "c",
+         "label": "3-4",
+         "x": 78,
+         "y": 25,
+         "sub": "1 3"
+        },
+        {
+         "id": "d",
+         "label": "0-1",
+         "x": 19,
+         "y": 42,
+         "sub": "1 5"
+        },
+        {
+         "id": "e",
+         "label": "2",
+         "x": 42,
+         "y": 42,
+         "sub": "4"
+        },
+        {
+         "id": "g",
+         "label": "3",
+         "x": 69,
+         "y": 42,
+         "st": "ok",
+         "sub": "1"
+        },
+        {
+         "id": "h",
+         "label": "4",
+         "x": 88,
+         "y": 42,
+         "sub": "3"
+        },
+        {
+         "id": "i",
+         "label": "0",
+         "x": 11,
+         "y": 58,
+         "sub": "5"
+        },
+        {
+         "id": "j",
+         "label": "1",
+         "x": 28,
+         "y": 58,
+         "sub": "1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "g"
+        },
+        {
+         "a": "c",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "d",
+         "b": "j"
+        }
+       ]
+      }
+     ],
+     "vars": {
+      "count": 2
+     }
+    },
+    {
+     "note": "Why sorted lists and not one number per node? Because x changes with every query. A sorted list can answer for any x.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 66,
+       "nodes": [
+        {
+         "id": "a",
+         "label": "0-4",
+         "x": 52,
+         "y": 8,
+         "sub": "1 1 3 4 5"
+        },
+        {
+         "id": "b",
+         "label": "0-2",
+         "x": 30,
+         "y": 25,
+         "sub": "1 4 5"
+        },
+        {
+         "id": "c",
+         "label": "3-4",
+         "x": 78,
+         "y": 25,
+         "sub": "1 3"
+        },
+        {
+         "id": "d",
+         "label": "0-1",
+         "x": 19,
+         "y": 42,
+         "sub": "1 5"
+        },
+        {
+         "id": "e",
+         "label": "2",
+         "x": 42,
+         "y": 42,
+         "sub": "4"
+        },
+        {
+         "id": "g",
+         "label": "3",
+         "x": 69,
+         "y": 42,
+         "sub": "1"
+        },
+        {
+         "id": "h",
+         "label": "4",
+         "x": 88,
+         "y": 42,
+         "sub": "3"
+        },
+        {
+         "id": "i",
+         "label": "0",
+         "x": 11,
+         "y": 58,
+         "sub": "5"
+        },
+        {
+         "id": "j",
+         "label": "1",
+         "x": 28,
+         "y": 58,
+         "sub": "1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "a",
+         "b": "b"
+        },
+        {
+         "a": "a",
+         "b": "c"
+        },
+        {
+         "a": "b",
+         "b": "d"
+        },
+        {
+         "a": "b",
+         "b": "e"
+        },
+        {
+         "a": "c",
+         "b": "g"
+        },
+        {
+         "a": "c",
+         "b": "h"
+        },
+        {
+         "a": "d",
+         "b": "i"
+        },
+        {
+         "a": "d",
+         "b": "j"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "3. A segment tree on values",
+   "type": "predict",
+   "q": "You look for the 5th smallest. At a node, the left child holds 3 elements and the right child holds 4. What do you do?",
+   "opts": [
+    "Go right and look for the 5th smallest",
+    "Go right and look for the 2nd smallest",
+    "Go left and look for the 3rd smallest"
+   ],
+   "a": 1,
+   "why": "The 3 smallest are all on the left, so the 5th isn't there. On the right, those 3 are no longer in front of us, so the 5th overall is the 2nd over there."
+  },
+  {
+   "at": "4. Persistence: keep every version",
+   "type": "viz",
+   "algo": "custom",
+   "title": "One insertion, three new nodes",
+   "say": "The number in a circle is how many elements its value range holds. Watch what the new version builds, and what it borrows.",
+   "frames": [
+    {
+     "note": "Version 3 holds 5, 1 and 4. The leaves count the values 1, 3, 4 and 5.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "3",
+         "x": 27,
+         "y": 8,
+         "sub": "version 3"
+        },
+        {
+         "id": "l",
+         "label": "1",
+         "x": 14,
+         "y": 28
+        },
+        {
+         "id": "R",
+         "label": "2",
+         "x": 44,
+         "y": 28
+        },
+        {
+         "id": "q0",
+         "label": "1",
+         "x": 8,
+         "y": 48,
+         "sub": "value 1"
+        },
+        {
+         "id": "q1",
+         "label": "0",
+         "x": 22,
+         "y": 48,
+         "sub": "value 3"
+        },
+        {
+         "id": "q2",
+         "label": "1",
+         "x": 38,
+         "y": 48,
+         "sub": "value 4"
+        },
+        {
+         "id": "q3",
+         "label": "1",
+         "x": 54,
+         "y": 48,
+         "sub": "value 5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "l",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "R",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q0",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q1",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q2",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q3",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Now we insert another 1, and version 3 must survive. Only the counts from the root down to the leaf for value 1 would change.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "3",
+         "x": 27,
+         "y": 8,
+         "st": "cur",
+         "sub": "version 3"
+        },
+        {
+         "id": "l",
+         "label": "1",
+         "x": 14,
+         "y": 28,
+         "st": "cur"
+        },
+        {
+         "id": "R",
+         "label": "2",
+         "x": 44,
+         "y": 28
+        },
+        {
+         "id": "q0",
+         "label": "1",
+         "x": 8,
+         "y": 48,
+         "st": "cur",
+         "sub": "value 1"
+        },
+        {
+         "id": "q1",
+         "label": "0",
+         "x": 22,
+         "y": 48,
+         "sub": "value 3"
+        },
+        {
+         "id": "q2",
+         "label": "1",
+         "x": 38,
+         "y": 48,
+         "sub": "value 4"
+        },
+        {
+         "id": "q3",
+         "label": "1",
+         "x": 54,
+         "y": 48,
+         "sub": "value 5"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "l",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "R",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q0",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q1",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q2",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q3",
+         "dir": true
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "How many new nodes does version 4 need?",
+      "opts": [
+       "1",
+       "3",
+       "7"
+      ],
+      "a": 1,
+      "why": "One per level on that path: the root, its left child and the leaf. All the other counts are the same in both versions."
+     }
+    },
+    {
+     "note": "So we copy those three nodes, each with its count raised by one.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "3",
+         "x": 27,
+         "y": 8,
+         "sub": "version 3"
+        },
+        {
+         "id": "l",
+         "label": "1",
+         "x": 14,
+         "y": 28
+        },
+        {
+         "id": "R",
+         "label": "2",
+         "x": 44,
+         "y": 28
+        },
+        {
+         "id": "q0",
+         "label": "1",
+         "x": 8,
+         "y": 48,
+         "sub": "value 1"
+        },
+        {
+         "id": "q1",
+         "label": "0",
+         "x": 22,
+         "y": 48,
+         "sub": "value 3"
+        },
+        {
+         "id": "q2",
+         "label": "1",
+         "x": 38,
+         "y": 48,
+         "sub": "value 4"
+        },
+        {
+         "id": "q3",
+         "label": "1",
+         "x": 54,
+         "y": 48,
+         "sub": "value 5"
+        },
+        {
+         "id": "r2",
+         "label": "4",
+         "x": 72,
+         "y": 8,
+         "st": "ok",
+         "sub": "version 4"
+        },
+        {
+         "id": "l2",
+         "label": "2",
+         "x": 84,
+         "y": 28,
+         "st": "ok"
+        },
+        {
+         "id": "n0",
+         "label": "2",
+         "x": 93,
+         "y": 48,
+         "st": "ok",
+         "sub": "value 1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "l",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "R",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q0",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q1",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q2",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q3",
+         "dir": true
+        },
+        {
+         "a": "r2",
+         "b": "l2",
+         "dir": true
+        },
+        {
+         "a": "l2",
+         "b": "n0",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Their other children haven't changed, so the new nodes simply point at the old ones.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "3",
+         "x": 27,
+         "y": 8,
+         "sub": "version 3"
+        },
+        {
+         "id": "l",
+         "label": "1",
+         "x": 14,
+         "y": 28
+        },
+        {
+         "id": "R",
+         "label": "2",
+         "x": 44,
+         "y": 28,
+         "st": "win"
+        },
+        {
+         "id": "q0",
+         "label": "1",
+         "x": 8,
+         "y": 48,
+         "sub": "value 1"
+        },
+        {
+         "id": "q1",
+         "label": "0",
+         "x": 22,
+         "y": 48,
+         "st": "win",
+         "sub": "value 3"
+        },
+        {
+         "id": "q2",
+         "label": "1",
+         "x": 38,
+         "y": 48,
+         "sub": "value 4"
+        },
+        {
+         "id": "q3",
+         "label": "1",
+         "x": 54,
+         "y": 48,
+         "sub": "value 5"
+        },
+        {
+         "id": "r2",
+         "label": "4",
+         "x": 72,
+         "y": 8,
+         "st": "ok",
+         "sub": "version 4"
+        },
+        {
+         "id": "l2",
+         "label": "2",
+         "x": 84,
+         "y": 28,
+         "st": "ok"
+        },
+        {
+         "id": "n0",
+         "label": "2",
+         "x": 93,
+         "y": 48,
+         "st": "ok",
+         "sub": "value 1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "l",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "R",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q0",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q1",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q2",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q3",
+         "dir": true
+        },
+        {
+         "a": "r2",
+         "b": "l2",
+         "dir": true
+        },
+        {
+         "a": "r2",
+         "b": "R",
+         "dir": true,
+         "st": "ok"
+        },
+        {
+         "a": "l2",
+         "b": "n0",
+         "dir": true
+        },
+        {
+         "a": "l2",
+         "b": "q1",
+         "dir": true,
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "Start at the right root and you see 4 elements. Start at the left root and you still see 3. Both versions live side by side.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 58,
+       "nodes": [
+        {
+         "id": "r",
+         "label": "3",
+         "x": 27,
+         "y": 8,
+         "st": "cur",
+         "sub": "version 3"
+        },
+        {
+         "id": "l",
+         "label": "1",
+         "x": 14,
+         "y": 28
+        },
+        {
+         "id": "R",
+         "label": "2",
+         "x": 44,
+         "y": 28
+        },
+        {
+         "id": "q0",
+         "label": "1",
+         "x": 8,
+         "y": 48,
+         "sub": "value 1"
+        },
+        {
+         "id": "q1",
+         "label": "0",
+         "x": 22,
+         "y": 48,
+         "sub": "value 3"
+        },
+        {
+         "id": "q2",
+         "label": "1",
+         "x": 38,
+         "y": 48,
+         "sub": "value 4"
+        },
+        {
+         "id": "q3",
+         "label": "1",
+         "x": 54,
+         "y": 48,
+         "sub": "value 5"
+        },
+        {
+         "id": "r2",
+         "label": "4",
+         "x": 72,
+         "y": 8,
+         "st": "ok",
+         "sub": "version 4"
+        },
+        {
+         "id": "l2",
+         "label": "2",
+         "x": 84,
+         "y": 28
+        },
+        {
+         "id": "n0",
+         "label": "2",
+         "x": 93,
+         "y": 48,
+         "sub": "value 1"
+        }
+       ],
+       "edges": [
+        {
+         "a": "r",
+         "b": "l",
+         "dir": true
+        },
+        {
+         "a": "r",
+         "b": "R",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q0",
+         "dir": true
+        },
+        {
+         "a": "l",
+         "b": "q1",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q2",
+         "dir": true
+        },
+        {
+         "a": "R",
+         "b": "q3",
+         "dir": true
+        },
+        {
+         "a": "r2",
+         "b": "l2",
+         "dir": true
+        },
+        {
+         "a": "r2",
+         "b": "R",
+         "dir": true
+        },
+        {
+         "a": "l2",
+         "b": "n0",
+         "dir": true
+        },
+        {
+         "a": "l2",
+         "b": "q1",
+         "dir": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "Worked example",
+   "type": "type",
+   "title": "Descend two versions at once",
+   "prompt": "`a` is the older root, `b` the newer one. Count the range's elements in the left half, then fix `k` when you go right.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int l, r, cnt; };\nint main(){ vector<Node> t(1, {0, 0, 0}); int a = 0, b = 0, k = 1, l = 0, r = 1, mid = 0;",
+   "code": "int left = [[t[t[b].l].cnt - t[t[a].l].cnt]];\nif (k <= left) {\n    a = t[a].l; b = t[b].l; r = mid;\n} else {\n    [[k -= left||k = k - left]];\n    a = t[a].r; b = t[b].r; l = mid + 1;\n}",
+   "post": "cout << l << r << a << b << k; }",
+   "hint": "`t[b].l` is the left child of `b`. You want its `cnt`, minus the same thing for `a`.",
+   "why": "The newer version counts a longer prefix. Taking away the older one leaves exactly the elements of the range, and we do it one node at a time."
+  },
+  {
+   "at": "Worked example",
+   "type": "trace",
+   "title": "The 4th smallest of a range",
+   "say": "The range holds 2, 5, 9, 5 and 12. `vals` lists the sorted distinct values of the whole array, and `cnt` says how often each one occurs in the range. The two trees know these counts, too.",
+   "code": "while (l < r) {\n    int mid = (l + r) / 2;\n    int left = t[t[b].l].cnt - t[t[a].l].cnt;\n    if (k <= left) {\n        a = t[a].l; b = t[b].l; r = mid;\n    } else {\n        k -= left;\n        a = t[a].r; b = t[b].r; l = mid + 1;\n    }\n}\ncout << vals[l];",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { int l, r, cnt; }; vector<Node> t(1, {0, 0, 0});\nint ins(int p, int l, int r, int x) { int nl = t[p].l, nr = t[p].r, c = t[p].cnt + 1; if (l < r) { int m = (l + r) / 2; if (x <= m) nl = ins(nl, l, m, x); else nr = ins(nr, m + 1, r, x); } t.push_back({nl, nr, c}); return (int)t.size() - 1; }\nint main() {\n    vector<int> arr = {7, 2, 5, 9, 5, 12, 4, 8, 1}, vals = arr; sort(vals.begin(), vals.end()); vals.erase(unique(vals.begin(), vals.end()), vals.end());\n    vector<int> root = {0}, cnt(8, 0); for (int i = 0; i < 9; i++) { int x = lower_bound(vals.begin(), vals.end(), arr[i]) - vals.begin(); root.push_back(ins(root.back(), 0, 7, x)); if (i >= 1 && i <= 5) cnt[x]++; }\n    int a = root[1], b = root[6], l = 0, r = 7, k = 4;",
+   "post": "}",
+   "watch": {
+    "2": [
+     "l",
+     "r",
+     "k"
+    ],
+    "4": [
+     "cnt",
+     "l",
+     "mid",
+     "r",
+     "k",
+     "left"
+    ],
+    "11": [
+     "vals",
+     "l",
+     "vals[l]"
+    ]
+   },
+   "ask": [
+    "left",
+    "k",
+    "vals[l]",
+    "l"
+   ],
+   "why": "The left half held 3 elements of the range, so the 4th smallest overall is the 1st smallest on the right. After that k stays 1, and we only have to find where that element sits. Sorted, the range is 2, 5, 5, 9, 12.",
+   "turns": [
+    {
+     "l": 2,
+     "v": {
+      "l": "0",
+      "r": "7",
+      "k": "4"
+     }
+    },
+    {
+     "l": 4,
+     "v": {
+      "cnt": "0 1 0 2 0 0 1 1",
+      "l": "0",
+      "mid": "3",
+      "r": "7",
+      "k": "4",
+      "left": "3"
+     },
+     "ask": "left"
+    },
+    {
+     "l": 2,
+     "v": {
+      "l": "4",
+      "r": "7",
+      "k": "1"
+     },
+     "ask": "k"
+    },
+    {
+     "l": 4,
+     "v": {
+      "cnt": "0 1 0 2 0 0 1 1",
+      "l": "4",
+      "mid": "5",
+      "r": "7",
+      "k": "1",
+      "left": "0"
+     },
+     "ask": "left"
+    },
+    {
+     "l": 2,
+     "v": {
+      "l": "6",
+      "r": "7",
+      "k": "1"
+     },
+     "ask": "l"
+    },
+    {
+     "l": 4,
+     "v": {
+      "cnt": "0 1 0 2 0 0 1 1",
+      "l": "6",
+      "mid": "6",
+      "r": "7",
+      "k": "1",
+      "left": "1"
+     },
+     "ask": "left"
+    },
+    {
+     "l": 11,
+     "v": {
+      "vals": "1 2 4 5 7 8 9 12",
+      "l": "6",
+      "vals[l]": "9"
+     },
+     "ask": "vals[l]"
+    }
+   ],
+   "stamp": 1158
+  },
+  {
+   "at": "The template",
+   "type": "predict",
+   "q": "A game keeps a live scoreboard. Scores come and go all the time, and players keep asking \"what's my rank?\" Which tool fits?",
+   "opts": [
+    "Ordered set",
+    "Merge sort tree",
+    "Persistent segment tree"
+   ],
+   "a": 0,
+   "why": "The data changes, and the question is about everyone, not about a subarray. That is `order_of_key` on an ordered set, with pairs for equal scores. The other two are built once, over a fixed array."
+  },
+  {
+   "at": "The template",
+   "type": "sort",
+   "title": "Which of the three?",
+   "say": "Pick the simplest of the three structures that does the job. Watch for data that changes.",
+   "bins": [
+    "Ordered set",
+    "Merge sort tree",
+    "Persistent tree"
+   ],
+   "items": [
+    [
+     "Numbers come and go. After each change, print the k-th smallest of all of them",
+     0,
+     "The data changes and the question is about the whole set."
+    ],
+    [
+     "Fixed array: how many of a[l..r] are at most x? Every query brings its own x",
+     1,
+     "A count below x adds up over nodes, so a binary search in each sorted list is enough."
+    ],
+    [
+     "Fixed array: the k-th smallest of a[l..r], answered one by one",
+     2,
+     "Here x isn't given, you have to find it. Subtract two versions and walk down."
+    ],
+    [
+     "Children leave a circle one by one. Who stands at position p of those left?",
+     0,
+     "Find by position in a set that shrinks: `find_by_order`."
+    ],
+    [
+     "Fixed array: the median of a[l..r], answered one by one",
+     2,
+     "The median is a k-th smallest with k in the middle."
+    ],
+    [
+     "The median of the last 1000 numbers of a stream",
+     0,
+     "The window is a changing set. Insert the new number, erase the old one, then look up the middle."
+    ],
+    [
+     "Fixed array: how many of a[l..r] are greater than x?",
+     1,
+     "Count those that are at most x, and subtract from the length of the range."
+    ]
+   ],
+   "why": "First ask whether the data changes. If it doesn't, ask whether you know x and want a count, or know the count and want x."
+  },
+  {
+   "at": "Common traps (and how to dodge them)",
+   "type": "predict",
+   "q": "`root[i]` holds the first `i` elements. For the 1-based range 2 to 4 you use `root[4]` minus `root[2]`. Which elements do you really count?",
+   "opts": [
+    "Elements 2 to 4",
+    "Elements 3 and 4",
+    "Elements 1 to 4"
+   ],
+   "a": 1,
+   "why": "`root[2]` already holds elements 1 and 2, so taking it away throws out element 2 as well. You want to remove only what comes before the range, and that is `root[1]`."
+  }
+ ]
+}
