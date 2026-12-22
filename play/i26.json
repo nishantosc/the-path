@@ -1,0 +1,848 @@
+{
+ "items": [
+  {
+   "at": "2. Easy to check, hard to find",
+   "type": "predict",
+   "q": "Someone says: \"Sorting is in NP.\" Is that right?",
+   "opts": [
+    "No, sorting is fast, so it's only in P",
+    "Yes, because everything in P is also in NP",
+    "No, NP is for problems nobody can solve quickly"
+   ],
+   "a": 1,
+   "why": "NP asks for one thing only: a \"yes\" can be checked quickly. If you can find the answer quickly, you can check it by finding it again. So P sits inside NP."
+  },
+  {
+   "at": "3. Turning one problem into another",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Cameras and quiet rooms",
+   "say": "Watch the rooms without a camera. They turn out to be the answer to the other problem.",
+   "frames": [
+    {
+     "note": "Six rooms, six corridors. Every corridor needs a camera at one of its ends.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 64,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 25,
+         "y": 6
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 75,
+         "y": 6
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 22
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 50,
+         "y": 38
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 25,
+         "y": 55
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 75,
+         "y": 55
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "3"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5"
+        },
+        {
+         "a": "4",
+         "b": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "A camera in room 4 watches three corridors at once.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 64,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 25,
+         "y": 6
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 75,
+         "y": 6
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 22
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 50,
+         "y": 38,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 25,
+         "y": 55
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 75,
+         "y": 55
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "3"
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "st": "ok"
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "st": "ok"
+        },
+        {
+         "a": "4",
+         "b": "6",
+         "st": "ok"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "note": "The triangle at the top needs two more. We take 1 and 2, and now every corridor is watched.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 64,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 25,
+         "y": 6,
+         "st": "win"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 75,
+         "y": 6,
+         "st": "win"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 22
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 50,
+         "y": 38,
+         "st": "win"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 25,
+         "y": 55
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 75,
+         "y": 55
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2",
+         "st": "ok"
+        },
+        {
+         "a": "1",
+         "b": "3",
+         "st": "ok"
+        },
+        {
+         "a": "2",
+         "b": "3",
+         "st": "ok"
+        },
+        {
+         "a": "3",
+         "b": "4",
+         "st": "ok"
+        },
+        {
+         "a": "4",
+         "b": "5",
+         "st": "ok"
+        },
+        {
+         "a": "4",
+         "b": "6",
+         "st": "ok"
+        }
+       ]
+      }
+     ],
+     "ask": {
+      "q": "Which rooms have no camera, and is there a corridor between two of them?",
+      "opts": [
+       "3, 5 and 6, and no corridor joins them",
+       "3, 5 and 6, and one corridor joins two of them",
+       "5 and 6 only"
+      ],
+      "a": 0,
+      "why": "A corridor between two rooms without a camera would be unwatched. So the rest can never contain one."
+     }
+    },
+    {
+     "note": "So rooms 3, 5 and 6 are an independent set. The smallest cover has 3 rooms, and the largest independent set has 6 minus 3.",
+     "rows": [
+      {
+       "k": "graph",
+       "h": 64,
+       "nodes": [
+        {
+         "id": "1",
+         "label": "1",
+         "x": 25,
+         "y": 6,
+         "st": "dim"
+        },
+        {
+         "id": "2",
+         "label": "2",
+         "x": 75,
+         "y": 6,
+         "st": "dim"
+        },
+        {
+         "id": "3",
+         "label": "3",
+         "x": 50,
+         "y": 22,
+         "st": "ok"
+        },
+        {
+         "id": "4",
+         "label": "4",
+         "x": 50,
+         "y": 38,
+         "st": "dim"
+        },
+        {
+         "id": "5",
+         "label": "5",
+         "x": 25,
+         "y": 55,
+         "st": "ok"
+        },
+        {
+         "id": "6",
+         "label": "6",
+         "x": 75,
+         "y": 55,
+         "st": "ok"
+        }
+       ],
+       "edges": [
+        {
+         "a": "1",
+         "b": "2"
+        },
+        {
+         "a": "1",
+         "b": "3"
+        },
+        {
+         "a": "2",
+         "b": "3"
+        },
+        {
+         "a": "3",
+         "b": "4"
+        },
+        {
+         "a": "4",
+         "b": "5"
+        },
+        {
+         "a": "4",
+         "b": "6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "5. Neighbours that look alike",
+   "type": "predict",
+   "q": "A snow plough must clear every street exactly once. A postman must visit every house exactly once, along the streets. Which one can you solve quickly for a big town?",
+   "opts": [
+    "Only the plough",
+    "Only the postman",
+    "Both",
+    "Neither"
+   ],
+   "a": 0,
+   "why": "Every street once means every edge once: an Euler path, and counting degrees decides it. Every house once means every vertex once: a Hamilton path, and nobody knows a fast way."
+  },
+  {
+   "at": "7. Bloom filter: \"surely not\" or \"probably\"",
+   "type": "viz",
+   "algo": "custom",
+   "title": "A row of ten bits",
+   "say": "Watch which bits belong to more than one animal.",
+   "frames": [
+    {
+     "note": "An empty filter. Every bit is zero, so every question gets a sure no.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "bits",
+       "cells": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "We add cat. Its two positions are 1 and 6.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "bits",
+       "cells": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "1": "win",
+        "6": "win"
+       },
+       "ptr": {
+        "1": "cat",
+        "6": "cat"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "We add dog, with positions 3 and 6. Bit 6 was already on, so the two share it.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "bits",
+       "cells": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "3": "win",
+        "6": "win"
+       },
+       "ptr": {
+        "3": "dog",
+        "6": "dog"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Did we add cow? Bit 1 is on, but bit 8 is off. Adding cow would have switched it on, so: surely not.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "bits",
+       "cells": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "1": "cur",
+        "8": "no"
+       },
+       "ptr": {
+        "1": "cow",
+        "8": "cow"
+       },
+       "idx": true
+      }
+     ]
+    },
+    {
+     "note": "Did we add hen, with positions 1 and 3? Both bits are on.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "bits",
+       "cells": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "st": {
+        "1": "cur",
+        "3": "cur"
+       },
+       "ptr": {
+        "1": "hen",
+        "3": "hen"
+       },
+       "idx": true
+      }
+     ],
+     "ask": {
+      "q": "What does the filter say, and is it true?",
+      "opts": [
+       "\"Surely not\", and that's true",
+       "\"Probably\", but hen was never added",
+       "\"Probably\", and that's true"
+      ],
+      "a": 1,
+      "why": "One bit came from cat and the other from dog. That's a false positive, the only kind of mistake a Bloom filter makes."
+     }
+    }
+   ]
+  },
+  {
+   "at": "8. Skip list: a sorted list with express lanes",
+   "type": "viz",
+   "algo": "custom",
+   "title": "Taking the express to 21",
+   "say": "Go right while the next value is smaller than 21. Otherwise change to the slower line below.",
+   "frames": [
+    {
+     "note": "We start at the head, on the fastest line.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "level 2",
+       "cells": [
+        "H",
+        "",
+        "",
+        "",
+        "",
+        "19",
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "0": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "level 1",
+       "cells": [
+        "H",
+        "",
+        "7",
+        "",
+        "",
+        "19",
+        "",
+        "26",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "level 0",
+       "cells": [
+        "H",
+        "3",
+        "7",
+        "9",
+        "12",
+        "19",
+        "21",
+        "26",
+        "31"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "The next stop is 19. That's smaller than 21, so we ride there and skip four nodes.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "level 2",
+       "cells": [
+        "H",
+        "",
+        "",
+        "",
+        "",
+        "19",
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "level 1",
+       "cells": [
+        "H",
+        "",
+        "7",
+        "",
+        "",
+        "19",
+        "",
+        "26",
+        ""
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "level 0",
+       "cells": [
+        "H",
+        "3",
+        "7",
+        "9",
+        "12",
+        "19",
+        "21",
+        "26",
+        "31"
+       ],
+       "st": {
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    },
+    {
+     "note": "No more stops up here, so we go down one level. We're still at 19.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "level 2",
+       "cells": [
+        "H",
+        "",
+        "",
+        "",
+        "",
+        "19",
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "5": "win"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "level 1",
+       "cells": [
+        "H",
+        "",
+        "7",
+        "",
+        "",
+        "19",
+        "",
+        "26",
+        ""
+       ],
+       "st": {
+        "5": "cur"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "level 0",
+       "cells": [
+        "H",
+        "3",
+        "7",
+        "9",
+        "12",
+        "19",
+        "21",
+        "26",
+        "31"
+       ],
+       "st": {
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ],
+     "ask": {
+      "q": "The next stop on this line is 26. What now?",
+      "opts": [
+       "Ride to 26 and walk back",
+       "Go down another level",
+       "Stop, 21 isn't here"
+      ],
+      "a": 1,
+      "why": "26 is too far, and there's no way back. Below, the stops are closer together."
+     }
+    },
+    {
+     "note": "On the slowest line, the next node is 21. It isn't smaller than 21, so we stop here and look at it: found.",
+     "rows": [
+      {
+       "k": "arr",
+       "label": "level 2",
+       "cells": [
+        "H",
+        "",
+        "",
+        "",
+        "",
+        "19",
+        "",
+        "",
+        ""
+       ],
+       "st": {
+        "5": "win"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "level 1",
+       "cells": [
+        "H",
+        "",
+        "7",
+        "",
+        "",
+        "19",
+        "",
+        "26",
+        ""
+       ],
+       "st": {
+        "5": "win"
+       },
+       "ptr": {},
+       "idx": false
+      },
+      {
+       "k": "arr",
+       "label": "level 0",
+       "cells": [
+        "H",
+        "3",
+        "7",
+        "9",
+        "12",
+        "19",
+        "21",
+        "26",
+        "31"
+       ],
+       "st": {
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "cur",
+        "6": "ok"
+       },
+       "ptr": {},
+       "idx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "9. External sorting: when the file is bigger than the memory",
+   "type": "type",
+   "title": "Refill from the right run",
+   "prompt": "The heap gives the smallest number `x` and its run `i`. Read the next number **from the same run**, and push it if there is one.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    vector<ifstream> f(3);\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> pq;\n    while (!pq.empty()) {",
+   "code": "auto [x, i] = pq.top();\npq.pop();\ncout << x << '\\n';\nint y;\nif ([[f[i] >> y]]) pq.push([[{y, i}||make_pair(y, i)||pair(y, i)]]);",
+   "post": "    }\n}",
+   "hint": "`f` holds the open files. The heap needs the value first, then where it came from.",
+   "why": "If you read from another run, a small number could stay hidden behind the one you just took, and the output wouldn't be sorted."
+  },
+  {
+   "at": "Worked example",
+   "type": "order",
+   "title": "Cover with a small budget",
+   "prompt": "Look for an unwatched corridor. One of its ends must get a camera, so try both and undo what fails.",
+   "pre": "#include <bits/stdc++.h>\nusing namespace std;\nvector<pair<int, int>> edges;\nvector<bool> chosen;",
+   "lines": [
+    "bool cover(int left) {",
+    "    for (auto [u, v] : edges) {",
+    "        if (chosen[u] || chosen[v]) continue;",
+    "        if (left == 0) return false;",
+    "        for (int x : {u, v}) {",
+    "            chosen[x] = true;",
+    "            if (cover(left - 1)) return true;",
+    "            chosen[x] = false;",
+    "        }",
+    "        return false;"
+   ],
+   "extra": [
+    "        return true;"
+   ],
+   "post": "    }\n    return true;\n}\nint main() {}",
+   "hint": "After both ends have failed, is there any hope left with this budget?",
+   "why": "This corridor has only two ends. If neither leads to a solution, no other choice can help, so the answer is false straight away."
+  },
+  {
+   "at": "The template",
+   "type": "recall",
+   "q": "You're in an interview, and you notice that the problem is NP-hard. What do you say and do next?",
+   "answer": "Name the problem it reminds you of, and say that no fast exact algorithm is known for the general case. Then look at the limits and the structure: small n means bitmask or meet in the middle, small numbers mean a knapsack table, and a tree, DAG or intervals may make it easy. If nothing helps, offer an approximation or a heuristic and say what it doesn't promise."
+  }
+ ]
+}

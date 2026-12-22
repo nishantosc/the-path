@@ -92,7 +92,8 @@
     "x11",
     "i23",
     "i17",
-    "x12"
+    "x12",
+    "i26"
    ]
   },
   {
@@ -3605,6 +3606,57 @@
    "labs": [
     "mask"
    ]
+  },
+  "i26": {
+   "title": "Hard problems, and data that doesn't fit",
+   "hours": 4,
+   "file": "lessons/i26.md",
+   "problems": [
+    {
+     "id": "i26-p1",
+     "name": "Easy or hard?",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "i26-p2",
+     "name": "Smallest Sufficient Team",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/smallest-sufficient-team/",
+     "level": "core"
+    },
+    {
+     "id": "i26-p3",
+     "name": "Partition to K Equal Sum Subsets",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/",
+     "level": "core"
+    },
+    {
+     "id": "i26-p4",
+     "name": "Smallest Range Covering Elements from K Lists",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
+     "level": "core"
+    },
+    {
+     "id": "i26-p5",
+     "name": "Tune a Bloom filter",
+     "judge": "none",
+     "url": "",
+     "level": "core"
+    },
+    {
+     "id": "i26-p6",
+     "name": "Design Skiplist",
+     "judge": "LeetCode",
+     "url": "https://leetcode.com/problems/design-skiplist/",
+     "level": "stretch"
+    }
+   ],
+   "cards": true,
+   "play": true
   },
   "L12": {
    "title": "CP setup and speed tooling",
@@ -7529,6 +7581,7 @@
   "L07",
   "i17",
   "x12",
+  "i26",
   "t06",
   "t10",
   "t13",

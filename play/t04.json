@@ -401,6 +401,311 @@
    "why": "With one fixed order, both transfers want the same lock first, so one simply waits and then goes. Locking the receiver first only mirrors the problem. Shorter locks make the freeze rarer, not impossible."
   },
   {
+   "at": "How memory works: pages, faults and why order matters",
+   "type": "viz",
+   "algo": "custom",
+   "title": "From an address to a place in RAM",
+   "say": "Watch what gets replaced and what stays the same.",
+   "frames": [
+    {
+     "note": "The program wants the byte at address 8200. That's its own address, not a place in RAM.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "page table",
+       "cols": [
+        "page",
+        "frame"
+       ],
+       "cells": [
+        [
+         "0",
+         "7"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "3",
+         "not in RAM"
+        ]
+       ],
+       "st": {}
+      },
+      {
+       "k": "arr",
+       "label": "RAM frames 0 to 7",
+       "cells": [
+        "",
+        "",
+        "page 1",
+        "",
+        "",
+        "page 2",
+        "",
+        "page 0"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "address": "8200"
+     }
+    },
+    {
+     "note": "Pages have 4096 bytes. 8200 is two full pages plus 8, so it's page 2, byte 8.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "page table",
+       "cols": [
+        "page",
+        "frame"
+       ],
+       "cells": [
+        [
+         "0",
+         "7"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "3",
+         "not in RAM"
+        ]
+       ],
+       "st": {
+        "2,0": "cur"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "RAM frames 0 to 7",
+       "cells": [
+        "",
+        "",
+        "page 1",
+        "",
+        "",
+        "page 2",
+        "",
+        "page 0"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "page": "2",
+      "byte": "8"
+     }
+    },
+    {
+     "note": "The page table says that page 2 sits in frame 5. The real place is 5 times 4096, plus the same 8.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "page table",
+       "cols": [
+        "page",
+        "frame"
+       ],
+       "cells": [
+        [
+         "0",
+         "7"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "3",
+         "not in RAM"
+        ]
+       ],
+       "st": {
+        "2,0": "win",
+        "2,1": "win"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "RAM frames 0 to 7",
+       "cells": [
+        "",
+        "",
+        "page 1",
+        "",
+        "",
+        "page 2",
+        "",
+        "page 0"
+       ],
+       "st": {
+        "5": "win"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "real place": "20488"
+     }
+    },
+    {
+     "note": "Now the program touches address 12300. That's page 3, byte 12, and page 3 isn't in RAM.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "page table",
+       "cols": [
+        "page",
+        "frame"
+       ],
+       "cells": [
+        [
+         "0",
+         "7"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "3",
+         "not in RAM"
+        ]
+       ],
+       "st": {
+        "3,0": "cur",
+        "3,1": "no"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "RAM frames 0 to 7",
+       "cells": [
+        "",
+        "",
+        "page 1",
+        "",
+        "",
+        "page 2",
+        "",
+        "page 0"
+       ],
+       "st": {},
+       "ptr": {},
+       "idx": true
+      }
+     ],
+     "vars": {
+      "page": "3",
+      "byte": "12"
+     },
+     "ask": {
+      "q": "The access is allowed. What happens?",
+      "opts": [
+       "The program crashes",
+       "The OS loads the page into a free frame, and the program carries on",
+       "The program gets the value 0"
+      ],
+      "a": 1,
+      "why": "That's a page fault, and it's nothing bad in itself. Only an access that isn't allowed ends in a segmentation fault."
+     }
+    },
+    {
+     "note": "The OS puts page 3 into frame 0 and notes it in the table. The program never notices, except for the time it took.",
+     "rows": [
+      {
+       "k": "grid",
+       "label": "page table",
+       "cols": [
+        "page",
+        "frame"
+       ],
+       "cells": [
+        [
+         "0",
+         "7"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "3",
+         "0"
+        ]
+       ],
+       "st": {
+        "3,0": "ok",
+        "3,1": "ok"
+       }
+      },
+      {
+       "k": "arr",
+       "label": "RAM frames 0 to 7",
+       "cells": [
+        "page 3",
+        "",
+        "page 1",
+        "",
+        "",
+        "page 2",
+        "",
+        "page 0"
+       ],
+       "st": {
+        "0": "ok"
+       },
+       "ptr": {},
+       "idx": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": "How memory works: pages, faults and why order matters",
+   "type": "predict",
+   "q": "Two running programs both print a pointer, and both show the address `0x5000`. Do they share that piece of memory?",
+   "opts": [
+    "Yes, the same address is the same place",
+    "No, each has its own page table, so the same address can lead to different frames",
+    "Only if they were started by the same user"
+   ],
+   "a": 1,
+   "why": "An address only means something together with a page table, and each process has its own. Processes share memory only when they ask the OS for it."
+  },
+  {
    "at": "DBMS: what to know",
    "type": "predict",
    "q": "Three customers: Ana has 2 orders, Ben has none, Cal has 1. How many rows does `customers LEFT JOIN orders` return?",

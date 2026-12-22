@@ -84,6 +84,24 @@
    "type": "concept",
    "front": "Interview Q: The four TCP/IP layers?",
    "back": "**Application** (HTTP, DNS), **transport** (TCP/UDP, ports), **internet** (IP, routing), **link** (Ethernet, Wi-Fi). \"Layer 4\" and \"layer 7\" names come from the 7-layer OSI model."
+  },
+  {
+   "id": "t04-15",
+   "type": "concept",
+   "front": "Pages of 4096 bytes. Page 2 sits in frame 5. Where is address 8200 really?",
+   "back": "8200 = 2 · 4096 + 8, so page 2, byte 8. Real place: 5 · 4096 + 8 = **20488**. Only the page number is replaced."
+  },
+  {
+   "id": "t04-16",
+   "type": "concept",
+   "front": "Interview Q: What happens on a page fault?",
+   "back": "The page isn't in RAM. The OS checks the access, loads the page into a free frame (evicting one if needed), updates the page table, and the program carries on. Not allowed? Segmentation fault."
+  },
+  {
+   "id": "t04-17",
+   "type": "concept",
+   "front": "Same loop, same O(n²): why is walking down the columns of a big matrix so much slower than along the rows?",
+   "back": "Reading one number also fetches its neighbours in memory (usually 64 bytes). Along a row, the next numbers are already in the cache. Down a column, nearly every step goes to slow memory."
   }
  ]
 }

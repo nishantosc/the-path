@@ -1,0 +1,83 @@
+{
+ "lesson": "i26",
+ "cards": [
+  {
+   "id": "i26-01",
+   "type": "concept",
+   "front": "What does it mean that a problem is in **NP**?",
+   "back": "A \"yes\" comes with a proof you can **check** in polynomial time, like a filled Sudoku. It does not mean \"not polynomial\": everything in P is in NP too."
+  },
+  {
+   "id": "i26-02",
+   "type": "concept",
+   "front": "What is an **NP-complete** problem?",
+   "back": "It's in NP, and every problem in NP can be turned into it. So a fast algorithm for one NP-complete problem would solve all of them."
+  },
+  {
+   "id": "i26-03",
+   "type": "trap",
+   "front": "\"I can turn my problem into SAT, so my problem is NP-hard.\"",
+   "back": "Wrong direction. Turn a **known hard** problem into yours. Easy problems can be turned into SAT as well."
+  },
+  {
+   "id": "i26-04",
+   "type": "concept",
+   "front": "Vertex cover and independent set: how are they connected?",
+   "back": "C is a vertex cover exactly when everything **outside** C is independent. So cover of size k ⇔ independent set of size n − k."
+  },
+  {
+   "id": "i26-05",
+   "type": "trigger",
+   "front": "Visit every **edge** once, or visit every **vertex** once. Which one is easy?",
+   "back": "Every edge once is an **Euler** path: easy, check degrees. Every vertex once is a **Hamilton** path: NP-hard."
+  },
+  {
+   "id": "i26-06",
+   "type": "concept",
+   "front": "Knapsack is NP-hard, but the table runs in O(n · S). Why is that no contradiction?",
+   "back": "It's **pseudo-polynomial**: S = 10¹⁸ has only 19 digits, but the table needs 10¹⁸ cells. Fast for small numbers only."
+  },
+  {
+   "id": "i26-07",
+   "type": "trigger",
+   "front": "You recognise an NP-hard problem. What do you check next?",
+   "back": "Small n (bitmask up to about 20, meet in the middle up to about 40), special structure (tree, DAG, bipartite, intervals), small numbers or a small answer. Otherwise approximate or improve step by step."
+  },
+  {
+   "id": "i26-08",
+   "type": "concept",
+   "front": "Vertex cover with a small answer k: what's the branching idea?",
+   "back": "Take an unwatched edge u-v. One of its ends **must** be chosen, so try both. Depth k, two choices each: O(2ᵏ · m)."
+  },
+  {
+   "id": "i26-09",
+   "type": "trigger",
+   "front": "\"Have I seen this key?\", a billion keys, too little memory, and a rare wrong \"yes\" is fine.",
+   "back": "**Bloom filter**: k bits per key in one long bit row. \"No\" is always right, \"yes\" means probably. 10 bits per key give about 1% wrong yes."
+  },
+  {
+   "id": "i26-10",
+   "type": "trap",
+   "front": "Deleting a key from a Bloom filter by clearing its bits.",
+   "back": "Other keys may share those bits and would then get a wrong \"no\". A plain Bloom filter can't delete."
+  },
+  {
+   "id": "i26-11",
+   "type": "concept",
+   "front": "How does a **skip list** reach O(log n) without rotations?",
+   "back": "Each node also appears one level higher with chance 1/2. Search goes right while the next value is smaller, then down. About log n levels, a few steps on each."
+  },
+  {
+   "id": "i26-12",
+   "type": "trigger",
+   "front": "Sort a 100 GB file with 1 GB of memory.",
+   "back": "**External sort**: write sorted runs of 1 GB, then merge the 100 runs with a min-heap that holds one entry per run. The disk is the cost: everything is read and written twice."
+  },
+  {
+   "id": "i26-13",
+   "type": "cloze",
+   "front": "K-way merge: after writing `x` from run `i`,\n```cpp\nauto [x, i] = pq.top(); pq.pop();\nout << x << '\\n';\nif (f[i] >> y) pq.push({y, ____});\n```",
+   "back": "`i`\nThe next number must come from the **same** run, so the heap stores the run's index too."
+  }
+ ]
+}
