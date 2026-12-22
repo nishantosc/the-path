@@ -406,6 +406,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
   <div class="set-r"><span id="s-m">Lessons open in<small>Continue always reopens a lesson the way you left it.</small></span><div class="seg" role="group" aria-labelledby="s-m"><button type="button" data-mode="immersive">Immersive</button><button type="button" data-mode="read">Document</button></div></div>
   <div class="set-r"><span id="s-t">Theme</span><div class="seg" role="group" aria-labelledby="s-t"><button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></div>
   <div class="set-r"><span id="s-z">Text size in lessons</span><div class="seg" role="group" aria-labelledby="s-z"><button type="button" data-zoom="0.9">Small</button><button type="button" data-zoom="1">Normal</button><button type="button" data-zoom="1.12">Large</button><button type="button" data-zoom="1.25">Largest</button></div></div>
+  <button type="button" class="set-r sw" id="warm-btn" role="switch"><span>Warm-up question<small>One question from a lesson you marked done, when you start another.</small></span></button>
   <button type="button" class="set-r sw" id="sfx-btn" role="switch">Sounds</button>
   <button type="button" class="set-r sw" id="fx-btn" role="switch">Moving background and effects</button>
   <button type="button" class="set-r sw" id="xmas-btn" role="switch">Christmas look</button>
@@ -471,7 +472,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
       .replace(/\n?[ \t]*<\/details>/g, "\n\n</details>"))).join("");
   }
   const md = (t) => (window.marked ? window.marked.parse(fixDetails(t)) : `<pre>${esc(t)}</pre>`);
-  const highlight = (el) => { if (window.hljs) el.querySelectorAll("pre code").forEach((c) => { try { window.hljs.highlightElement(c); } catch (e) {} }); };
+  const highlight = (el) => { if (window.hljs) el.querySelectorAll("pre code").forEach((c) => { try { /* Blocks with no language are output and diagrams: colouring them as code only confuses. */ if (!/\blanguage-/.test(c.className)) c.classList.add("nohighlight"); window.hljs.highlightElement(c); } catch (e) {} }); };
 
   // ---------- storage ----------
   function normalize() {
@@ -1364,7 +1365,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     const tl = $("#top-lvl"); if (tl) tl.textContent = "Lv " + i.L + (st ? " · 🔥" + st : "");
   }
   function syncToggles() {
-    const s = $("#sfx-btn"), f = $("#fx-btn");
+    const s = $("#sfx-btn"), f = $("#fx-btn"); $("#warm-btn").setAttribute("aria-checked", String(PathImmersive.warm()));
     const sw = (b, on) => b.setAttribute("aria-checked", String(!!on)); sw(s, G.prefs.sfx); sw(f, G.prefs.fx);
     const th = G.prefs.theme || "auto", rt = document.documentElement; if (th === "auto") delete rt.dataset.theme; else rt.dataset.theme = th; if (G.prefs.slim) rt.dataset.rail = "slim"; else delete rt.dataset.rail; $("#slim").setAttribute("aria-pressed", String(!!G.prefs.slim)); rt.style.setProperty("--fs", G.prefs.zoom || 1);
     document.querySelectorAll("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === th))); document.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.zoom === (G.prefs.zoom || 1))));
@@ -1378,6 +1379,7 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     if (!on) stopXmusic();
     const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", getComputedStyle(rt).getPropertyValue("--bg").trim());
   }
+  $("#warm-btn").addEventListener("click", () => { PathImmersive.warm(!PathImmersive.warm()); syncToggles(); sfx("tick"); });
   $("#sfx-btn").addEventListener("click", () => { G.prefs.sfx = !G.prefs.sfx; saveGame(); syncToggles(); sfx("tick"); });
   $("#fx-btn").addEventListener("click", () => { G.prefs.fx = !G.prefs.fx; saveGame(); syncToggles(); if (G.prefs.fx) { startStars(); burst(here().x, here().y, 30); } });
 
@@ -1648,10 +1650,10 @@ body.reading .bg, body.reading #stars { opacity: .35; }
     S.allOrder = S.order.concat(S.m.phases.flatMap((p) => p.lessons).filter((id) => !S.order.includes(id)));
     Object.entries(S.m.lessons).forEach(([lid, l]) => (l.problems || []).forEach((p, index) => { problemIndex[p.id] = { ...p, lesson: lid, index }; }));
     syncToggles(); sizeStars(); startStars(); setMode(getMode());
-    PathImmersive.init({ esc, md, fixDetails, highlight, lessonOf, fetchLesson, sfx, toast, toggleDone, isDone, setMode, links: linkLessons, verdict: verdictBox,
+    PathImmersive.init({ doneIds: () => Object.keys(S.progress.lessons).filter((id) => isDone(id) && lessonOf(id)), esc, md, fixDetails, highlight, lessonOf, fetchLesson, sfx, toast, toggleDone, isDone, setMode, links: linkLessons, verdict: verdictBox,
       go: (id) => { location.hash = "i-" + id; }, solved: (pid) => ["ac", "hint"].includes(S.progress.problems[pid]),
       decorate: decorateLesson, nextOf: (id) => S.allOrder[S.allOrder.indexOf(id) + 1] || null });
-    PathPages.init({ S, esc, lessonOf, isDone, phaseStats, nextUp, verdictCounts, streak, resolveDue, problemIndex, countDue, lvlInfo, quests, day, XP, ACH, achCtx, today, todayStr, dayStr, persist, xpTotal, reward, sfx, toast, getMode, renderHeat, redid, focus });
+    PathPages.init({ touched: (id) => (lessonOf(id).problems || []).some((p) => S.progress.problems[p.id]), S, esc, lessonOf, isDone, phaseStats, nextUp, verdictCounts, streak, resolveDue, problemIndex, countDue, lvlInfo, quests, day, XP, ACH, achCtx, today, todayStr, dayStr, persist, xpTotal, reward, sfx, toast, getMode, renderHeat, redid, focus });
     window.PathShell = { last: () => { const l = lastPage; if (l && l.k) POS.pending = POS[l.k] || 0; return l ? l.h || "#home" : ""; } };
     render();
     checkAch(true);

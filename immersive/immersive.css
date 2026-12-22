@@ -209,3 +209,16 @@ body.im-on { overflow: hidden; }
 /* Teach it back, at the end of a lesson */
 .im-teach { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 6px; } .im-teach summary { min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; color: var(--accent); list-style: none; } .im-teach summary::-webkit-details-marker { display: none; } .im-teach summary::after { content: "+"; font-weight: 500; } .im-teach[open] summary::after { content: "−"; }
 .im-teach textarea { width: 100%; margin: 10px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card, var(--bg)); color: inherit; font: inherit; resize: vertical; } .im-teach .ask-a:empty { display: none; }
+
+/* A section as one page that grows. Text starts at the same height every time instead of jumping around. */
+.im-col.k-text, .im-col.k-problem { margin-top: clamp(4px, 7dvh, 76px); }
+.im-col.k-text.multi { padding-bottom: 34dvh; } .im-part + .im-part { margin-top: 1.1em; }
+.im .im-h3 { margin-top: 1.5em; font-size: clamp(20px, 2.4vw, 24px); }
+@media (prefers-reduced-motion: no-preference) { .im-part.new { animation: im-step .3s cubic-bezier(.2, .8, .2, 1); } }
+.im-col.k-play { margin-bottom: auto; }
+/* Questions about code: on a wide screen the answers sit beside it, so nothing has to be scrolled to be compared. */
+@container (min-width: 960px) {
+  .k-play:has(.p-predict > :first-child > pre) { width: min(1060px, 100%); } .p-predict:has(> :first-child > pre) { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 0 32px; align-items: start; }
+  .p-predict:has(> :first-child > pre) pre { margin: 0; max-height: 62dvh; } .p-predict:has(> :first-child > pre) .im-opts { margin-top: 0; }
+}
+.plan-n { margin: 2px 0 4px; }

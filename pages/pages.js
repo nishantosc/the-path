@@ -10,11 +10,13 @@
   // Immersive mode remembers a step, the document remembers a heading. Whichever is newer counts.
   function place(id) {
     const a = PathImmersive.position(id), b = LS(READ, {})[id], ai = a && a.i > 0 && a.n > 1, bi = b && b.p > 2; if (!ai && !bi) return null;
-    if (ai && (!bi || (a.t || 0) >= b.t)) return { how: "immersive", pct: Math.min(99, Math.round((a.i / (a.n - 1)) * 100)), at: a.c, t: a.t || 1 };
-    return { how: "read", pct: Math.min(99, Math.round(b.p)), at: b.h, t: b.t };
+    // `real`: two minutes or more in the lesson. A shorter look is a peek, and Home doesn't treat it as the lesson you're on.
+    const spent = (x) => (x ? x.s ?? 1e6 : 0), real = spent(a) + spent(b) >= 12e4;
+    return { real, ...pick() }; function pick() { if (ai && (!bi || (a.t || 0) >= b.t)) return { how: "immersive", pct: Math.min(99, Math.round((a.i / (a.n - 1)) * 100)), at: a.c, t: a.t || 1 };
+    return { how: "read", pct: Math.min(99, Math.round(b.p)), at: b.h, t: b.t }; }
   }
   function recent() { const ids = new Set([...Object.keys(PathImmersive.positions()), ...Object.keys(LS(READ, {}))]); return [...ids].filter((id) => X.lessonOf(id)).map((id) => ({ id, ...(place(id) || { t: 0 }) })).filter((x) => x.t).sort((a, b) => b.t - a.t); }
-  function noteReading(id, h, p) { const o = LS(READ, {}); o[id] = { h, p, t: Date.now() }; put(READ, o); }
+  function noteReading(id, h, p) { const o = LS(READ, {}), w = o[id], now = Date.now(), d = w ? now - w.t : 0; o[id] = { h, p, t: now, s: (w ? w.s ?? 1e6 : 0) + (d < 9e4 ? d : 0) }; put(READ, o); }
 
   const state = (id) => { const done = X.isDone(id), p = !done && place(id), l = X.lessonOf(id), pr = l.problems || [], ok = pr.filter((q) => ["ac", "hint"].includes(X.S.progress.problems[q.id])).length; return { done, p, l, n: pr.length, ok }; };
   const hoursText = (l) => (l.hours ? `${l.hours} h` : "");
@@ -24,28 +26,29 @@
   // ---------- Home ----------
   const TIMES = [["10", "10 minutes"], ["60", "About an hour"], ["180", "A long session"]];
   function plan(time, cur, nx) {
-    const rows = [], add = (h, t, why, min, extra = "") => rows.push({ h, t, why, min, extra }); const due = X.countDue(), redo = X.resolveDue(), st = PathPlay.labStats(), seen = recent();
-    const pool = [cur, ...seen.map((x) => x.id), nx].filter(Boolean).flatMap((id) => X.lessonOf(id).labs || []), lab = [...new Set(pool)].filter((k) => PathLabs[k]).sort((a, b) => (st[a] ? 1 + !!st[a].clean : 0) - (st[b] ? 1 + !!st[b].clean : 0))[0];
+    const rows = [], add = (h, t, why, min, extra = "") => rows.push({ h, t, why, min, extra }); const due = X.countDue(), redo = X.resolveDue(), st = PathPlay.labStats(), done = Object.keys(X.S.progress.lessons).filter((id) => X.isDone(id) && X.lessonOf(id));
+    const mine = (cur && X.lessonOf(cur).labs) || [], pool = [cur, ...done].filter(Boolean).flatMap((id) => X.lessonOf(id).labs || []), lab = [...new Set(pool)].filter((k) => PathLabs[k]).sort((a, b) => (st[a] ? 1 + !!st[a].clean : 0) - (st[b] ? 1 + !!st[b].clean : 0))[0];
     const cards = () => due && add("#review", `Review ${plural(Math.min(due, time === "10" ? 40 : due), "card")}`, "Due today, so this is the moment they stick.", Math.max(2, Math.ceil(Math.min(due, time === "10" ? 40 : due) / 5)));
-    const doLab = () => lab && add("#i-lab-" + lab, PathLabs[lab].title, st[lab] ? "A lab you've tried before. Go for a clean run." : "A lab from a lesson you're on.", 5);
+    const doLab = () => lab && add("#i-lab-" + lab, PathLabs[lab].title, st[lab] ? "A lab you've tried before. Go for a clean run." : mine.includes(lab) ? "A lab from the lesson you're on." : "A lab from a lesson you've finished.", 5);
     const again = (n) => redo.length && add("#labs", redo.length === 1 ? `Redo “${redo[0][0] && X.problemIndex[redo[0][0]].name}”` : `Redo ${plural(Math.min(n, redo.length), "problem")}`, "From scratch, without looking.", 25 * Math.min(n, redo.length));
-    const mix = () => seen.length > 2 && add("#i-mix", "Mixed practice", "Short questions from lessons you've already opened.", 10);
+    const mix = () => done.filter((id) => X.lessonOf(id).play).length > 2 && add("#i-mix", "Mixed practice", "Short questions from lessons you've finished.", 10);
     if (time === "10") { cards(); doLab(); mix(); if (!rows.length || rows.length < 2) add("#labs", "Pick any practice lab", "Play an algorithm by hand. No setup needed.", 5); }
     else {
       if (time === "180") { mix(); } cards(); const main = cur || nx;
-      if (main) { const s = state(main), left = (s.l.problems || []).filter((p) => p.level === "core" && !["ac", "hint", "sol"].includes(X.S.progress.problems[p.id])); add(href(main, s.p && s.p.how), s.l.title, s.p ? "Carry on where you stopped." : "The next lesson.", null, ` data-resume="${main}"`); if (time === "180" && left.length) add(`#l-${main}`, left.length === 1 ? "Its last core problem" : `Its ${left.length} core problems`, "Solve them in your own editor or on the judge.", 25 * left.length, ` data-problems="${main}"`); }
+      // The lesson itself is in the big card above, so it isn't listed again here.
+      if (main) { const s = state(main), left = (s.l.problems || []).filter((p) => p.level === "core" && !["ac", "hint", "sol"].includes(X.S.progress.problems[p.id])); if (time === "180" && left.length) add(`#l-${main}`, left.length === 1 ? "Its last core problem" : `Its ${left.length} core problems`, "Solve them in your own editor or on the judge.", 25 * left.length, ` data-problems="${main}"`); }
       doLab(); again(time === "180" ? 3 : 1); if (time === "180" && cur && nx && cur !== nx) add(href(nx), X.lessonOf(nx).title, "Next in the path, if you still have energy.", null);
     }
-    if (rows.length === 1) add("#labs", "Pick a practice lab", "Play an algorithm by hand. No setup needed.", 5);
+    if (rows.length < 2 && !rows.some((x) => x.h === "#labs")) add("#labs", "Pick a practice lab", "Play an algorithm by hand. No setup needed.", 5);
     const mins = (m) => (m == null ? "" : m < 60 ? `${m} min` : `${hrs(m / 60)} h`);
-    return `<ol class="plan">${rows.map((r) => `<li><a href="${r.h}"${r.extra}><span class="pt">${X.esc(r.t)}</span><span class="pw">${X.esc(r.why)}</span><span class="pm">${mins(r.min)}</span>${IC.go}</a></li>`).join("")}</ol>`;
+    return `${time === "10" || !(cur || nx) ? "" : `<p class="mut sm plan-n">${time === "60" ? "Start with the lesson above. If there's time left:" : "Start with the lesson above, then:"}</p>`}<ol class="plan">${rows.map((r) => `<li><a href="${r.h}"${r.extra}><span class="pt">${X.esc(r.t)}</span><span class="pw">${X.esc(r.why)}</span><span class="pm">${mins(r.min)}</span>${IC.go}</a></li>`).join("")}</ol>`;
   }
   function week() {
     const t = X.today(), out = []; for (let d = t - 6; d <= t; d++) { const k = X.dayStr(d), h = X.S.logs[k] ? Number(X.S.logs[k].h) || 0 : 0, n = new Date(d * 864e5).toLocaleDateString("en", { weekday: "long", timeZone: "UTC" }); out.push(`<li class="${h ? "on" : ""}${d === t ? " now" : ""}"><span aria-hidden="true">${n[0]}</span><i>${h ? IC.check : ""}</i><span class="sr">${n}: ${h ? hrs(h) + " hours" : "nothing logged"}</span></li>`); }
     return `<ul class="week">${out.join("")}</ul>`;
   }
   function home(v) {
-    const nx = X.nextUp(), R = recent(), open = R.find((x) => !X.isDone(x.id) && x.pct > 0), cur = open && open.id, main = cur || nx, st = X.streak(), hr = new Date().getHours(), time = LS(TIME, "60"), qs = X.quests(), log = X.S.logs[X.todayStr()], fresh = !R.length && !Object.keys(X.S.progress.lessons).length, focus = X.focus();
+    const nx = X.nextUp(), R = recent(), open = R.find((x) => !X.isDone(x.id) && x.pct > 0 && (x.real || X.touched(x.id))), cur = open && open.id, main = cur || nx, st = X.streak(), hr = new Date().getHours(), time = LS(TIME, "60"), qs = X.quests(), log = X.S.logs[X.todayStr()], fresh = !R.length && !Object.keys(X.S.progress.lessons).length, focus = X.focus();
     const hi = hr < 5 ? "Up late" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening"; let now = "";
     if (main) {
       const s = state(main), ph = phaseOf(main), how = s.p ? s.p.how : X.getMode(), other = how === "immersive" ? "read" : "immersive", core = (s.l.problems || []).filter((p) => p.level === "core").length;

@@ -11,7 +11,9 @@
 
   const inline = (t) => window.marked.parseInline(String(t || ""));
   // AI answers are untrusted text: raw HTML is escaped, and only web links survive.
-  function safeMd(t) { const m = new window.marked.Marked({ renderer: { html: (h) => C.esc(typeof h === "string" ? h : h.text || h.raw || "") } }); const x = document.createElement("template"); x.innerHTML = m.parse(String(t)); x.content.querySelectorAll("a").forEach((a) => { if (!/^https?:/i.test(a.getAttribute("href") || "")) a.removeAttribute("href"); else { a.target = "_blank"; a.rel = "noopener noreferrer"; } }); x.content.querySelectorAll("img").forEach((i) => i.remove()); return x.innerHTML; }
+  // Some answers wrap math in dollar signs ($O(1)$). Show it as plain text, but leave code and prices ($5 and $6) alone.
+  const noTex = (t) => t.split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/).map((x, i) => (i % 2 ? x : x.replace(/\$([^\s$](?:[^$\n]{0,58}[^\s$])?)\$(?!\d)/g, "$1"))).join("");
+  function safeMd(t) { const m = new window.marked.Marked({ renderer: { html: (h) => C.esc(typeof h === "string" ? h : h.text || h.raw || "") } }); const x = document.createElement("template"); x.innerHTML = m.parse(noTex(String(t))); x.content.querySelectorAll("a").forEach((a) => { if (!/^https?:/i.test(a.getAttribute("href") || "")) a.removeAttribute("href"); else { a.target = "_blank"; a.rel = "noopener noreferrer"; } }); x.content.querySelectorAll("img").forEach((i) => i.remove()); return x.innerHTML; }
 
   async function open(id, at) {
     if (R && R.id === id) { if (at != null && at !== R.i) show(at); return; }
@@ -44,28 +46,42 @@
   const leave = () => { const b = window.PathShell.last(); location.hash = R.virt ? b || "labs" : !b || b.startsWith("#l-") ? "l-" + R.id : b; };
 
   // ---------- One step ----------
+  // A section reads as one page: its title appears once, and each Continue adds the next part below the last.
+  const isText = (k) => !!R.steps[k] && R.steps[k].kind === "text";
+  const joins = (k) => isText(k) && isText(k - 1) && (R.steps[k].h === R.steps[k - 1].h || (R.steps[k].depth === 4 && R.steps[k].chap === R.steps[k - 1].chap));
+  const pageStart = (k) => { while (joins(k)) k--; return k; };
+  function part(k) {
+    const s = R.steps[k], b = R.steps[k - 1], first = !joins(k), p = el("section", "im-part"); p.dataset.k = k;
+    if (first && s.crumb && !(b && (b.crumb === s.crumb || b.title === s.crumb))) p.append(el("p", "im-crumb", C.esc(s.crumb)));
+    if (first || b.h !== s.h) p.append(el(first ? "h2" : "h3", first ? "im-h" : "im-h im-h3", inline(s.md || s.title)));
+    p.append(prose(s.units)); return p;
+  }
+  function prose(units) { const b = el("div", "md im-body"); b.innerHTML = html(units.flatMap((u) => u.tokens)); C.decorate(b); C.highlight(b); C.links(b); b.querySelectorAll("table").forEach((t) => { const w = el("div", "im-tw"); t.replaceWith(w); w.append(t); }); return b; }
+  // Puts the new part about a third of the way down, so the end of what you just read stays in view.
+  function bringUp(p, smooth) { const st = q(".im-stage"), H = st.clientHeight, up = p.getBoundingClientRect().top - st.getBoundingClientRect().top + st.scrollTop; st.scrollTo({ top: up + p.offsetHeight < H - 16 ? 0 : up - Math.min(H * 0.32, Math.max(20, H - p.offsetHeight - 40)), behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" }); }
   const html = (tokens) => window.marked.parser(tokens);
   function show(i, dir = 1) {
     const r = R; if (!r.steps) return; i = Math.max(0, Math.min(r.steps.length - 1, i)); if (r.w && r.w.stop) r.w.stop(); V.stop(); clearTimeout(r.tm);
     const s = r.steps[i], was = r.i; r.i = i; r.w = null; r.solved = s.kind !== "play"; toggleMap(false);
-    if (!r.virt) { const wu = r.wu || 0; ST.pos[r.id] = { i: i > 0 ? i - wu : 0, n: r.steps.length - wu, c: r.chaps[s.chap].title, t: Date.now() }; save(); }
-    const col = el("div", "im-col k-" + s.kind); col.style.setProperty("--dy", dir < 0 ? "-14px" : "14px"); const crumb = s.crumb ? `<p class="im-crumb">${C.esc(s.crumb)}</p>` : "";
-    const body = el("div", "md im-body");
-    if (s.kind === "play") {
-      const it = s.item, viz = it.type === "viz", lb = it.type === "lab" ? window.PathLabs[it.lab] : it.type === "explore" ? window.PathScenes[it.scene] : null; col.innerHTML = `<p class="im-crumb">${s.warm ? "Warm-up" : it.first ? "Try it first" : window.PathPlay.kinds[it.type]}${(s.crumb || s.title) && s.title !== window.PathPlay.kinds[it.type] ? ` · ${C.esc(it.type === "cards" ? r.l.title : s.title)}` : ""}</p>`;
+    if (!r.virt) { const wu = r.wu || 0; const o = ST.pos[r.id], now = Date.now(); if (r.spent == null) r.spent = o ? o.s ?? 1e6 : 0; if (was >= 0) r.spent += Math.min(9e4, now - r.at); r.at = now; ST.pos[r.id] = { s: r.spent, i: i > 0 ? i - wu : 0, n: r.steps.length - wu, c: r.chaps[s.chap].title, t: Date.now() }; save(); }
+    const from = s.kind === "text" ? pageStart(i) : -1, old = q(".im-col"), same = from >= 0 && was >= 0 && old.dataset.page === String(from), col = same ? old : el("div", "im-col k-" + s.kind); col.style.setProperty("--dy", dir < 0 ? "-14px" : "14px");
+    if (from >= 0) {
+      col.dataset.page = from; [...col.children].forEach((p) => +p.dataset.k > i && p.remove()); const have = col.lastChild ? +col.lastChild.dataset.k + 1 : from;
+      for (let k = have; k <= i; k++) { const p = part(k); if (same) p.classList.add("new"); col.append(p); } col.classList.toggle("multi", i > from);
+    } else if (s.kind === "play") {
+      const it = s.item, viz = it.type === "viz", lb = it.type === "lab" ? window.PathLabs[it.lab] : it.type === "explore" ? window.PathScenes[it.scene] : null; col.innerHTML = `<p class="im-crumb">${s.warm ? "Warm-up from a finished lesson" : it.first ? "Try it first" : window.PathPlay.kinds[it.type]}${(s.warm || r.virt) && s.title ? ` · ${C.esc(s.title)}` : ""}</p>`;
       const head = it.title || (viz ? window.PathViz[it.algo].title : lb ? lb.title : ""); if (head) col.append(el("h2", "im-h", inline(head))); const lead = it.say || it.q || it.prompt || (lb && (lb.how || lb.say)); if (lead) { const p = el("p", "im-lead", inline(lead)); p.dataset.say = 1; col.append(p); }
       if (it.tokens) it.html = html(it.tokens); const host = el("div", "im-play p-" + it.type); col.append(host);
       const cx = { sfx: C.sfx, inline, md: C.md, highlight: C.highlight, say: (l) => (ST.voice ? V.say(l, { forceDevice: true }) : Promise.resolve(false)), hush: () => V.stop(), voiceOn: () => ST.voice, canAsk: () => !!V.key(), ask: (t) => { side("ask"); send(t); }, done: () => { if (R === r && r.i === i && !r.solved) { r.solved = true; foot(); } } };
       r.w = window.PathPlay[it.type](it, host, cx);
     } else if (s.kind === "end") { ending(col); }
     else {
-      const tk = s.units.flatMap((u) => u.tokens);
-      if (s.kind === "intro") { col.innerHTML = `<h1 class="im-h1">${inline(s.title)}</h1>`; }
-      else col.innerHTML = crumb + `<h2 class="im-h${s.cover ? "1" : ""}">${inline(s.md || s.title)}</h2>`;
-      body.innerHTML = html(tk); C.decorate(body); C.highlight(body); C.links(body); body.querySelectorAll("table").forEach((t) => { const w = el("div", "im-tw"); t.replaceWith(w); w.append(t); }); if (s.kind === "intro") opening(body); col.append(body);
+      const body = prose(s.units);
+      if (s.kind === "intro") { col.innerHTML = `<h1 class="im-h1">${inline(s.title)}</h1>`; opening(body); } else col.innerHTML = `<h2 class="im-h">${inline(s.md || s.title)}</h2>`;
+      col.append(body);
       if (s.kind === "problem") { const p = (r.l.problems || [])[s.p - 1]; if (p) { const b = C.verdict(p, () => {}); const go = p.url ? `<a class="im-btn prime" href="${C.esc(p.url)}" target="_blank" rel="noopener">Open on ${C.esc(p.judge || "the judge")}</a>` : ""; const bar = el("div", "im-ide", `<p>This one belongs in your own IDE. Try it properly before opening a hint.</p>${go}`); bar.append(b); col.append(bar); } }
     }
-    const stage = q(".im-stage"); stage.replaceChildren(col); stage.scrollTop = 0;
+    const stage = q(".im-stage"); if (!same) { stage.replaceChildren(col); stage.scrollTop = 0; } if (from >= 0 && (same || i > from)) i === from ? stage.scrollTo({ top: 0 }) : bringUp(col.lastChild, same); if (s.kind === "play") col.style.marginTop = Math.max(4, Math.min(stage.clientHeight * 0.09, (stage.clientHeight - 60 - col.offsetHeight) / 2)) + "px";
     if (was >= 0) C.sfx("flip"); paintDash(); foot(); if (r.side === "read") follow(was < 0); askChips();
     q(".im-sr").textContent = `Step ${i + 1} of ${r.steps.length}. ${s.title}`;
     if (!r.root.contains(document.activeElement) || document.activeElement === document.body || stage.contains(document.activeElement)) stage.focus({ preventScroll: true });
@@ -107,12 +123,12 @@
     return out;
   }
   async function speak() {
-    R.root.classList.remove("im-blocked"); const r = R, i = r.i, col = q(".im-col"); if (!ST.voice) { paintTop(); return; }
+    R.root.classList.remove("im-blocked"); const r = R, i = r.i, col = [...q(".im-stage").querySelectorAll(".im-part")].pop() || q(".im-col"); if (!ST.voice) { paintTop(); return; }
     const ok = await V.say(blocksOf(col)); if (R !== r || r.i !== i || !ok || !ST.auto) return;
     const s = r.steps[i]; if (["play", "problem", "end"].includes(s.kind)) return; const code = col.querySelector("pre,.im-tw"); // time to actually look at code
     r.tm = setTimeout(() => { if (R === r && r.i === i && ST.auto && !document.hidden && !r.root.contains(document.activeElement?.closest?.("textarea,input"))) show(i + 1); }, code ? 9000 : 900);
   }
-  function ahead() { const r = R, s = r.steps[r.i + 1]; if (!s || !ST.voice || V.engine() !== "studio" || !["text", "problem", "intro"].includes(s.kind)) return; const c = el("div"); c.innerHTML = `<h2 class="im-h">${inline(s.md || s.title)}</h2>`; const b = el("div", "md im-body"); b.innerHTML = html(s.units.flatMap((u) => u.tokens)); b.querySelectorAll("table").forEach((t) => { const w = el("div", "im-tw"); t.replaceWith(w); w.append(t); }); c.append(b); const x = el("div"); x.append(c); V.prefetch(blocksOf(c)); }
+  function ahead() { const r = R, s = r.steps[r.i + 1]; if (!s || !ST.voice || V.engine() !== "studio" || !["text", "problem", "intro"].includes(s.kind)) return; let c; if (s.kind === "text") c = part(r.i + 1); else { c = el("div"); c.innerHTML = s.kind === "intro" ? `<h1 class="im-h1">${inline(s.title)}</h1>` : `<h2 class="im-h">${inline(s.md || s.title)}</h2>`; const b = prose(s.units); if (s.kind === "intro") opening(b); c.append(b); } V.prefetch(blocksOf(c)); }
   V.on({
     state: () => R && paintTop(),
     mark: (e) => { if (!R) return; const c = q(".im-col"); if (!c) return; c.querySelectorAll(".say").forEach((x) => x !== e && x.classList.remove("say")); c.classList.toggle("saying", !!e); if (e && !e.classList.contains("say")) { e.classList.add("say"); const st = q(".im-stage"), a = e.getBoundingClientRect(), b = st.getBoundingClientRect(); if (a.bottom > b.bottom - 20 || a.top < b.top) st.scrollBy({ top: a.top - b.top - 90, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } },
@@ -139,7 +155,7 @@
   function follow(now) { const b = q('[data-pane="read"]'), h = b.querySelector(`[data-h="${R.steps[R.i].h}"]`); b.querySelectorAll(".here").forEach((x) => x.classList.remove("here")); if (!h) return; h.classList.add("here"); b.scrollTo({ top: h.offsetTop - 14, behavior: now || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
 
   // ---------- Ask ----------
-  const context = () => { const s = R.steps[R.i], c = q(".im-col").cloneNode(true); c.querySelectorAll("details").forEach((d) => d.setAttribute("open", "")); const extra = R.w && R.w.context ? "\n" + R.w.context() : ""; return `Lesson: ${R.l.title}\nSection: ${R.chaps[s.chap].title}${s.title ? " > " + s.title : ""}\nOn screen now:\n${(s.kind === "play" ? "" : s.units ? s.units.flatMap((u) => u.tokens).map((t) => t.raw).join("\n") : c.textContent).slice(0, 6000)}${extra}`; };
+  const context = () => { const s = R.steps[R.i], c = q(".im-col").cloneNode(true); c.querySelectorAll("details").forEach((d) => d.setAttribute("open", "")); const extra = R.w && R.w.context ? "\n" + R.w.context() : ""; return `Lesson: ${R.l.title}\nSection: ${R.chaps[s.chap].title}${s.title ? " > " + s.title : ""}\nOn screen now:\n${(s.kind === "play" ? "" : s.units ? R.steps.slice(s.kind === "text" ? pageStart(R.i) : R.i, R.i + 1).flatMap((x) => x.units).flatMap((u) => u.tokens).map((t) => t.raw).join("\n").slice(-6000) : c.textContent.slice(0, 6000))}${extra}`; };
   const system = () => `You are a warm, sharp tutor for a first-year computer science student learning C++ and data structures for university exams, internship interviews and ICPC. They know basic C++ (loops, functions, vectors) and little more. The text below is what they are looking at right now; answer about it.\n\n"""\n${context()}\n"""\n\nRules: plain words and short sentences. Usually under 150 words. Use a tiny concrete example with real numbers when it helps. If there is an exercise, question or practice problem on screen that they have not answered yet, do not give the answer away: ask what they tried or give one hint that moves them one step forward, and give the full solution only if they clearly ask for it after that. When you explain something, end with one short question that makes them use it. If they explain something to you, say what is right first, then fix the one thing that matters most. Use C++ for code unless the lesson is about Java. If you aren't sure, say so. Write math as plain text like O(n log n) or 2^k; never use LaTeX or dollar signs.`;
   const TELL = "Let me explain it to you";
   const CHIPS = { text: ["Explain it more simply", "Show me a tiny example", "Why does this work?", "Quiz me on this", TELL], play: ["Give me a hint", "Why is that the answer?", "Show me another example", TELL], problem: ["Give me one small hint", "What pattern is this?", "Explain what it's asking"] };
@@ -186,5 +202,5 @@
   let sw = null; document.addEventListener("touchstart", (e) => { sw = null; if (!R || !e.target.closest(".im-stage") || e.target.closest("input,textarea,pre,.im-tw,.vz-scroll,.vz-cells,.vz-bars,.lb-pic")) return; const t = e.touches[0]; sw = { x: t.clientX, y: t.clientY, t: Date.now() }; }, { passive: true });
   document.addEventListener("touchend", (e) => { if (!sw || !R || !R.steps) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; if (Date.now() - sw.t < 600 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8) dx < 0 ? next() : back(); sw = null; }, { passive: true });
   document.addEventListener("visibilitychange", () => { if (R && document.hidden && V.engine() === "device") V.pause(); else if (R) V.resume(); });
-  window.PathImmersive = { init: (c) => (C = c), open, close: () => close(true), isOpen: () => !!R, position: (id) => ST.pos[id], positions: () => ST.pos, size: (n) => { ST.size = n; save(); }, _: () => R };
+  window.PathImmersive = { init: (c) => (C = c), open, close: () => close(true), isOpen: () => !!R, position: (id) => ST.pos[id], positions: () => ST.pos, size: (n) => { ST.size = n; save(); }, warm: (v) => { if (v != null) { ST.warm = v; save(); } return ST.warm !== false; }, _: () => R };
 })();

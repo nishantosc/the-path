@@ -20,6 +20,9 @@
     }
     if (open) out.push(open); return out;
   }
+  // A paragraph that only introduces what follows: it ends with a colon, or it's a short bold label ("Common traps").
+  const label = (u) => { const t = u.tokens[0], k = t.type === "paragraph" && t.tokens; return !!k && k.length === 1 && k[0].type === "strong" && u.w <= 12; };
+  const intro = (u) => u.kind !== "details" && (label(u) || /[:：]\s*$/.test(plain(u.tokens[0].raw)));
   const heavy = (u) => u.kind === "code" || u.kind === "table";
 
   function build(tokens, play, cards) {
@@ -34,18 +37,20 @@
     }
     const items = ((play && play.items) || []).map((x) => ({ ...x }));
     const push = (s) => { s.chap = chaps.length - 1; s.i = steps.length; steps.push(s); chaps[s.chap].n++; };
-    const flushOwed = () => { if (!owed.length) return; const o = owed.shift(); push({ kind: "play", title: "From memory", h: o.h, item: { type: "recall", q: `Without looking back: what was the main point of “${o.title}”?`, tokens: o.tokens } }); };
-    let recalls = 0, parent = "", inProblems = false;
+    const flushOwed = () => { if (!owed.length) return; const o = owed.shift(); push({ kind: "play", title: "From memory", h: o.h, item: { type: "recall", q: `Without looking back: what was the main point of “${o.title.replace(/^\d+[.)]\s*/, "")}”?`, tokens: o.tokens } }); };
+    let recalls = 0, parent = "", over = "", inProblems = false;
     // A big section ("The idea" can hold forty screens) gets one chapter per part, so the finish line is always close.
     const parts = {}; let top = null; secs.forEach((s) => { if (s.depth === 2) { top = s; parts[s.h] = 0; } else if (s.depth === 3 && top) parts[top.h]++; });
     let split = false;
     secs.forEach((s) => {
       const us = unitsOf(s.body);
       if (s.depth === 1) { if (!s.title && !us.length) return; chaps.push({ title: "Start", n: 0 }); push({ kind: "intro", title: s.title, h: s.h, units: us }); return; }
-      if (s.depth === 2 || !chaps.length) { while (owed.length) flushOwed(); chaps.push({ title: s.title, n: 0 }); parent = ""; inProblems = /^problems/i.test(s.title); split = parts[s.h] >= 3 && !inProblems && !/^(common|check yourself)/i.test(s.title); }
+      if (s.depth === 2 || !chaps.length) { while (owed.length) flushOwed(); const last = chaps[chaps.length - 1]; if (last && !last.n) chaps.pop(); chaps.push({ title: s.title, n: 0 }); parent = ""; over = ""; inProblems = /^problems/i.test(s.title); split = parts[s.h] >= 3 && !inProblems && !/^(common|check yourself)/i.test(s.title); }
       else if (s.depth === 3) { parent = s.title; if (split) { while (owed.length > 1) flushOwed(); if (chaps[chaps.length - 1].n) chaps.push({ title: s.title, n: 0 }); else chaps[chaps.length - 1].title = s.title; } }
       const crumb = s.depth === 4 && parent ? parent : chaps[chaps.length - 1].title !== s.title ? chaps[chaps.length - 1].title : "";
-      const base = { title: s.title, md: s.md, h: s.h, crumb, depth: s.depth };
+      // A heading with nothing under it isn't worth a screen: its name goes above the first part instead.
+      if (s.depth === 2 && !us.length) over = s.title;
+      const base = { title: s.title, md: s.md, h: s.h, crumb: crumb || (over !== s.title ? over : ""), depth: s.depth }; if (over !== s.title) over = "";
       const mine = items.filter((x) => plain(x.at) === s.title && !x._used); mine.forEach((x) => (x._used = 1));
       mine.filter((x) => x.pos === "start").forEach((x) => push({ kind: "play", ...base, item: x }));
       const pn = inProblems && s.title.match(/^P(\d+)\s*[·.:-]/);
@@ -53,16 +58,16 @@
       else {
         let cur = [], w = 0, part = 0; const flush = () => { if (!cur.length) return; push({ kind: "text", ...base, part: part++, units: cur }); cur = []; w = 0; };
         us.forEach((u, i) => {
-          const nx = us[i + 1], big = heavy(u), had = cur.some(heavy), leads = cur.length && /[:：]\s*$/.test(plain(cur[cur.length - 1].tokens[0].raw));
+          const nx = us[i + 1], big = heavy(u), had = cur.some(heavy), leads = cur.length && intro(cur[cur.length - 1]);
           if (u.kind === "details" && cur.filter((x) => x.kind === "details").length >= 3) flush();
           if (cur.length && u.kind !== "details" && !leads && ((had && (big || w + u.w > LIMIT + 25)) || (!big && w + u.w > LIMIT) || (big && w > LIMIT * 0.9))) flush();
           // A paragraph that introduces the next block travels with it.
           if (cur.length && nx && heavy(nx) && /[:：]\s*$/.test(plain(u.tokens[0].raw)) && w > 60 && u.kind !== "details") flush();
+          else if (cur.length && !leads && nx && label(u) && w > 40) flush();
           cur.push(u); w += u.w || 0;
-          if (had && !big && u.kind !== "details" && !(nx && nx.kind === "details")) flush();
+          if (had && !big && u.kind !== "details" && !(nx && intro(u)) && !(nx && nx.kind === "details")) flush();
         });
         flush();
-        if (!us.length && !mine.length && s.depth === 2) push({ kind: "text", ...base, units: [], cover: true });
       }
       mine.filter((x) => x.pos !== "start").forEach((x) => push({ kind: "play", ...base, item: x }));
       // One section later (not straight away), ask for the key point back: spaced retrieval beats rereading.
